@@ -59,16 +59,25 @@ Source: "The complete 20-prompt SEO campaign process with Claude Opus 5.5" (X po
 
 ## The daily content routine
 
-The "Nutree - SEM" routine runs every day at 20:05 UTC (03:05 in Vietnam). It reads this file,
-`site-context.md`, `seo-roadmap.md` and `content/blog/README.md` before every run.
+The "Nutree SEO" scheduled task runs every day at 09:00 Vietnam time from the Claude desktop app
+(task id `nutree-seo-daily`; it replaced the "Nutree - SEM" cloud routine on 2026-12-02, which had
+published nothing since 2026-11-08). It reads this file, `site-context.md`, `seo-roadmap.md` and
+`content/blog/README.md` before every run.
 
+- **Health check first.** Every run checks the live site before any content work: the home pages
+  and the newest post in each language answer 200, their title, description, canonical and hreflang
+  sit inside `<head>`, and the newest posts are in `/sitemap.xml`.
+- **Indexing gate.** If five or more posts older than 14 days are still unknown to Google, the run
+  writes no new page. It works on getting the existing ones indexed instead (internal links, a list
+  of URLs to submit by hand in Search Console).
+- **Pull requests only.** The task never pushes to `main` and never merges. Every page and every
+  edit goes to the team as a pull request, at most two open at a time.
 - Content goes out one page a day, never in bulk (Alex, 2026-10-25). The routine takes the next
   row of the "Daily content queue" in `seo-roadmap.md`: Vietnamese and English pages alternate,
   and both count toward the one page a day (rule 16).
-- It publishes only in a category whose first page has already been approved.
-- The first page of a new category goes to the team as a pull request (rule 19).
-- Any change to a page that gets clicks also goes to the team as a pull request, with the diff
-  (rule 9).
+- A page in a category whose first page is already approved is a normal pull request. The first
+  page of a new category is a draft pull request (rule 19).
+- Any change to a page that gets clicks is a pull request that shows the diff (rule 9).
 
 ## How each rule works in this repo
 
