@@ -1,6 +1,5 @@
 'use client';
 
-import { HeroBackdrop } from '@/components/sections/HeroBackdrop';
 import { HeroScanShowcase } from '@/components/sections/HeroScanShowcase';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { cn } from '@/lib/cn';
@@ -25,20 +24,15 @@ export function HeroV2() {
   const { locale, t } = useLocale();
 
   return (
-    <section className="relative overflow-hidden pt-28 md:pt-32">
-      <HeroBackdrop />
+    <section className="relative overflow-hidden bg-[#EEF4F0] pt-24 md:pt-28">
 
-      <div className="container relative mx-auto px-4">
+      <div className="container relative mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
         {/* The bottom padding clears the phone's shadow, which the section would otherwise clip. */}
-        <div className="flex flex-col items-center justify-center gap-12 pb-20 pt-4 md:pb-16 md:pt-6 lg:min-h-[calc(100vh-6rem)] lg:flex-row lg:gap-8">
-          <div className="max-w-xl flex-1 text-center lg:max-w-none lg:text-left">
+        <div className="flex flex-col gap-12 pb-16 pt-4 md:pt-8 lg:min-h-[calc(100vh-6rem)] lg:flex-row lg:items-center lg:gap-16">
+          <div className="max-w-xl flex-1 lg:max-w-none">
             {/* One h1 for the page: the product category leads, the slogan lines follow. */}
             <h1 className="mb-6">
-              <span className="hero-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-primary-forest/20 bg-primary-forest/10 px-4 py-2 font-body text-sm font-medium text-primary-forest">
-                <span aria-hidden="true" className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-primary-teal opacity-75 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary-teal" />
-                </span>
+              <span className="mb-5 block font-body text-base font-semibold text-primary-emerald md:text-lg">
                 {t.hero.badge}
               </span>{' '}
               {t.hero.headlines.map((line, index) => (
@@ -47,31 +41,29 @@ export function HeroV2() {
                   className={cn(
                     // Arbitrary sizes leave line-height alone (text-8xl would reset it to 1 at lg),
                     // so the locale leading below holds at every breakpoint.
-                    'block text-[3rem] font-extrabold tracking-tight sm:text-[3.75rem] md:text-[4.5rem] lg:text-[5.25rem] xl:text-[6rem]',
+                    'block text-[2.75rem] font-extrabold tracking-[-0.035em] text-primary-forest sm:text-[3.5rem] md:text-[4.25rem] lg:text-[4.5rem] xl:text-[5.25rem]',
                     // Vietnamese capitals carry marks above and below (Ợ, Õ, Ạ), so its lines need more room.
                     locale === 'vi' ? 'leading-[1.08]' : 'leading-[0.92]'
                   )}
                 >
-                  {/* Each line rises out of its own mask, then a lime sheen crosses it once. */}
+                  {/* Each line rises out of its own mask: the page's one load moment for the text. */}
                   <span className="hero-line-mask">
                     <span className="hero-line" style={{ animationDelay: `${120 + index * 110}ms` }}>
-                      <span className="hero-sheen" style={{ animationDelay: `${1000 + index * 140}ms` }}>
-                        {line}
-                      </span>
+                      {line}
                     </span>
                   </span>{' '}
                 </span>
               ))}
               {t.hero.tagline && (
                 <span className="hero-fade-up mt-4 block text-2xl font-bold md:text-3xl" style={{ animationDelay: '480ms' }}>
-                  <span className="gradient-text">{t.hero.tagline}</span>
+                  <span className="text-primary-emerald">{t.hero.tagline}</span>
                 </span>
               )}
             </h1>
 
             {/* The largest text on a phone screen, so it is the LCP element: it paints with the first
                 frame instead of fading in, which would push LCP back by the fade's delay. */}
-            <p className="mx-auto mb-8 max-w-md text-lg text-muted md:text-xl lg:mx-0">
+            <p className="mb-8 max-w-[34rem] text-lg leading-relaxed text-muted md:text-xl">
               {t.hero.subheadline}
             </p>
 
@@ -109,22 +101,18 @@ export function HeroV2() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </a>
-              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted lg:mx-0">
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
                 {t.hero.primaryCtaHint}
               </p>
             </div>
 
             <div className="hero-fade-up mt-7" style={{ animationDelay: '600ms' }}>
-              <p className="mb-3 flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted/80 lg:justify-start">
-                <span aria-hidden="true" className="h-px w-8 bg-border lg:hidden" />
-                {t.hero.orDownload}
-                <span aria-hidden="true" className="h-px w-8 bg-border" />
-              </p>
-              <StoreBadges size="sm" className="justify-center lg:justify-start" />
+              <p className="mb-3 text-sm text-muted">{t.hero.orDownload}</p>
+              <StoreBadges size="sm" className="justify-start" />
             </div>
 
             <ul
-              className="hero-fade-up mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted lg:justify-start"
+              className="hero-fade-up mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted"
               style={{ animationDelay: '700ms' }}
             >
               {TRUST_ITEMS.map((item) => (
@@ -151,16 +139,6 @@ export function HeroV2() {
         </div>
       </div>
 
-      {/* Scroll cue, only where the hero fills the screen. */}
-      <div
-        aria-hidden="true"
-        className="hero-fade-up pointer-events-none absolute inset-x-0 bottom-6 mx-auto hidden w-6 lg:block"
-        style={{ animationDelay: '1200ms' }}
-      >
-        <div className="flex h-10 w-6 justify-center rounded-full border-2 border-primary-forest/25 pt-2">
-          <span className="scroll-cue-dot h-2 w-1 rounded-full bg-primary-teal" />
-        </div>
-      </div>
     </section>
   );
 }
