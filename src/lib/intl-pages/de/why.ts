@@ -8,132 +8,128 @@ export const why: IntlPagesContent['why'] = {
     badge: 'Raus aus Skinny Fat',
     heroTitle: 'Warum Nutree zu Vielbeschäftigten passt, die dem Skinny-Fat-Zustand entkommen wollen',
     heroSubtitle:
-      'Dir fehlt nicht die Disziplin. Dir fehlt ein System für Körperrekomposition, bei der Fett abnimmt UND Muskeln gleichzeitig zunehmen.',
-    problem: {
-      titleLead: 'Skinny Fat ist nicht deine Schuld.',
-      titleAccent: 'Es ist ein Kapazitätsproblem.',
-      p1: 'Du triffst jeden Tag rund 35.000 Entscheidungen. Was du anziehst, welche E-Mails du zuerst beantwortest, was bei der Arbeit Vorrang hat, wie du mit dem Verkehr umgehst, was du in diesem Meeting sagst. Jede einzelne zehrt ein Stück an deiner mentalen Energie.',
-      p2Before: 'Am Abend läuft dein Gehirn auf Reserve. Das Letzte, was es will, ist noch eine Entscheidung, erst recht keine so komplizierte wie ',
-      p2Emphasis: '„Was esse ich heute Abend, um im leichten Defizit zu bleiben, mein Proteinziel zu erreichen UND morgen im Gym weiterzukommen?“',
-      p3: 'Also greifst du zu dem, was am einfachsten ist. Du lässt das Gym ausfallen. Die Waage bewegt sich nicht, aber im T-Shirt siehst du immer noch weich aus. Das ist die Skinny-Fat-Falle.',
+      'Dir fehlt nicht die Disziplin. Dir fehlt Platz im Kopf. Nutree übernimmt das Zählen, Planen und Anpassen, damit gutes Essen nicht zum zweiten Job wird.',
+    dropout: {
+      title: 'Anteil der Personen, die aufgehört hatten, ihre Mahlzeiten zu erfassen, Monat für Monat',
+      month: 'Monat {n}',
+      caption:
+        'Ein sechsmonatiges Abnehmprogramm mit 142 Personen, die ihre Mahlzeiten von Hand auf einer Website erfassten. Im sechsten Monat hatte etwa jede dritte Person ganz aufgehört. Die Studie hat Nutree nicht untersucht.',
+      alt: 'Balkendiagramm: 6 % der Teilnehmenden hatten im Monat 2 aufgehört zu erfassen, 13 % im Monat 3, 22 % im Monat 4, 31 % im Monat 5 und 34 % im Monat 6.',
     },
-    compound: {
-      titleLead: 'Ein ausgefallenes Training spielt keine Rolle.',
-      titleAccent: 'Das Muster schon.',
-      p1: 'Ein verpasstes Training, eine Woche voller Snacks: kein Weltuntergang. Aber Monate von „Hauptsache einfach“ sind genau das, was Skinny Fat festschreibt. Die Waage bewegt sich kaum. Dein Körper bleibt weich. Dein Spiegelbild bleibt gleich.',
-      p2Before: 'Du ',
-      p2Emphasis: 'weißt, was du essen und wie du trainieren solltest. Dir fehlt nur der Kopf dafür, beide Systeme jeden einzelnen Tag am Laufen zu halten.',
+    problem: {
+      title: 'Skinny Fat ist kein Charakterfehler. Es ist ein voller Kopf.',
+      p1: 'Dein Tag ist schon eine lange Kette von Entscheidungen: was du zuerst beantwortest, was du auf morgen schiebst, was du im Meeting sagst, welchen Weg du nach Hause nimmst. Jede kostet ein bisschen Aufmerksamkeit.',
+      p2: 'Am Abend ist davon nicht mehr viel übrig. Und genau dann kommt die schwerste Essensfrage des Tages:',
+      quote: 'Was esse ich heute Abend, um in einem kleinen Defizit zu bleiben, genug Protein zu bekommen und morgen trotzdem zu trainieren?',
+      p3: 'Also nimmst du, was gerade einfach ist, und lässt das Training ausfallen. Die Waage bleibt, wo sie war, und der Spiegel auch. Ein Abend wie dieser ändert nichts. Monate solcher Abende sind es, die Skinny Fat bleiben lassen.',
+      chartTitle: 'Übrige Aufmerksamkeit im Tagesverlauf',
+      chartTimes: ['Morgen', 'Mittag', 'Abend'],
+      chartQuestion: '„Was esse ich heute Abend?“',
+      chartNote: 'Illustration der Idee, keine Messung.',
+    },
+    cost: {
+      title: 'Von Hand zu erfassen funktioniert. Die meisten halten es nicht durch.',
+      intro:
+        'Aufzuschreiben, was man isst, gehört zu den am besten untersuchten Gewohnheiten beim Gewichtsmanagement. Das Problem ist der Preis, den du dafür jeden Tag zahlst.',
       stats: [
-        { stat: '35.000', label: 'Entscheidungen pro Tag' },
-        { stat: '70 %', label: 'der Rekomposition-Versuche stocken in den ersten 3 Monaten' },
+        { stat: '23 Min.', label: 'pro Tag für das Erfassen von Mahlzeiten im ersten Monat eines sechsmonatigen Programms', source: 'harvey' },
+        { stat: '34,5 %', label: 'der Teilnehmenden hatten im sechsten Monat ganz aufgehört zu erfassen', source: 'harvey' },
+        { stat: 'Über 50 %', label: 'des abgenommenen Gewichts kamen innerhalb von zwei Jahren wieder drauf, nach 29 Langzeitstudien', source: 'hall' },
       ],
+      note: 'Im selben Programm erfassten die Personen, die am meisten abnahmen, etwa dreimal am Tag. Häufiges Dranbleiben war wichtiger als perfektes Erfassen.',
     },
     friction: {
-      titleLead: 'Kalorienzähler',
-      titleAccent: 'lösen Skinny Fat nicht.',
+      title: 'Ein Kalorienzähler gibt dir einen zweiten Job',
       intro:
-        'Die meisten Ernährungs-Apps zählen nur Kalorien. Aber Skinny Fat ist kein Kalorienproblem, sondern ein Problem der Körperzusammensetzung. Du brauchst genug Protein, um Muskeln aufzubauen, ein leichtes Defizit, um Fett zu verlieren, und regelmäßiges Training, um wirklich Veränderung zu sehen. Das sind drei Systeme gleichzeitig, und klassische Apps erzeugen dabei mehr Reibung, statt sie abzubauen.',
-      stepLabel: 'Schritt',
+        'Bei Skinny Fat geht es um die Körperzusammensetzung, nicht nur um Kalorien: genug Protein, um Muskeln zu erhalten und aufzubauen, ein kleines Defizit, um Fett zu verlieren, und regelmäßiges Training. Ein klassischer Zähler überlässt dir die ganze Arbeit bei jeder Mahlzeit.',
+      manualLabel: 'Eine Mahlzeit, wie üblich',
       steps: [
         '150 g Hähnchenbrust abwiegen',
-        'Den Barcode auf dem Reis scannen',
-        '„Olivenöl 1 Esslöffel“ suchen',
-        'Von Hand korrigieren, wenn du mehr gegessen hast',
-        '3- bis 5-mal am Tag wiederholen',
+        'Den Barcode der Reispackung scannen',
+        'Nach „Olivenöl, 1 EL“ suchen',
+        'Den Eintrag von Hand korrigieren, wenn du mehr gegessen hast',
+        'Das Ganze drei- bis fünfmal am Tag wiederholen',
       ],
-      outro:
-        'Kein Wunder, dass die meisten nach zwei Wochen aufgeben. Die App, die dir aus Skinny Fat heraushelfen sollte, fühlt sich am Ende wie ein zweiter Job an.',
+      nutreeLabel: 'Eine Mahlzeit mit Nutree',
+      nutreeStep: 'Mach ein Foto',
+      nutreeDetail:
+        'Nutree erkennt das Essen, schätzt Kalorien und Makros und aktualisiert, was für den Tag noch übrig ist. Du korrigierst nur, wenn es danebenliegt.',
+      outro: 'Weniger Arbeit pro Mahlzeit heißt weniger Gründe, in der zweiten Woche aufzugeben.',
     },
-    truth: {
-      titleLead: 'Aus Skinny Fat herauszukommen folgt einer Formel.',
-      titleAccent: 'Schwer ist, sie täglich umzusetzen.',
-      p1: 'Leichtes Kaloriendefizit + genug Protein + regelmäßiges Krafttraining. Das ist Rekomposition. Jeder Coach, jede Studie, jeder Ernährungsberater ist sich darin einig. Die Wissenschaft ist nicht das Problem.',
-      p2Before: 'Das Problem ist, ',
-      p2Emphasis: 'alle drei jeden einzelnen Tag gleichzeitig umzusetzen',
-      p2After:
-        ', ohne auszubrennen. Du brauchst ein System, das Rechnen, Planen und Anpassen übernimmt, damit dir nur noch bleibt, zu essen und zu trainieren.',
+    formula: {
+      title: 'Die Formel ist einfach. Sie jeden Tag umzusetzen ist das Schwere.',
+      p1: 'Aus Skinny Fat herauszukommen bedeutet Körperrekomposition: Fett verlieren und dabei Muskeln erhalten oder aufbauen. Sie beruht auf drei Dingen, die zusammen laufen.',
+      parts: [
+        { name: 'Ein kleines Kaloriendefizit', desc: 'Genug, um Fett zu verlieren, klein genug, damit du weiter trainieren kannst.' },
+        { name: 'Genug Protein', desc: 'Damit das verlorene Gewicht Fett ist und nicht die Muskeln, die du behalten willst.' },
+        { name: 'Regelmäßiges Krafttraining', desc: 'Das Signal, das deinem Körper sagt, Muskeln zu erhalten und aufzubauen.' },
+      ],
+      result: 'Rekomposition',
+      p2: 'Nichts davon ist neu. Schwer ist es, alle drei jeden Tag gleichzeitig durchzuhalten, ohne auszubrennen. Nutree übernimmt das Rechnen und Anpassen; du isst und trainierst.',
     },
     solution: {
-      badge: 'Der Nutree-Unterschied',
-      titleLead: 'Ein Foto. Null Entscheidungen.',
-      titleAccent: 'Rekomposition im Autopilot.',
-      intro:
-        'Nutree ist ein KI-Ernährungsassistent, der das Denken für dich übernimmt. Fotografiere deine Mahlzeit, und er erledigt alles: Er erkennt jede Zutat, berechnet Protein und Defizit und passt deine Tagesziele automatisch an, damit Rekomposition wirklich passiert.',
+      title: 'Was Nutree dir abnimmt',
+      intro: 'Vier Dinge, die du nicht mehr selbst ausrechnen musst.',
       features: [
         {
-          icon: '📸',
-          title: 'Mahlzeit fotografieren',
-          desc: 'Mach ein einziges Foto. Die KI zerlegt jede Zutat und berechnet in Sekunden Kalorien, Protein, Kohlenhydrate und Fett.',
+          title: 'Foto von deiner Mahlzeit',
+          desc: 'Ein Foto. Nutree erkennt die Zutaten und schätzt Kalorien, Protein, Kohlenhydrate und Fett. Keine Waage, kein Durchsuchen von Listen.',
         },
         {
-          icon: '🎯',
-          title: 'Ziele passen sich in Echtzeit an',
-          desc: 'Mittags leichter gegessen? Dein Proteinziel fürs Abendessen steigt. Nutree hält dich im Rekompositionsbereich, ganz ohne Kopfrechnen.',
+          title: 'Ziele, die sich im Tagesverlauf anpassen',
+          desc: 'Leichtes Mittagessen? Dein Proteinziel fürs Abendessen steigt von selbst. Du siehst, was übrig ist, keine Rechenaufgabe.',
         },
         {
-          icon: '⚖️',
-          title: 'Die Wochenbilanz gleicht sich selbst aus',
-          desc: 'Ein Tag fällt höher oder niedriger aus als geplant? Nutree verteilt übrige oder zusätzliche Kalorien auf die restlichen Tage, damit das Wochenbudget trotzdem aufgeht. Morgen springt nicht auf deine ursprüngliche Tageszahl zurück.',
+          title: 'Ein Wochenbudget, das sich neu verteilt',
+          desc: 'Heute mehr oder weniger gegessen als geplant? Nutree verteilt die Differenz auf die verbleibenden Tage, damit die Woche trotzdem aufgeht.',
         },
         {
-          icon: '🍽️',
-          title: 'Genau wissen, was du essen sollst',
-          desc: 'Persönliche Mahlzeitenvorschläge mit exakten Portionen: proteinorientiert, defizitbewusst und für die Rekomposition gebaut. Entscheidung erledigt.',
+          title: 'Wissen, was du als Nächstes isst',
+          desc: 'Mahlzeitenideen, die zu den Kalorien und dem Protein passen, die dir noch bleiben, rund um Essen, das du magst.',
         },
       ],
+    },
+    weekly: {
+      title: 'Ein schwerer Tag macht die Woche nicht zunichte',
+      p1: 'Viele Pläne scheitern an einem einzigen Abendessen. Du schießt drüber, entscheidest, der Tag sei verloren, dann die Woche, dann der Plan. Psychologen nennen das den „Jetzt ist es auch egal“-Effekt.',
+      p2: 'Nutree rechnet in Wochen. Ein schwerer Mittwoch wird zu etwas niedrigeren Zielen von Donnerstag bis Sonntag. Es gibt nichts nachzuholen und nichts neu zu starten.',
+      days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+      legendPlan: 'Tagesplan',
+      legendOver: 'Ein schwererer Tag',
+      legendAdjusted: 'Angepasste Ziele',
+      note: 'Illustration, wie sich das Wochenbudget verhält, keine Daten. Nutree hält das Protein stabil und setzt eine Untergrenze für die täglichen Kalorien.',
+      alt: 'Illustration: sieben Tagesbalken. Der Mittwoch liegt über der Planlinie; Donnerstag bis Sonntag liegen etwas darunter, sodass die Wochensumme gleich bleibt.',
     },
     day: {
-      titleLead: 'So sieht dein Tag aus',
-      titleAccent: 'mit Nutree.',
+      title: 'Ein Tag mit Nutree',
       steps: [
-        {
-          time: 'Morgens',
-          text: 'Öffne Nutree. Sieh genau, was du frühstücken sollst: genug Protein, der richtige Start in dein Defizit. Kein Googeln, kein Raten.',
-        },
-        {
-          time: 'Mittags',
-          text: 'Fotografiere deinen Teller. In 3 Sekunden erfasst. Proteinmenge und verbleibende Makros aktualisieren sich sofort.',
-        },
-        {
-          time: 'Nachmittags',
-          text: 'Lust auf einen Snack? Schau, wie viel Protein noch fehlt. Nutree schlägt Optionen vor, die ins Budget passen und die Rekomposition voranbringen.',
-        },
-        {
-          time: 'Abends',
-          text: 'Die Ziele sind von vorhin schon angepasst. Mahlzeitenvorschläge liegen bereit. Du isst, du genießt, du bleibst in der Rekomposition.',
-        },
+        { time: 'Morgen', text: 'Öffne Nutree und sieh ein Frühstück, das zu deinem Tag passt. Kein Suchen, kein Raten.' },
+        { time: 'Mittag', text: 'Fotografiere deinen Teller. Was dir an Protein und Kalorien bleibt, aktualisiert sich sofort.' },
+        { time: 'Nachmittag', text: 'Lust auf einen Snack? Sieh nach, wie viel Protein noch fehlt, und wähle aus passenden Ideen.' },
+        { time: 'Abend', text: 'Deine Ziele berücksichtigen den Tag schon. Ideen fürs Abendessen warten. Du isst.' },
       ],
-      outro:
-        'Null Entscheidungen übers Essen. Dein Kopf bleibt frei für das, was wirklich zählt, auch dafür, im Gym zu erscheinen. Und die Körperzusammensetzung verändert sich nicht, weil du dich mehr angestrengt hast, sondern weil das System es mühelos gemacht hat.',
+      outro: 'Weniger Essensentscheidungen lassen mehr Aufmerksamkeit für das, was nur du tun kannst, das Training eingeschlossen.',
     },
     journey: {
-      badge: 'Dein 3-Monats-Weg',
-      titleLead: 'So sehen die nächsten 3 Monate aus,',
-      titleAccent: 'in denen du Skinny Fat hinter dir lässt.',
-      intro:
-        'Aus Skinny Fat herauszukommen ist kein Sprint. Es ist Rekomposition: langsam, aufbauend, beharrlich. Das ändert sich Monat für Monat, sobald die mentale Last wegfällt.',
-      weekLabel: 'Monat',
-      weeks: [
-        {
-          title: 'Fundament',
-          desc: 'Du richtest dein Profil in 90 Sekunden ein. Loggen wird zur 3-Sekunden-Gewohnheit. Du erreichst täglich dein Proteinziel, bleibst im leichten Defizit und beginnst mit strukturiertem Training. Die Waage bewegt sich kaum, aber die Körperzusammensetzung verschiebt sich schon unter der Oberfläche.',
-        },
-        {
-          title: 'Sichtbare Veränderung',
-          desc: 'Kleidung sitzt anders, besonders an Schultern und Armen. Dein Gesicht wirkt schärfer. Du siehst die ersten echten Muskelkonturen. Körperfett sinkt, Muskelmasse steigt. Die Waage kann genau da stehen, wo sie angefangen hat: So funktioniert Rekomposition.',
-        },
-        {
-          title: 'Nicht mehr Skinny Fat',
-          desc: 'Die Muskelform ist im T-Shirt klar zu sehen. Das Körperfett liegt im schlanken Bereich. Du siehst stark aus, nicht weich. Die mentale Last ist weg, die Gewohnheiten sitzen, und du verstehst endlich deinen Körper.',
-        },
+      title: 'So sehen die ersten drei Monate aus',
+      intro: 'Rekomposition ist langsam und summiert sich. Das ändert sich Monat für Monat in dem, was du tust.',
+      monthLabel: 'Monat {n}',
+      months: [
+        { title: 'Erfassen wird zum Reflex', desc: 'Ein Foto bei jeder Mahlzeit. Du gewöhnst dich an dein Proteinziel und daran zu sehen, was für den Tag übrig ist.' },
+        { title: 'Du fängst an, in Wochen zu denken', desc: 'Ein Essen auswärts ist kein Grund mehr, aufzugeben. Das Budget verschiebt sich und du machst weiter.' },
+        { title: 'Es läuft fast von selbst', desc: 'Du kennst deine üblichen Mahlzeiten und deine Schwachstellen. Essen nimmt weniger Platz im Kopf ein; das Training mehr.' },
       ],
-      outro:
-        'In drei Monaten wirst du die Zeit entweder genutzt haben oder nicht. Nutree sorgt dafür, dass diese Zeit tatsächlich den Körper aufbaut, den du willst, und nicht nur eine kleinere Version des alten.',
+      note: 'Körper verändern sich unterschiedlich schnell, und Nutree verspricht kein Ergebnis. Es macht den täglichen Teil leichter. Das ist allgemeine Ernährungsorientierung, keine medizinische Beratung.',
+    },
+    sources: {
+      title: 'Quellen',
+      intro: 'Die Zahlen auf dieser Seite stammen aus diesen beiden Fachartikeln.',
+      researchLink: 'Wie Nutree seine Ziele berechnet, mit der vollständigen Quellenliste',
     },
     cta: {
       title: 'Raus aus Skinny Fat, ohne den Verstand zu verlieren.',
-      subtext: 'Erstelle einen persönlichen Ernährungsplan und erhalte klügere Unterstützung für jede Mahlzeit.',
-      fineprint: 'Kostenloser Download für iOS und Android. Die Preise siehst du in der App, bevor du abonnierst.',
+      subtext: 'Erhalte einen Ernährungsplan, der auf dich zugeschnitten ist, und klarere Orientierung bei jeder Mahlzeit.',
+      fineprint: 'Für iOS und Android. Die Preise werden in der App angezeigt, bevor du abonnierst.',
     },
   },
 };

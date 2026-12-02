@@ -132,12 +132,11 @@ for (const language of INTL_LANGUAGES) {
 
   test(`${language} Why Nutree has the structure of the English page`, () => {
     assert.deepEqual(shape(why.copy), shape(englishWhy));
-    assert.deepEqual(
-      why.copy.solution.features.map((feature) => feature.icon),
-      englishWhy.solution.features.map((feature) => feature.icon)
-    );
-    // The same figures as English, only written the local way (35,000 / 35.000 / 35 000).
-    assert.deepEqual(why.copy.compound.stats.map((item) => digits(item.stat)), englishWhy.compound.stats.map((item) => digits(item.stat)));
+    // The same figures from the same sources as English, only written the local way (34.5% / 34,5 %).
+    assert.deepEqual(why.copy.cost.stats.map((item) => digits(item.stat)), englishWhy.cost.stats.map((item) => digits(item.stat)));
+    assert.deepEqual(why.copy.cost.stats.map((item) => item.source), englishWhy.cost.stats.map((item) => item.source));
+    assert.ok(why.copy.dropout.month.includes('{n}'));
+    assert.ok(why.copy.journey.monthLabel.includes('{n}'));
     for (const text of strings(why)) assert.ok(text.trim().length > 0);
     // Nothing was left in English.
     assert.notEqual(why.copy.heroTitle, englishWhy.heroTitle);
