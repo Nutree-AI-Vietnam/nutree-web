@@ -43,12 +43,12 @@ Source: "The complete 20-prompt SEO campaign process with Claude Opus 5.5" (X po
     clicks for. If optimizing it for a new query could cost those clicks, create a new page instead.
 15. **Verify the report, not just the work.** After every edit, check the diff removed nothing
     that wasn't asked for. Check every ranking we claim on the live Google results that day.
-16. **Pace.** At most one new page a day in each language, never two in the same language. On
-    2026-10-18 the team chose one a day; on 2026-12-03 Alex changed that to one a day in every
-    language that has a blog (vi, en, ja, es, fr, de, zh), so up to seven a day. The guide suggests
-    about one a week for a site with little authority, and Google's spam policies name large
-    amounts of pages made mainly to rank as abuse, so watch the "Discovered – currently not
-    indexed" count: if it keeps growing for a language, slow that language down.
+16. **Pace.** Every language that has a blog (vi, en, ja, es, fr, de, zh) gets new pages, each at
+    its own pace, and never two pages in one language on one day. The pace is set by how well Google
+    indexes that language's posts, not by how fast we can write: a post that is not indexed brings
+    no visit. The "Pace per language" table in `seo-roadmap.md` holds each language's current pace
+    and the rule for moving it (Alex, 2026-12-03). The steps are 2, 3, 5 and 7 pages a week; seven
+    a week in all seven languages is the ceiling, reached only when indexing supports it.
 17. **Rewrite what underperforms.** Alex dropped the 90-day rule on 2026-12-02. A post may be
     improved as soon as Search Console shows it needs it (see "Automated publishing"), but not
     more than once in 14 days, so each change has time to show an effect. Rule 14 still applies.
@@ -79,9 +79,11 @@ published nothing since 2026-11-08). It reads this file, `site-context.md`, `seo
 - **Pull requests, merged by the task.** The task never pushes to `main` directly. Every page and
   every edit is a pull request, and since 2026-12-02 the task squash-merges its own blog pull
   requests when the checks in "Automated publishing" pass.
-- Content goes out one page a day in each language (rule 16; Alex, 2026-12-03). For each language
-  the routine takes that language's next row of the "Daily content queue" in `seo-roadmap.md`,
-  and adds five rows for a language whose rows have run out. Each page is its own pull request.
+- Content goes out at each language's pace (rule 16 and "Pace per language" in `seo-roadmap.md`).
+  For each language that is due that day the routine takes that language's next row of the "Daily
+  content queue" in `seo-roadmap.md`, and adds five rows for a language whose rows have run out.
+  Each page is its own pull request. On Mondays the routine moves each language's pace up or
+  down by the rule in that table and says so in its report.
 - A pull request stays open as a draft, for a person, only when QA still fails after three rounds
   or when it touches anything outside blog content.
 
