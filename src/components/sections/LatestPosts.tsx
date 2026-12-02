@@ -40,20 +40,20 @@ export function LatestPosts({ language }: { language: BlogLocale }) {
 
   return (
     <section aria-labelledby="home-blog" className="section-padding relative">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary-forest">{copy.eyebrow}</p>
-          <h2 id="home-blog" className="mt-3 text-balance font-display text-3xl font-bold text-foreground md:text-4xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+        <div className="max-w-2xl">
+          <p className="section-eyebrow">{copy.eyebrow}</p>
+          <h2 id="home-blog" className="section-title text-balance">
             {copy.title}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">{copy.subtitle}</p>
         </div>
-        <div className="mx-auto mt-12 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <PostCard key={post.slug} post={post} headingLevel="h3" />
           ))}
         </div>
-        <p className="mt-10 text-center">
+        <p className="mt-10">
           <Link
             href={BLOG_LOCALES[language].path}
             className="inline-flex items-center gap-2 rounded-full border border-primary-forest/25 bg-white px-6 py-3 text-sm font-semibold text-primary-forest transition-colors hover:border-primary-forest hover:bg-primary-forest/5"

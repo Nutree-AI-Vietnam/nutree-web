@@ -140,9 +140,9 @@ export function BentoFeatures() {
 
   return (
     <section ref={ref} id="features" data-inview={isInView} className="section-padding relative overflow-hidden">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
         {/* Section Header */}
-        <div className="reveal mx-auto mb-10 max-w-2xl text-center md:mb-14">
+        <div className="mb-10 max-w-2xl md:mb-14">
           <p className="section-eyebrow">{t.features.eyebrow}</p>
           <h2 className="section-title">{renderTitle(t.features.title)}</h2>
           <p className="section-subtitle">{t.features.subtitle}</p>

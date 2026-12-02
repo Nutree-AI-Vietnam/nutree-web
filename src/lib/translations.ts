@@ -390,10 +390,10 @@ export const translations: Record<Locale, TranslationStrings> = {
         {
           id: '3',
           quote:
-            'I have tried every nutrition app out there. Nutree is by far the most accurate and easiest to use. The Vietnamese language support is perfect for my family.',
+            'I have tried every nutrition app out there. Nutree is by far the most accurate and easiest to use.',
           author: 'Linh T.',
           role: 'Working Mom',
-          achievement: 'Whole family tracking',
+          achievement: 'Easiest app to use',
         },
         {
           id: '4',
@@ -919,10 +919,10 @@ export const translations: Record<Locale, TranslationStrings> = {
         {
           id: '3',
           quote:
-            'Thử đủ app dinh dưỡng rồi. Nutree chính xác nhất mà dùng lại dễ nhất. Có tiếng Việt nên cả nhà mình xài chung luôn.',
+            'Thử đủ app dinh dưỡng rồi. Nutree chính xác nhất mà dùng lại dễ nhất.',
           author: 'Linh T.',
           role: 'Mẹ bỉm sữa',
-          achievement: 'Cả nhà cùng dùng',
+          achievement: 'Dễ dùng nhất',
         },
         {
           id: '4',
