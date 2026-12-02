@@ -16,7 +16,8 @@ export function AppCta({ locale = 'vi' }: { locale?: BlogLocale }) {
       </p>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
         <a
-          href={quizEntryUrl(locale)}
+          // The quiz has Vietnamese and English entries; every other language uses the English one.
+          href={quizEntryUrl(locale === 'vi' ? 'vi' : 'en')}
           className="inline-flex h-12 items-center justify-center rounded-full bg-white px-6 font-semibold text-primary-forest no-underline transition-colors hover:bg-energy-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-forest"
         >
           {text.appCtaButton}

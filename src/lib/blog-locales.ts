@@ -1,11 +1,24 @@
-/**
- * The blog's two languages. Like vinamilk.com.vn/blogs and /en/blogs, each language has its own URL
- * tree, categories, feed and sitemap entries, and a post links to its translation with hreflang.
- * Vietnamese keeps the original /blog URLs, so nothing that already ranks moves.
- */
-export type BlogLocale = 'vi' | 'en';
+import type { BlogCategory } from './blog-categories';
+import { JA_BLOG_LOCALE } from './blog-locale-ja';
 
-export const BLOG_LOCALE_LIST: readonly BlogLocale[] = ['vi', 'en'];
+/**
+ * The blog's languages. Like vinamilk.com.vn/blogs and /en/blogs, each language has its own URL
+ * tree, categories, feed and sitemap entries, and a post links to its translations with hreflang.
+ * Vietnamese keeps the original /blog URLs, so nothing that already ranks moves.
+ *
+ * To add a language: add its code to BlogLocale and BLOG_LOCALE_LIST, put its posts in the
+ * contentDir, and add one config entry to BLOG_LOCALES (text and categories included). A language
+ * of the five intl home pages (es, fr, de, ja, zh) is routed by src/app/(intl)/[lang]/blog, so its
+ * `path` must be /<code>/blog.
+ */
+export type BlogLocale = 'vi' | 'en' | 'ja';
+
+/** Every language that has a blog, in the order hreflang lists them. */
+export const BLOG_LOCALE_LIST: readonly BlogLocale[] = ['vi', 'en', 'ja'];
+
+export function isBlogLocale(value: string | null | undefined): value is BlogLocale {
+  return BLOG_LOCALE_LIST.some((locale) => locale === value);
+}
 
 /** Language that search engines get when no listed language matches (hreflang x-default). */
 export const DEFAULT_BLOG_LOCALE: BlogLocale = 'vi';
@@ -32,6 +45,10 @@ export interface BlogLocaleConfig {
   dateLocale: string;
   /** Language name in its own language, for the language switch. */
   nativeName: string;
+  /** Topics of this language's blog. A post's `category` frontmatter is one of their slugs. */
+  categories: readonly BlogCategory[];
+  /** How reading time is measured: Japanese has no spaces, so it counts characters. */
+  readingSpeed: { unit: 'words' | 'characters'; perMinute: number };
   text: {
     home: string;
     blog: string;
@@ -62,10 +79,12 @@ export interface BlogLocaleConfig {
     appCtaTitle: string;
     appCtaBody: string;
     appCtaButton: string;
-    /** Link to a post's translation, written in the language it leads to. */
-    readIn: string;
-    /** Points readers of the smaller English blog to the Vietnamese one. */
-    otherBlogNote?: { text: string; link: string };
+    /** Link text that leads to a post in this language, written in this language. */
+    readThisArticle: string;
+    /** What follows the health-content disclaimer's link: a full stop, or nothing. */
+    disclaimerEnd: string;
+    /** Points readers of a smaller blog to another language's blog. */
+    otherBlogNote?: { text: string; link: string; locale: BlogLocale };
   };
 }
 
@@ -85,6 +104,44 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
     ogLocale: 'vi_VN',
     dateLocale: 'vi-VN',
     nativeName: 'Tiếng Việt',
+    readingSpeed: { unit: 'words', perMinute: 230 },
+    categories: [
+      {
+        id: 'calo-mon-viet',
+        slug: 'calo-mon-viet',
+        label: 'Calo món Việt',
+        description:
+          'Một tô phở, ổ bánh mì hay đĩa cơm tấm có bao nhiêu calo? Bảng calo và dinh dưỡng của các món ăn Việt quen thuộc.',
+      },
+      {
+        id: 'giam-can-tang-co',
+        slug: 'giam-can-tang-co',
+        label: 'Giảm cân & tăng cơ',
+        description:
+          'Thâm hụt calo, giảm mỡ, tăng cơ và giữ cân bền vững, giải thích bằng số liệu thay vì mẹo truyền miệng cho người mới.',
+      },
+      {
+        id: 'dinh-duong',
+        slug: 'dinh-duong',
+        label: 'Dinh dưỡng & đếm calo',
+        description:
+          'Kiến thức nền về calo, macro, TDEE và cách theo dõi bữa ăn hằng ngày cho người mới bắt đầu giảm cân.',
+      },
+      {
+        id: 'thuc-don',
+        slug: 'thuc-don',
+        label: 'Thực đơn & ăn lành mạnh',
+        description:
+          'Thực đơn mẫu, bữa sáng giàu protein, meal prep và mẹo ăn lành mạnh với món Việt cho cả tuần.',
+      },
+      {
+        id: 'ung-dung-ai',
+        slug: 'ung-dung-ai',
+        label: 'App & công nghệ AI',
+        description:
+          'Ứng dụng đếm calo, chụp ảnh món ăn bằng AI và cách công nghệ giúp theo dõi dinh dưỡng dễ hơn mỗi ngày.',
+      },
+    ],
     text: {
       home: 'Trang chủ',
       blog: 'Blog',
@@ -117,7 +174,8 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
       appCtaBody:
         'Chụp ảnh, scan mã vạch hoặc gõ tên món: Nutree tính calo và macro cho bạn, rồi tự điều chỉnh mục tiêu theo tiến độ.',
       appCtaButton: 'Tạo kế hoạch cho tôi',
-      readIn: 'Read this article in English',
+      readThisArticle: 'Đọc bài này bằng tiếng Việt',
+      disclaimerEnd: '.',
     },
   },
   en: {
@@ -135,6 +193,43 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
     ogLocale: 'en_US',
     dateLocale: 'en-US',
     nativeName: 'English',
+    readingSpeed: { unit: 'words', perMinute: 200 },
+    categories: [
+      {
+        id: 'calo-mon-viet',
+        slug: 'vietnamese-food-calories',
+        label: 'Vietnamese food calories',
+        description:
+          'How many calories are in a bowl of pho, a bánh mì or a plate of cơm tấm? Calories and nutrition of everyday Vietnamese dishes.',
+      },
+      {
+        id: 'giam-can-tang-co',
+        slug: 'weight-loss-muscle-gain',
+        label: 'Weight loss & muscle gain',
+        description:
+          'Calorie deficits, fat loss, muscle gain and keeping weight off, explained with numbers instead of word-of-mouth tips.',
+      },
+      {
+        id: 'dinh-duong',
+        slug: 'nutrition-basics',
+        label: 'Nutrition & calorie counting',
+        description: 'The basics of calories, macros and TDEE, and how to track your meals day to day.',
+      },
+      {
+        id: 'thuc-don',
+        slug: 'meal-plans',
+        label: 'Meal plans & healthy eating',
+        description:
+          'Sample meal plans, high-protein breakfasts, meal prep and healthy everyday swaps.',
+      },
+      {
+        id: 'ung-dung-ai',
+        slug: 'ai-calorie-tracking',
+        label: 'Apps & AI',
+        description:
+          'Calorie-counting apps, AI food recognition from photos, and how technology makes tracking nutrition easier.',
+      },
+    ],
     text: {
       home: 'Home',
       blog: 'Blog',
@@ -167,15 +262,14 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
       appCtaBody:
         'Snap a photo, scan a barcode or type the dish: Nutree estimates the calories and macros for you, then adjusts your targets as you progress.',
       appCtaButton: 'Build my plan',
-      readIn: 'Đọc bài này bằng tiếng Việt',
+      readThisArticle: 'Read this article in English',
+      disclaimerEnd: '.',
       otherBlogNote: {
         text: 'More articles are available in Vietnamese.',
         link: 'Read the Vietnamese blog',
+        locale: 'vi',
       },
     },
   },
+  ja: JA_BLOG_LOCALE,
 };
-
-export function otherLocale(locale: BlogLocale): BlogLocale {
-  return locale === 'vi' ? 'en' : 'vi';
-}

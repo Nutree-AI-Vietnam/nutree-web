@@ -6,7 +6,7 @@ RSS feed (`/blog/feed.xml`) all pick up new files on the next build.
 
 `macro-la-gi.mdx` is a complete example that follows every rule below.
 
-The blog has a separate English edition: see [English posts](#english-posts). Everything below applies
+The blog has a separate English edition (see [English posts](#english-posts)) and a Japanese one (see [Japanese posts](#japanese-posts)). Everything below applies
 to both languages unless that section says otherwise.
 
 ## Adding a post
@@ -389,6 +389,39 @@ search engines index and rank each language separately:
 
 `content/blog/en/pho-calories.mdx` and `banh-mi-calories.mdx` are legacy Vietnamese-dish pages.
 New English posts follow the international rules above, not those dish templates.
+
+## Japanese posts
+
+The Japanese blog is a third blog, at `/ja/blog`, for people searching Google in Japan:
+
+| | Japanese |
+| --- | --- |
+| File | `content/blog/ja/<slug>.mdx` |
+| Post URL | `/ja/blog/<slug>` |
+| Category page | `/ja/blog/topic/<category>` |
+| Feed | `/ja/blog/feed.xml` |
+| Reserved slugs | `page`, `topic`, `feed` |
+
+- **Write natively.** Write for Japanese readers in です・ます調, from Japanese searches; do not translate
+  an English or Vietnamese post. Check the live Japanese Google results first, as for any page. The slug
+  is the romanised search phrase (`onigiri-calorie`), since file names are ASCII.
+- **Categories** use these slugs: `food-calories`, `weight-loss`, `nutrition-basics`, `meal-plans`,
+  `ai-calorie-tracking`. None is paired by hreflang with a Vietnamese or English category.
+- **hreflang.** A Japanese post is alone unless the same topic really exists in another language. Then add
+  `translationOf: "en:<slug>"` (or `vi:<slug>`) to one of the two posts; the language prefix is required
+  for Japanese. Posts linked through a third language are paired automatically. The `/ja/blog` index
+  pairs with `/blog` and `/en/blog`.
+- **Numbers.** Cite the official sources: the MEXT food composition database
+  ([日本食品標準成分表（八訂）増補2023年](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html), the
+  data files are Excel) for foods, and the MHLW [日本人の食事摂取基準（2025年版）](https://www.mhlw.go.jp/stf/newpage_44138.html)
+  for reference intakes. Name the food number, and say which amounts are your own assumptions.
+- **Format.** Japanese number format needs no thousands rule (`2,000 kcal`); ranges use `〜`; never `~`
+  (MDX reads `~~` as strikethrough). Reading time counts characters (500 a minute), and `wordCount` is
+  left out of the structured data.
+- **Sections:** `## よくある質問` for questions and `## 参考資料` for sources. `<Callout>` labels, the byline,
+  dates, disclaimer and the table of contents switch to Japanese automatically.
+- **Pictures:** in `public/ja/blog/<slug>/`, written as `/ja/blog/<slug>/<name>.jpg`; `npm run blog:image`
+  accepts that path. Link Japanese posts as `/ja/blog/<slug>`.
 
 ## Preview and publish
 

@@ -18,7 +18,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Quelles langues Nutree prend-elle en charge ?',
-          answer: 'L’application Nutree prend en charge sept langues : l’anglais, le vietnamien, l’espagnol, le français, l’allemand, le japonais et le chinois simplifié. Les pages principales de nutreeai.com sont disponibles dans ces sept langues ; le blog est en anglais et en vietnamien.',
+          answer: 'L’application Nutree prend en charge sept langues : l’anglais, le vietnamien, l’espagnol, le français, l’allemand, le japonais et le chinois simplifié. Les pages principales de nutreeai.com sont disponibles dans ces sept langues ; le blog est en anglais, en vietnamien et en japonais.',
         },
       ],
     },

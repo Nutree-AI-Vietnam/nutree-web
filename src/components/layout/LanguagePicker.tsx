@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/cn';
+import { BLOG_LOCALES, isBlogLocale } from '@/lib/blog-locales';
 import { HOME_LANGUAGE_LINKS, htmlLang, type HomeLanguage } from '@/lib/intl-languages';
 import { pageFamilyFromPath, pageFamilyPath } from '@/lib/intl-page-paths';
 import { useLocale } from '@/lib/locale-context';
@@ -30,16 +31,20 @@ function CheckIcon({ className }: { className?: string }) {
  * Every language as a real link, so the choice works without script and crawlers can follow it.
  * Vietnamese and English keep the current page when it has a twin (the click goes through
  * setLocale, which also stores the choice). The other five have the same calculator, policy, FAQ and
- * account-deletion pages, and lead to that page; anywhere else they lead to their home page.
+ * account-deletion pages, and lead to that page; anywhere else they lead to their home page. On a
+ * blog page, a language that has its own blog leads to that blog's index.
  */
 function useLanguageOptions() {
   const pathname = usePathname() ?? '/';
   const { language, setLocale } = useLocale();
   const onCalculator = tdeeLanguageFromPath(pathname) !== undefined;
   const pageFamily = pageFamilyFromPath(pathname)?.family;
+  const onBlog = Object.values(BLOG_LOCALES).some(({ path }) => pathname === path || pathname.startsWith(`${path}/`));
   return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
     const isSiteLocale = code === 'vi' || code === 'en';
-    const intlTarget = onCalculator ? TDEE_PATH[code] : pageFamily ? pageFamilyPath(pageFamily, code) : href;
+    const blogIndex = onBlog && isBlogLocale(code) ? BLOG_LOCALES[code].path : undefined;
+    const intlTarget =
+      blogIndex ?? (onCalculator ? TDEE_PATH[code] : pageFamily ? pageFamilyPath(pageFamily, code) : href);
     const target = isSiteLocale ? languageSwitchHref(pathname, code) : intlTarget;
     const onClick = isSiteLocale
       ? (event: MouseEvent<HTMLAnchorElement>) => {

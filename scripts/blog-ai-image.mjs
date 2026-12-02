@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const MODEL = '@cf/black-forest-labs/flux-1-schnell';
 const ASPECTS = ['16:9', '3:2', '4:3'];
-const OUT_PATTERN = /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/;
+const OUT_PATTERN = /^\/(?:[a-z]{2}\/)?blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/;
 const MAX_SUBJECT_CHARS = 500;
 const PROMPT_PREFIX = 'Photorealistic food photograph for a Vietnamese nutrition brand. ';
 const PROMPT_SUFFIX =

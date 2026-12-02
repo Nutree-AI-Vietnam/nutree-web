@@ -1,6 +1,6 @@
-import { getCategoryPath, getTranslation, toIsoDateTime, type BlogPost } from './blog';
+import { getCategoryPath, getTranslations, toIsoDateTime, type BlogPost } from './blog';
 import type { BlogCategory } from './blog-categories';
-import { BLOG_LOCALES, DEFAULT_BLOG_LOCALE, type BlogLocale } from './blog-locales';
+import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from './blog-locales';
 import { SITE_CONFIG } from './constants';
 import { DEFAULT_OG_IMAGE } from './seo';
 import { ORGANIZATION_ID, WEBSITE_ID, organization, website } from './structured-data';
@@ -53,13 +53,18 @@ function breadcrumbList(breadcrumbs: Breadcrumb[]) {
 
 export function getPostStructuredData(post: BlogPost) {
   const url = absoluteUrl(post.url);
-  const translation = getTranslation(post);
-  // The default language's version counts as the original; the other one is its translation.
-  const translationLink = translation && {
-    [post.locale === DEFAULT_BLOG_LOCALE ? 'workTranslation' : 'translationOfWork']: {
-      '@id': articleId(translation),
-    },
-  };
+  const translations = getTranslations(post);
+  // The first language of the group (Vietnamese before English before Japanese) counts as the
+  // original; every other version is its translation.
+  const original = [post, ...translations].sort(
+    (a, b) => BLOG_LOCALE_LIST.indexOf(a.locale) - BLOG_LOCALE_LIST.indexOf(b.locale)
+  )[0];
+  const translationLink =
+    translations.length > 0
+      ? original === post
+        ? { workTranslation: translations.map((translation) => ({ '@id': articleId(translation) })) }
+        : { translationOfWork: { '@id': articleId(original) } }
+      : undefined;
 
   return {
     '@context': 'https://schema.org',
@@ -91,7 +96,8 @@ export function getPostStructuredData(post: BlogPost) {
         publisher: { '@id': ORGANIZATION_ID },
         inLanguage: BLOG_LOCALES[post.locale].htmlLang,
         articleSection: post.category.label,
-        wordCount: post.wordCount,
+        // A word count means words, so a language counted in characters leaves it out.
+        ...(BLOG_LOCALES[post.locale].readingSpeed.unit === 'words' && { wordCount: post.wordCount }),
         ...(post.tags.length > 0 && { keywords: post.tags.join(', ') }),
         ...translationLink,
         isPartOf: { '@id': blog(post.locale)['@id'] },

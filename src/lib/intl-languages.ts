@@ -6,6 +6,7 @@
  * rest of the site keeps treating these pages as English: the `Locale` they run under is 'en',
  * and only the text and a few links differ.
  */
+import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from './blog-locales';
 import { INTL_LEGAL_SLUGS } from './intl-pages/types';
 
 export const INTL_LANGUAGES = ['es', 'fr', 'de', 'ja', 'zh'] as const;
@@ -21,14 +22,28 @@ export function isIntlLanguage(value: string | null | undefined): value is IntlL
 /** Pages that exist under each of the five languages, besides the home page. Not blog or the quiz. */
 const INTL_SUBPAGES = ['tdee-calculator', 'faq', 'delete-account', ...INTL_LEGAL_SLUGS] as const;
 
+/** The languages among the five that have a blog, such as 'ja'. Their blog lives at /<code>/blog. */
+export type IntlBlogLanguage = BlogLocale & IntlLanguage;
+export const INTL_BLOG_LANGUAGES: readonly IntlBlogLanguage[] = INTL_LANGUAGES.filter(
+  (language): language is IntlBlogLanguage =>
+    BLOG_LOCALE_LIST.some((locale) => locale === language && BLOG_LOCALES[locale].path === `/${language}/blog`)
+);
+
+export function isIntlBlogLanguage(value: string | null | undefined): value is IntlBlogLanguage {
+  return INTL_BLOG_LANGUAGES.some((language) => language === value);
+}
+
 /**
- * `/es` → 'es', and `/es/tdee-calculator` → 'es'. Any other deeper path, such as `/es/blog`, is
- * not a page in that language and returns undefined.
+ * `/es` → 'es', and `/es/tdee-calculator` → 'es'. A language with a blog also owns everything under
+ * /<code>/blog, so `/ja/blog/<slug>` → 'ja'. Any other deeper path, such as `/es/blog`, is not a
+ * page in that language and returns undefined.
  */
 export function intlLanguageFromPath(pathname: string | null | undefined): IntlLanguage | undefined {
   if (!pathname) return undefined;
   const [segment, subpage, ...rest] = pathname.replace(/\/$/, '').slice(1).split('/');
-  if (rest.length > 0 || !isIntlLanguage(segment)) return undefined;
+  if (!isIntlLanguage(segment)) return undefined;
+  if (subpage === 'blog' && isIntlBlogLanguage(segment)) return segment;
+  if (rest.length > 0) return undefined;
   if (subpage !== undefined && !INTL_SUBPAGES.some((item) => item === subpage)) return undefined;
   return segment;
 }

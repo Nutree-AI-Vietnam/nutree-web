@@ -17,7 +17,7 @@ import { getNavHref } from '@/lib/translations';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const { t, locale, language } = useLocale();
+  const { t, locale, language, intlHome } = useLocale();
   const legalLocale = locale === 'vi' ? 'vi' : 'en';
   const companyName = legalLocale === 'vi' ? LEGAL_COMPANY.legalName : LEGAL_COMPANY.legalNameEn;
   const taxIssuedPlace =
@@ -146,7 +146,7 @@ export function Footer() {
                 {t.footer.why}
               </Link>
               <Link
-                href={getNavHref('/blog', locale)}
+                href={getNavHref('/blog', locale, intlHome)}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.blog}

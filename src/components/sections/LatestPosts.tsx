@@ -16,6 +16,12 @@ const COPY = {
     subtitle: 'New from the Nutree blog: calories in everyday foods and how to eat for your goal.',
     all: 'See all articles',
   },
+  ja: {
+    eyebrow: '栄養ブログ',
+    title: 'カロリー、PFCバランス、AI食事記録',
+    subtitle: 'Nutreeブログの新着記事：身近な食べ物のカロリーや、目標に合わせた食べ方を解説します。',
+    all: '記事をすべて見る',
+  },
 } as const;
 
 /** The post about the product itself leads the Vietnamese row; the newest posts fill the rest. */

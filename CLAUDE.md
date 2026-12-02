@@ -21,7 +21,8 @@ steps are in `seo-roadmap.md`.
 
 Vietnamese articles live in `content/blog/<slug>.mdx` and are published at `/blog/<slug>`; English
 articles live in `content/blog/en/<slug>.mdx` and are published at `/en/blog/<slug>`, a separate blog
-paired with the Vietnamese one by `hreflang`. Before writing or
+paired with the Vietnamese one by `hreflang`. Japanese articles live in `content/blog/ja/<slug>.mdx` and
+are published at `/ja/blog/<slug>`, a third blog (see "Japanese posts" in `content/blog/README.md`). Before writing or
 editing a post, read `content/blog/README.md`: it defines the file name, frontmatter, categories,
 allowed components and the health-content rules. `npm run build` validates every post.
 
@@ -29,8 +30,13 @@ allowed components and the health-content rules. `npm run build` validates every
 - Languages (URLs, UI text): `src/lib/blog-locales.ts`
 - Categories: `src/lib/blog-categories.ts`
 - MDX components and styles: `src/components/blog/`
-- Routes: `src/components/blog/blog-routes.tsx`, re-exported by `src/app/blog/` and `src/app/en/blog/`
-  (RSS feeds at `/blog/feed.xml` and `/en/blog/feed.xml`)
+- Routes: `src/components/blog/blog-routes.tsx`, re-exported by `src/app/(vi-static)/blog/` and
+  `src/app/(en)/en/blog/`; the languages under `/<lang>/` (today `/ja/blog`) go through
+  `src/components/blog/intl-blog-routes.tsx` and `src/app/(intl)/[lang]/blog/`
+  (RSS feeds at `/blog/feed.xml`, `/en/blog/feed.xml` and `/ja/blog/feed.xml`)
+- Adding a language: add its code to `BlogLocale` and `BLOG_LOCALE_LIST`, add one entry to `BLOG_LOCALES`
+  in `src/lib/blog-locales.ts` (text and categories included; `blog-locale-ja.ts` is the model) and put
+  its posts in the `contentDir` folder
 
 ## Architecture
 

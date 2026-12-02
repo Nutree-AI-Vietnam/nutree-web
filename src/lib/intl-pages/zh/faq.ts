@@ -19,7 +19,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'Nutree 支持哪些语言？',
           answer:
-            'Nutree 应用支持七种语言：英语、越南语、西班牙语、法语、德语、日语和简体中文。nutreeai.com 的主要页面同样提供这七种语言；博客提供英语和越南语版本。',
+            'Nutree 应用支持七种语言：英语、越南语、西班牙语、法语、德语、日语和简体中文。nutreeai.com 的主要页面同样提供这七种语言；博客提供英语、越南语和日语版本。',
         },
       ],
     },

@@ -7,7 +7,7 @@ import { PostCard } from '@/components/blog/PostCard';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { POSTS_PER_PAGE, getActiveCategories, getPageItems, getTotalPages, type BlogPost } from '@/lib/blog';
 import type { BlogCategory } from '@/lib/blog-categories';
-import { BLOG_LOCALES, otherLocale, type BlogLocale } from '@/lib/blog-locales';
+import { BLOG_LOCALES, type BlogLocale } from '@/lib/blog-locales';
 import { getBlogBreadcrumbs, getListingStructuredData } from '@/lib/blog-structured-data';
 
 interface BlogListingProps {
@@ -29,7 +29,7 @@ export function BlogListing({ locale, posts, page, category, getPagePath }: Blog
   const path = getPagePath(page);
   const pagePosts = getPageItems(posts, page);
   const breadcrumbs = getBlogBreadcrumbs(locale, category, page > 1 ? { name: text.page(page), path } : undefined);
-  const otherBlog = BLOG_LOCALES[otherLocale(locale)];
+  const otherBlog = text.otherBlogNote && BLOG_LOCALES[text.otherBlogNote.locale];
 
   return (
     <>
@@ -63,7 +63,7 @@ export function BlogListing({ locale, posts, page, category, getPagePath }: Blog
               {page > 1 && <span className="text-muted"> · {text.page(page)}</span>}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">{description}</p>
-            {text.otherBlogNote && !category && page === 1 && (
+            {text.otherBlogNote && otherBlog && !category && page === 1 && (
               <p className="mt-4 text-[0.9375rem] text-muted">
                 {text.otherBlogNote.text}{' '}
                 <Link
