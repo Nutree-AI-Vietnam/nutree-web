@@ -19,7 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const english = translations.en;
   return createPageMetadata({
     title: `${english.nav.purchase} | Nutree`,
-    description: `${english.common.appStoreDownloadLabel}. ${english.common.googlePlayDownloadLabel}. ${english.hero.primaryCta}: ${quizEntryUrl('en')}.`,
+    description:
+      'Buy the Nutree yearly plan and pay by VietQR from your banking app. Read the payment, cancellation and refund policies before you buy.',
     path: '/mua-goi',
     ogLocale: 'en_US',
   });
