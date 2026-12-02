@@ -7,7 +7,9 @@ const copy = researchContent.en;
 
 export const metadata = createPageMetadata({
   title: `${copy.title} | Nutree`,
-  description: copy.summary,
+  // Shorter than the on-page summary, which is shared with /research and stays as it is.
+  description:
+    'Nutree’s nutrition estimates follow peer-reviewed papers, public-health references and documented product rules. See the sources, formulas and limits.',
   path: '/en/research',
   ogType: 'article',
   ogLocale: 'en_US',

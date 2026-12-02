@@ -4,7 +4,7 @@ import type { IntlPagesContent } from '../types';
 export const research: IntlPagesContent['research'] = {
   title: 'Wissenschaft & Quellen | Nutree',
   description:
-    'Nutrees Ernährungsschätzungen folgen begutachteten Fachartikeln, Referenzen der öffentlichen Gesundheit und dokumentierten Produktregeln. Diese Seite zeigt die Quellen, die Formeln und die Grenzen.',
+    'Nutrees Schätzungen folgen begutachteten Artikeln, Public-Health-Referenzen und dokumentierten Produktregeln. Quellen, Formeln und Grenzen auf einen Blick.',
   copy: {
     eyebrow: 'Transparenz der Evidenz',
     title: 'Wissenschaft & Quellen',

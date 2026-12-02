@@ -1,9 +1,9 @@
 import type { IntlPagesContent } from '../types';
 
 export const why: IntlPagesContent['why'] = {
-  title: 'Por qué Nutree encaja con la gente ocupada que quiere dejar atrás el skinny fat',
+  title: 'Por qué Nutree ayuda a gente ocupada a dejar el skinny fat',
   description:
-    'Por qué la gente ocupada se queda estancada en el skinny fat y cómo Nutree reduce las decisiones diarias sobre comida con objetivos que se adaptan a lo que comes.',
+    'Por qué la gente ocupada se queda estancada en el skinny fat y cómo Nutree reduce las decisiones diarias de comida con objetivos que se adaptan a lo que comes.',
   copy: {
     badge: 'Deja atrás el skinny fat',
     heroTitle: 'Por qué Nutree encaja con la gente ocupada que quiere dejar atrás el skinny fat',

@@ -4,7 +4,7 @@ import type { IntlPagesContent } from '../types';
 export const research: IntlPagesContent['research'] = {
   title: 'Science et sources | Nutree',
   description:
-    'Les estimations nutritionnelles de Nutree s’appuient sur des articles évalués par les pairs, des références de santé publique et des règles de produit documentées. Cette page présente les sources, les formules et les limites.',
+    'Les estimations de Nutree suivent des articles évalués par les pairs, des références de santé publique et des règles produit documentées.',
   copy: {
     eyebrow: 'Transparence des preuves',
     title: 'Science et sources',

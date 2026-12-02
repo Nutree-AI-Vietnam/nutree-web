@@ -3,7 +3,7 @@ import type { IntlPagesContent } from '../types';
 export const contact: IntlPagesContent['contact'] = {
   title: 'Comment pouvons-nous vous aider ? | Nutree',
   description:
-    'Une question, un avis ou quelque chose qui ne fonctionne pas comme prévu ? Choisissez le canal qui vous convient le mieux et joignez directement l’équipe Nutree.',
+    'Une question, un avis ou un souci ? Choisissez le canal qui vous convient et joignez directement l’équipe Nutree.',
   copy: {
     eyebrow: 'Parlez à une vraie personne',
     title: 'Comment pouvons-nous vous aider ?',

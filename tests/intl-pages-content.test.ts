@@ -199,3 +199,14 @@ test('every language has its own title for each new page', () => {
     assert.equal(new Set(titles).size, INTL_LANGUAGES.length, key);
   }
 });
+
+test('titles and descriptions of the new pages fit in search results', () => {
+  const length = (text: string) => [...text].length;
+  for (const language of INTL_LANGUAGES) {
+    for (const key of ['why', 'research', 'contact'] as const) {
+      const page = INTL_PAGES[language][key];
+      assert.ok(length(page.title) <= 60, `${language}/${key} title is ${length(page.title)} characters`);
+      assert.ok(length(page.description) <= 160, `${language}/${key} description is ${length(page.description)} characters`);
+    }
+  }
+});
