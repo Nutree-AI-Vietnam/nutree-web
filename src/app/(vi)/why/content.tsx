@@ -1,402 +1,287 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import type { ReactNode } from 'react';
 import { StoreBadges } from '@/components/ui/StoreBadges';
-import { useInView } from '@/hooks/useInView';
+import { AttentionCurve, DropoutChart, WeekBudgetChart } from '@/components/why/WhyCharts';
+import { cn } from '@/lib/cn';
+import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { useLocale } from '@/lib/locale-context';
+import { WHY_SOURCES, type WhyCopy, type WhySource } from '@/lib/why-content';
 
-/**
- * Locale-aware feature demo clips, keyed by solution.features array index.
- * Uses animated WebP so it plays in-app browsers (TikTok, IG, etc.)
- * that block <video> autoplay.
- */
-const FEATURE_VIDEOS: Record<number, Record<string, string>> = {
-  0: { en: '/videos/scanning-en.webp', vi: '/videos/scanning-vi.webp' },       // Snap your meal
-  1: { en: '/videos/macro-en.webp', vi: '/videos/macro-vi.webp' },             // Targets adapt in real time
-  2: { en: '/videos/cheatmeal-en.webp', vi: '/videos/cheatmeal-vi.webp' },     // Weekly budget rebalances
-  3: { en: '/videos/mealsuggest-en.webp', vi: '/videos/mealsuggest-vi.webp' }, // Know exactly what to eat
-};
+/** One line icon per item of solution.features, in order: photo, adapting target, weekly budget, next meal. */
+const FEATURE_ICONS: ReactNode[] = [
+  <>
+    <path d="M6 16a4 4 0 0 1 4-4h5l3-4h12l3 4h5a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V16Z" />
+    <circle cx="24" cy="25" r="8" />
+  </>,
+  <>
+    <circle cx="24" cy="24" r="17" />
+    <circle cx="24" cy="24" r="9" />
+    <path d="M24 24 38 10M38 10h-7M38 10v7" />
+  </>,
+  <>
+    <path d="M6 40h36" />
+    <path d="M10 40V24M18 40V24M26 40V12M34 40V28M42 40V28" />
+  </>,
+  <>
+    <circle cx="26" cy="26" r="15" />
+    <circle cx="26" cy="26" r="7" />
+    <path d="M7 8v10a3 3 0 0 0 3 3v19M4 8v8M10 8v8" />
+  </>,
+];
 
-/* ─── animation helpers ─── */
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-};
+const H2 = 'font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl';
+const BODY = 'text-lg leading-relaxed text-muted';
 
-function Section({
-  children,
-  className = '',
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const { ref, isInView } = useInView({ threshold: 0.15 });
+function Band({ children, tinted = false }: { children: ReactNode; tinted?: boolean }) {
   return (
-    <motion.section
-      ref={ref}
-      initial="initial"
-      animate={isInView ? 'animate' : 'initial'}
-      variants={{ animate: { transition: { staggerChildren: 0.12 } } }}
-      className={`py-16 md:py-24 ${className}`}
-    >
-      {children}
-    </motion.section>
+    <section className={cn('py-16 md:py-24', tinted && 'bg-primary-forest/[0.04]')}>
+      <div className="container mx-auto max-w-6xl px-4">{children}</div>
+    </section>
   );
 }
 
-/* ─── page ─── */
-export function WhyNutreeContent() {
-  const { t, locale } = useLocale();
-  const w = t.whyNutree;
+function SourceMark({ id }: { id: WhySource['id'] }) {
+  const number = WHY_SOURCES.findIndex((source) => source.id === id) + 1;
+  return (
+    <a href="#why-sources" className="font-medium text-primary-forest underline underline-offset-2">
+      [{number}]
+    </a>
+  );
+}
 
-  const videoFor = (index: number): string | undefined => {
-    const pair = FEATURE_VIDEOS[index];
-    return pair?.[locale] ?? pair?.en;
-  };
+function CameraIcon() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round">
+      <path d="M6 16a4 4 0 0 1 4-4h5l3-4h12l3 4h5a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V16Z" />
+      <circle cx="24" cy="25" r="8" />
+    </svg>
+  );
+}
+
+export function WhyNutreeContent({ copy }: { copy?: WhyCopy }) {
+  const { t, language } = useLocale();
+  // The five other languages pass their own text; Vietnamese and English read it from the locale.
+  const w = copy ?? t.whyNutree;
 
   return (
     <article className="overflow-hidden">
-      {/* ── Hero ── */}
-      <section className="relative pt-28 md:pt-36 pb-16 md:pb-24">
-        <div className="absolute inset-0 mesh-bg opacity-40" />
-        <div className="container mx-auto px-4 relative z-10 max-w-3xl text-center">
-          <motion.p
-            {...fadeUp}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary-forest/10 border border-primary-forest/20 text-sm font-medium text-primary-forest"
-          >
-            {w.badge}
-          </motion.p>
-
-          <motion.h1
-            {...fadeUp}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-6"
-          >
-            <span className="gradient-text">{w.heroTitle}</span>
-          </motion.h1>
-
-          <motion.p
-            {...fadeUp}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-muted max-w-2xl mx-auto"
-          >
-            {w.heroSubtitle}
-          </motion.p>
+      {/* Hero: the claim, next to the data behind it */}
+      <section className="relative pb-16 pt-28 md:pb-24 md:pt-36">
+        <div className="mesh-bg absolute inset-0 opacity-40" />
+        <div className="container relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-[1.05fr_0.95fr] md:gap-14">
+          <div>
+            <p className="mb-6 inline-flex rounded-full border border-primary-forest/20 bg-primary-forest/10 px-4 py-2 text-sm font-medium text-primary-forest">
+              {w.badge}
+            </p>
+            <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+              {w.heroTitle}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl">{w.heroSubtitle}</p>
+          </div>
+          <DropoutChart copy={w.dropout} />
         </div>
       </section>
 
-      {/* ── The Real Problem ── */}
-      <Section>
-        <div className="container mx-auto px-4 max-w-3xl">
-          <motion.h2
-            variants={fadeUp}
-            className="font-display text-3xl md:text-4xl font-bold mb-6"
-          >
-            {w.problem.titleLead}{' '}
-            <span className="text-primary-teal">{w.problem.titleAccent}</span>
-          </motion.h2>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-6 leading-relaxed">
-            {w.problem.p1}
-          </motion.p>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-6 leading-relaxed">
-            {w.problem.p2Before}
-            <strong className="text-foreground">{w.problem.p2Emphasis}</strong>
-          </motion.p>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium leading-relaxed">
-            {w.problem.p3}
-          </motion.p>
+      {/* The problem */}
+      <Band tinted>
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+          <div>
+            <h2 className={H2}>{w.problem.title}</h2>
+            <p className={cn(BODY, 'mt-6')}>{w.problem.p1}</p>
+            <p className={cn(BODY, 'mt-4')}>{w.problem.p2}</p>
+            <blockquote className="mt-5 border-l-4 border-primary-teal pl-5 font-display text-xl font-semibold leading-snug text-foreground">
+              {w.problem.quote}
+            </blockquote>
+            <p className={cn(BODY, 'mt-5')}>{w.problem.p3}</p>
+          </div>
+          <AttentionCurve copy={w.problem} />
         </div>
-      </Section>
+      </Band>
 
-      {/* ── The Compound Cost ── */}
-      <Section className="bg-primary-forest/[0.03]">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <motion.h2
-            variants={fadeUp}
-            className="font-display text-3xl md:text-4xl font-bold mb-6"
-          >
-            {w.compound.titleLead}{' '}
-            <span className="text-primary-teal">{w.compound.titleAccent}</span>
-          </motion.h2>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-6 leading-relaxed">
-            {w.compound.p1}
-          </motion.p>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-8 leading-relaxed">
-            {w.compound.p2Before}
-            <em>{w.compound.p2Emphasis}</em>
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="grid sm:grid-cols-3 gap-4">
-            {w.compound.stats.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl bg-white p-6 text-center shadow-sm border border-border"
-              >
-                <div className="font-display text-2xl md:text-3xl font-bold text-primary-forest">
-                  {item.stat}
-                </div>
-                <div className="text-sm text-muted mt-1">{item.label}</div>
-              </div>
-            ))}
-          </motion.div>
+      {/* What tracking by hand costs */}
+      <Band>
+        <div className="max-w-2xl">
+          <h2 className={H2}>{w.cost.title}</h2>
+          <p className={cn(BODY, 'mt-6')}>{w.cost.intro}</p>
         </div>
-      </Section>
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {w.cost.stats.map((item) => (
+            <li key={item.label} className="rounded-3xl border border-border bg-white p-7 shadow-sm">
+              <p className="font-display text-4xl font-extrabold tracking-tight text-primary-forest md:text-5xl">{item.stat}</p>
+              <p className="mt-3 leading-relaxed text-muted">
+                {item.label} <SourceMark id={item.source} />
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 max-w-2xl text-lg font-medium leading-relaxed text-foreground">
+          {w.cost.note} <SourceMark id="harvey" />
+        </p>
+      </Band>
 
-      {/* ── Why Other Solutions Fail ── */}
-      <Section>
-        <div className="container mx-auto px-4 max-w-3xl">
-          <motion.h2
-            variants={fadeUp}
-            className="font-display text-3xl md:text-4xl font-bold mb-6"
-          >
-            {w.friction.titleLead}{' '}
-            <span className="text-primary-teal">{w.friction.titleAccent}</span>
-          </motion.h2>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-8 leading-relaxed">
-            {w.friction.intro}
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="space-y-4">
-            {w.friction.steps.map((step, i) => (
-              <div
-                key={step}
-                className="flex items-center gap-4 rounded-xl border border-red-200 bg-red-50/50 px-5 py-3"
-              >
-                <span className="flex-shrink-0 text-red-400 font-bold text-sm">
-                  {w.friction.stepLabel} {i + 1}
-                </span>
-                <span className="text-foreground">{step}</span>
-              </div>
-            ))}
-          </motion.div>
-
-          <motion.p variants={fadeUp} className="mt-8 text-lg text-muted leading-relaxed">
-            {w.friction.outro}
-          </motion.p>
+      {/* Five steps against one */}
+      <Band tinted>
+        <div className="max-w-2xl">
+          <h2 className={H2}>{w.friction.title}</h2>
+          <p className={cn(BODY, 'mt-6')}>{w.friction.intro}</p>
         </div>
-      </Section>
-
-      {/* ── The Fat Loss Truth ── */}
-      <Section className="bg-primary-forest/[0.03]">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <motion.h2
-            variants={fadeUp}
-            className="font-display text-3xl md:text-4xl font-bold mb-6"
-          >
-            {w.truth.titleLead}{' '}
-            <span className="text-primary-teal">{w.truth.titleAccent}</span>
-          </motion.h2>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-6 leading-relaxed">
-            {w.truth.p1}
-          </motion.p>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium leading-relaxed">
-            {w.truth.p2Before}
-            <strong className="text-foreground">{w.truth.p2Emphasis}</strong>
-            {w.truth.p2After}
-          </motion.p>
-        </div>
-      </Section>
-
-      {/* ── Enter Nutree ── */}
-      <Section>
-        <div className="container mx-auto px-4 max-w-3xl">
-          <motion.div
-            variants={fadeUp}
-            className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary-teal/10 border border-primary-teal/20"
-          >
-            <span className="text-sm font-semibold text-primary-teal">
-              {w.solution.badge}
-            </span>
-          </motion.div>
-
-          <motion.h2
-            variants={fadeUp}
-            className="font-display text-3xl md:text-4xl font-bold mb-6"
-          >
-            {w.solution.titleLead}{' '}
-            <span className="text-primary-teal">{w.solution.titleAccent}</span>
-          </motion.h2>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-10 leading-relaxed">
-            {w.solution.intro}
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="space-y-6">
-            {w.solution.features.map((item, index) => {
-              const video = videoFor(index);
-              return (
-                <div key={item.title}>
-                  <div className="flex gap-5 items-start rounded-2xl border border-border bg-white p-6 shadow-sm">
-                    <span className="text-3xl flex-shrink-0" role="img">
-                      {item.icon}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-lg font-bold mb-1">{item.title}</h3>
-                      <p className="text-muted leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-
-                  {/* Feature demo clip (animated WebP — autoplays everywhere) */}
-                  {video && (
-                    <div className="mt-6 mx-auto max-w-xs">
-                      <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-primary-forest/10 bg-black">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          key={video}
-                          src={video}
-                          alt={t.common.featureScreenshotAlt(item.title)}
-                          className="w-full h-auto block"
-                          loading="lazy"
-                        />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </Section>
-
-      {/* ── What Changes ── */}
-      <Section className="bg-primary-forest/[0.03]">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <motion.h2
-            variants={fadeUp}
-            className="font-display text-3xl md:text-4xl font-bold mb-10"
-          >
-            {w.day.titleLead}{' '}
-            <span className="text-primary-teal">{w.day.titleAccent}</span>
-          </motion.h2>
-
-          <motion.div variants={fadeUp} className="space-y-6">
-            {w.day.steps.map((item, i) => (
-              <div key={item.time} className="flex gap-6 items-start">
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary-teal/10 flex items-center justify-center">
-                  <span className="font-display text-sm font-bold text-primary-teal">
-                    {i + 1}
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="rounded-3xl border border-border bg-white p-7 shadow-sm">
+            <h3 className="font-display text-lg font-bold text-foreground">{w.friction.manualLabel}</h3>
+            <ol className="mt-5 space-y-3">
+              {w.friction.steps.map((step, index) => (
+                <li key={step} className="flex items-center gap-4 text-foreground">
+                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-primary-forest/10 text-sm font-bold tabular-nums text-primary-forest">
+                    {index + 1}
                   </span>
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold mb-1">{item.time}</h3>
-                  <p className="text-muted leading-relaxed">{item.text}</p>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-
-          <motion.p
-            variants={fadeUp}
-            className="mt-10 text-lg font-medium text-foreground leading-relaxed"
-          >
-            {w.day.outro}
-          </motion.p>
-        </div>
-      </Section>
-
-      {/* ── 6-Week Journey ── */}
-      <Section>
-        <div className="container mx-auto px-4 max-w-3xl">
-          <motion.div
-            variants={fadeUp}
-            className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary-teal/10 border border-primary-teal/20"
-          >
-            <span className="text-sm font-semibold text-primary-teal">
-              {w.journey.badge}
-            </span>
-          </motion.div>
-
-          <motion.h2
-            variants={fadeUp}
-            className="font-display text-3xl md:text-4xl font-bold mb-6"
-          >
-            {w.journey.titleLead}{' '}
-            <span className="text-primary-teal">{w.journey.titleAccent}</span>
-          </motion.h2>
-
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-12 leading-relaxed">
-            {w.journey.intro}
-          </motion.p>
-
-          {/* Vertical timeline */}
-          <motion.div variants={fadeUp} className="relative">
-            {/* Connecting line */}
-            <div
-              className="absolute left-6 md:left-8 top-3 bottom-3 w-px bg-gradient-to-b from-primary-teal via-primary-teal/40 to-primary-forest/10"
-              aria-hidden
-            />
-
-            <ol className="space-y-8">
-              {w.journey.weeks.map((week, i) => (
-                <li key={i} className="relative flex gap-5 md:gap-7">
-                  {/* Week marker */}
-                  <div className="relative flex-shrink-0">
-                    <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-gradient-brand flex flex-col items-center justify-center text-white shadow-md ring-4 ring-background">
-                      <span className="text-[10px] md:text-xs uppercase tracking-wider opacity-80 leading-none">
-                        {w.journey.weekLabel}
-                      </span>
-                      <span className="font-display text-lg md:text-2xl font-bold leading-none mt-0.5">
-                        {i + 1}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="flex-1 pt-1 md:pt-2">
-                    <h3 className="font-display text-lg md:text-xl font-bold mb-1">
-                      {week.title}
-                    </h3>
-                    <p className="text-muted leading-relaxed">{week.desc}</p>
-                  </div>
+                  {step}
                 </li>
               ))}
             </ol>
-          </motion.div>
-
-          <motion.p
-            variants={fadeUp}
-            className="mt-12 text-lg font-medium text-foreground leading-relaxed"
-          >
-            {w.journey.outro}
-          </motion.p>
+          </div>
+          <div className="flex flex-col justify-center rounded-3xl bg-primary-forest p-7 text-white shadow-sm md:p-10">
+            <h3 className="font-display text-lg font-bold text-white/80">{w.friction.nutreeLabel}</h3>
+            <p className="mt-6 flex items-center gap-4 font-display text-3xl font-extrabold leading-tight md:text-4xl">
+              <CameraIcon />
+              {w.friction.nutreeStep}
+            </p>
+            <p className="mt-5 text-lg leading-relaxed text-white/85">{w.friction.nutreeDetail}</p>
+          </div>
         </div>
-      </Section>
+        <p className="mt-8 max-w-2xl text-lg font-medium leading-relaxed text-foreground">{w.friction.outro}</p>
+      </Band>
 
-      {/* ── CTA ── */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="rounded-3xl bg-gradient-brand p-8 md:p-14 text-center relative overflow-hidden"
-          >
-            <div className="absolute top-0 left-0 h-80 w-80 rounded-full bg-white/10 blur-3xl -translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-white/10 blur-3xl translate-x-1/2 translate-y-1/2" />
+      {/* Three things at once */}
+      <Band>
+        <div className="max-w-2xl">
+          <h2 className={H2}>{w.formula.title}</h2>
+          <p className={cn(BODY, 'mt-6')}>{w.formula.p1}</p>
+        </div>
+        <ul className="mt-10 grid gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
+          {w.formula.parts.flatMap((part, index) => [
+            ...(index > 0
+              ? [
+                  <li key={`plus-${part.name}`} aria-hidden="true" className="flex items-center justify-center font-display text-3xl font-bold text-primary-emerald">
+                    +
+                  </li>,
+                ]
+              : []),
+            <li key={part.name} className="rounded-3xl border border-border bg-white p-7 shadow-sm">
+              <h3 className="font-display text-xl font-bold text-foreground">{part.name}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{part.desc}</p>
+            </li>,
+          ])}
+        </ul>
+        <p className="mt-4 rounded-3xl bg-gradient-brand px-7 py-5 text-center font-display text-2xl font-extrabold text-white">
+          = {w.formula.result}
+        </p>
+        <p className={cn(BODY, 'mt-8 max-w-2xl')}>{w.formula.p2}</p>
+      </Band>
 
-            <div className="relative z-10">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
-                {w.cta.title}
-              </h2>
-              <p className="text-lg text-white/80 max-w-lg mx-auto mb-8">
-                {w.cta.subtext}
+      {/* What Nutree does */}
+      <Band tinted>
+        <div className="max-w-2xl">
+          <h2 className={H2}>{w.solution.title}</h2>
+          <p className={cn(BODY, 'mt-6')}>{w.solution.intro}</p>
+        </div>
+        <ul className="mt-10 grid gap-5 md:grid-cols-2">
+          {w.solution.features.map((feature, index) => (
+            <li key={feature.title} className="flex gap-5 rounded-3xl border border-border bg-white p-7 shadow-sm">
+              <span className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-primary-forest text-white">
+                <svg viewBox="0 0 48 48" aria-hidden="true" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  {FEATURE_ICONS[index]}
+                </svg>
+              </span>
+              <div>
+                <h3 className="font-display text-xl font-bold leading-snug text-foreground">{feature.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{feature.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      {/* The weekly budget */}
+      <Band>
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+          <div>
+            <h2 className={H2}>{w.weekly.title}</h2>
+            <p className={cn(BODY, 'mt-6')}>{w.weekly.p1}</p>
+            <p className={cn(BODY, 'mt-4')}>{w.weekly.p2}</p>
+          </div>
+          <WeekBudgetChart copy={w.weekly} />
+        </div>
+      </Band>
+
+      {/* One day */}
+      <Band tinted>
+        <h2 className={H2}>{w.day.title}</h2>
+        <ol className="mt-10 grid gap-5 md:grid-cols-4">
+          {w.day.steps.map((step) => (
+            <li key={step.time} className="rounded-3xl border border-border bg-white p-6 shadow-sm">
+              <h3 className="font-display text-lg font-bold text-primary-forest">{step.time}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-2xl text-lg font-medium leading-relaxed text-foreground">{w.day.outro}</p>
+      </Band>
+
+      {/* Three months */}
+      <Band>
+        <div className="max-w-2xl">
+          <h2 className={H2}>{w.journey.title}</h2>
+          <p className={cn(BODY, 'mt-6')}>{w.journey.intro}</p>
+        </div>
+        <ol className="mt-10 grid gap-5 md:grid-cols-3 md:items-end">
+          {w.journey.months.map((month, index) => (
+            <li
+              key={month.title}
+              className={cn('rounded-3xl border border-border bg-white p-7 shadow-sm', index === 1 && 'md:pb-14', index === 2 && 'md:pb-20')}
+            >
+              <p className="font-display text-sm font-bold text-primary-forest">
+                {w.journey.monthLabel.replace('{n}', String(index + 1))}
               </p>
+              <h3 className="mt-2 font-display text-xl font-bold text-foreground">{month.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{month.desc}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-2xl leading-relaxed text-muted">{w.journey.note}</p>
+      </Band>
 
-              <StoreBadges className="justify-center" />
+      {/* Sources */}
+      <section id="why-sources" className="scroll-mt-24 border-t border-border py-12">
+        <div className="container mx-auto max-w-6xl px-4">
+          <h2 className="font-display text-xl font-bold text-foreground">{w.sources.title}</h2>
+          <p className="mt-2 text-muted">{w.sources.intro}</p>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
+            {WHY_SOURCES.map((source) => (
+              <li key={source.id}>
+                <a href={source.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-forest">
+                  {source.citation}
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4">
+            <a href={pageFamilyPath('research', language)} className="font-medium text-primary-forest underline underline-offset-2">
+              {w.sources.researchLink}
+            </a>
+          </p>
+        </div>
+      </section>
 
-              <p className="mt-6 text-sm text-white/70">{w.cta.fineprint}</p>
-            </div>
-          </motion.div>
+      {/* Call to action */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto max-w-4xl px-4">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-brand p-8 text-center md:p-14">
+            <h2 className="font-display text-3xl font-bold text-white md:text-4xl">{w.cta.title}</h2>
+            <p className="mx-auto mb-8 mt-4 max-w-lg text-lg text-white/90">{w.cta.subtext}</p>
+            <StoreBadges className="justify-center" />
+            <p className="mt-6 text-sm text-white/80">{w.cta.fineprint}</p>
+          </div>
         </div>
       </section>
     </article>

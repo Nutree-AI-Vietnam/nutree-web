@@ -539,3 +539,24 @@
     animation: none;
   }
 }
+
+/* Why Nutree: the hero chart's bars rise once on load. */
+@keyframes why-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.why-grow {
+  transform-origin: bottom;
+  animation: why-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-grow {
+    animation: none;
+  }
+}

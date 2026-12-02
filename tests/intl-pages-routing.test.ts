@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { intlLanguageFromPath } from '../src/lib/intl-languages';
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath } from '../src/lib/intl-page-paths';
-import { languageAlternatesFor, PRIVACY_LANGUAGE_ALTERNATES } from '../src/lib/privacy-path';
-import { languageSwitchHref } from '../src/lib/route-locale';
+import { languageAlternatesFor, localizedPublicHref, PRIVACY_LANGUAGE_ALTERNATES } from '../src/lib/privacy-path';
+import sitemap from '../src/app/sitemap';
+import { getRouteLocale, languageSwitchHref, pageLanguageDependsOnCookie } from '../src/lib/route-locale';
 
 test('the new sub-pages belong to their language, other deeper paths do not', () => {
   for (const family of PAGE_FAMILIES) assert.equal(intlLanguageFromPath(`/es/${family}`), 'es');
@@ -59,4 +60,73 @@ test('page family helper reads family and language from a path', () => {
   assert.equal(pageFamilyPath('usage', 'vi'), '/usage');
   assert.equal(pageFamilyPath('usage', 'en'), '/en/usage');
   assert.equal(pageFamilyPath('usage', 'ja'), '/ja/usage');
+});
+
+const NEW_FAMILIES = ['why', 'research', 'contact'] as const;
+const LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] as const;
+
+test('Why Nutree, Science & Sources and Contact are page families in all seven languages', () => {
+  for (const family of NEW_FAMILIES) {
+    assert.ok(PAGE_FAMILIES.includes(family), family);
+    assert.deepEqual(pageFamilyAlternates(family), {
+      vi: `/${family}`,
+      en: `/en/${family}`,
+      es: `/es/${family}`,
+      fr: `/fr/${family}`,
+      de: `/de/${family}`,
+      ja: `/ja/${family}`,
+      zh: `/zh/${family}`,
+      'x-default': `/${family}`,
+    });
+    for (const language of LANGUAGES) {
+      const path = pageFamilyPath(family, language);
+      assert.deepEqual(pageFamilyFromPath(path), { family, language }, path);
+    }
+    assert.equal(intlLanguageFromPath(`/ja/${family}`), 'ja');
+  }
+});
+
+test('the picker keeps the visitor on the same new page, to and from the Vietnamese URL', () => {
+  for (const family of NEW_FAMILIES) {
+    assert.equal(languageSwitchHref(`/${family}`, 'en'), `/en/${family}`);
+    assert.equal(languageSwitchHref(`/en/${family}`, 'vi'), `/${family}`);
+    assert.equal(languageSwitchHref(`/en/${family}/`, 'vi'), `/${family}`);
+    assert.equal(languageSwitchHref(`/de/${family}`, 'vi'), `/${family}`);
+    assert.equal(languageSwitchHref(`/de/${family}`, 'en'), `/en/${family}`);
+    assert.equal(languageSwitchHref(`/${family}`, 'vi'), `/${family}`);
+    // Footer and picker links for the five languages are the in-language page.
+    for (const language of ['es', 'fr', 'de', 'ja', 'zh'] as const) {
+      assert.equal(pageFamilyPath(family, language), `/${language}/${family}`);
+    }
+  }
+});
+
+test('English new pages are locked to English, the other four keep their own text', () => {
+  for (const family of NEW_FAMILIES) {
+    assert.equal(getRouteLocale(`/en/${family}`), 'en');
+    assert.equal(getRouteLocale(`/${family}`), undefined);
+    assert.equal(getRouteLocale(`/es/${family}`), undefined);
+    assert.equal(pageLanguageDependsOnCookie(`/${family}`), true);
+    assert.equal(pageLanguageDependsOnCookie(`/en/${family}`), false);
+    assert.equal(pageLanguageDependsOnCookie(`/zh/${family}`), false);
+    assert.equal(localizedPublicHref(`/${family}`, 'en'), `/en/${family}`);
+    assert.equal(localizedPublicHref(`/${family}`, 'vi'), `/${family}`);
+  }
+});
+
+test('the sitemap lists all eighteen new URLs, each with all seven languages and x-default', () => {
+  const entries = sitemap();
+  for (const family of NEW_FAMILIES) {
+    for (const language of ['en', 'es', 'fr', 'de', 'ja', 'zh'] as const) {
+      const url = `https://nutreeai.com${pageFamilyPath(family, language)}`;
+      const entry = entries.find((item) => item.url === url);
+      assert.ok(entry, url);
+      assert.deepEqual(
+        Object.keys(entry.alternates?.languages ?? {}).sort(),
+        ['de', 'en', 'es', 'fr', 'ja', 'vi', 'x-default', 'zh']
+      );
+      assert.equal(entry.alternates?.languages?.['x-default'], `https://nutreeai.com/${family}`);
+    }
+    assert.equal(entries.filter((item) => item.url === `https://nutreeai.com/${family}`).length, 1);
+  }
 });

@@ -12,8 +12,12 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 - [FAQ, Vietnamese](https://nutreeai.com/faq): meal logging, weekly budget rules, plans, account deletion, support
 - [FAQ, English](https://nutreeai.com/en/faq)
 - [TDEE calculator](https://nutreeai.com/en/tdee-calculator): daily calories, a weekly budget and a protein range from the Mifflin-St Jeor equation; also at /tinh-tdee (Vietnamese) and /es, /fr, /de, /ja, /zh + /tdee-calculator
-- [Research](https://nutreeai.com/research): the formulas and sources behind the targets
-- [Why Nutree](https://nutreeai.com/why)
+- [Research, Vietnamese](https://nutreeai.com/research): the formulas and sources behind the targets
+- [Research, English](https://nutreeai.com/en/research)
+- Research in other languages: [Español](https://nutreeai.com/es/research), [Français](https://nutreeai.com/fr/research), [Deutsch](https://nutreeai.com/de/research), [日本語](https://nutreeai.com/ja/research), [简体中文](https://nutreeai.com/zh/research)
+- [Why Nutree, Vietnamese](https://nutreeai.com/why)
+- [Why Nutree, English](https://nutreeai.com/en/why)
+- Why Nutree in other languages: [Español](https://nutreeai.com/es/why), [Français](https://nutreeai.com/fr/why), [Deutsch](https://nutreeai.com/de/why), [日本語](https://nutreeai.com/ja/why), [简体中文](https://nutreeai.com/zh/why)
 
 ## Blog
 
@@ -33,6 +37,9 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 
 ## Contact
 
+- [Contact, Vietnamese](https://nutreeai.com/contact)
+- [Contact, English](https://nutreeai.com/en/contact)
+- Contact in other languages: [Español](https://nutreeai.com/es/contact), [Français](https://nutreeai.com/fr/contact), [Deutsch](https://nutreeai.com/de/contact), [日本語](https://nutreeai.com/ja/contact), [简体中文](https://nutreeai.com/zh/contact)
 - support@nutreeai.com
 - [App Store](https://apps.apple.com/vn/app/nutree-eat-with-science/id6751159552)
 - [Google Play](https://play.google.com/store/apps/details?id=com.nutreeai.mobile)
