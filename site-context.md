@@ -44,6 +44,10 @@ Anything still open is marked _Missing_ or "not yet defined".
   đếm calo", reaches the top 10 yet.
 - **Target language:** Vietnamese first. Since 2026-10-25 (the team's request) there is also an English
   blog at `/en/blog`, separate from the Vietnamese one so each language ranks on its own.
+- **Home pages in five more languages (from 2026-12-02, Alex's request):** `/es`, `/fr`, `/de`, `/ja`
+  and `/zh` translate the home page only, in the app's other five languages. Their links (blog, FAQ,
+  policies, quiz) lead to the English pages. Text is in `src/lib/translations-intl.ts`; it carries the
+  same claims as English and no more. There is no blog in these languages yet.
 - **English blog focus (from 2026-11-08):** international English searchers — global foods, nutrition
   basics, weight loss, meal plans and calorie-tracking apps. Do not add new English posts about
   Vietnamese dishes; those stay on the Vietnamese blog. Existing `/en/blog/pho-calories` and

@@ -8,6 +8,7 @@ import { AndroidIcon } from '@/components/ui/AndroidIcon';
 import { MobileMenu } from './MobileMenu';
 import { cn } from '@/lib/cn';
 import { appStoreUrl, NAV_LINKS, SITE_CONFIG } from '@/lib/constants';
+import { htmlLang } from '@/lib/intl-languages';
 import { useLocale } from '@/lib/locale-context';
 import { getNavHref, getNavLabel } from '@/lib/translations';
 
@@ -17,7 +18,7 @@ const pillClass =
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { locale, setLocale, t } = useLocale();
+  const { locale, language, intlHome, setLocale, t } = useLocale();
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export function Header() {
   return (
     <>
       <header
-        lang={locale}
+        lang={htmlLang(language)}
         className={cn(
           'fixed top-0 left-0 right-0 z-50 border-b border-primary-forest/10 bg-[#f4faf7]/95 backdrop-blur-xl transition-shadow duration-300',
           isScrolled && 'shadow-sm'
@@ -51,7 +52,7 @@ export function Header() {
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
-                  href={getNavHref(link.href, locale)}
+                  href={getNavHref(link.href, locale, intlHome)}
                   className="font-body text-sm text-foreground/70 transition-colors hover:text-foreground"
                 >
                   {getNavLabel(link.href, t.nav)}
@@ -63,18 +64,28 @@ export function Header() {
             <div className="hidden items-center gap-3 md:flex">
               <button
                 type="button"
-                onClick={() => setLocale(locale === 'en' ? 'vi' : 'en')}
+                onClick={() => setLocale(intlHome ? 'en' : locale === 'en' ? 'vi' : 'en')}
                 className="flex items-center gap-1.5 rounded-full border border-primary-forest/20 px-3 py-1.5 text-sm font-medium transition-colors hover:border-primary-forest/40"
-                aria-label={locale === 'en' ? 'Tiếng Việt' : 'English'}
+                aria-label={intlHome ? 'English' : locale === 'en' ? 'Tiếng Việt' : 'English'}
               >
-                <span className={locale === 'en' ? 'text-foreground' : 'text-muted'}>EN</span>
-                <span className="text-muted">/</span>
-                <span className={locale === 'vi' ? 'text-foreground' : 'text-muted'}>VI</span>
+                {intlHome ? (
+                  <>
+                    <span className="text-foreground">{language.toUpperCase()}</span>
+                    <span className="text-muted">/</span>
+                    <span className="text-muted">EN</span>
+                  </>
+                ) : (
+                  <>
+                    <span className={locale === 'en' ? 'text-foreground' : 'text-muted'}>EN</span>
+                    <span className="text-muted">/</span>
+                    <span className={locale === 'vi' ? 'text-foreground' : 'text-muted'}>VI</span>
+                  </>
+                )}
               </button>
 
               {/* Visible store names stay inside the accessible name (WCAG 2.5.3). */}
               <a
-                href={appStoreUrl(locale)}
+                href={appStoreUrl(language)}
                 aria-label={t.common.appStoreDownloadLabel}
                 className={pillClass}
               >

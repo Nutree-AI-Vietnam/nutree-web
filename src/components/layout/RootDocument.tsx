@@ -25,7 +25,8 @@ export function RootDocument({
   initialLocale,
   children,
 }: {
-  lang: Locale;
+  /** The `lang` attribute; a home page in another language passes its own, such as 'es'. */
+  lang: string;
   initialLocale?: Locale;
   children: ReactNode;
 }) {
@@ -38,7 +39,7 @@ export function RootDocument({
         <TikTokEvents />
         <AdAttribution />
         <PostHogProvider>
-          <LocaleProvider initialLocale={initialLocale ?? lang}>
+          <LocaleProvider initialLocale={initialLocale ?? (lang === 'en' ? 'en' : 'vi')}>
             <CookieConsent />
             <AppChrome>{children}</AppChrome>
           </LocaleProvider>

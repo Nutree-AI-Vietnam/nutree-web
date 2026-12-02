@@ -1,3 +1,5 @@
+import { INTL_APP_STORE_COUNTRY, type HomeLanguage } from './intl-languages';
+
 export const SITE_CONFIG = {
   name: 'Nutree',
   tagline: 'Not another calorie counter. An AI Nutrition Assistant that adapts.',
@@ -39,8 +41,10 @@ export function quizEntryUrl(locale: 'vi' | 'en'): string {
   return locale === 'en' ? SITE_CONFIG.quizEnglishUrl : SITE_CONFIG.quizUrl;
 }
 
-export function appStoreUrl(locale: 'vi' | 'en'): string {
-  return locale === 'en' ? SITE_CONFIG.stores.appStoreGlobal : SITE_CONFIG.stores.appStore;
+export function appStoreUrl(language: HomeLanguage): string {
+  if (language === 'vi') return SITE_CONFIG.stores.appStore;
+  if (language === 'en') return SITE_CONFIG.stores.appStoreGlobal;
+  return SITE_CONFIG.stores.appStoreGlobal.replace('/us/', `/${INTL_APP_STORE_COUNTRY[language]}/`);
 }
 
 // Root-relative anchors so the links also work from sub-pages like /faq.
