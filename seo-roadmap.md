@@ -4,6 +4,23 @@ Where nutreeai.com stands on each part of the campaign process in `seo-process.m
 from Paul Vengeons' 20-prompt guide). Last updated 2026-10-25. Every number here comes from
 `site-context.md` or the repo. Anything that needs data we don't have yet is marked **Needs data**.
 
+## Site audit (2026-12-02)
+
+Read from the live site, the repo and Search Console (28 days to 2026-11-30) on 2026-12-02.
+
+| # | Finding | Evidence | Status |
+|---|---------|----------|--------|
+| 1 | On every Vietnamese page the title, description, canonical, hreflang, robots and Open Graph tags were in `<body>`, not `<head>`. English pages were correct. | Raw HTML of `/`, `/blog`, `/faq`, a post. Search Console URL inspection showed no user-declared canonical for `/` and `/mua-goi`, and one for `/en`. Cause: `(vi)/layout.tsx` reads the request, so Next streams the metadata. | Fixed by `htmlLimitedBots` in `next.config.js` (pull request of 2026-12-02). Re-inspect `/` after deploy. |
+| 2 | No post published after 2026-10-30 has a single impression, and the two inspected are "URL is unknown to Google". | 10 posts: `xoi`, `bun-dau-mam-tom`, `mi-quang`, `banh-bao`, `cha-gio`, `com-chien`, `ca-phe-sua-da`, `trung-vit-lon`, `banh-canh`, and `/en/blog/banh-mi-calories`. Inspected: `xoi`, `trung-vit-lon`. The sitemap lists them and was last read on 2026-12-01. | Open. Cause not known. Submit them by hand in Search Console; the daily task holds new pages while this backlog stands. |
+| 3 | Blog impressions grew from about 40 a day to about 900 a day, but clicks did not. | 28 days: 17,241 impressions in Vietnam, 332 clicks, most of them brand searches on `/`. Dish posts sit at positions 5 to 8 with a CTR of 0.0 to 0.5%. `/en/blog/pho-calories`: 3,102 impressions, position 8.2, 1 click. | Open. These posts are inside their 90 days (rule 17). |
+| 4 | The live `robots.txt` blocks the fetchers AI assistants use to read a page for a user: `ChatGPT-User`, `Claude-User`, `Perplexity-User`, plus `GPTBot`, `ClaudeBot`, `Google-Extended`. | Cloudflare's managed block is placed ahead of the rules from `src/app/robots.ts`. | Open. This works against Part 4 (GEO). It is a Cloudflare dashboard setting, not code. |
+| 5 | Cloudflare answers non-browser requests with a 403 challenge page, including `/sitemap.xml`. | `curl` with a browser or Googlebot user agent, 2026-12-02. Googlebot itself gets through (last crawl of `/` on 2026-12-01). | Open. Check Security events in Cloudflare for Bing, Cốc Cốc and link-preview bots. |
+| 6 | The home page shows four testimonials with weight results ("Giảm 7kg trong 3 tháng") and "chính xác nhất", a 4.7 rating with "5000+ đánh giá", and a description ending "Tải miễn phí". | Rules 3 and 6 in section 7 of `site-context.md` forbid invented testimonials, accuracy claims, ratings and calling Nutree free. | Open. The team has to confirm each one is real and wanted. |
+| 7 | `/faq` and the posts' FAQ sections have no FAQPage data. `quiz.preview.nutreeai.com` shows in search results. | Raw HTML; Search Console pages report. | Open. |
+
+Speed is fine: Lighthouse mobile 97 to 98 on `/`, `/en` and a post. Real-user LCP on `/` is 2.7 s
+(Google's "good" line is 2.5 s).
+
 ## Part 0: setup
 
 | Step | Status |
@@ -211,7 +228,7 @@ quiz, where people actually buy.
 ## Daily content queue (from 2026-10-26)
 
 Content goes out one page a day, never in bulk (Alex, 2026-10-25: "This should be daily job everyday
-not a bulk publishing now"). The daily "Nutree - SEM" routine takes the first row marked "Next" that
+not a bulk publishing now"). The daily "Nutree SEO" scheduled task takes the first row marked "Next" that
 it is allowed to do, then marks it "Done <date>" (or "Draft PR <link>") in the same commit. One page
 a day in total, English and Vietnamese together (rule 16). Rows that start a new category only ever
 go to the team as a draft pull request (rule 19), at most one open at a time; the routine then moves

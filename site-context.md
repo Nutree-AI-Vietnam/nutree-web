@@ -48,8 +48,8 @@ Anything still open is marked _Missing_ or "not yet defined".
   basics, weight loss, meal plans and calorie-tracking apps. Do not add new English posts about
   Vietnamese dishes; those stay on the Vietnamese blog. Existing `/en/blog/pho-calories` and
   `/en/blog/banh-mi-calories` are legacy.
-- **Content production:** the weekly "Nutree - SEM" routine writes at most one SEO article per run
-  and publishes approved-category pages to `main`. Vietnamese mix stays food-calories heavy;
+- **Content production:** the daily "Nutree SEO" scheduled task (see `seo-process.md`) writes at most one SEO
+  article per run and opens it as a pull request. Vietnamese mix stays food-calories heavy;
   English mix is international topics only (no món Việt).
 
 ## 4. Main competitors
