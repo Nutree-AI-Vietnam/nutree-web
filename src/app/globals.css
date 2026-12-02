@@ -105,8 +105,28 @@
   animation: hero-rise-in 0.45s var(--ease-out-expo) 1.6s both;
 }
 
-.hero-ring-progress {
-  animation: hero-ring-fill 0.9s var(--ease-out-expo) 1.9s both;
+/* Week budget card: Wednesday's extra appears, then the days ahead give a little back. */
+.week-over {
+  transform-origin: bottom;
+  animation: week-over 0.7s var(--ease-out-expo) 1.4s both;
+}
+
+.week-later {
+  transform-origin: bottom;
+  /* 1.093 = the planned day / the reduced day (100 / 91.5) in HeroWeekBudget. */
+  animation: week-later 0.8s var(--ease-out-expo) 2.1s both;
+}
+
+@keyframes week-over {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes week-later {
+  from {
+    transform: scaleY(1.093);
+  }
 }
 
 @keyframes hero-pop {
@@ -144,20 +164,14 @@
   }
 }
 
-/* Starts from the full circumference (an empty ring) and fills to the element's own dash offset. */
-@keyframes hero-ring-fill {
-  from {
-    stroke-dashoffset: 188.5;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-pop,
   .hero-scan-overlay,
   .hero-scan-beam,
   .hero-scan-skeleton,
   .hero-scan-result,
-  .hero-ring-progress {
+  .week-over,
+  .week-later {
     animation: none;
   }
 }
@@ -183,26 +197,6 @@
 @keyframes hero-line-rise {
   from {
     transform: translateY(105%);
-  }
-}
-
-/* Brand gradient text with a lime highlight band that sweeps across once, then rests off the right edge. */
-.hero-sheen {
-  background-image:
-    linear-gradient(105deg, transparent 45%, rgba(163, 230, 53, 0.95) 50%, transparent 55%),
-    linear-gradient(135deg, #1a4739 0%, #29b6a1 100%);
-  background-size: 300% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  background-position: 0% 0, 0 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: hero-sheen 1.4s ease-in-out both;
-}
-
-@keyframes hero-sheen {
-  from {
-    background-position: 100% 0, 0 0;
   }
 }
 
@@ -239,15 +233,6 @@
   transform: translateX(120%);
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(26, 71, 57, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(26, 71, 57, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 75%);
-}
-
 .cta-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
@@ -257,47 +242,6 @@
   mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 20%, transparent 75%);
 }
 
-.hero-blob {
-  animation: hero-blob-drift 20s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes hero-blob-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(6%, 8%, 0) scale(1.12);
-  }
-
-  100% {
-    transform: translate3d(-4%, 4%, 0) scale(0.95);
-  }
-}
-
-/* Conic light ring orbiting behind the hero phone. */
-.hero-halo {
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(41, 182, 161, 0.55) 60deg,
-    transparent 120deg,
-    rgba(163, 230, 53, 0.5) 200deg,
-    transparent 260deg,
-    rgba(45, 139, 112, 0.5) 320deg,
-    transparent 360deg
-  );
-  -webkit-mask: radial-gradient(closest-side, transparent 66%, #000 71%, #000 75%, transparent 84%);
-  mask: radial-gradient(closest-side, transparent 66%, #000 71%, #000 75%, transparent 84%);
-  animation: spin-360 16s linear infinite;
-}
-
-@keyframes spin-360 {
-  to {
-    transform: rotate(360deg);
-  }
-}
 
 .hero-bob {
   animation: hero-bob 6s ease-in-out infinite;
@@ -546,10 +490,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-line,
-  .hero-sheen,
   .hero-fade-up,
-  .hero-blob,
-  .hero-halo,
   .hero-bob,
   .scroll-cue-dot,
   .cta-pool,
@@ -605,8 +546,6 @@
 
 /* Phones: the large drifting layers hold still; one-shot reveals and small loops stay. */
 @media (max-width: 768px) {
-  .hero-blob,
-  .hero-halo,
   .cta-pool {
     animation: none;
   }
