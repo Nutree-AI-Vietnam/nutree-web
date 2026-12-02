@@ -1,40 +1,16 @@
-import { INTL_LANGUAGES, type HomeLanguage, type IntlLanguage } from './intl-languages';
+import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
+import type { HomeLanguage } from './intl-languages';
 import type { ActivityLevel, Goal } from './tdee';
 
 /** The calculator's URL in each language. */
-export const TDEE_PATH: Record<HomeLanguage, string> = {
-  vi: '/tinh-tdee',
-  en: '/en/tdee-calculator',
-  es: '/es/tdee-calculator',
-  fr: '/fr/tdee-calculator',
-  de: '/de/tdee-calculator',
-  ja: '/ja/tdee-calculator',
-  zh: '/zh/tdee-calculator',
-};
-
-/** Slug under /es, /fr, /de, /ja and /zh. */
-export const TDEE_INTL_SLUG = 'tdee-calculator';
+export const TDEE_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.tdee;
 
 /** hreflang → path, for metadata and the sitemap. x-default is English, as on the home page. */
-export const TDEE_LANGUAGE_ALTERNATES: Record<string, string> = { ...TDEE_PATH, 'x-default': TDEE_PATH.en };
-
-export function tdeeLanguageFromPath(pathname: string | null | undefined): HomeLanguage | undefined {
-  if (!pathname) return undefined;
-  const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
-  const match = (Object.entries(TDEE_PATH) as Array<[HomeLanguage, string]>).find(([, value]) => value === path);
-  return match?.[0];
-}
-
-export function tdeeIntlLanguageFromPath(pathname: string | null | undefined): IntlLanguage | undefined {
-  const language = tdeeLanguageFromPath(pathname);
-  return INTL_LANGUAGES.find((item) => item === language);
-}
+export const TDEE_LANGUAGE_ALTERNATES: Record<string, string> = calculatorAlternates('tdee');
 
 export interface TdeeCopy {
   metaTitle: string;
   metaDescription: string;
-  /** Short name for links to this page, such as the footer link. */
-  linkLabel: string;
   h1: string;
   intro: string;
   form: {
@@ -80,7 +56,6 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
     metaTitle: 'Tính TDEE: công cụ tính calo cần nạp mỗi ngày | Nutree',
     metaDescription:
       'Tính TDEE và BMR theo công thức Mifflin-St Jeor: nhập tuổi, chiều cao, cân nặng và mức vận động để có lượng calo mỗi ngày, ngân sách calo tuần và lượng đạm.',
-    linkLabel: 'Tính TDEE',
     h1: 'Tính TDEE và lượng calo mỗi ngày',
     intro:
       'Nhập vài thông số để ước tính TDEE (tổng năng lượng cơ thể tiêu hao mỗi ngày), mức calo cho mục tiêu của bạn và ngân sách calo cho cả tuần.',
@@ -145,7 +120,6 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
     metaTitle: 'TDEE calculator: daily calories and a weekly budget | Nutree',
     metaDescription:
       'Calculate your TDEE and BMR with the Mifflin-St Jeor equation. Enter age, height, weight and activity to get daily calories, a weekly calorie budget and a protein range.',
-    linkLabel: 'TDEE calculator',
     h1: 'TDEE calculator',
     intro:
       'Enter a few details to estimate your TDEE (the energy your body uses in a day), a calorie target for your goal and a calorie budget for the week.',
@@ -210,7 +184,6 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
     metaTitle: 'Calculadora TDEE: calorías diarias y presupuesto semanal | Nutree',
     metaDescription:
       'Calcula tu TDEE y tu metabolismo basal con la ecuación de Mifflin-St Jeor. Indica edad, altura, peso y actividad y obtén calorías diarias, presupuesto semanal y proteína.',
-    linkLabel: 'Calculadora TDEE',
     h1: 'Calculadora de TDEE',
     intro:
       'Introduce unos datos para estimar tu TDEE (la energía que tu cuerpo gasta al día), un objetivo de calorías para tu meta y un presupuesto de calorías para la semana.',
@@ -275,7 +248,6 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
     metaTitle: 'Calculateur TDEE : calories par jour et budget hebdo | Nutree',
     metaDescription:
       'Calculez votre TDEE et votre métabolisme de base avec l’équation de Mifflin-St Jeor. Âge, taille, poids, activité : obtenez calories par jour, budget hebdomadaire et protéines.',
-    linkLabel: 'Calculateur TDEE',
     h1: 'Calculateur de TDEE',
     intro:
       'Saisissez quelques données pour estimer votre TDEE (l’énergie que votre corps dépense en une journée), un objectif calorique selon votre but et un budget calorique pour la semaine.',
@@ -340,7 +312,6 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
     metaTitle: 'TDEE-Rechner: Kalorien pro Tag und Wochenbudget | Nutree',
     metaDescription:
       'Berechne TDEE und Grundumsatz mit der Mifflin-St-Jeor-Formel. Alter, Größe, Gewicht und Aktivität eingeben und Tageskalorien, Wochenbudget und Proteinbedarf erhalten.',
-    linkLabel: 'TDEE-Rechner',
     h1: 'TDEE-Rechner',
     intro:
       'Gib ein paar Angaben ein, um deinen TDEE (die Energie, die dein Körper am Tag verbraucht), ein Kalorienziel für dein Vorhaben und ein Kalorienbudget für die Woche zu schätzen.',
@@ -405,7 +376,6 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
     metaTitle: 'TDEE計算ツール：1日の消費カロリーと週間予算 | Nutree',
     metaDescription:
       'Mifflin-St Jeor式でTDEEと基礎代謝を計算。年齢・身長・体重・活動量を入力すると、1日の目標カロリー、1週間のカロリー予算、たんぱく質量の目安がわかります。',
-    linkLabel: 'TDEE計算',
     h1: 'TDEE計算ツール',
     intro: 'いくつかの項目を入力すると、TDEE（1日に体が消費するエネルギー）、目的に合わせた目標カロリー、1週間のカロリー予算を推定します。',
     form: {
@@ -468,7 +438,6 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   zh: {
     metaTitle: 'TDEE 计算器：每日热量与每周预算 | Nutree',
     metaDescription: '用 Mifflin-St Jeor 公式计算 TDEE 和基础代谢。输入年龄、身高、体重和活动量，即可得到每日目标热量、每周热量预算和蛋白质范围。',
-    linkLabel: 'TDEE 计算器',
     h1: 'TDEE 计算器',
     intro: '输入几项数据，估算你的 TDEE（身体每天消耗的能量）、符合目标的每日热量，以及一周的热量预算。',
     form: {

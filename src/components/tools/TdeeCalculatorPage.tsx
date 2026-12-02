@@ -1,4 +1,5 @@
 import { JsonLd } from '@/components/seo/JsonLd';
+import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
 import { TdeeCalculator } from '@/components/tools/TdeeCalculator';
 import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
 import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
@@ -91,6 +92,8 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
                 ))}
               </ol>
             </section>
+
+            <RelatedCalculators current="tdee" language={language} />
           </div>
 
           <aside className="h-fit rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 sm:p-8">
