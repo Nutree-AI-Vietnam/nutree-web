@@ -48,17 +48,12 @@
   }
 
   .section-subtitle {
-    @apply mt-4 text-lg md:text-xl text-muted max-w-2xl mx-auto;
+    @apply mt-4 text-lg md:text-xl text-muted max-w-2xl;
   }
 
-  /* Small label over a section title; the dot takes the text colour, so it works on dark bands. */
+  /* The line over a section title, in sentence case. Dark bands set their own colour. */
   .section-eyebrow {
-    @apply mb-4 inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-emerald;
-  }
-
-  .section-eyebrow::before {
-    content: '';
-    @apply h-1.5 w-1.5 rounded-full bg-current;
+    @apply mb-3 block text-base font-semibold text-primary-forest;
   }
 }
 
@@ -387,23 +382,9 @@
   }
 }
 
-/* Scroll reveals: a section's useInView flips data-inview, and each .reveal inside eases up into
-   place, staggered by --reveal-delay. Pages using it add a noscript rule that shows them. Keep
-   Tailwind transform and transition utilities off .reveal elements (these unlayered rules win
-   ties); put hover lifts on an inner element. */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.7s var(--ease-out-expo),
-    transform 0.9s var(--ease-out-expo);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-[data-inview='true'] .reveal {
-  opacity: 1;
-  transform: none;
-}
+/* Sections used to fade and slide in as they scrolled into view (.reveal under data-inview).
+   The content is now simply there: nothing on the page waits for a scroll or for script to be
+   readable. The class stays on the markup as a no-op so the sections need no edits. */
 
 /* Mobile menu entrance, in CSS so the shared header ships without an animation library. */
 .menu-overlay-in {

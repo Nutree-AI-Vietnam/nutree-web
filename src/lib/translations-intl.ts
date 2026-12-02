@@ -107,7 +107,7 @@ const es: HomeOverrides = {
     items: [
       { id: '1', quote: 'Nutree cambió por completo mi forma de registrar lo que como. La IA es increíblemente precisa y me ahorra muchísimo tiempo cada día. ¡Por fin cumplo mis objetivos de proteína de forma constante!', author: 'Sarah M.', role: 'Aficionada al fitness', achievement: 'Perdió 7 kg en 3 meses' },
       { id: '2', quote: 'Con mi trabajo nunca tenía tiempo de registrar las comidas a mano. Ahora hago una foto y listo. La planificación de comidas me ha cambiado la preparación de la semana.', author: 'David K.', role: 'Ingeniero de software', achievement: 'Ganó 5 kg de músculo' },
-      { id: '3', quote: 'He probado todas las apps de nutrición. Nutree es, con diferencia, la más precisa y la más fácil de usar. Que esté en vietnamita es perfecto para mi familia.', author: 'Linh T.', role: 'Madre trabajadora', achievement: 'Toda la familia la usa' },
+      { id: '3', quote: 'He probado todas las apps de nutrición. Nutree es, con diferencia, la más precisa y la más fácil de usar.', author: 'Linh T.', role: 'Madre trabajadora', achievement: 'La más fácil de usar' },
       { id: '4', quote: 'Las sugerencias de comidas de la IA dan en el clavo. Aprendió mis gustos rápido y ahora me propone platos que de verdad quiero comer. ¡Llevo 9 kg menos y sigo!', author: 'Marcus J.', role: 'Entrenador personal', achievement: 'La recomienda a sus clientes' },
     ],
   },
@@ -238,7 +238,7 @@ const fr: HomeOverrides = {
     items: [
       { id: '1', quote: 'Nutree a complètement changé ma façon de suivre ce que je mange. L’IA est incroyablement précise et me fait gagner un temps fou chaque jour. J’atteins enfin mes objectifs de protéines régulièrement !', author: 'Sarah M.', role: 'Passionnée de fitness', achievement: '7 kg perdus en 3 mois' },
       { id: '2', quote: 'Avec mon travail, je n’avais jamais le temps de noter mes repas à la main. Maintenant je prends une photo et c’est fait. La planification des repas a changé ma préparation de la semaine.', author: 'David K.', role: 'Ingénieur logiciel', achievement: '5 kg de muscle gagnés' },
-      { id: '3', quote: 'J’ai essayé toutes les apps de nutrition. Nutree est de loin la plus précise et la plus simple. La version en vietnamien est parfaite pour ma famille.', author: 'Linh T.', role: 'Maman active', achievement: 'Toute la famille l’utilise' },
+      { id: '3', quote: 'J’ai essayé toutes les apps de nutrition. Nutree est de loin la plus précise et la plus simple.', author: 'Linh T.', role: 'Maman active', achievement: 'La plus simple à utiliser' },
       { id: '4', quote: 'Les suggestions de repas de l’IA tombent juste. Elle a vite compris mes goûts et propose maintenant des plats que j’ai vraiment envie de manger. Déjà 9 kg en moins, et ça continue !', author: 'Marcus J.', role: 'Coach sportif', achievement: 'La recommande à ses clients' },
     ],
   },
@@ -369,7 +369,7 @@ const de: HomeOverrides = {
     items: [
       { id: '1', quote: 'Nutree hat komplett verändert, wie ich mein Essen tracke. Die KI ist unglaublich genau und spart mir jeden Tag viel Zeit. Endlich erreiche ich meine Proteinziele regelmäßig!', author: 'Sarah M.', role: 'Fitness-Fan', achievement: '7 kg in 3 Monaten abgenommen' },
       { id: '2', quote: 'Im Job hatte ich nie Zeit, Mahlzeiten von Hand einzutragen. Jetzt mache ich ein Foto und bin fertig. Die Essensplanung hat meine Wochenvorbereitung verändert.', author: 'David K.', role: 'Softwareentwickler', achievement: '5 kg Muskeln aufgebaut' },
-      { id: '3', quote: 'Ich habe jede Ernährungs-App ausprobiert. Nutree ist mit Abstand die genaueste und am einfachsten zu bedienen. Dass es Vietnamesisch gibt, ist perfekt für meine Familie.', author: 'Linh T.', role: 'Berufstätige Mutter', achievement: 'Die ganze Familie trackt mit' },
+      { id: '3', quote: 'Ich habe jede Ernährungs-App ausprobiert. Nutree ist mit Abstand die genaueste und am einfachsten zu bedienen.', author: 'Linh T.', role: 'Berufstätige Mutter', achievement: 'Am einfachsten zu bedienen' },
       { id: '4', quote: 'Die Essensvorschläge der KI treffen genau. Sie hat meine Vorlieben schnell gelernt und schlägt jetzt Gerichte vor, die ich wirklich essen möchte. Schon 9 kg weniger!', author: 'Marcus J.', role: 'Personal Trainer', achievement: 'Empfiehlt es seinen Kunden' },
     ],
   },
@@ -497,7 +497,7 @@ const ja: HomeOverrides = {
     items: [
       { id: '1', quote: 'Nutreeで食事の記録のしかたがすっかり変わりました。AIは驚くほど正確で、毎日かなりの時間が節約できます。やっとたんぱく質の目標を安定して達成できるようになりました！', author: 'Sarah M.', role: 'フィットネス愛好家', achievement: '3か月で7kg減' },
       { id: '2', quote: '仕事が忙しく、食事を手入力する時間がありませんでした。今は写真を撮るだけで完了。食事プラン機能のおかげで、1週間の作り置きが変わりました。', author: 'David K.', role: 'ソフトウェアエンジニア', achievement: '筋肉5kg増' },
-      { id: '3', quote: '栄養管理アプリはひと通り試しました。Nutreeがいちばん正確で、いちばん使いやすいです。ベトナム語に対応しているので家族にもぴったりです。', author: 'Linh T.', role: '働くママ', achievement: '家族みんなで記録' },
+      { id: '3', quote: '栄養管理アプリはひと通り試しました。Nutreeがいちばん正確で、いちばん使いやすいです。', author: 'Linh T.', role: '働くママ', achievement: 'いちばん使いやすい' },
       { id: '4', quote: 'AIの食事提案がとても的確です。好みをすぐに覚えて、本当に食べたいものを提案してくれます。9kg減って、まだ続いています！', author: 'Marcus J.', role: 'パーソナルトレーナー', achievement: 'クライアントにもおすすめ' },
     ],
   },
@@ -623,7 +623,7 @@ const zh: HomeOverrides = {
     items: [
       { id: '1', quote: 'Nutree 彻底改变了我记录饮食的方式。AI 非常准确，每天为我节省了大量时间。我终于能稳定达到蛋白质目标了！', author: 'Sarah M.', role: '健身爱好者', achievement: '3 个月减重 7 公斤' },
       { id: '2', quote: '工作太忙，我以前根本没时间手动记录每一餐。现在拍张照片就完成了。饮食规划功能让我每周的备餐轻松了很多。', author: 'David K.', role: '软件工程师', achievement: '增肌 5 公斤' },
-      { id: '3', quote: '市面上的营养应用我都试过。Nutree 是最准确、也最好用的。支持越南语，非常适合我的家人。', author: 'Linh T.', role: '职场妈妈', achievement: '全家一起记录' },
+      { id: '3', quote: '市面上的营养应用我都试过。Nutree 是最准确、也最好用的。', author: 'Linh T.', role: '职场妈妈', achievement: '最好用的一款' },
       { id: '4', quote: 'AI 的饮食建议非常到位。它很快就了解了我的口味，现在推荐的都是我真正想吃的。已经减了 9 公斤，还在继续！', author: 'Marcus J.', role: '私人教练', achievement: '推荐给学员使用' },
     ],
   },

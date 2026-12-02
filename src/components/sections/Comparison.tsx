@@ -13,8 +13,8 @@ const NUTREE_ICON = 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z
 // Desktop columns: label 28%, counter 32%, Nutree 40%, with no gap, so the panel behind the
 // Nutree column can start at a plain 60%.
 const COLUMNS = 'md:grid-cols-[28%_32%_40%]';
-const HEAD_CELL = 'reveal text-xs font-bold uppercase tracking-[0.2em] md:px-6 md:pb-4 md:pt-7';
-const MOBILE_LABEL = 'mb-1.5 block text-[11px] font-bold uppercase tracking-[0.18em] md:hidden';
+const HEAD_CELL = 'text-sm font-semibold md:px-6 md:pb-4 md:pt-7';
+const MOBILE_LABEL = 'mb-1.5 block text-xs font-semibold md:hidden';
 
 function CellIcon({ path, className }: { path: string; className: string }) {
   return (
@@ -38,8 +38,8 @@ export function Comparison() {
 
   return (
     <section ref={ref} id="compare" data-inview={isInView} className="section-padding relative overflow-hidden">
-      <div className="container mx-auto px-4">
-        <div className="reveal mx-auto mb-10 max-w-2xl text-center md:mb-14">
+      <div className="container relative mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+        <div className="mb-10 max-w-2xl md:mb-14">
           <p className="section-eyebrow">{t.comparison.eyebrow}</p>
           <h2 className="section-title">{renderTitle(t.comparison.title)}</h2>
           <p className="section-subtitle">{t.comparison.subtitle}</p>
@@ -48,10 +48,10 @@ export function Comparison() {
         {/* Below md every row is a card. From md up the cards dissolve (display: contents) into
             one grid, and a single dark panel behind the third column makes Nutree's answers read
             as one continuous card that overhangs the table. */}
-        <div className={cn('relative isolate mx-auto max-w-5xl md:grid', COLUMNS)}>
+        <div className={cn('relative isolate md:grid', COLUMNS)}>
           <div
             aria-hidden="true"
-            className="reveal absolute -bottom-5 -top-5 left-[60%] right-0 -z-10 hidden rounded-[2rem] bg-gradient-brand shadow-[0_30px_80px_-24px_rgba(26,71,57,0.55)] md:block"
+            className="reveal absolute -bottom-5 -top-5 left-[60%] right-0 -z-10 hidden rounded-[2rem] bg-primary-forest md:block"
           />
 
           <div className="hidden md:contents">
@@ -69,7 +69,7 @@ export function Comparison() {
               return (
                 <article
                   key={row.label}
-                  className="rounded-2xl border border-border bg-white/70 p-5 shadow-glass md:contents"
+                  className="rounded-2xl bg-white p-5 ring-1 ring-primary-forest/10 md:contents"
                 >
                   <h3
                     className={cn(
@@ -83,7 +83,7 @@ export function Comparison() {
                   </h3>
 
                   <div className={cn('reveal mt-4 md:mt-0 md:px-6 md:py-6', rule, 'md:border-border')} style={delay}>
-                    <span className={cn(MOBILE_LABEL, 'text-muted/70')}>{columns.counter}</span>
+                    <span className={cn(MOBILE_LABEL, 'text-muted')}>{columns.counter}</span>
                     <p className="flex items-start gap-2.5 leading-relaxed text-muted">
                       <CellIcon path={COUNTER_ICON} className="text-muted/50" />
                       <span>{row.counter}</span>
@@ -98,7 +98,7 @@ export function Comparison() {
                     )}
                     style={delay}
                   >
-                    <span className={cn(MOBILE_LABEL, 'text-primary-emerald')}>{columns.nutree}</span>
+                    <span className={cn(MOBILE_LABEL, 'text-primary-forest')}>{columns.nutree}</span>
                     <p className="flex items-start gap-2.5 font-medium leading-relaxed text-foreground md:text-white">
                       <CellIcon path={NUTREE_ICON} className="text-primary-teal md:text-energy-lime" />
                       <span>{row.nutree}</span>
@@ -110,7 +110,7 @@ export function Comparison() {
           </div>
         </div>
 
-        <p className="reveal mx-auto mt-10 max-w-xl text-center text-sm text-muted md:mt-14" style={{ '--reveal-delay': '360ms' } as React.CSSProperties}>
+        <p className="mt-10 max-w-xl text-sm text-muted md:mt-14">
           {t.comparison.footnote}{' '}
           <a
             href={localizedPublicHref('/faq', locale)}

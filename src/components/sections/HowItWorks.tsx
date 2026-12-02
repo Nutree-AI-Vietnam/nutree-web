@@ -68,29 +68,18 @@ export function HowItWorks() {
       data-inview={isInView}
       className="on-dark section-padding relative overflow-hidden bg-primary-forest text-white"
     >
-      {/* Grid and two light pools: plain gradients, so the band costs no blur. */}
-      <div aria-hidden="true" className="cta-grid pointer-events-none absolute inset-0" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-48 -top-24 h-[40rem] w-[40rem] bg-[radial-gradient(closest-side,rgba(41,182,161,0.32),transparent)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -right-40 h-[36rem] w-[36rem] bg-[radial-gradient(closest-side,rgba(163,230,53,0.16),transparent)]"
-      />
-
-      <div className="container relative mx-auto px-4">
-        <div className="reveal mx-auto mb-14 max-w-2xl text-center md:mb-20">
+      <div className="container relative mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+        <div className="mb-14 max-w-2xl md:mb-20">
           <p className="section-eyebrow text-energy-lime">{t.howItWorks.eyebrow}</p>
           <h2 className="section-title text-white">{renderTitle(t.howItWorks.title)}</h2>
-          <p className="section-subtitle text-white/70">{t.howItWorks.subtitle}</p>
+          <p className="section-subtitle text-white/80">{t.howItWorks.subtitle}</p>
         </div>
 
-        <ol className="mx-auto grid max-w-5xl gap-10 md:grid-cols-3 md:gap-8">
+        <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
           {steps.map((step, index) => (
             <li
               key={step.number}
-              className="reveal relative flex gap-5 md:flex-col md:items-center md:gap-0 md:text-center"
+              className="relative flex gap-5 md:flex-col md:gap-0"
               style={
                 {
                   '--reveal-delay': `${riseDelay(index)}ms`,
@@ -113,7 +102,7 @@ export function HowItWorks() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="absolute left-1/2 top-12 hidden h-0.5 w-[calc(100%+2rem)] -translate-y-1/2 rounded-full bg-white/15 md:block"
+                    className="absolute left-12 top-12 hidden h-0.5 w-[calc(100%+2rem)] -translate-y-1/2 rounded-full bg-white/15 md:block"
                   >
                     <span
                       className={cn(LINE_FILL, 'step-line-x')}
@@ -134,11 +123,11 @@ export function HowItWorks() {
               </div>
 
               <div className="pt-1 md:pt-0">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-energy-lime">
+                <p className="text-sm font-semibold text-energy-lime">
                   {String(step.number).padStart(2, '0')}
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70 md:mx-auto md:max-w-[16rem] md:text-base">
+                <p className="mt-2 text-sm leading-relaxed text-white/80 md:max-w-[20rem] md:text-base">
                   {step.description}
                 </p>
               </div>
