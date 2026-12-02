@@ -28,7 +28,7 @@ import {
 } from '@/lib/blog';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from '@/lib/blog-locales';
 import { getBlogBreadcrumbs, getPostStructuredData } from '@/lib/blog-structured-data';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, postPageTitle } from '@/lib/seo';
 
 /*
  * Every blog route, built once per language. The page files under src/app/blog and src/app/en/blog
@@ -212,7 +212,7 @@ export function postRoute(locale: BlogLocale) {
       if (!post) return {};
 
       return createPageMetadata({
-        title: `${post.title} | Nutree`,
+        title: postPageTitle(post.title),
         description: post.description,
         path: post.url,
         image: post.image && {
