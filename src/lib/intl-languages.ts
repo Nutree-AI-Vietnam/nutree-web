@@ -15,11 +15,19 @@ export function isIntlLanguage(value: string | null | undefined): value is IntlL
   return INTL_LANGUAGES.some((language) => language === value);
 }
 
-/** `/es` → 'es'. Deeper paths such as `/es/anything` are not pages and return undefined. */
+/** Pages that exist under each of the five languages, besides the home page. */
+const INTL_SUBPAGES = ['tdee-calculator'] as const;
+
+/**
+ * `/es` → 'es', and `/es/tdee-calculator` → 'es'. Any other deeper path, such as `/es/blog`, is
+ * not a page in that language and returns undefined.
+ */
 export function intlLanguageFromPath(pathname: string | null | undefined): IntlLanguage | undefined {
   if (!pathname) return undefined;
-  const segment = pathname.replace(/\/$/, '').slice(1);
-  return isIntlLanguage(segment) ? segment : undefined;
+  const [segment, subpage, ...rest] = pathname.replace(/\/$/, '').slice(1).split('/');
+  if (rest.length > 0 || !isIntlLanguage(segment)) return undefined;
+  if (subpage !== undefined && !INTL_SUBPAGES.some((item) => item === subpage)) return undefined;
+  return segment;
 }
 
 export const INTL_HOME_PATH: Record<IntlLanguage, string> = {

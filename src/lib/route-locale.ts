@@ -24,10 +24,10 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
     return 'en';
   }
   if (pathname === '/en/blog' || pathname.startsWith('/en/blog/')) return 'en';
-  if (pathname === '/en/delete-account') return 'en';
+  if (pathname === '/en/delete-account' || pathname === '/en/tdee-calculator') return 'en';
   if (pathname === HOME_PATH.vi) return 'vi';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
-  if (pathname === '/delete-account') return 'vi';
+  if (pathname === '/delete-account' || pathname === '/tinh-tdee') return 'vi';
   return undefined;
 }
 
@@ -44,6 +44,7 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/faq', '/en/faq'],
   ['/blog', '/en/blog'],
   ['/delete-account', '/en/delete-account'],
+  ['/tinh-tdee', '/en/tdee-calculator'],
 ];
 
 function withoutTrailingSlash(pathname: string): string {
@@ -57,7 +58,10 @@ function withoutTrailingSlash(pathname: string): string {
  */
 export function languageSwitchHref(pathname: string, target: Locale): string {
   const path = withoutTrailingSlash(pathname.split('?')[0].split('#')[0] || '/');
-  if (intlLanguageFromPath(path)) return target === 'en' ? HOME_PATH.en : HOME_PATH.vi;
+  if (intlLanguageFromPath(path)) {
+    if (path.endsWith('/tdee-calculator')) return target === 'en' ? '/en/tdee-calculator' : '/tinh-tdee';
+    return target === 'en' ? HOME_PATH.en : HOME_PATH.vi;
+  }
   for (const [vi, en] of LANGUAGE_PAIRS) {
     if (path === vi || path === en) return target === 'en' ? en : vi;
   }

@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn';
 import { HOME_LANGUAGE_LINKS, htmlLang, type HomeLanguage } from '@/lib/intl-languages';
 import { useLocale } from '@/lib/locale-context';
 import { languageSwitchHref } from '@/lib/route-locale';
+import { TDEE_PATH, tdeeLanguageFromPath } from '@/lib/tdee-content';
 
 function GlobeIcon({ className }: { className?: string }) {
   return (
@@ -32,9 +33,12 @@ function CheckIcon({ className }: { className?: string }) {
 function useLanguageOptions() {
   const pathname = usePathname() ?? '/';
   const { language, setLocale } = useLocale();
+  const onCalculator = tdeeLanguageFromPath(pathname) !== undefined;
   return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
     const isSiteLocale = code === 'vi' || code === 'en';
-    const target = isSiteLocale ? languageSwitchHref(pathname, code) : href;
+    // On the calculator the five other languages have the same page; elsewhere only a home page.
+    const intlTarget = onCalculator ? TDEE_PATH[code] : href;
+    const target = isSiteLocale ? languageSwitchHref(pathname, code) : intlTarget;
     const onClick = isSiteLocale
       ? (event: MouseEvent<HTMLAnchorElement>) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
