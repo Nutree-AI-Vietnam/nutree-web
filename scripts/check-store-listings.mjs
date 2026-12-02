@@ -1,9 +1,10 @@
 // Checks docs/aso/store-listings.md against the store character limits and the site's claim rules.
+// "#1" is allowed: Alex decided on 2026-12-02 to keep the live English subtitle.
 // Run: node scripts/check-store-listings.mjs
 import { readFileSync } from 'node:fs';
 
 const LIMITS = { Name: 30, Subtitle: 30, Keywords: 100, 'Promotional text': 170, 'Play short description': 80 };
-const BANNED = [/\bfree\b/i, /miễn phí/i, /gratis/i, /gratuit/i, /kostenlos/i, /無料/, /免费/, /#1/, /\bbest\b/i, /[$€¥￥]/];
+const BANNED = [/\bfree\b/i, /miễn phí/i, /gratis/i, /gratuit/i, /kostenlos/i, /無料/, /免费/, /\bbest\b/i, /[$€¥￥]/];
 
 const text = readFileSync(new URL('../docs/aso/store-listings.md', import.meta.url), 'utf8');
 const listings = text.slice(text.indexOf('\n## English'), text.indexOf('\n## Beyond the listing text'));

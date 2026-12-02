@@ -31,8 +31,14 @@ listing with no local-language title, subtitle or keywords is not found by local
 
 ## Rules these drafts follow
 
-Same as `site-context.md` section 7: no price, no "free", no medical promise, no "#1" or "best",
-no user counts. Competitor names stay out of the keyword field (both stores reject them).
+Same as `site-context.md` section 7: no price, no "free", no medical promise, no "best", no user
+counts. Competitor names stay out of the keyword field (both stores reject them).
+
+**Decided by Alex on 2026-12-02: the app name and the English subtitle do not change.** The name is
+`Nutree: Eat With Science` in every language and the English subtitle stays
+`#1 Science Based Nutrition App`. Vietnamese and Chinese (Traditional) keep the name and subtitle
+already live. Because the name no longer carries "calorie counter", those words are in each
+language's keyword field instead. The five new languages use a local-language subtitle.
 
 Character limits: Name 30, Subtitle 30, Keywords 100 (commas, no spaces), Promotional Text 170,
 Play short description 80. `scripts/check-store-listings.mjs` checks every block against them.
@@ -41,9 +47,9 @@ Play short description 80. `scripts/check-store-listings.mjs` checks every block
 
 ## English (en-US)
 
-- **Name:** `Nutree: AI Calorie Counter`
-- **Subtitle:** `Macro tracker & meal planner`
-- **Keywords:** `food,diary,diet,weight,loss,protein,tdee,nutrition,scan,photo,recomp,cut,bulk,fitness,gym,log`
+- **Name:** `Nutree: Eat With Science`
+- **Subtitle:** `#1 Science Based Nutrition App`
+- **Keywords:** `calorie,counter,macro,tracker,ai,food,diary,diet,weight,loss,protein,tdee,scan,photo,meal,planner`
 - **Promotional text:** `Snap a photo of your meal and Nutree counts the calories and macros. Go over one day and your weekly budget rebalances the days you have left.`
 - **Play short description:** `AI calorie counter: snap a meal photo, track macros, keep a weekly budget.`
 
@@ -78,9 +84,9 @@ Calorie and macro figures are AI estimates, not medical advice.
 
 ## Tiếng Việt (vi)
 
-- **Name:** `Nutree: Đếm Calo Bằng AI`
-- **Subtitle:** `Theo dõi macro, gợi ý bữa ăn`
-- **Keywords:** `tính calo,giảm cân,tăng cơ,giảm mỡ,dinh dưỡng,ăn kiêng,protein,tdee,thực đơn,eat clean,gym`
+- **Name:** `Nutree: Eat With Science`
+- **Subtitle:** keep the subtitle already live in App Store Connect
+- **Keywords:** `đếm calo,tính calo,macro,giảm cân,tăng cơ,giảm mỡ,ăn kiêng,protein,tdee,thực đơn,eat clean,gym`
 - **Promotional text:** `Chụp ảnh bữa ăn, Nutree tính calo và macro cho bạn. Hôm nào ăn vượt mức, ngân sách calo tuần tự cân bằng lại cho những ngày còn lại.`
 - **Play short description:** `Đếm calo bằng AI: chụp ảnh món ăn, theo dõi macro, ngân sách calo theo tuần.`
 
@@ -115,9 +121,9 @@ Con số calo và macro là ước tính của AI, không phải tư vấn y kho
 
 ## Español (es-ES, es-MX)
 
-- **Name:** `Nutree: Contador de Calorías`
+- **Name:** `Nutree: Eat With Science`
 - **Subtitle:** `Macros y plan de comidas IA`
-- **Keywords:** `dieta,adelgazar,perder,peso,proteína,nutrición,alimentos,diario,tdee,fitness,gimnasio,foto`
+- **Keywords:** `calorías,contador,dieta,adelgazar,perder,peso,proteína,alimentos,diario,tdee,fitness,gimnasio,foto`
 - **Promotional text:** `Haz una foto de tu comida y Nutree cuenta las calorías y los macros. Si un día te pasas, tu presupuesto semanal reequilibra los días que quedan.`
 - **Play short description:** `Contador de calorías con IA: foto de tu comida, macros y presupuesto semanal.`
 
@@ -148,9 +154,9 @@ Las cifras de calorías y macros son estimaciones de la IA, no consejo médico.
 
 ## Français (fr-FR)
 
-- **Name:** `Nutree : Compteur de Calories`
+- **Name:** `Nutree: Eat With Science`
 - **Subtitle:** `Macros et repas guidés par IA`
-- **Keywords:** `régime,maigrir,perte,poids,protéines,nutrition,aliments,journal,tdee,fitness,musculation,photo`
+- **Keywords:** `calories,compteur,régime,maigrir,perte,poids,protéines,aliments,journal,tdee,fitness,photo`
 - **Promotional text:** `Prenez votre repas en photo : Nutree compte les calories et les macros. Un écart un jour ? Votre budget de la semaine rééquilibre les jours restants.`
 - **Play short description:** `Compteur de calories IA : photo du repas, suivi des macros, budget hebdo.`
 
@@ -181,9 +187,9 @@ Les chiffres de calories et de macros sont des estimations de l’IA, pas un avi
 
 ## Deutsch (de-DE)
 
-- **Name:** `Nutree: KI-Kalorienzähler`
+- **Name:** `Nutree: Eat With Science`
 - **Subtitle:** `Makros tracken, Essen planen`
-- **Keywords:** `abnehmen,diät,ernährung,protein,eiweiß,tagebuch,lebensmittel,tdee,fitness,muskelaufbau,foto`
+- **Keywords:** `kalorien,kalorienzähler,abnehmen,diät,protein,eiweiß,tagebuch,lebensmittel,tdee,fitness,foto`
 - **Promotional text:** `Fotografiere dein Essen und Nutree zählt Kalorien und Makros. Ein Tag über dem Ziel? Dein Wochenbudget gleicht die übrigen Tage aus.`
 - **Play short description:** `KI-Kalorienzähler: Mahlzeit fotografieren, Makros tracken, Wochenbudget.`
 
@@ -214,9 +220,9 @@ Kalorien- und Makrowerte sind KI-Schätzungen und keine medizinische Beratung.
 
 ## 日本語 (ja)
 
-- **Name:** `Nutree: AIカロリー計算`
+- **Name:** `Nutree: Eat With Science`
 - **Subtitle:** `食事記録・PFC管理・ダイエット`
-- **Keywords:** `食事管理,栄養,たんぱく質,筋トレ,減量,体重管理,レコーディング,糖質,脂質,写真,TDEE,増量,ボディメイク`
+- **Keywords:** `カロリー,カロリー計算,食事管理,栄養,たんぱく質,筋トレ,減量,体重管理,レコーディング,糖質,脂質,写真,TDEE,増量`
 - **Promotional text:** `食事を撮るだけで、Nutreeがカロリーと PFC を計算。食べすぎた日があっても、1週間の予算が残りの日を自動で調整します。`
 - **Play short description:** `写真でカロリー計算。PFCを自動で記録し、1週間の予算で目標を調整します。`
 
@@ -247,9 +253,9 @@ NutreeはAI栄養アシスタントです。写真からカロリーとPFCを計
 
 ## 简体中文 (zh-Hans)
 
-- **Name:** `Nutree: AI卡路里计算`
+- **Name:** `Nutree: Eat With Science`
 - **Subtitle:** `饮食记录与宏量营养素追踪`
-- **Keywords:** `减肥,热量,减脂,增肌,营养,蛋白质,健身,体重,食物,拍照,识别,TDEE,碳水,食谱,瘦身`
+- **Keywords:** `卡路里,计算,减肥,热量,减脂,增肌,营养,蛋白质,健身,体重,食物,拍照,识别,TDEE,碳水,食谱,瘦身`
 - **Promotional text:** `拍下你的这一餐，Nutree 就能计算卡路里和宏量营养素。某天吃多了，每周预算会自动平衡剩下的几天。`
 - **Play short description:** `拍照即可计算卡路里，自动追踪宏量营养素，并用每周预算调整每日目标。`
 
