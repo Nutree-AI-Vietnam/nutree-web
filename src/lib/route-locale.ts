@@ -14,19 +14,9 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (!pathname) return undefined;
   if (pathname === HOME_PATH.en) return 'en';
   if (pathname === PRIVACY_PATH.en || pathname.startsWith(`${PRIVACY_PATH.en}/`)) return 'en';
-  if (
-    pathname === '/en/terms' ||
-    pathname === '/en/payment' ||
-    pathname === '/en/cancellation' ||
-    pathname === '/en/pricing' ||
-    pathname === '/en/usage' ||
-    pathname === '/en/complaints' ||
-    pathname === '/en/faq'
-  ) {
-    return 'en';
-  }
+  // The twelve page families that exist in all seven languages: /en/terms, /en/faq, /en/why, …
+  if (pageFamilyFromPath(pathname)?.language === 'en') return 'en';
   if (pathname === '/en/blog' || pathname.startsWith('/en/blog/')) return 'en';
-  if (pathname === '/en/delete-account') return 'en';
   if (calculatorFromPath(pathname)?.language === 'en') return 'en';
   if (pathname === HOME_PATH.vi) return 'vi';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
@@ -48,6 +38,9 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/faq', '/en/faq'],
   ['/blog', '/en/blog'],
   ['/delete-account', '/en/delete-account'],
+  ['/why', '/en/why'],
+  ['/research', '/en/research'],
+  ['/contact', '/en/contact'],
   ...CALCULATOR_TOOLS.map((tool) => [CALCULATOR_PATHS[tool].vi, CALCULATOR_PATHS[tool].en] as const),
 ];
 
@@ -58,7 +51,7 @@ function withoutTrailingSlash(pathname: string): string {
 
 /**
  * Where the language control should go. Blog posts without a twin fall back to that language's
- * blog home. Pages with no English URL, such as /why, stay put so a reload can follow the cookie.
+ * blog home. Pages with no English URL stay put so a reload can follow the cookie.
  */
 export function languageSwitchHref(pathname: string, target: Locale): string {
   const path = withoutTrailingSlash(pathname.split('?')[0].split('#')[0] || '/');

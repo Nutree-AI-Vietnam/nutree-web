@@ -235,7 +235,7 @@ export function BentoFeatures() {
                     key={feature.id}
                     type="button"
                     onClick={() => setSelectedIndex(index)}
-                    className="group flex h-6 items-center rounded-full px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+                    className="group flex h-6 min-w-6 items-center justify-center rounded-full px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
                     aria-label={t.common.goToFeature(index + 1)}
                     aria-current={selectedIndex === index ? 'true' : undefined}
                   >

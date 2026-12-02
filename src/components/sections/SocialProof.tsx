@@ -75,7 +75,7 @@ export function SocialProof() {
             <span className="mt-2 text-balance text-[13px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212] md:text-[15px]">
               {t.socialProof.essential}
             </span>
-            <span className="mt-1 text-[11px] leading-[1.25] text-[#808080] md:text-[12px]">
+            <span className="mt-1 text-[11px] leading-[1.25] text-[#6b6b6b] md:text-[12px]">
               {t.socialProof.appStore}
             </span>
           </Award>
@@ -90,7 +90,7 @@ export function SocialProof() {
             <span className="mt-2 text-balance text-[13px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212] md:text-[15px]">
               {t.socialProof.ratingLabel}
             </span>
-            <span className="mt-1 text-[11px] leading-[1.25] text-[#808080] md:text-[12px]">
+            <span className="mt-1 text-[11px] leading-[1.25] text-[#6b6b6b] md:text-[12px]">
               {t.socialProof.ratingDetail}
             </span>
           </Award>
@@ -102,7 +102,7 @@ export function SocialProof() {
             <span className="mt-2 text-balance text-[13px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212] md:text-[15px]">
               {t.socialProof.essential}
             </span>
-            <span className="mt-1 text-[11px] leading-[1.25] text-[#808080] md:text-[12px]">
+            <span className="mt-1 text-[11px] leading-[1.25] text-[#6b6b6b] md:text-[12px]">
               {t.socialProof.playStore}
             </span>
           </Award>

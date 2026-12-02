@@ -41,6 +41,9 @@ const ENGLISH_PATHS: Record<string, string> = {
   '/faq': '/en/faq',
   '/blog': '/en/blog',
   '/delete-account': '/en/delete-account',
+  '/why': '/en/why',
+  '/research': '/en/research',
+  '/contact': '/en/contact',
 };
 
 /** Paths that must not gain an /en prefix. */

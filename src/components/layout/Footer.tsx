@@ -104,13 +104,13 @@ export function Footer() {
                 </Link>
               ))}
               <Link
-                href="/contact"
+                href={pageFamilyPath('contact', language)}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.contact}
               </Link>
               <Link
-                href="/research"
+                href={pageFamilyPath('research', language)}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.research}
@@ -144,7 +144,7 @@ export function Footer() {
                 </Link>
               ))}
               <Link
-                href="/why"
+                href={pageFamilyPath('why', language)}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.why}

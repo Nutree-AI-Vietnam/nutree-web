@@ -4,7 +4,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { SITE_CONFIG } from '@/lib/constants';
+import { homePath } from '@/lib/home-language';
 import { useLocale } from '@/lib/locale-context';
+import type { TranslationStrings } from '@/lib/translations';
 
 const ArrowIcon = () => (
   <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1">
@@ -12,13 +14,15 @@ const ArrowIcon = () => (
   </svg>
 );
 
-export function ContactPageClient() {
-  const { locale, setLocale, t } = useLocale();
+export function ContactPageClient({ copy }: { copy?: TranslationStrings['contact'] }) {
+  const { locale, setLocale, t, intlHome } = useLocale();
+  // The five other languages pass their own text; every other page reads it from the locale.
+  const c = copy ?? t.contact;
 
   const channels = [
     {
       id: 'email',
-      content: t.contact.email,
+      content: c.email,
       detail: SITE_CONFIG.supportEmail,
       href: `mailto:${SITE_CONFIG.supportEmail}?subject=Nutree%20Support`,
       logo: '/contact/email.svg',
@@ -28,17 +32,17 @@ export function ContactPageClient() {
     },
     {
       id: 'messenger',
-      content: t.contact.messenger,
+      content: c.messenger,
       detail: 'Facebook Messenger',
       href: SITE_CONFIG.social.facebookMessenger,
       logo: '/contact/messenger.svg',
       className: 'bg-white text-foreground',
       mutedClass: 'text-muted',
-      detailClass: 'text-primary-emerald',
+      detailClass: 'text-primary-forest',
     },
     {
       id: 'tiktok',
-      content: t.contact.tiktok,
+      content: c.tiktok,
       detail: '@nutree.ai',
       href: SITE_CONFIG.social.tiktok,
       logo: '/contact/tiktok.svg',
@@ -55,20 +59,23 @@ export function ContactPageClient() {
 
       <div className="container mx-auto px-4">
         <div className="mb-10 flex items-center justify-between">
-          <Link href="/" className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-forest transition-colors hover:text-primary-teal">
+          <Link href={intlHome ?? homePath(locale)} className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-forest transition-colors hover:text-primary-teal">
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-x-1">
               <path d="M16 10H4m5 5-5-5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            {t.contact.backHome}
+            {c.backHome}
           </Link>
-          <button
-            type="button"
-            onClick={() => setLocale(locale === 'en' ? 'vi' : 'en')}
-            aria-label={t.contact.languageLabel}
-            className="min-h-11 rounded-full border border-primary-forest/20 bg-white/80 px-4 text-sm font-semibold text-primary-forest transition-colors hover:border-primary-forest/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
-          >
-            {locale === 'en' ? 'VI' : 'EN'}
-          </button>
+          {/* The five other languages switch through the header's language picker, which keeps this page. */}
+          {!intlHome && (
+            <button
+              type="button"
+              onClick={() => setLocale(locale === 'en' ? 'vi' : 'en')}
+              aria-label={`${c.languageLabel}: ${locale === 'en' ? 'VI' : 'EN'}`}
+              className="min-h-11 rounded-full border border-primary-forest/20 bg-white/80 px-4 text-sm font-semibold text-primary-forest transition-colors hover:border-primary-forest/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
+            >
+              {locale === 'en' ? 'VI' : 'EN'}
+            </button>
+          )}
         </div>
 
         <motion.header
@@ -77,11 +84,11 @@ export function ContactPageClient() {
           transition={{ duration: 0.35, ease: 'easeOut' }}
           className="mb-12 max-w-3xl md:mb-16"
         >
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-primary-emerald">{t.contact.eyebrow}</p>
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-primary-forest">{c.eyebrow}</p>
           <h1 className="text-balance font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            {t.contact.title}
+            {c.title}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl">{t.contact.description}</p>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl">{c.description}</p>
         </motion.header>
 
         <div className="grid gap-4 md:grid-cols-[1.08fr_0.92fr] md:grid-rows-2 md:gap-5">
@@ -110,7 +117,7 @@ export function ContactPageClient() {
           ))}
         </div>
 
-        <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-6 text-muted">{t.contact.responseNote}</p>
+        <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-6 text-muted">{c.responseNote}</p>
       </div>
     </div>
   );
