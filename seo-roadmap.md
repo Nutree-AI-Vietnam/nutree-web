@@ -234,14 +234,14 @@ quiz, where people actually buy.
     weren't indexed, slow down.
 - **Categories with an approved first page** (the routine may publish more pages in these):
   - Vietnamese dish calories (VI only). Template: `content/blog/pho-bo-bao-nhieu-calo.mdx`.
-- **English international categories waiting for a first page** (draft PR only until approved):
+- **English international categories waiting for a first page** (since 2026-12-02 the first page is published like any other, rule 19):
   - `nutrition-basics` (e.g. how many calories should I eat, what is TDEE)
   - `weight-loss-muscle-gain` (e.g. calorie deficit for weight loss)
   - `meal-plans` (e.g. high protein breakfast ideas)
   - `ai-calorie-tracking` (e.g. AI calorie tracker from photos)
   - Do not open new posts under `vietnamese-food-calories` in English.
 - **New Vietnamese categories waiting for a first page** (the routine drafts these as a pull
-  request and never publishes them):
+  request and, since 2026-12-02, publishes them like any other page, rule 19):
   - "[competitor] alternative"
   - "[A] vs [B]"
   - "[app] for [audience]"
@@ -295,12 +295,15 @@ category is a draft pull request (rule 19).
 
 ## Daily content queue (from 2026-10-26)
 
-Content goes out one page a day, never in bulk (Alex, 2026-10-25: "This should be daily job everyday
-not a bulk publishing now"). The daily "Nutree SEO" scheduled task takes the first row marked "Next" that
-it is allowed to do, then marks it "Done <date>" (or "Draft PR <link>") in the same commit. One page
-a day in total, English and Vietnamese together (rule 16). Rows that start a new category only ever
-go to the team as a draft pull request (rule 19), at most one open at a time; the routine then moves
-on to the next row the following day.
+Content goes out one page a day in each language (Alex, 2026-12-03: every language, every day; before
+that it was one page a day in total). For each language that has a blog (VI, EN, JA, ES, FR, DE, ZH) the
+daily "Nutree SEO" scheduled task takes the first row marked "Next" in that language, then marks it
+"PR #<number> <date>" in the same pull request. Never two pages in one language on one day (rule 16).
+When a language has no "Next" row, the task adds five rows for it from that language's own searches:
+long-tail keywords a small site can win, not translations of rows in another language. The "draft PR"
+notes in the Type column are history: since 2026-12-02 a first page of a category no longer waits as
+a draft (rule 19). ES, FR, DE and ZH have no rows yet; their blogs went in on 2026-12-03 and stay
+hidden from the sitemap and navigation until each has its first post.
 
 | # | Lang | Page | Type | Status |
 | --- | --- | --- | --- | --- |
