@@ -1,9 +1,9 @@
 import type { ProteinCopy } from '../types';
 
 export const PROTEIN_FR: ProteinCopy = {
-  metaTitle: 'Calculateur de protéines : besoin quotidien selon votre poids | Nutree',
+  metaTitle: 'Calculateur de protéines : besoin quotidien | Nutree',
   metaDescription:
-    'Calculez vos protéines quotidiennes selon votre poids et votre profil : adulte, 65 ans et plus, ou entraînement pour construire et garder du muscle, avec des repères en g/kg sourcés.',
+    'Calculez vos protéines par jour selon votre poids et votre profil : adulte, 65 ans et plus ou entraînement musculaire, avec des repères en g/kg sourcés.',
   h1: 'Calculateur de protéines',
   intro:
     'Saisissez votre poids et choisissez votre profil pour voir une fourchette de protéines par jour fondée sur des valeurs de référence nutritionnelles et une prise de position scientifique, avec les sources.',

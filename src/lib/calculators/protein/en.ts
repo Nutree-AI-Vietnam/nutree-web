@@ -1,7 +1,7 @@
 import type { ProteinCopy } from '../types';
 
 export const PROTEIN_EN: ProteinCopy = {
-  metaTitle: 'Protein calculator: how much protein per day by weight | Nutree',
+  metaTitle: 'Protein calculator: daily protein by body weight | Nutree',
   metaDescription:
     'Calculate your daily protein from body weight and group: adult, 65 and over, or training to build and keep muscle, using sourced grams-per-kilogram references.',
   h1: 'Protein calculator',

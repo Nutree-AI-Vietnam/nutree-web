@@ -1,7 +1,7 @@
 import type { BmiCopy } from '../types';
 
 export const BMI_EN: BmiCopy = {
-  metaTitle: 'BMI calculator: your body mass index and WHO category | Nutree',
+  metaTitle: 'BMI calculator: body mass index and WHO category | Nutree',
   metaDescription:
     'Calculate your BMI from height and weight, see the WHO adult category, the extra WHO action points for Asian populations and the weight range for your height.',
   h1: 'BMI calculator',

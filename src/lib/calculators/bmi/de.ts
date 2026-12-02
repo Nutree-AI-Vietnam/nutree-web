@@ -3,7 +3,7 @@ import type { BmiCopy } from '../types';
 export const BMI_DE: BmiCopy = {
   metaTitle: 'BMI-Rechner: Body-Mass-Index nach WHO-Kategorien | Nutree',
   metaDescription:
-    'Berechne deinen BMI aus Größe und Gewicht, sieh die WHO-Kategorie für Erwachsene, die zusätzlichen WHO-Aktionspunkte für asiatische Bevölkerungen und den Gewichtsbereich für deine Größe.',
+    'Berechne deinen BMI aus Größe und Gewicht: WHO-Kategorie für Erwachsene, Aktionspunkte für asiatische Bevölkerungen und Gewichtsbereich für deine Größe.',
   h1: 'BMI-Rechner (Body-Mass-Index)',
   intro:
     'Gib Alter, Größe und Gewicht ein, um deinen Body-Mass-Index (BMI) und seine Kategorie für Erwachsene nach der Weltgesundheitsorganisation (WHO) zu erhalten.',

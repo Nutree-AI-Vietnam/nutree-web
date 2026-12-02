@@ -1,9 +1,9 @@
 import type { ProteinCopy } from '../types';
 
 export const PROTEIN_ES: ProteinCopy = {
-  metaTitle: 'Calculadora de proteínas: cuánta proteína al día según tu peso | Nutree',
+  metaTitle: 'Calculadora de proteínas: cuánta proteína al día | Nutree',
   metaDescription:
-    'Calcula tu proteína diaria según tu peso y tu grupo: adulto, mayor de 65 años o entrenamiento para ganar y mantener músculo, con referencias de g/kg y sus fuentes.',
+    'Calcula tu proteína diaria según tu peso y tu grupo: adulto, mayor de 65 o entrenamiento para ganar músculo, con referencias en g/kg y sus fuentes.',
   h1: 'Calculadora de proteínas',
   intro:
     'Introduce tu peso y elige tu grupo para ver un rango diario de proteína basado en valores de referencia dietéticos y en un documento de posición científico, con sus fuentes.',

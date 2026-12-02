@@ -1,9 +1,9 @@
 import type { BmiCopy } from '../types';
 
 export const BMI_FR: BmiCopy = {
-  metaTitle: "Calculateur d'IMC : indice de masse corporelle selon l'OMS | Nutree",
+  metaTitle: "Calculateur d'IMC : indice de masse corporelle | Nutree",
   metaDescription:
-    "Calculez votre IMC à partir de votre taille et de votre poids, voyez la catégorie adulte de l'OMS, les seuils d'action pour les populations asiatiques et la plage de poids pour votre taille.",
+    "Calculez votre IMC avec votre taille et votre poids : catégorie adulte de l'OMS, seuils d'action pour les populations asiatiques et plage de poids.",
   h1: "Calculateur d'IMC (indice de masse corporelle)",
   intro:
     "Saisissez votre âge, votre taille et votre poids pour obtenir votre indice de masse corporelle (IMC) et sa catégorie adulte selon l'Organisation mondiale de la santé (OMS).",

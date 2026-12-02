@@ -1,9 +1,9 @@
 import type { ProteinCopy } from '../types';
 
 export const PROTEIN_DE: ProteinCopy = {
-  metaTitle: 'Proteinrechner: Eiweißbedarf pro Tag nach Körpergewicht | Nutree',
+  metaTitle: 'Proteinrechner: Eiweißbedarf pro Tag nach Gewicht | Nutree',
   metaDescription:
-    'Berechne deinen täglichen Proteinbedarf nach Körpergewicht und Gruppe: Erwachsene, ab 65 Jahren oder Training für Muskelaufbau und -erhalt, mit g/kg-Richtwerten samt Quellen.',
+    'Berechne deinen täglichen Proteinbedarf nach Gewicht und Gruppe: Erwachsene, ab 65 oder Muskeltraining, mit g/kg-Richtwerten samt Quellen.',
   h1: 'Proteinrechner',
   intro:
     'Gib dein Gewicht ein und wähle deine Gruppe, um einen Tagesbereich für Protein zu sehen, der auf Referenzwerten und einem wissenschaftlichen Positionspapier beruht, mit Quellen.',

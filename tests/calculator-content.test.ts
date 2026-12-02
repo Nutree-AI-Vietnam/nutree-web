@@ -30,6 +30,16 @@ test('both tools have a page copy for every language, with a unique title ending
   }
 });
 
+test('titles (with the brand suffix) are at most 60 characters and descriptions at most 160', () => {
+  for (const [tool, copies] of [['bmi', BMI_COPY], ['protein', PROTEIN_COPY]] as const) {
+    for (const language of CALCULATOR_LANGUAGES) {
+      const { metaTitle, metaDescription } = copies[language];
+      assert.ok([...metaTitle].length <= 60, `${tool} ${language} title is ${[...metaTitle].length}`);
+      assert.ok([...metaDescription].length <= 160, `${tool} ${language} description is ${[...metaDescription].length}`);
+    }
+  }
+});
+
 test('titles start with the keyword used as the link label', () => {
   // Vietnamese and English titles begin with the exact label; other languages use a longer form of it.
   for (const language of ['vi', 'en'] as const) {
