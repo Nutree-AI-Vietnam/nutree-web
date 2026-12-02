@@ -315,9 +315,9 @@ on to the next row the following day.
 | 9 | EN | "how accurate are AI calorie apps": our own test on named dishes, numbers from the test only | New EN category `ai-calorie-tracking`: draft PR | Next |
 | 10 | VI | "thực đơn tăng cơ giảm mỡ" with gram weights and a calorie total per day | New category `thuc-don`: draft PR | Next |
 | 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | Next |
-| 12 | JA | `onigiri-calorie` ("おにぎり カロリー") | New JA blog, category `food-calories`: draft PR | Draft PR feat/ja-blog (2026-12-02) |
-| 13 | JA | `pfc-balance-1shoku` ("PFCバランス 1食") | New JA blog, category `nutrition-basics`: draft PR | Draft PR feat/ja-blog (2026-12-02) |
-| 14 | JA | `photo-calorie-keisan` ("写真でカロリー計算") | New JA blog, category `ai-calorie-tracking`: draft PR | Draft PR feat/ja-blog (2026-12-02) |
+| 12 | JA | `onigiri-calorie` ("おにぎり カロリー") | New JA blog, category `food-calories`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
+| 13 | JA | `pfc-balance-1shoku` ("PFCバランス 1食") | New JA blog, category `nutrition-basics`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
+| 14 | JA | `photo-calorie-keisan` ("写真でカロリー計算") | New JA blog, category `ai-calorie-tracking`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
