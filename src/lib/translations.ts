@@ -443,11 +443,11 @@ export const translations: Record<Locale, TranslationStrings> = {
       deleteAccount: 'Delete account',
     },
     cookies: {
-      title: 'Optional measurement',
-      body: 'Optional TikTok measurement stays off until you allow it. Product analytics and Google ad measurement, when this site is configured to use them, stay off too. Reject and Allow are each one step. You can change this later from the footer.',
+      title: 'Cookies',
+      body: 'We use cookies from TikTok, PostHog and Google to measure visits and improve our ads. They stay off unless you allow them.',
       privacy: 'Privacy Policy',
       reject: 'Reject',
-      accept: 'Allow',
+      accept: 'Allow cookies',
     },
     contact: {
       eyebrow: 'Talk to a real person',
@@ -971,11 +971,11 @@ export const translations: Record<Locale, TranslationStrings> = {
       deleteAccount: 'Xóa tài khoản',
     },
     cookies: {
-      title: 'Đo lường tùy chọn',
-      body: 'Đo lường TikTok tắt cho đến khi bạn cho phép. Phân tích sản phẩm và đo lường quảng cáo Google, nếu website được cấu hình dùng, cũng tắt. Từ chối và Cho phép đều là một bước. Bạn có thể đổi lại ở chân trang.',
+      title: 'Cookie',
+      body: 'Nutree dùng cookie của TikTok, PostHog và Google để đo lượt truy cập và cải thiện quảng cáo. Cookie chỉ bật khi bạn cho phép.',
       privacy: 'Chính sách bảo mật',
       reject: 'Từ chối',
-      accept: 'Cho phép',
+      accept: 'Cho phép cookie',
     },
     contact: {
       eyebrow: 'Trò chuyện trực tiếp với Nutree',
