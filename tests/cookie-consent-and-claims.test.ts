@@ -64,7 +64,7 @@ test('optional TikTok consent defaults to deny and ignores an old accept', () =>
 });
 
 test('the first HTML does not install or queue the TikTok pixel', () => {
-  for (const relativePath of ['../src/app/(en)/layout.tsx', '../src/app/(vi)/layout.tsx']) {
+  for (const relativePath of ['../src/app/(en)/layout.tsx', '../src/app/(vi)/layout.tsx', '../src/app/(vi-static)/layout.tsx']) {
     const layout = fs.readFileSync(new URL(relativePath, import.meta.url), 'utf8');
     assert.equal(layout.includes('TIKTOK_PIXEL_SCRIPT'), false);
     assert.equal(layout.includes('beforeInteractive'), false);
