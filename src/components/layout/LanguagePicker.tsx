@@ -1,0 +1,154 @@
+'use client';
+
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
+import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/cn';
+import { HOME_LANGUAGE_LINKS, htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { useLocale } from '@/lib/locale-context';
+import { languageSwitchHref } from '@/lib/route-locale';
+
+function GlobeIcon({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path strokeLinecap="round" d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+    </svg>
+  );
+}
+
+function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className={className}>
+      <path fillRule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clipRule="evenodd" />
+    </svg>
+  );
+}
+
+/**
+ * Every language as a real link, so the choice works without script and crawlers can follow it.
+ * Vietnamese and English keep the current page when it has a twin (the click goes through
+ * setLocale, which also stores the choice). The other five exist as home pages only, so they lead there.
+ */
+function useLanguageOptions() {
+  const pathname = usePathname() ?? '/';
+  const { language, setLocale } = useLocale();
+  return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
+    const isSiteLocale = code === 'vi' || code === 'en';
+    const target = isSiteLocale ? languageSwitchHref(pathname, code) : href;
+    const onClick = isSiteLocale
+      ? (event: MouseEvent<HTMLAnchorElement>) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+          event.preventDefault();
+          setLocale(code);
+        }
+      : undefined;
+    return { code, name, href: target, current: code === language, onClick };
+  });
+}
+
+function OptionList({ onChoose, large = false }: { onChoose?: () => void; large?: boolean }) {
+  const options = useLanguageOptions();
+  return (
+    <ul className={cn('grid', large ? 'grid-cols-2 gap-2' : 'gap-0.5')}>
+      {options.map(({ code, name, href, current, onClick }) => (
+        <li key={code}>
+          <a
+            href={href}
+            hrefLang={code}
+            lang={htmlLang(code as HomeLanguage)}
+            aria-current={current ? 'true' : undefined}
+            onClick={(event) => {
+              onClick?.(event);
+              onChoose?.();
+            }}
+            className={cn(
+              'flex items-center justify-between gap-3 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal',
+              large ? 'border px-4 py-3 text-base' : 'px-3 py-2 text-sm',
+              current
+                ? cn('font-semibold text-primary-forest', large ? 'border-primary-forest bg-primary-forest/5' : 'bg-primary-forest/5')
+                : cn('text-foreground hover:bg-primary-forest/5', large && 'border-border')
+            )}
+          >
+            <span>{name}</span>
+            {current && <CheckIcon className="h-4 w-4 flex-none" />}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** "Language" in the page's own language, for the picker's accessible name. */
+const LANGUAGE_WORD: Record<HomeLanguage, string> = {
+  vi: 'Ngôn ngữ',
+  en: 'Language',
+  es: 'Idioma',
+  fr: 'Langue',
+  de: 'Sprache',
+  ja: '言語',
+  zh: '语言',
+};
+
+function languageLabel(language: HomeLanguage) {
+  return `${LANGUAGE_WORD[language]}: ${HOME_LANGUAGE_LINKS.find((item) => item.code === language)?.name ?? language}`;
+}
+
+/** Header control: the current language, opening a panel with all seven. */
+export function LanguagePicker() {
+  const { language } = useLocale();
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const label = languageLabel(language);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={label}
+        onClick={() => setOpen((value) => !value)}
+        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-primary-forest/20 px-3 text-sm font-medium text-foreground transition-colors hover:border-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
+      >
+        <GlobeIcon className="h-4 w-4 text-primary-forest" />
+        <span>{language.toUpperCase()}</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className={cn('h-3.5 w-3.5 text-muted transition-transform', open && 'rotate-180')}>
+          <path d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4Z" />
+        </svg>
+      </button>
+      <div
+        id={panelId}
+        hidden={!open}
+        className="absolute right-0 top-full z-50 mt-2 w-52 rounded-2xl border border-border bg-white p-1.5 shadow-glass-lg"
+      >
+        <OptionList onChoose={() => setOpen(false)} />
+      </div>
+    </div>
+  );
+}
+
+/** Mobile menu: all seven languages as a two-column grid. */
+export function LanguageGrid({ onChoose }: { onChoose?: () => void }) {
+  return <OptionList onChoose={onChoose} large />;
+}

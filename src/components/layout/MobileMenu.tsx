@@ -4,10 +4,10 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo';
 import { StoreBadges } from '@/components/ui/StoreBadges';
+import { LanguageGrid } from './LanguagePicker';
 import { NAV_LINKS } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 import { getNavHref, getNavLabel } from '@/lib/translations';
-import { cn } from '@/lib/cn';
 
 interface MobileMenuProps {
   /** Keep this stable (useCallback): the open/close effect below depends on it. */
@@ -19,7 +19,7 @@ const STAGGER_MS = 70;
 const rowDelay = (index: number) => ({ animationDelay: `${index * STAGGER_MS}ms` });
 
 export function MobileMenu({ onClose }: MobileMenuProps) {
-  const { locale, intlHome, setLocale, t } = useLocale();
+  const { locale, intlHome, t } = useLocale();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // While open the page behind holds still and Escape closes. Focus starts on the close button
@@ -91,21 +91,9 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
             </div>
           ))}
 
-          {/* Language Toggle */}
-          <div className="menu-item-in flex items-center gap-4" style={rowDelay(NAV_LINKS.length)}>
-            <button
-              onClick={() => { setLocale('en'); onClose(); }}
-              className={cn('text-lg font-semibold', locale === 'en' && !intlHome ? 'text-primary-forest' : 'text-muted')}
-            >
-              English
-            </button>
-            <span className="text-muted">|</span>
-            <button
-              onClick={() => { setLocale('vi'); onClose(); }}
-              className={cn('text-lg font-semibold', locale === 'vi' ? 'text-primary-forest' : 'text-muted')}
-            >
-              Tiếng Việt
-            </button>
+          {/* Language picker */}
+          <div className="menu-item-in w-full max-w-xs px-4" style={rowDelay(NAV_LINKS.length)}>
+            <LanguageGrid onChoose={onClose} />
           </div>
 
           {/* Store badges */}
