@@ -32,7 +32,7 @@ export function HeroV2() {
           <div className="max-w-xl flex-1 lg:max-w-none">
             {/* One h1 for the page: the product category leads, the slogan lines follow. */}
             <h1 className="mb-6">
-              <span className="mb-5 block font-body text-base font-semibold text-primary-emerald md:text-lg">
+              <span className="mb-5 block font-body text-base font-semibold text-primary-forest md:text-lg">
                 {t.hero.badge}
               </span>{' '}
               {t.hero.headlines.map((line, index) => (

@@ -50,7 +50,7 @@ export function MuaGoiPageClient({ serverLocale }: { serverLocale: Locale }) {
         </>
       ) : (
         <>
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-primary-emerald">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-primary-forest">
             {copy.eyebrow}
           </p>
           <h1 className="mx-auto mt-3 max-w-2xl text-balance text-center font-display text-3xl font-extrabold tracking-tight text-primary-forest md:text-5xl">

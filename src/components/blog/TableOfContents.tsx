@@ -13,7 +13,7 @@ export function TableOfContents({ headings, locale }: { headings: PostHeading[];
       <ol className="mt-3 space-y-1 text-[0.9375rem]">
         {headings.map((heading, index) => (
           <li key={heading.id} className="flex gap-3">
-            <span aria-hidden="true" className="min-w-5 pt-1.5 font-semibold text-primary-teal">
+            <span aria-hidden="true" className="min-w-5 pt-1.5 font-semibold text-primary-forest">
               {index + 1}.
             </span>
             <a
