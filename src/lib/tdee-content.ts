@@ -1,0 +1,551 @@
+import { INTL_LANGUAGES, type HomeLanguage, type IntlLanguage } from './intl-languages';
+import type { ActivityLevel, Goal } from './tdee';
+
+/** The calculator's URL in each language. */
+export const TDEE_PATH: Record<HomeLanguage, string> = {
+  vi: '/tinh-tdee',
+  en: '/en/tdee-calculator',
+  es: '/es/tdee-calculator',
+  fr: '/fr/tdee-calculator',
+  de: '/de/tdee-calculator',
+  ja: '/ja/tdee-calculator',
+  zh: '/zh/tdee-calculator',
+};
+
+/** Slug under /es, /fr, /de, /ja and /zh. */
+export const TDEE_INTL_SLUG = 'tdee-calculator';
+
+/** hreflang → path, for metadata and the sitemap. x-default is English, as on the home page. */
+export const TDEE_LANGUAGE_ALTERNATES: Record<string, string> = { ...TDEE_PATH, 'x-default': TDEE_PATH.en };
+
+export function tdeeLanguageFromPath(pathname: string | null | undefined): HomeLanguage | undefined {
+  if (!pathname) return undefined;
+  const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+  const match = (Object.entries(TDEE_PATH) as Array<[HomeLanguage, string]>).find(([, value]) => value === path);
+  return match?.[0];
+}
+
+export function tdeeIntlLanguageFromPath(pathname: string | null | undefined): IntlLanguage | undefined {
+  const language = tdeeLanguageFromPath(pathname);
+  return INTL_LANGUAGES.find((item) => item === language);
+}
+
+export interface TdeeCopy {
+  metaTitle: string;
+  metaDescription: string;
+  /** Short name for links to this page, such as the footer link. */
+  linkLabel: string;
+  h1: string;
+  intro: string;
+  form: {
+    legend: string;
+    units: string;
+    metric: string;
+    imperial: string;
+    sex: string;
+    male: string;
+    female: string;
+    age: string;
+    years: string;
+    height: string;
+    weight: string;
+    activity: string;
+    activityOptions: Record<ActivityLevel, { label: string; hint: string }>;
+    goal: string;
+    goalOptions: Record<Goal, string>;
+    outOfRange: string;
+  };
+  result: {
+    title: string;
+    target: string;
+    perDay: string;
+    weekly: string;
+    perWeek: string;
+    tdee: string;
+    tdeeRange: (low: string, high: string) => string;
+    bmr: string;
+    protein: string;
+    proteinValue: (low: number, high: number) => string;
+    floorNote: string;
+    estimateNote: string;
+  };
+  how: { title: string; paragraphs: string[] };
+  limits: { title: string; text: string };
+  sourcesTitle: string;
+  cta: { title: string; text: string; button: string };
+}
+
+export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
+  vi: {
+    metaTitle: 'Tính TDEE: công cụ tính calo cần nạp mỗi ngày | Nutree',
+    metaDescription:
+      'Tính TDEE và BMR theo công thức Mifflin-St Jeor: nhập tuổi, chiều cao, cân nặng và mức vận động để có lượng calo mỗi ngày, ngân sách calo tuần và lượng đạm.',
+    linkLabel: 'Tính TDEE',
+    h1: 'Tính TDEE và lượng calo mỗi ngày',
+    intro:
+      'Nhập vài thông số để ước tính TDEE (tổng năng lượng cơ thể tiêu hao mỗi ngày), mức calo cho mục tiêu của bạn và ngân sách calo cho cả tuần.',
+    form: {
+      legend: 'Thông số của bạn',
+      units: 'Đơn vị',
+      metric: 'kg, cm',
+      imperial: 'lb, in',
+      sex: 'Giới tính',
+      male: 'Nam',
+      female: 'Nữ',
+      age: 'Tuổi',
+      years: 'tuổi',
+      height: 'Chiều cao',
+      weight: 'Cân nặng',
+      activity: 'Mức vận động',
+      activityOptions: {
+        light: { label: 'Ít vận động hoặc vận động nhẹ', hint: 'Làm văn phòng, ít tập luyện' },
+        moderate: { label: 'Vận động vừa', hint: 'Làm xây dựng, hoặc chạy bộ khoảng một giờ mỗi ngày' },
+        vigorous: { label: 'Vận động nặng', hint: 'Làm nông không dùng máy, hoặc bơi khoảng hai giờ mỗi ngày' },
+      },
+      goal: 'Mục tiêu',
+      goalOptions: { cut: 'Giảm mỡ', recomp: 'Giữ cân, recomp', bulk: 'Tăng cơ' },
+      outOfRange: 'Công cụ dành cho người từ 18 đến 80 tuổi, cao 130–220 cm, nặng 35–250 kg.',
+    },
+    result: {
+      title: 'Kết quả ước tính',
+      target: 'Calo mỗi ngày cho mục tiêu',
+      perDay: 'kcal/ngày',
+      weekly: 'Ngân sách calo cả tuần',
+      perWeek: 'kcal/tuần',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `Khoảng ${low}–${high} kcal trong nhóm vận động này`,
+      bmr: 'BMR (năng lượng lúc nghỉ)',
+      protein: 'Đạm mỗi ngày',
+      proteinValue: (low, high) => `${low}–${high} g`,
+      floorNote: 'Mức giảm 300 kcal sẽ xuống dưới BMR hoặc mức tối thiểu, nên mục tiêu được giữ ở mức đó.',
+      estimateNote: 'Đây là ước tính, làm tròn đến 10 kcal. Hãy theo dõi cân nặng vài tuần rồi điều chỉnh.',
+    },
+    how: {
+      title: 'Cách tính',
+      paragraphs: [
+        'BMR được ước tính bằng công thức Mifflin-St Jeor: 10 × cân nặng (kg) + 6,25 × chiều cao (cm) − 5 × tuổi, cộng 5 với nam hoặc trừ 161 với nữ.',
+        'TDEE bằng BMR nhân với hệ số vận động (PAL). Báo cáo của FAO/WHO/UNU chia người trưởng thành thành ba nhóm: 1,40–1,69, 1,70–1,99 và 2,00–2,40. Công cụ lấy mức giữa của nhóm bạn chọn và cho thấy cả hai đầu của nhóm.',
+        'Mục tiêu calo theo quy tắc của Nutree: giảm 300 kcal để giảm mỡ, tăng 300 kcal để tăng cơ, giữ nguyên khi recomp. Mục tiêu không xuống dưới BMR hoặc dưới 1.200 kcal với nữ và 1.500 kcal với nam.',
+        'Lượng đạm là mốc 1,4–2,0 g cho mỗi kg cân nặng mỗi ngày mà Hiệp hội Dinh dưỡng Thể thao Quốc tế (ISSN) gợi ý cho người có tập luyện.',
+        'Ngân sách tuần là mục tiêu mỗi ngày nhân 7. Cân nặng thay đổi theo mức năng lượng trung bình trong nhiều ngày, nên một ngày ăn nhiều hơn có thể bù bằng những ngày còn lại. Nutree làm việc chia lại này cho bạn.',
+      ],
+    },
+    limits: {
+      title: 'Giới hạn của công cụ',
+      text: 'Kết quả mang tính giáo dục, không phải tư vấn y khoa. Công thức có thể lệch với từng người. Nếu bạn đang mang thai, có bệnh lý, có tiền sử rối loạn ăn uống hoặc đang dùng thuốc ảnh hưởng đến cân nặng, hãy hỏi bác sĩ.',
+    },
+    sourcesTitle: 'Nguồn',
+    cta: {
+      title: 'Để Nutree theo dõi con số này giúp bạn',
+      text: 'Nutree đặt mục tiêu theo cơ thể bạn, ghi bữa ăn từ một tấm ảnh và tự cân bằng lại ngân sách tuần khi có ngày ăn lệch.',
+      button: 'Tạo kế hoạch cho tôi',
+    },
+  },
+  en: {
+    metaTitle: 'TDEE calculator: daily calories and a weekly budget | Nutree',
+    metaDescription:
+      'Calculate your TDEE and BMR with the Mifflin-St Jeor equation. Enter age, height, weight and activity to get daily calories, a weekly calorie budget and a protein range.',
+    linkLabel: 'TDEE calculator',
+    h1: 'TDEE calculator',
+    intro:
+      'Enter a few details to estimate your TDEE (the energy your body uses in a day), a calorie target for your goal and a calorie budget for the week.',
+    form: {
+      legend: 'Your details',
+      units: 'Units',
+      metric: 'kg, cm',
+      imperial: 'lb, in',
+      sex: 'Sex',
+      male: 'Male',
+      female: 'Female',
+      age: 'Age',
+      years: 'years',
+      height: 'Height',
+      weight: 'Weight',
+      activity: 'Activity',
+      activityOptions: {
+        light: { label: 'Sedentary or lightly active', hint: 'Office work, little exercise' },
+        moderate: { label: 'Moderately active', hint: 'Construction work, or running about an hour a day' },
+        vigorous: { label: 'Vigorously active', hint: 'Farm work without machines, or swimming about two hours a day' },
+      },
+      goal: 'Goal',
+      goalOptions: { cut: 'Lose fat', recomp: 'Maintain or recomp', bulk: 'Build muscle' },
+      outOfRange: 'This calculator covers ages 18 to 80, heights of 130–220 cm and weights of 35–250 kg.',
+    },
+    result: {
+      title: 'Your estimate',
+      target: 'Daily calories for your goal',
+      perDay: 'kcal/day',
+      weekly: 'Calorie budget for the week',
+      perWeek: 'kcal/week',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `About ${low}–${high} kcal across this activity band`,
+      bmr: 'BMR (energy at rest)',
+      protein: 'Protein per day',
+      proteinValue: (low, high) => `${low}–${high} g`,
+      floorNote: 'A 300 kcal cut would go below your BMR or the minimum, so the target is held there.',
+      estimateNote: 'These are estimates, rounded to 10 kcal. Track your weight for a few weeks and adjust.',
+    },
+    how: {
+      title: 'How it is calculated',
+      paragraphs: [
+        'BMR is estimated with the Mifflin-St Jeor equation: 10 × weight (kg) + 6.25 × height (cm) − 5 × age, plus 5 for men or minus 161 for women.',
+        'TDEE is BMR times a physical activity level (PAL). The FAO/WHO/UNU report groups adults into three bands: 1.40–1.69, 1.70–1.99 and 2.00–2.40. The calculator uses the middle of the band you pick and shows both ends.',
+        'The calorie target follows Nutree’s own rule: 300 kcal less to lose fat, 300 kcal more to build muscle, no change for recomp. It never goes below your BMR, or below 1,200 kcal for women and 1,500 kcal for men.',
+        'The protein range is the 1.4–2.0 g per kg of body weight a day that the International Society of Sports Nutrition suggests for people who train.',
+        'The weekly budget is the daily target times seven. Body weight follows average energy balance over many days, so a bigger day can be made up across the days that are left. Nutree does that rebalancing for you.',
+      ],
+    },
+    limits: {
+      title: 'What this calculator cannot tell you',
+      text: 'The result is educational, not medical advice. The equation can be off for any one person. If you are pregnant, have a medical condition, have a history of disordered eating or take medication that affects weight, ask a doctor.',
+    },
+    sourcesTitle: 'Sources',
+    cta: {
+      title: 'Let Nutree keep track of this for you',
+      text: 'Nutree sets targets for your body, logs a meal from a photo and rebalances your weekly budget when a day goes off plan.',
+      button: 'Build my plan',
+    },
+  },
+  es: {
+    metaTitle: 'Calculadora TDEE: calorías diarias y presupuesto semanal | Nutree',
+    metaDescription:
+      'Calcula tu TDEE y tu metabolismo basal con la ecuación de Mifflin-St Jeor. Indica edad, altura, peso y actividad y obtén calorías diarias, presupuesto semanal y proteína.',
+    linkLabel: 'Calculadora TDEE',
+    h1: 'Calculadora de TDEE',
+    intro:
+      'Introduce unos datos para estimar tu TDEE (la energía que tu cuerpo gasta al día), un objetivo de calorías para tu meta y un presupuesto de calorías para la semana.',
+    form: {
+      legend: 'Tus datos',
+      units: 'Unidades',
+      metric: 'kg, cm',
+      imperial: 'lb, in',
+      sex: 'Sexo',
+      male: 'Hombre',
+      female: 'Mujer',
+      age: 'Edad',
+      years: 'años',
+      height: 'Altura',
+      weight: 'Peso',
+      activity: 'Actividad',
+      activityOptions: {
+        light: { label: 'Sedentario o actividad ligera', hint: 'Trabajo de oficina, poco ejercicio' },
+        moderate: { label: 'Actividad moderada', hint: 'Trabajo en la construcción, o correr cerca de una hora al día' },
+        vigorous: { label: 'Actividad intensa', hint: 'Trabajo agrícola sin máquinas, o nadar unas dos horas al día' },
+      },
+      goal: 'Objetivo',
+      goalOptions: { cut: 'Perder grasa', recomp: 'Mantener o recomposición', bulk: 'Ganar músculo' },
+      outOfRange: 'La calculadora cubre de 18 a 80 años, de 130 a 220 cm y de 35 a 250 kg.',
+    },
+    result: {
+      title: 'Tu estimación',
+      target: 'Calorías diarias para tu objetivo',
+      perDay: 'kcal/día',
+      weekly: 'Presupuesto de calorías de la semana',
+      perWeek: 'kcal/semana',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `Entre ${low} y ${high} kcal en este nivel de actividad`,
+      bmr: 'Metabolismo basal (BMR)',
+      protein: 'Proteína al día',
+      proteinValue: (low, high) => `${low}–${high} g`,
+      floorNote: 'Un recorte de 300 kcal quedaría por debajo de tu metabolismo basal o del mínimo, así que el objetivo se mantiene ahí.',
+      estimateNote: 'Son estimaciones, redondeadas a 10 kcal. Sigue tu peso unas semanas y ajusta.',
+    },
+    how: {
+      title: 'Cómo se calcula',
+      paragraphs: [
+        'El metabolismo basal se estima con la ecuación de Mifflin-St Jeor: 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad, más 5 en hombres o menos 161 en mujeres.',
+        'El TDEE es el metabolismo basal multiplicado por un nivel de actividad física (PAL). El informe de FAO/OMS/UNU agrupa a los adultos en tres niveles: 1,40–1,69, 1,70–1,99 y 2,00–2,40. La calculadora usa el punto medio del nivel elegido y muestra sus dos extremos.',
+        'El objetivo de calorías sigue la regla de Nutree: 300 kcal menos para perder grasa, 300 kcal más para ganar músculo y sin cambios en recomposición. Nunca baja del metabolismo basal ni de 1.200 kcal en mujeres y 1.500 kcal en hombres.',
+        'El rango de proteína es el de 1,4–2,0 g por kg de peso al día que la Sociedad Internacional de Nutrición Deportiva sugiere para personas que entrenan.',
+        'El presupuesto semanal es el objetivo diario multiplicado por siete. El peso sigue el balance medio de energía de muchos días, así que un día de más se puede compensar en los días que quedan. Nutree hace ese reequilibrio por ti.',
+      ],
+    },
+    limits: {
+      title: 'Lo que esta calculadora no puede decirte',
+      text: 'El resultado es educativo, no consejo médico. La ecuación puede desviarse en cada persona. Si estás embarazada, tienes una condición médica, antecedentes de trastornos alimentarios o tomas medicación que afecta al peso, consulta a un médico.',
+    },
+    sourcesTitle: 'Fuentes',
+    cta: {
+      title: 'Deja que Nutree lleve la cuenta por ti',
+      text: 'Nutree fija objetivos para tu cuerpo, registra una comida con una foto y reequilibra tu presupuesto semanal cuando un día se sale del plan.',
+      button: 'Crear mi plan',
+    },
+  },
+  fr: {
+    metaTitle: 'Calculateur TDEE : calories par jour et budget hebdo | Nutree',
+    metaDescription:
+      'Calculez votre TDEE et votre métabolisme de base avec l’équation de Mifflin-St Jeor. Âge, taille, poids, activité : obtenez calories par jour, budget hebdomadaire et protéines.',
+    linkLabel: 'Calculateur TDEE',
+    h1: 'Calculateur de TDEE',
+    intro:
+      'Saisissez quelques données pour estimer votre TDEE (l’énergie que votre corps dépense en une journée), un objectif calorique selon votre but et un budget calorique pour la semaine.',
+    form: {
+      legend: 'Vos données',
+      units: 'Unités',
+      metric: 'kg, cm',
+      imperial: 'lb, in',
+      sex: 'Sexe',
+      male: 'Homme',
+      female: 'Femme',
+      age: 'Âge',
+      years: 'ans',
+      height: 'Taille',
+      weight: 'Poids',
+      activity: 'Activité',
+      activityOptions: {
+        light: { label: 'Sédentaire ou peu actif', hint: 'Travail de bureau, peu d’exercice' },
+        moderate: { label: 'Modérément actif', hint: 'Travail dans le bâtiment, ou environ une heure de course par jour' },
+        vigorous: { label: 'Très actif', hint: 'Travail agricole sans machines, ou environ deux heures de natation par jour' },
+      },
+      goal: 'Objectif',
+      goalOptions: { cut: 'Perdre du gras', recomp: 'Maintien ou recomposition', bulk: 'Prendre du muscle' },
+      outOfRange: 'Le calculateur couvre de 18 à 80 ans, de 130 à 220 cm et de 35 à 250 kg.',
+    },
+    result: {
+      title: 'Votre estimation',
+      target: 'Calories par jour pour votre objectif',
+      perDay: 'kcal/jour',
+      weekly: 'Budget calorique de la semaine',
+      perWeek: 'kcal/semaine',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `Entre ${low} et ${high} kcal pour ce niveau d’activité`,
+      bmr: 'Métabolisme de base (BMR)',
+      protein: 'Protéines par jour',
+      proteinValue: (low, high) => `${low}–${high} g`,
+      floorNote: 'Une baisse de 300 kcal passerait sous votre métabolisme de base ou sous le minimum : l’objectif est maintenu à ce niveau.',
+      estimateNote: 'Ce sont des estimations, arrondies à 10 kcal. Suivez votre poids quelques semaines, puis ajustez.',
+    },
+    how: {
+      title: 'Comment c’est calculé',
+      paragraphs: [
+        'Le métabolisme de base est estimé avec l’équation de Mifflin-St Jeor : 10 × poids (kg) + 6,25 × taille (cm) − 5 × âge, plus 5 pour les hommes ou moins 161 pour les femmes.',
+        'Le TDEE est le métabolisme de base multiplié par un niveau d’activité physique (NAP). Le rapport FAO/OMS/UNU classe les adultes en trois niveaux : 1,40–1,69, 1,70–1,99 et 2,00–2,40. Le calculateur prend le milieu du niveau choisi et en montre les deux bornes.',
+        'L’objectif calorique suit la règle de Nutree : 300 kcal de moins pour perdre du gras, 300 kcal de plus pour prendre du muscle, aucun changement en recomposition. Il ne descend jamais sous le métabolisme de base, ni sous 1 200 kcal pour les femmes et 1 500 kcal pour les hommes.',
+        'La fourchette de protéines est celle de 1,4–2,0 g par kg de poids par jour que la Société internationale de nutrition sportive propose aux personnes qui s’entraînent.',
+        'Le budget hebdomadaire est l’objectif quotidien multiplié par sept. Le poids suit le bilan énergétique moyen sur plusieurs jours : un écart un jour peut se rattraper sur les jours restants. Nutree fait ce rééquilibrage pour vous.',
+      ],
+    },
+    limits: {
+      title: 'Ce que ce calculateur ne peut pas vous dire',
+      text: 'Le résultat est informatif, pas un avis médical. L’équation peut s’écarter de la réalité pour une personne donnée. En cas de grossesse, de problème de santé, d’antécédents de troubles alimentaires ou de traitement influant sur le poids, demandez l’avis d’un médecin.',
+    },
+    sourcesTitle: 'Sources',
+    cta: {
+      title: 'Laissez Nutree suivre ces chiffres pour vous',
+      text: 'Nutree fixe des objectifs adaptés à votre corps, note un repas à partir d’une photo et rééquilibre votre budget de la semaine quand une journée s’écarte du plan.',
+      button: 'Créer mon plan',
+    },
+  },
+  de: {
+    metaTitle: 'TDEE-Rechner: Kalorien pro Tag und Wochenbudget | Nutree',
+    metaDescription:
+      'Berechne TDEE und Grundumsatz mit der Mifflin-St-Jeor-Formel. Alter, Größe, Gewicht und Aktivität eingeben und Tageskalorien, Wochenbudget und Proteinbedarf erhalten.',
+    linkLabel: 'TDEE-Rechner',
+    h1: 'TDEE-Rechner',
+    intro:
+      'Gib ein paar Angaben ein, um deinen TDEE (die Energie, die dein Körper am Tag verbraucht), ein Kalorienziel für dein Vorhaben und ein Kalorienbudget für die Woche zu schätzen.',
+    form: {
+      legend: 'Deine Angaben',
+      units: 'Einheiten',
+      metric: 'kg, cm',
+      imperial: 'lb, in',
+      sex: 'Geschlecht',
+      male: 'Männlich',
+      female: 'Weiblich',
+      age: 'Alter',
+      years: 'Jahre',
+      height: 'Größe',
+      weight: 'Gewicht',
+      activity: 'Aktivität',
+      activityOptions: {
+        light: { label: 'Sitzend oder leicht aktiv', hint: 'Büroarbeit, wenig Sport' },
+        moderate: { label: 'Mäßig aktiv', hint: 'Arbeit auf dem Bau oder etwa eine Stunde Laufen am Tag' },
+        vigorous: { label: 'Sehr aktiv', hint: 'Landarbeit ohne Maschinen oder etwa zwei Stunden Schwimmen am Tag' },
+      },
+      goal: 'Ziel',
+      goalOptions: { cut: 'Fett verlieren', recomp: 'Halten oder Rekomposition', bulk: 'Muskeln aufbauen' },
+      outOfRange: 'Der Rechner gilt für 18 bis 80 Jahre, 130–220 cm und 35–250 kg.',
+    },
+    result: {
+      title: 'Deine Schätzung',
+      target: 'Kalorien pro Tag für dein Ziel',
+      perDay: 'kcal/Tag',
+      weekly: 'Kalorienbudget der Woche',
+      perWeek: 'kcal/Woche',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `Etwa ${low}–${high} kcal in dieser Aktivitätsstufe`,
+      bmr: 'Grundumsatz (BMR)',
+      protein: 'Protein pro Tag',
+      proteinValue: (low, high) => `${low}–${high} g`,
+      floorNote: 'Ein Minus von 300 kcal läge unter deinem Grundumsatz oder dem Minimum, deshalb bleibt das Ziel dort.',
+      estimateNote: 'Das sind Schätzungen, auf 10 kcal gerundet. Beobachte dein Gewicht ein paar Wochen und passe an.',
+    },
+    how: {
+      title: 'So wird gerechnet',
+      paragraphs: [
+        'Der Grundumsatz wird mit der Mifflin-St-Jeor-Formel geschätzt: 10 × Gewicht (kg) + 6,25 × Größe (cm) − 5 × Alter, plus 5 bei Männern oder minus 161 bei Frauen.',
+        'Der TDEE ist der Grundumsatz mal einem Aktivitätsfaktor (PAL). Der Bericht von FAO/WHO/UNU teilt Erwachsene in drei Stufen ein: 1,40–1,69, 1,70–1,99 und 2,00–2,40. Der Rechner nimmt die Mitte der gewählten Stufe und zeigt beide Enden.',
+        'Das Kalorienziel folgt der Regel von Nutree: 300 kcal weniger zum Fettabbau, 300 kcal mehr zum Muskelaufbau, keine Änderung bei Rekomposition. Es fällt nie unter den Grundumsatz und nie unter 1.200 kcal bei Frauen bzw. 1.500 kcal bei Männern.',
+        'Der Proteinbereich entspricht den 1,4–2,0 g pro kg Körpergewicht am Tag, die die International Society of Sports Nutrition für Trainierende nennt.',
+        'Das Wochenbudget ist das Tagesziel mal sieben. Das Körpergewicht folgt der durchschnittlichen Energiebilanz über viele Tage, ein größerer Tag lässt sich also über die übrigen Tage ausgleichen. Nutree übernimmt dieses Ausgleichen für dich.',
+      ],
+    },
+    limits: {
+      title: 'Was dieser Rechner nicht sagen kann',
+      text: 'Das Ergebnis dient der Information und ist keine medizinische Beratung. Die Formel kann im Einzelfall danebenliegen. Bei Schwangerschaft, Erkrankungen, einer Essstörung in der Vorgeschichte oder Medikamenten, die das Gewicht beeinflussen, frag eine Ärztin oder einen Arzt.',
+    },
+    sourcesTitle: 'Quellen',
+    cta: {
+      title: 'Lass Nutree diese Zahlen für dich im Blick behalten',
+      text: 'Nutree setzt Ziele für deinen Körper, trägt eine Mahlzeit per Foto ein und gleicht dein Wochenbudget aus, wenn ein Tag vom Plan abweicht.',
+      button: 'Meinen Plan erstellen',
+    },
+  },
+  ja: {
+    metaTitle: 'TDEE計算ツール：1日の消費カロリーと週間予算 | Nutree',
+    metaDescription:
+      'Mifflin-St Jeor式でTDEEと基礎代謝を計算。年齢・身長・体重・活動量を入力すると、1日の目標カロリー、1週間のカロリー予算、たんぱく質量の目安がわかります。',
+    linkLabel: 'TDEE計算',
+    h1: 'TDEE計算ツール',
+    intro: 'いくつかの項目を入力すると、TDEE（1日に体が消費するエネルギー）、目的に合わせた目標カロリー、1週間のカロリー予算を推定します。',
+    form: {
+      legend: 'あなたの情報',
+      units: '単位',
+      metric: 'kg・cm',
+      imperial: 'lb・in',
+      sex: '性別',
+      male: '男性',
+      female: '女性',
+      age: '年齢',
+      years: '歳',
+      height: '身長',
+      weight: '体重',
+      activity: '活動量',
+      activityOptions: {
+        light: { label: '低い（座りがち、軽い活動）', hint: 'デスクワーク中心、運動は少なめ' },
+        moderate: { label: 'ふつう', hint: '建設作業、または1日1時間ほどのランニング' },
+        vigorous: { label: '高い', hint: '機械を使わない農作業、または1日2時間ほどの水泳' },
+      },
+      goal: '目的',
+      goalOptions: { cut: '減量', recomp: '維持・リコンプ', bulk: '増量' },
+      outOfRange: 'このツールは18〜80歳、身長130〜220cm、体重35〜250kgを対象としています。',
+    },
+    result: {
+      title: '推定結果',
+      target: '目的に合わせた1日のカロリー',
+      perDay: 'kcal/日',
+      weekly: '1週間のカロリー予算',
+      perWeek: 'kcal/週',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `この活動レベルでは約${low}〜${high}kcal`,
+      bmr: '基礎代謝（BMR）',
+      protein: '1日のたんぱく質',
+      proteinValue: (low, high) => `${low}〜${high}g`,
+      floorNote: '300kcal減らすと基礎代謝または最低ラインを下回るため、目標はその水準で止めています。',
+      estimateNote: 'いずれも推定値で、10kcal単位に丸めています。数週間体重を記録して調整してください。',
+    },
+    how: {
+      title: '計算方法',
+      paragraphs: [
+        '基礎代謝はMifflin-St Jeor式で推定します：10 × 体重(kg) + 6.25 × 身長(cm) − 5 × 年齢、男性は+5、女性は−161。',
+        'TDEEは基礎代謝に身体活動レベル（PAL）を掛けたものです。FAO/WHO/UNUの報告書は成人を1.40〜1.69、1.70〜1.99、2.00〜2.40の3段階に分けています。このツールは選んだ段階の中央値を使い、両端の値も表示します。',
+        '目標カロリーはNutreeのルールに従います：減量は−300kcal、増量は+300kcal、リコンプは変更なし。基礎代謝、または女性1,200kcal・男性1,500kcalを下回ることはありません。',
+        'たんぱく質の目安は、国際スポーツ栄養学会（ISSN）がトレーニングをする人に示している体重1kgあたり1日1.4〜2.0gです。',
+        '週間予算は1日の目標×7です。体重は数日間の平均的なエネルギー収支に従うため、食べすぎた日は残りの日で調整できます。Nutreeはこの再配分を自動で行います。',
+      ],
+    },
+    limits: {
+      title: 'このツールでわからないこと',
+      text: '結果は参考情報であり、医療上の助言ではありません。計算式は人によって誤差があります。妊娠中の方、持病のある方、摂食障害の経験がある方、体重に影響する薬を服用中の方は医師にご相談ください。',
+    },
+    sourcesTitle: '出典',
+    cta: {
+      title: 'この数字の管理はNutreeにおまかせ',
+      text: 'Nutreeはあなたの体に合わせて目標を設定し、写真から食事を記録し、予定どおりにいかない日があれば週間予算を自動で調整します。',
+      button: 'プランを作成する',
+    },
+  },
+  zh: {
+    metaTitle: 'TDEE 计算器：每日热量与每周预算 | Nutree',
+    metaDescription: '用 Mifflin-St Jeor 公式计算 TDEE 和基础代谢。输入年龄、身高、体重和活动量，即可得到每日目标热量、每周热量预算和蛋白质范围。',
+    linkLabel: 'TDEE 计算器',
+    h1: 'TDEE 计算器',
+    intro: '输入几项数据，估算你的 TDEE（身体每天消耗的能量）、符合目标的每日热量，以及一周的热量预算。',
+    form: {
+      legend: '你的数据',
+      units: '单位',
+      metric: '公斤、厘米',
+      imperial: '磅、英寸',
+      sex: '性别',
+      male: '男',
+      female: '女',
+      age: '年龄',
+      years: '岁',
+      height: '身高',
+      weight: '体重',
+      activity: '活动量',
+      activityOptions: {
+        light: { label: '久坐或轻度活动', hint: '办公室工作，很少运动' },
+        moderate: { label: '中度活动', hint: '建筑工作，或每天跑步约一小时' },
+        vigorous: { label: '重度活动', hint: '非机械化农活，或每天游泳约两小时' },
+      },
+      goal: '目标',
+      goalOptions: { cut: '减脂', recomp: '维持或身体重组', bulk: '增肌' },
+      outOfRange: '本计算器适用于 18–80 岁、身高 130–220 厘米、体重 35–250 公斤。',
+    },
+    result: {
+      title: '估算结果',
+      target: '符合目标的每日热量',
+      perDay: '千卡/天',
+      weekly: '一周热量预算',
+      perWeek: '千卡/周',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `该活动等级约为 ${low}–${high} 千卡`,
+      bmr: '基础代谢（BMR）',
+      protein: '每日蛋白质',
+      proteinValue: (low, high) => `${low}–${high} 克`,
+      floorNote: '减少 300 千卡会低于基础代谢或最低值，因此目标保持在该水平。',
+      estimateNote: '以上均为估算值，四舍五入到 10 千卡。请记录几周体重后再调整。',
+    },
+    how: {
+      title: '计算方法',
+      paragraphs: [
+        '基础代谢用 Mifflin-St Jeor 公式估算：10 × 体重（公斤）+ 6.25 × 身高（厘米）− 5 × 年龄，男性加 5，女性减 161。',
+        'TDEE 等于基础代谢乘以身体活动水平（PAL）。FAO/WHO/UNU 的报告把成年人分为三档：1.40–1.69、1.70–1.99 和 2.00–2.40。计算器取所选档位的中间值，并显示两端的结果。',
+        '热量目标遵循 Nutree 的规则：减脂减少 300 千卡，增肌增加 300 千卡，身体重组不变。目标不会低于基础代谢，也不会低于女性 1,200 千卡、男性 1,500 千卡。',
+        '蛋白质范围采用国际运动营养学会（ISSN）为训练人群建议的每天每公斤体重 1.4–2.0 克。',
+        '每周预算等于每日目标乘以七。体重取决于多天的平均能量平衡，因此某天吃多了，可以在剩下的几天里补回来。Nutree 会替你完成这种重新分配。',
+      ],
+    },
+    limits: {
+      title: '这个计算器不能告诉你的事',
+      text: '结果仅供参考，不构成医疗建议。公式对个人可能存在偏差。如果你正在怀孕、患有疾病、有进食障碍史，或正在服用影响体重的药物，请咨询医生。',
+    },
+    sourcesTitle: '来源',
+    cta: {
+      title: '让 Nutree 替你追踪这些数字',
+      text: 'Nutree 根据你的身体设定目标，通过照片记录饮食，并在某天偏离计划时重新平衡你的每周预算。',
+      button: '生成我的计划',
+    },
+  },
+};
+
+/** The same four sources in every language; titles stay in their original English. */
+export const TDEE_SOURCES = [
+  {
+    label: 'Mifflin MD et al. (1990). A new predictive equation for resting energy expenditure in healthy individuals. American Journal of Clinical Nutrition, 51(2):241–247.',
+    href: 'https://doi.org/10.1093/ajcn/51.2.241',
+  },
+  {
+    label: 'FAO/WHO/UNU (2004). Human energy requirements: report of a joint expert consultation. Chapter 5.',
+    href: 'https://www.fao.org/4/y5686e/y5686e07.htm',
+  },
+  {
+    label: 'Jäger R et al. (2017). International Society of Sports Nutrition position stand: protein and exercise. Journal of the International Society of Sports Nutrition, 14:20.',
+    href: 'https://doi.org/10.1186/s12970-017-0177-8',
+  },
+  {
+    label: 'Hall KD et al. (2011). Quantification of the effect of energy imbalance on bodyweight. The Lancet, 378(9793):826–837.',
+    href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3880593/',
+  },
+] as const;
