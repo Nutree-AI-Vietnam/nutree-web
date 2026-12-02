@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageFamilyAlternates } from '@/lib/intl-page-paths';
 import { savedLocale } from '@/lib/saved-locale';
 import { createPageMetadata } from '@/lib/seo';
 import { researchContent } from './research-content';
@@ -14,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ogType: 'article',
     ogDescription: copy.summary,
     ogLocale: locale === 'en' ? 'en_US' : 'vi_VN',
+    languages: pageFamilyAlternates('research'),
   });
 }
 

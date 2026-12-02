@@ -26,6 +26,16 @@ const sources: SourceMetadata[] = [
 
 const referencesFor = (locale: Locale): Reference[] => sources.map(({ supports, ...source }) => ({ ...source, supports: supports[locale] }));
 
+/** The ten sources, by id. */
+export type SourceId = 'who' | 'yepes' | 'mifflin' | 'hall' | 'morton' | 'kerksick' | 'helms' | 'harvie' | 'burke' | 'trexler';
+
+/**
+ * The same sources with the note on what each one supports written in another language. Titles,
+ * authors, identifiers and links stay as above, so every translation cites exactly the same papers.
+ */
+export const referencesWithSupports = (supports: Record<SourceId, string>): Reference[] =>
+  sources.map((source) => ({ ...source, supports: supports[source.id as SourceId] }));
+
 const en: ResearchContent = {
   eyebrow: 'Evidence transparency', title: 'Science & Sources', summary: 'Nutree’s nutrition estimates follow peer-reviewed papers, public-health references, and documented product rules. This page shows the sources, formulas, and limits.', reviewed: 'Last reviewed: August 29, 2026', contents: 'On this page', methodology: 'How Nutree estimates targets',
   sequence: [

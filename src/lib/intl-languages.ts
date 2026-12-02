@@ -1,12 +1,12 @@
 /**
  * Pages in the app's other five languages: /es, /fr, /de, /ja, /zh.
  *
- * Besides the home page they have the TDEE calculator, the seven policies, the FAQ and the
- * account-deletion page. Everything else they link to (blog, quiz) is the English version, so the
+ * Besides the home page they have the TDEE calculator, the seven policies, the FAQ, the
+ * account-deletion page, Why Nutree, Science & Sources and Contact. Everything else they link to (blog, quiz) is the English version, so the
  * rest of the site keeps treating these pages as English: the `Locale` they run under is 'en',
  * and only the text and a few links differ.
  */
-import { INTL_LEGAL_SLUGS } from './intl-pages/types';
+import { INTL_SUBPAGE_SLUGS } from './intl-pages/types';
 
 export const INTL_LANGUAGES = ['es', 'fr', 'de', 'ja', 'zh'] as const;
 export type IntlLanguage = (typeof INTL_LANGUAGES)[number];
@@ -19,7 +19,7 @@ export function isIntlLanguage(value: string | null | undefined): value is IntlL
 }
 
 /** Pages that exist under each of the five languages, besides the home page. Not blog or the quiz. */
-const INTL_SUBPAGES = ['tdee-calculator', 'faq', 'delete-account', ...INTL_LEGAL_SLUGS] as const;
+const INTL_SUBPAGES = ['tdee-calculator', ...INTL_SUBPAGE_SLUGS] as const;
 
 /**
  * `/es` → 'es', and `/es/tdee-calculator` → 'es'. Any other deeper path, such as `/es/blog`, is

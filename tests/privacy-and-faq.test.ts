@@ -118,7 +118,8 @@ test('route locale locks only URL-backed pages', () => {
   assert.equal(languageSwitchHref('/', 'en'), '/en');
   assert.equal(languageSwitchHref('/delete-account', 'en'), '/en/delete-account');
   assert.equal(languageSwitchHref('/en/delete-account', 'vi'), '/delete-account');
-  assert.equal(languageSwitchHref('/why', 'en'), '/why');
+  assert.equal(languageSwitchHref('/why', 'en'), '/en/why');
+  assert.equal(getRouteLocale('/en/why'), 'en');
   assert.equal(languageSwitchHref('/blog/pho-bo-bao-nhieu-calo', 'en'), '/en/blog');
   assert.equal(getRouteLocale('/'), 'vi');
   assert.equal(getRouteLocale('/en'), 'en');

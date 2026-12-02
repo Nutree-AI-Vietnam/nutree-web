@@ -18,9 +18,11 @@ import { PRIVACY_PATH } from '@/lib/privacy-path';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
-/** The translated policy, FAQ and delete-account pages use the same settings as their English twins. */
+/** The translated pages use the same settings as their Vietnamese and English twins. */
 function intlPageSettings(family: PageFamily): Pick<SitemapEntry, 'changeFrequency' | 'priority'> {
-  if (family === 'faq') return { changeFrequency: 'monthly', priority: 0.8 };
+  if (family === 'faq' || family === 'why') return { changeFrequency: 'monthly', priority: 0.8 };
+  if (family === 'research') return { changeFrequency: 'monthly', priority: 0.7 };
+  if (family === 'contact') return { changeFrequency: 'yearly', priority: 0.5 };
   if (family === 'delete-account') return { changeFrequency: 'yearly', priority: 0.4 };
   return { changeFrequency: 'yearly', priority: 0.3 };
 }
@@ -35,13 +37,16 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   ...INTL_LANGUAGES.map((language) => ({ path: INTL_HOME_PATH[language], changeFrequency: 'weekly' as const, priority: 0.9 })),
   ...Object.values(TDEE_PATH).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 })),
   { path: '/why', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/en/why', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/faq', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/en/faq', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/delete-account', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/en/delete-account', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/mua-goi', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/research', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/en/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },
+  { path: '/en/contact', changeFrequency: 'yearly', priority: 0.5 },
   { path: PRIVACY_PATH.vi, changeFrequency: 'yearly', priority: 0.3 },
   { path: PRIVACY_PATH.en, changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
@@ -120,7 +125,7 @@ const tdeeLanguages = Object.fromEntries(
 );
 
 function languagesForSitemapPath(path: string) {
-  // The nine page families (policies, FAQ, delete-account) list all seven languages from any of them.
+  // The twelve page families (policies, FAQ, delete-account, why, research, contact) list all seven languages from any of them.
   const page = pageFamilyFromPath(path);
   if (page) {
     return Object.fromEntries(Object.entries(pageFamilyAlternates(page.family)).map(([lang, href]) => [lang, absoluteUrl(href)]));

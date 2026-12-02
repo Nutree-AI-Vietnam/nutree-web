@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { useInView } from '@/hooks/useInView';
 import { useLocale } from '@/lib/locale-context';
+import type { TranslationStrings } from '@/lib/translations';
 
 /**
  * Locale-aware feature demo clips, keyed by solution.features array index.
@@ -45,9 +46,10 @@ function Section({
 }
 
 /* ─── page ─── */
-export function WhyNutreeContent() {
+export function WhyNutreeContent({ copy }: { copy?: TranslationStrings['whyNutree'] }) {
   const { t, locale } = useLocale();
-  const w = t.whyNutree;
+  // The five other languages pass their own text; every other page reads it from the locale.
+  const w = copy ?? t.whyNutree;
 
   const videoFor = (index: number): string | undefined => {
     const pair = FEATURE_VIDEOS[index];
@@ -94,7 +96,7 @@ export function WhyNutreeContent() {
             className="font-display text-3xl md:text-4xl font-bold mb-6"
           >
             {w.problem.titleLead}{' '}
-            <span className="text-primary-teal">{w.problem.titleAccent}</span>
+            <span className="text-primary-emerald">{w.problem.titleAccent}</span>
           </motion.h2>
 
           <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-6 leading-relaxed">
@@ -120,7 +122,7 @@ export function WhyNutreeContent() {
             className="font-display text-3xl md:text-4xl font-bold mb-6"
           >
             {w.compound.titleLead}{' '}
-            <span className="text-primary-teal">{w.compound.titleAccent}</span>
+            <span className="text-primary-emerald">{w.compound.titleAccent}</span>
           </motion.h2>
 
           <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-6 leading-relaxed">
@@ -156,7 +158,7 @@ export function WhyNutreeContent() {
             className="font-display text-3xl md:text-4xl font-bold mb-6"
           >
             {w.friction.titleLead}{' '}
-            <span className="text-primary-teal">{w.friction.titleAccent}</span>
+            <span className="text-primary-emerald">{w.friction.titleAccent}</span>
           </motion.h2>
 
           <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-8 leading-relaxed">
@@ -191,7 +193,7 @@ export function WhyNutreeContent() {
             className="font-display text-3xl md:text-4xl font-bold mb-6"
           >
             {w.truth.titleLead}{' '}
-            <span className="text-primary-teal">{w.truth.titleAccent}</span>
+            <span className="text-primary-emerald">{w.truth.titleAccent}</span>
           </motion.h2>
 
           <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-6 leading-relaxed">
@@ -213,7 +215,7 @@ export function WhyNutreeContent() {
             variants={fadeUp}
             className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary-teal/10 border border-primary-teal/20"
           >
-            <span className="text-sm font-semibold text-primary-teal">
+            <span className="text-sm font-semibold text-primary-forest">
               {w.solution.badge}
             </span>
           </motion.div>
@@ -223,7 +225,7 @@ export function WhyNutreeContent() {
             className="font-display text-3xl md:text-4xl font-bold mb-6"
           >
             {w.solution.titleLead}{' '}
-            <span className="text-primary-teal">{w.solution.titleAccent}</span>
+            <span className="text-primary-emerald">{w.solution.titleAccent}</span>
           </motion.h2>
 
           <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-10 leading-relaxed">
@@ -275,14 +277,14 @@ export function WhyNutreeContent() {
             className="font-display text-3xl md:text-4xl font-bold mb-10"
           >
             {w.day.titleLead}{' '}
-            <span className="text-primary-teal">{w.day.titleAccent}</span>
+            <span className="text-primary-emerald">{w.day.titleAccent}</span>
           </motion.h2>
 
           <motion.div variants={fadeUp} className="space-y-6">
             {w.day.steps.map((item, i) => (
               <div key={item.time} className="flex gap-6 items-start">
                 <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary-teal/10 flex items-center justify-center">
-                  <span className="font-display text-sm font-bold text-primary-teal">
+                  <span className="font-display text-sm font-bold text-primary-forest">
                     {i + 1}
                   </span>
                 </div>
@@ -310,7 +312,7 @@ export function WhyNutreeContent() {
             variants={fadeUp}
             className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary-teal/10 border border-primary-teal/20"
           >
-            <span className="text-sm font-semibold text-primary-teal">
+            <span className="text-sm font-semibold text-primary-forest">
               {w.journey.badge}
             </span>
           </motion.div>
@@ -320,7 +322,7 @@ export function WhyNutreeContent() {
             className="font-display text-3xl md:text-4xl font-bold mb-6"
           >
             {w.journey.titleLead}{' '}
-            <span className="text-primary-teal">{w.journey.titleAccent}</span>
+            <span className="text-primary-emerald">{w.journey.titleAccent}</span>
           </motion.h2>
 
           <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted font-medium mb-12 leading-relaxed">
