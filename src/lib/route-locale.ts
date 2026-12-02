@@ -1,3 +1,4 @@
+import { calculatorFromPath, CALCULATOR_PATHS, CALCULATOR_TOOLS } from './calculator-tools';
 import { HOME_PATH } from './home-language';
 import { intlLanguageFromPath } from './intl-languages';
 import { pageFamilyFromPath, pageFamilyPath } from './intl-page-paths';
@@ -25,10 +26,12 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
     return 'en';
   }
   if (pathname === '/en/blog' || pathname.startsWith('/en/blog/')) return 'en';
-  if (pathname === '/en/delete-account' || pathname === '/en/tdee-calculator') return 'en';
+  if (pathname === '/en/delete-account') return 'en';
+  if (calculatorFromPath(pathname)?.language === 'en') return 'en';
   if (pathname === HOME_PATH.vi) return 'vi';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
-  if (pathname === '/delete-account' || pathname === '/tinh-tdee') return 'vi';
+  if (pathname === '/delete-account') return 'vi';
+  if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
   return undefined;
 }
 
@@ -45,7 +48,7 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/faq', '/en/faq'],
   ['/blog', '/en/blog'],
   ['/delete-account', '/en/delete-account'],
-  ['/tinh-tdee', '/en/tdee-calculator'],
+  ...CALCULATOR_TOOLS.map((tool) => [CALCULATOR_PATHS[tool].vi, CALCULATOR_PATHS[tool].en] as const),
 ];
 
 function withoutTrailingSlash(pathname: string): string {
@@ -60,7 +63,8 @@ function withoutTrailingSlash(pathname: string): string {
 export function languageSwitchHref(pathname: string, target: Locale): string {
   const path = withoutTrailingSlash(pathname.split('?')[0].split('#')[0] || '/');
   if (intlLanguageFromPath(path)) {
-    if (path.endsWith('/tdee-calculator')) return target === 'en' ? '/en/tdee-calculator' : '/tinh-tdee';
+    const calculator = calculatorFromPath(path);
+    if (calculator) return CALCULATOR_PATHS[calculator.tool][target];
     const page = pageFamilyFromPath(path);
     if (page) return pageFamilyPath(page.family, target);
     return target === 'en' ? HOME_PATH.en : HOME_PATH.vi;

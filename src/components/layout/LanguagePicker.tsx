@@ -2,12 +2,12 @@
 
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
+import { calculatorFromPath, CALCULATOR_PATHS } from '@/lib/calculator-tools';
 import { cn } from '@/lib/cn';
 import { HOME_LANGUAGE_LINKS, htmlLang, type HomeLanguage } from '@/lib/intl-languages';
 import { pageFamilyFromPath, pageFamilyPath } from '@/lib/intl-page-paths';
 import { useLocale } from '@/lib/locale-context';
 import { languageSwitchHref } from '@/lib/route-locale';
-import { TDEE_PATH, tdeeLanguageFromPath } from '@/lib/tdee-content';
 
 function GlobeIcon({ className }: { className?: string }) {
   return (
@@ -29,17 +29,17 @@ function CheckIcon({ className }: { className?: string }) {
 /**
  * Every language as a real link, so the choice works without script and crawlers can follow it.
  * Vietnamese and English keep the current page when it has a twin (the click goes through
- * setLocale, which also stores the choice). The other five have the same calculator, policy, FAQ and
+ * setLocale, which also stores the choice). The other five have the same calculators (TDEE, BMI, protein), policy, FAQ and
  * account-deletion pages, and lead to that page; anywhere else they lead to their home page.
  */
 function useLanguageOptions() {
   const pathname = usePathname() ?? '/';
   const { language, setLocale } = useLocale();
-  const onCalculator = tdeeLanguageFromPath(pathname) !== undefined;
+  const calculator = calculatorFromPath(pathname)?.tool;
   const pageFamily = pageFamilyFromPath(pathname)?.family;
   return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
     const isSiteLocale = code === 'vi' || code === 'en';
-    const intlTarget = onCalculator ? TDEE_PATH[code] : pageFamily ? pageFamilyPath(pageFamily, code) : href;
+    const intlTarget = calculator ? CALCULATOR_PATHS[calculator][code] : pageFamily ? pageFamilyPath(pageFamily, code) : href;
     const target = isSiteLocale ? languageSwitchHref(pathname, code) : intlTarget;
     const onClick = isSiteLocale
       ? (event: MouseEvent<HTMLAnchorElement>) => {
