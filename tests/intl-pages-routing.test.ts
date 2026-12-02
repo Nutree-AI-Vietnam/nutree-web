@@ -11,7 +11,9 @@ test('the new sub-pages belong to their language, other deeper paths do not', ()
   assert.equal(intlLanguageFromPath('/zh/faq/'), 'zh');
   assert.equal(intlLanguageFromPath('/ja/tdee-calculator'), 'ja');
   assert.equal(intlLanguageFromPath('/es'), 'es');
-  assert.equal(intlLanguageFromPath('/es/blog'), undefined);
+  // Every intl language owns its blog; any other deeper path is not a page.
+  assert.equal(intlLanguageFromPath('/es/blog'), 'es');
+  assert.equal(intlLanguageFromPath('/es/blogger'), undefined);
   assert.equal(intlLanguageFromPath('/es/privacy/extra'), undefined);
   assert.equal(intlLanguageFromPath('/en/privacy'), undefined);
 });

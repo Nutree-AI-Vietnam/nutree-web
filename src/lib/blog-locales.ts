@@ -1,5 +1,9 @@
 import type { BlogCategory } from './blog-categories';
+import { DE_BLOG_LOCALE } from './blog-locale-de';
+import { ES_BLOG_LOCALE } from './blog-locale-es';
+import { FR_BLOG_LOCALE } from './blog-locale-fr';
 import { JA_BLOG_LOCALE } from './blog-locale-ja';
+import { ZH_BLOG_LOCALE } from './blog-locale-zh';
 
 /**
  * The blog's languages. Like vinamilk.com.vn/blogs and /en/blogs, each language has its own URL
@@ -10,11 +14,15 @@ import { JA_BLOG_LOCALE } from './blog-locale-ja';
  * contentDir, and add one config entry to BLOG_LOCALES (text and categories included). A language
  * of the five intl home pages (es, fr, de, ja, zh) is routed by src/app/(intl)/[lang]/blog, so its
  * `path` must be /<code>/blog.
+ *
+ * A blog with no published post is hidden: noindex, left out of the sitemap, hreflang and the site
+ * navigation (see blogHasPosts in blog.ts and blog-live.ts). Adding the first .mdx file to its
+ * contentDir turns all of that off, with no code change.
  */
-export type BlogLocale = 'vi' | 'en' | 'ja';
+export type BlogLocale = 'vi' | 'en' | 'es' | 'fr' | 'de' | 'ja' | 'zh';
 
 /** Every language that has a blog, in the order hreflang lists them. */
-export const BLOG_LOCALE_LIST: readonly BlogLocale[] = ['vi', 'en', 'ja'];
+export const BLOG_LOCALE_LIST: readonly BlogLocale[] = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'];
 
 export function isBlogLocale(value: string | null | undefined): value is BlogLocale {
   return BLOG_LOCALE_LIST.some((locale) => locale === value);
@@ -47,7 +55,7 @@ export interface BlogLocaleConfig {
   nativeName: string;
   /** Topics of this language's blog. A post's `category` frontmatter is one of their slugs. */
   categories: readonly BlogCategory[];
-  /** How reading time is measured: Japanese has no spaces, so it counts characters. */
+  /** How reading time is measured: Japanese and Chinese have no spaces, so they count characters. */
   readingSpeed: { unit: 'words' | 'characters'; perMinute: number };
   text: {
     home: string;
@@ -271,5 +279,9 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
       },
     },
   },
+  es: ES_BLOG_LOCALE,
+  fr: FR_BLOG_LOCALE,
+  de: DE_BLOG_LOCALE,
   ja: JA_BLOG_LOCALE,
+  zh: ZH_BLOG_LOCALE,
 };

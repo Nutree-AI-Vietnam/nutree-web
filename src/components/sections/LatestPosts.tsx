@@ -16,6 +16,30 @@ const COPY = {
     subtitle: 'New from the Nutree blog: calories in everyday foods and how to eat for your goal.',
     all: 'See all articles',
   },
+  es: {
+    eyebrow: 'Blog de nutrición',
+    title: 'Calorías, pérdida de peso y menús',
+    subtitle: 'Novedades del blog de Nutree: calorías de los alimentos de cada día y cómo comer según tu objetivo.',
+    all: 'Ver todos los artículos',
+  },
+  fr: {
+    eyebrow: 'Blog nutrition',
+    title: 'Calories, perte de poids et menus',
+    subtitle: 'Les nouveautés du blog Nutree : les calories des aliments du quotidien et comment manger selon votre objectif.',
+    all: 'Voir tous les articles',
+  },
+  de: {
+    eyebrow: 'Ernährungsblog',
+    title: 'Kalorien, Abnehmen und Ernährungspläne',
+    subtitle: 'Neu im Nutree Blog: Kalorien alltäglicher Lebensmittel und wie du dich passend zu deinem Ziel ernährst.',
+    all: 'Alle Artikel ansehen',
+  },
+  zh: {
+    eyebrow: '营养博客',
+    title: '卡路里、减脂与饮食计划',
+    subtitle: 'Nutree 博客新文章：日常食物的热量，以及如何根据目标安排饮食。',
+    all: '查看全部文章',
+  },
   ja: {
     eyebrow: '栄養ブログ',
     title: 'カロリー、PFCバランス、AI食事記録',

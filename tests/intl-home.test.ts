@@ -15,7 +15,7 @@ test('only the five listed paths are home pages in another language', () => {
   assert.deepEqual([...INTL_LANGUAGES], ['es', 'fr', 'de', 'ja', 'zh']);
   assert.equal(intlLanguageFromPath('/es'), 'es');
   assert.equal(intlLanguageFromPath('/zh/'), 'zh');
-  for (const path of ['/', '/en', '/blog', '/es/blog', '/faq', '/it', null]) {
+  for (const path of ['/', '/en', '/blog', '/es/unknown', '/faq', '/it', null]) {
     assert.equal(intlLanguageFromPath(path), undefined, String(path));
   }
 });

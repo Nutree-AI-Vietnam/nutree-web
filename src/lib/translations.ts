@@ -1,4 +1,5 @@
 import { BLOG_LOCALES } from './blog-locales';
+import { isBlogLive } from './blog-live';
 import { isIntlBlogLanguage } from './intl-languages';
 import { WHY_COPY_EN, WHY_COPY_VI, type WhyCopy } from './why-content';
 
@@ -20,12 +21,13 @@ export function getNavLabel(
 /**
  * Nav link target in the given language. English home anchors stay on /en. On a home page in
  * another language (`intlHome`, such as '/es') the anchors stay on that page; its other links are
- * the English ones, except the blog of a language that has its own (such as '/ja' → '/ja/blog').
+ * the English ones, except the blog of a language that has its own and already has posts (such as
+ * '/ja' → '/ja/blog'); while that blog is empty the link stays the English blog.
  */
 export function getNavHref(href: string, locale: Locale, intlHome?: string): string {
   if (intlHome && href.startsWith('/#')) return `${intlHome}${href.slice(1)}`;
   const intlLanguage = intlHome?.slice(1);
-  if (href === '/blog' && isIntlBlogLanguage(intlLanguage)) return BLOG_LOCALES[intlLanguage].path;
+  if (href === '/blog' && isIntlBlogLanguage(intlLanguage) && isBlogLive(intlLanguage)) return BLOG_LOCALES[intlLanguage].path;
   if (locale !== 'en') return href;
   if (href === '/blog') return '/en/blog';
   if (href.startsWith('/#')) return `/en${href.slice(1)}`;

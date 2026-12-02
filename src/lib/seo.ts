@@ -50,6 +50,8 @@ interface PageMetadataInput {
   ogLocale?: string;
   /** hreflang → path of this page in each language, rendered as <link rel="alternate" hreflang>. */
   languages?: Record<string, string>;
+  /** Keeps the page out of search results while its links are still followed. */
+  noindex?: boolean;
 }
 
 /**
@@ -69,6 +71,7 @@ export function createPageMetadata({
   feed,
   ogLocale = 'vi_VN',
   languages,
+  noindex,
 }: PageMetadataInput): Metadata {
   const socialDescription = ogDescription ?? description;
   const openGraph = {
@@ -84,6 +87,7 @@ export function createPageMetadata({
     title,
     description,
     ...(keywords && keywords.length > 0 && { keywords }),
+    ...(noindex && { robots: { index: false, follow: true } }),
     ...((path || feed || languages) && {
       alternates: {
         ...(path && { canonical: path }),

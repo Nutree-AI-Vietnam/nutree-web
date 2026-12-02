@@ -19,6 +19,10 @@ import { getBlogBreadcrumbs, getPostStructuredData } from '../src/lib/blog-struc
 import { INTL_BLOG_LANGUAGES, intlLanguageFromPath } from '../src/lib/intl-languages';
 import { languageSwitchHref } from '../src/lib/route-locale';
 import { getNavHref } from '../src/lib/translations';
+import { liveBlogLocales } from './live-blogs';
+
+// The browser-side list of blogs with posts is set by next.config.js; set it the same way here.
+process.env.NEXT_PUBLIC_BLOG_LIVE_LOCALES = liveBlogLocales().join(',');
 
 const base = process.env.BASE_URL?.replace(/\/$/, '');
 const http = { skip: base ? false : 'set BASE_URL to check rendered HTML' } as const;
@@ -36,11 +40,12 @@ const visible = (...files: ParsedFile[]) =>
     BLOG_LOCALE_LIST.map((locale) => [locale, files.filter(({ post }) => post.locale === locale)])
   ) as Record<BlogLocale, ParsedFile[]>;
 
-test('Japanese is the only language outside vi and en that has a blog, and it lives under /ja', () => {
-  assert.deepEqual([...BLOG_LOCALE_LIST], ['vi', 'en', 'ja']);
-  assert.deepEqual([...INTL_BLOG_LANGUAGES], ['ja']);
+test('Japanese is a blog language that lives under /ja, next to the other six', () => {
+  assert.deepEqual([...BLOG_LOCALE_LIST], ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh']);
+  assert.deepEqual([...INTL_BLOG_LANGUAGES], ['es', 'fr', 'de', 'ja', 'zh']);
   assert.equal(isBlogLocale('ja'), true);
-  assert.equal(isBlogLocale('es'), false);
+  assert.equal(isBlogLocale('es'), true);
+  assert.equal(isBlogLocale('it'), false);
   const ja = BLOG_LOCALES.ja;
   assert.equal(ja.path, '/ja/blog');
   assert.equal(ja.htmlLang, 'ja');
@@ -48,17 +53,18 @@ test('Japanese is the only language outside vi and en that has a blog, and it li
   assert.equal(BLOG_CATEGORIES.ja, ja.categories);
 });
 
-test('Japanese blog pages belong to /ja, other intl languages have no blog', () => {
+test('Japanese blog pages belong to /ja, and look-alike paths belong to no language', () => {
   for (const path of ['/ja/blog', '/ja/blog/', '/ja/blog/onigiri-calorie', '/ja/blog/topic/food-calories/page/2']) {
     assert.equal(intlLanguageFromPath(path), 'ja', path);
   }
-  for (const path of ['/es/blog', '/zh/blog/x', '/ja/blogger', '/ja/blog-x']) {
+  for (const path of ['/it/blog', '/ja/blogger', '/ja/blog-x']) {
     assert.equal(intlLanguageFromPath(path), undefined, path);
   }
 });
 
 test('the header link and the language switch lead to the right blog', () => {
   assert.equal(getNavHref('/blog', 'en', '/ja'), '/ja/blog');
+  // Spanish has a blog, but while it has no post the Spanish pages keep linking to the English one.
   assert.equal(getNavHref('/blog', 'en', '/es'), '/en/blog');
   assert.equal(getNavHref('/#features', 'en', '/ja'), '/ja#features');
   assert.equal(languageSwitchHref('/ja/blog', 'vi'), '/blog');
@@ -189,6 +195,7 @@ test('the sitemap lists the Japanese blog, its posts and the index pairing with 
     assert.equal(entry.alternates, undefined);
   }
   assert.ok(byUrl.has('https://nutreeai.com/ja/blog/topic/food-calories'));
+  // Blogs without posts are not in the sitemap yet.
   assert.equal(byUrl.has('https://nutreeai.com/es/blog'), false);
 });
 

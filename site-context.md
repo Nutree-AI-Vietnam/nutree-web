@@ -47,8 +47,12 @@ Anything still open is marked _Missing_ or "not yet defined".
 - **Home pages in five more languages (from 2026-12-02, Alex's request):** `/es`, `/fr`, `/de`, `/ja`
   and `/zh` translate the home page only, in the app's other five languages. Their links (blog, FAQ,
   policies, quiz) lead to the English pages. Text is in `src/lib/translations-intl.ts`; it carries the
-  same claims as English and no more. Only Japanese has a blog (`/ja/blog`, from 2026-12-02), and
-  the header, footer and home page of `/ja` link to it instead of the English blog.
+  same claims as English and no more. Japanese has a blog (`/ja/blog`, from 2026-12-02), and
+  the header, footer and home page of `/ja` link to it instead of the English blog. Spanish, French, German and
+  Chinese blogs (`/es/blog`, `/fr/blog`, `/de/blog`, `/zh/blog`) are set up the same way but have no posts yet: they
+  are noindex, out of the sitemap and not linked until the first post is published, then switch on by themselves.
+  Write those posts natively for searchers in that language (national food-composition sources, links as
+  `/<code>/blog/<slug>`); see `content/blog/README.md`.
 - **English blog focus (from 2026-11-08):** international English searchers — global foods, nutrition
   basics, weight loss, meal plans and calorie-tracking apps. Do not add new English posts about
   Vietnamese dishes; those stay on the Vietnamese blog. Existing `/en/blog/pho-calories` and

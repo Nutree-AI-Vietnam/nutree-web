@@ -6,8 +6,9 @@ RSS feed (`/blog/feed.xml`) all pick up new files on the next build.
 
 `macro-la-gi.mdx` is a complete example that follows every rule below.
 
-The blog has a separate English edition (see [English posts](#english-posts)) and a Japanese one (see [Japanese posts](#japanese-posts)). Everything below applies
-to both languages unless that section says otherwise.
+The blog has a separate English edition (see [English posts](#english-posts)) and a Japanese one (see [Japanese posts](#japanese-posts)), and Spanish, French, German and Chinese ones (see
+[Spanish, French, German and Chinese posts](#spanish-french-german-and-chinese-posts)). Everything below applies
+to every language unless that section says otherwise.
 
 ## Adding a post
 
@@ -422,6 +423,48 @@ The Japanese blog is a third blog, at `/ja/blog`, for people searching Google in
   dates, disclaimer and the table of contents switch to Japanese automatically.
 - **Pictures:** in `public/ja/blog/<slug>/`, written as `/ja/blog/<slug>/<name>.jpg`; `npm run blog:image`
   accepts that path. Link Japanese posts as `/ja/blog/<slug>`.
+
+## Spanish, French, German and Chinese posts
+
+Four more blogs sit at `/es/blog`, `/fr/blog`, `/de/blog` and `/zh/blog`, built like the Japanese one. They
+start with no posts: drop the first `.mdx` file into the folder and the blog switches on with the next build.
+
+| | Spanish | French | German | Chinese (Simplified) |
+| --- | --- | --- | --- | --- |
+| File | `content/blog/es/<slug>.mdx` | `content/blog/fr/<slug>.mdx` | `content/blog/de/<slug>.mdx` | `content/blog/zh/<slug>.mdx` |
+| Post URL | `/es/blog/<slug>` | `/fr/blog/<slug>` | `/de/blog/<slug>` | `/zh/blog/<slug>` |
+| Category page | `/es/blog/topic/<category>` | `/fr/blog/topic/<category>` | `/de/blog/topic/<category>` | `/zh/blog/topic/<category>` |
+| Feed | `/es/blog/feed.xml` | `/fr/blog/feed.xml` | `/de/blog/feed.xml` | `/zh/blog/feed.xml` |
+| Reserved slugs | `page`, `topic`, `feed` | same | same | same |
+
+- **Empty until the first post.** While a language has no published post its index is `noindex`, it is not in the
+  sitemap, no other blog lists it in hreflang, and the header, footer, language picker and home page do not link
+  to it (`/es`, `/fr`, `/de` and `/zh` keep linking to the English blog). The first published post removes all of
+  that by itself; nothing in the code changes. A post with `draft: true` does not count in production.
+- **Write natively.** Write for readers who search in that language, from what they search for; do not translate an
+  English or Vietnamese post. Check the live Google results in that country first, as for any page. The slug is the
+  romanised or English search phrase in lowercase ASCII (`cuantas-calorias-tiene-una-tortilla`, `calories-baguette`,
+  `kalorien-brezel`, `mi-fan-re-liang`); Chinese posts use pinyin or English words, never characters.
+- **Categories** use the same slugs as Japanese: `food-calories`, `weight-loss`, `nutrition-basics`,
+  `meal-plans`, `ai-calorie-tracking`. None is paired by hreflang with another language's category.
+- **hreflang.** A post is alone unless the same topic really exists in another language. Then add
+  `translationOf: "<language>:<slug>"` (such as `en:pho-calories`) to one of the two posts; the language prefix is
+  required. Posts linked through a third language are paired automatically. The index of each blog that has posts
+  pairs with the other blogs that have posts.
+- **Numbers.** Use the country's own food-composition data where it exists, and name the food: BEDCA (Spain), Ciqual
+  from ANSES (France), the Bundeslebensmittelschlüssel (Germany) and the 《中国食物成分表》 (China). For reference
+  intakes use the national guidance (for example the Spanish AESAN, the French ANSES, the German DGE and the Chinese
+  《中国居民膳食指南》). Say which amounts are your own assumptions.
+- **Format.** Use each language's own number conventions (a decimal comma in Spanish, French and German, a decimal
+  point in Chinese); never `~` (MDX reads `~~` as strikethrough). Reading time is words at 200 a minute, except
+  Chinese, which counts characters at 400 a minute (and leaves `wordCount` out of the structured data). No prices, no
+  "free" (gratis, gratuit, kostenlos, 免费), no "best" and no medical promises.
+- **Sections:** name the questions section and the sources section in that language (`## Preguntas frecuentes` and
+  `## Fuentes`, `## Questions fréquentes` and `## Sources`, `## Häufige Fragen` and `## Quellen`, `## 常见问题` and
+  `## 参考资料`). `<Callout>` labels, the byline, dates, disclaimer and the table of contents switch language
+  automatically; the disclaimer links to that language's own `/<code>/research` page.
+- **Pictures:** in `public/<code>/blog/<slug>/`, written as `/<code>/blog/<slug>/<name>.jpg`; `npm run blog:image`
+  accepts that path. Link posts as `/<code>/blog/<slug>`.
 
 ## Preview and publish
 

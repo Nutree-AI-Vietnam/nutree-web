@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import {
+  blogHasPosts,
   getActiveCategories,
   getAllPosts,
   getCategoryPath,
@@ -89,8 +90,12 @@ function alternates(paths: Partial<Record<BlogLocale, string>>): Pick<SitemapEnt
  * only list posts.
  */
 function blogEntries(locale: BlogLocale): MetadataRoute.Sitemap {
+  // A blog without posts is a thin page: it stays out of the sitemap until its first post.
+  if (!blogHasPosts(locale)) return [];
   const posts = getAllPosts(locale);
-  const indexPaths = Object.fromEntries(BLOG_LOCALE_LIST.map((item) => [item, BLOG_LOCALES[item].path]));
+  const indexPaths = Object.fromEntries(
+    BLOG_LOCALE_LIST.filter(blogHasPosts).map((item) => [item, BLOG_LOCALES[item].path])
+  );
 
   return [
     {

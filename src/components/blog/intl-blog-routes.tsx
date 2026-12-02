@@ -11,10 +11,11 @@ import {
 import { INTL_BLOG_LANGUAGES, isIntlBlogLanguage, type IntlBlogLanguage } from '@/lib/intl-languages';
 
 /*
- * The blog routes of the languages that sit under /<lang>/ (today only /ja/blog). The page files in
- * src/app/(intl)/[lang]/blog only re-export these. The layout accepts every intl language, so a
- * language without a blog, such as /es/blog, must answer 404 here and is left out of the static
- * params; dynamicParams = false on each page makes that final.
+ * The blog routes of the languages that sit under /<lang>/ (/es, /fr, /de, /ja, /zh). The page files
+ * in src/app/(intl)/[lang]/blog only re-export these. The layout accepts every intl language, so a
+ * language without a blog must answer 404 here and is left out of the static params;
+ * dynamicParams = false on each page makes that final. A blog with no posts still has its index
+ * (noindex, see blogIndexRoute) but no post, topic or numbered page.
  */
 
 type LangParams<P> = Promise<{ lang: string } & P>;
