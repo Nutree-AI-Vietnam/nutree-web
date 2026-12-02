@@ -6,6 +6,12 @@ const hasPostHogSourceMapConfig =
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  // The Vietnamese layout reads the request (path header, language cookie), so its pages render
+  // per request and Next streams their metadata into <body> for every client it does not treat
+  // as an "HTML-limited bot". Googlebot is not on that list, and search engines read the title,
+  // description, canonical, hreflang and robots tags from <head> only. Matching every user agent
+  // keeps those tags in <head> for all clients.
+  htmlLimitedBots: /.*/,
   // Blog picture sources are only read by the image scripts, so keep them out of the server bundles.
   outputFileTracingExcludes: {
     '*': ['content/blog/images/**'],
