@@ -1,4 +1,6 @@
 import { FaqPageClient } from '@/app/(vi)/faq/faq-page-client';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { faqStructuredData } from '@/lib/structured-data';
 import { languageAlternatesFor } from '@/lib/privacy-path';
 import { createPageMetadata } from '@/lib/seo';
 import { translations } from '@/lib/translations';
@@ -14,5 +16,10 @@ export const metadata = createPageMetadata({
 });
 
 export default function EnglishFaqPage() {
-  return <FaqPageClient locale="en" />;
+  return (
+    <>
+      <JsonLd data={faqStructuredData('en')} />
+      <FaqPageClient locale="en" />
+    </>
+  );
 }

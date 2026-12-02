@@ -121,6 +121,16 @@ The team confirmed these apply everywhere. Rules 2 to 8 match the health content
 7. Never call the quiz free or say how long it takes.
 8. Never link to other calorie-counting apps.
 
+**Decisions by Alex on 2026-12-02 (they narrow rules 3 and 6 for the home page only):**
+
+- The four home page testimonials are real. Keep them, with the disclaimer above them.
+- The home page may show the store rating, and its structured data may carry it, as long as the
+  number is read from the store listings and dated (`STORE_RATING` in `src/lib/constants.ts`:
+  4.7 on the App Store in Vietnam from 4,629 ratings, 4.7 on Google Play, read 2026-12-02).
+- "Tải miễn phí" (free to download) stays in the home description. The stores list the app as a
+  free download with plans sold inside it. Rule 6 still forbids saying Nutree itself is free.
+- Blog posts keep rules 3 and 6 unchanged: no ratings, user numbers or store rankings there.
+
 **Tone of voice:** friendly.
 
 **Competitors:** the team said yes when asked whether content may name competitors (MacroFactor,

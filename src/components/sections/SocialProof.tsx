@@ -2,11 +2,9 @@
 
 import type { ReactNode } from 'react';
 import { useInView } from '@/hooks/useInView';
-import { appStoreUrl, SITE_CONFIG } from '@/lib/constants';
+import { appStoreUrl, SITE_CONFIG, STORE_RATING } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 
-/** Public store signal used on the landing awards row: 4.7 average, 5000+ total ratings. */
-const APP_STORE_RATING = '4.7';
 
 function Laurel({ side }: { side: 'left' | 'right' }) {
   return (
@@ -85,7 +83,7 @@ export function SocialProof() {
           <Award className="order-first w-full md:order-none md:w-auto">
             <span className="flex h-8 flex-col items-center justify-end">
               <span className="font-display text-[21px] font-semibold leading-none tracking-[-0.02em] text-[#121212]">
-                {APP_STORE_RATING}
+                {STORE_RATING.value}
               </span>
               <Stars />
             </span>
