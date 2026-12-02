@@ -42,7 +42,7 @@ export function LatestPosts({ language }: { language: BlogLocale }) {
     <section aria-labelledby="home-blog" className="section-padding relative">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary-emerald">{copy.eyebrow}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary-forest">{copy.eyebrow}</p>
           <h2 id="home-blog" className="mt-3 text-balance font-display text-3xl font-bold text-foreground md:text-4xl">
             {copy.title}
           </h2>
