@@ -23,7 +23,7 @@ export function isIntlLanguage(value: string | null | undefined): value is IntlL
 /** Pages that exist under each of the five languages, besides the home page. Not blog or the quiz. */
 const INTL_SUBPAGES: readonly string[] = [...INTL_CALCULATOR_SLUGS, ...INTL_SUBPAGE_SLUGS];
 
-/** The languages among the five that have a blog, such as 'ja'. Their blog lives at /<code>/blog. */
+/** The languages among the five that have a blog (all five). Their blog lives at /<code>/blog. */
 export type IntlBlogLanguage = BlogLocale & IntlLanguage;
 export const INTL_BLOG_LANGUAGES: readonly IntlBlogLanguage[] = INTL_LANGUAGES.filter(
   (language): language is IntlBlogLanguage =>
@@ -36,7 +36,7 @@ export function isIntlBlogLanguage(value: string | null | undefined): value is I
 
 /**
  * `/es` → 'es', and `/es/bmi-calculator` → 'es'. A language with a blog also owns everything under
- * /<code>/blog, so `/ja/blog/<slug>` → 'ja'. Any other deeper path, such as `/es/blog`, is not a
+ * /<code>/blog, so `/ja/blog/<slug>` → 'ja'. Any other deeper path, such as `/es/unknown`, is not a
  * page in that language and returns undefined.
  */
 export function intlLanguageFromPath(pathname: string | null | undefined): IntlLanguage | undefined {

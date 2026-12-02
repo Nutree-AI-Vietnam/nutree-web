@@ -77,7 +77,7 @@ export const JA_BLOG_LOCALE: BlogLocaleConfig = {
     disclaimerLabel: '健康に関する内容について',
     disclaimer:
       'この記事は一般的な情報の提供を目的としたもので、医師や管理栄養士による診断・助言に代わるものではありません。妊娠中・授乳中の方、持病のある方、服薬中の方は、食事を変える前に専門家へ相談してください。Nutreeが参照する情報源は',
-    disclaimerLink: 'こちらのページ（英語・ベトナム語）',
+    disclaimerLink: 'こちらのページ',
     opensInNewTab: '（新しいタブで開きます）',
     footnotes: '脚注',
     footnoteBack: '本文へ戻る',

@@ -234,14 +234,14 @@ quiz, where people actually buy.
     weren't indexed, slow down.
 - **Categories with an approved first page** (the routine may publish more pages in these):
   - Vietnamese dish calories (VI only). Template: `content/blog/pho-bo-bao-nhieu-calo.mdx`.
-- **English international categories waiting for a first page** (draft PR only until approved):
+- **English international categories waiting for a first page** (since 2026-12-02 the first page is published like any other, rule 19):
   - `nutrition-basics` (e.g. how many calories should I eat, what is TDEE)
   - `weight-loss-muscle-gain` (e.g. calorie deficit for weight loss)
   - `meal-plans` (e.g. high protein breakfast ideas)
   - `ai-calorie-tracking` (e.g. AI calorie tracker from photos)
   - Do not open new posts under `vietnamese-food-calories` in English.
 - **New Vietnamese categories waiting for a first page** (the routine drafts these as a pull
-  request and never publishes them):
+  request and, since 2026-12-02, publishes them like any other page, rule 19):
   - "[competitor] alternative"
   - "[A] vs [B]"
   - "[app] for [audience]"
@@ -295,12 +295,50 @@ category is a draft pull request (rule 19).
 
 ## Daily content queue (from 2026-10-26)
 
-Content goes out one page a day, never in bulk (Alex, 2026-10-25: "This should be daily job everyday
-not a bulk publishing now"). The daily "Nutree SEO" scheduled task takes the first row marked "Next" that
-it is allowed to do, then marks it "Done <date>" (or "Draft PR <link>") in the same commit. One page
-a day in total, English and Vietnamese together (rule 16). Rows that start a new category only ever
-go to the team as a draft pull request (rule 19), at most one open at a time; the routine then moves
-on to the next row the following day.
+Content goes out in every language that has a blog (VI, EN, JA, ES, FR, DE, ZH), each at the pace in
+"Pace per language" below (Alex, 2026-12-03; before that it was one page a day in total). For each
+language that is due, the daily "Nutree SEO" scheduled task takes the first row marked "Next" in that
+language, then marks it "PR #<number> <date>" in the same pull request. Never two pages in one language
+on one day (rule 16).
+When a language has no "Next" row, the task adds five rows for it from that language's own searches:
+long-tail keywords a small site can win, not translations of rows in another language. The "draft PR"
+notes in the Type column are history: since 2026-12-02 a first page of a category no longer waits as
+a draft (rule 19). ES, FR, DE and ZH have no rows yet; their blogs went in on 2026-12-03 and stay
+hidden from the sitemap and navigation until each has its first post.
+
+### Pace per language
+
+Starting point on 2026-12-03: Google had indexed 42 of the site's pages and left 34 out, 21 of them blog
+posts marked "Discovered – currently not indexed", at one new page a day. Writing faster than Google
+indexes only lengthens that queue, so each language starts low and earns a faster pace.
+
+| Lang | Pages a week | Set on | Why |
+| --- | --- | --- | --- |
+| VI | 7 | 2026-12-03 | Already gets clicks; about ten posts were still unindexed, so watch for a step down |
+| EN | 3 | 2026-12-03 | Impressions but almost no clicks |
+| JA | 3 | 2026-12-03 | Three posts, no data yet |
+| ES | 2 | 2026-12-03 | Empty blog |
+| FR | 2 | 2026-12-03 | Empty blog |
+| DE | 2 | 2026-12-03 | Empty blog |
+| ZH | 2 | 2026-12-03 | Empty blog |
+
+The steps are 2, 3, 5 and 7 pages a week. A language is due on a given day when it has published fewer
+pages in the last 7 days than its number here and none in the last `floor(7 / number)` days minus one
+(so 2 a week leaves at least two clear days between pages, 3 a week at least one).
+
+Each Monday, for each language, from Search Console and the run log:
+
+- **Indexed share:** of that language's posts between 14 and 45 days old, the share Search Console
+  reports as indexed. Needs at least four such posts; with fewer, keep the pace.
+- **Step up one** when the indexed share is 80% or more, and the indexed posts together had at least
+  one impression in the last 28 days. A language that is indexed but never shown has a keyword
+  problem, not a volume problem: fix the queue instead.
+- **Step down one** when the indexed share is under 60%. At 2 a week with a share under 40%, pause
+  the language and say so at the top of the report.
+- Otherwise keep the pace. Never move more than one step in a week.
+
+When the pace moves, change the row (number, date, the share that caused it) in the same pull request
+as that day's post.
 
 | # | Lang | Page | Type | Status |
 | --- | --- | --- | --- | --- |

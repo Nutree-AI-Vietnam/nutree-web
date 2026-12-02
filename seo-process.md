@@ -43,8 +43,12 @@ Source: "The complete 20-prompt SEO campaign process with Claude Opus 5.5" (X po
     clicks for. If optimizing it for a new query could cost those clicks, create a new page instead.
 15. **Verify the report, not just the work.** After every edit, check the diff removed nothing
     that wasn't asked for. Check every ranking we claim on the live Google results that day.
-16. **Pace.** At most one new page a day. On 2026-10-18 the team chose one a day. The guide
-    suggests about one a week for a site with little authority.
+16. **Pace.** Every language that has a blog (vi, en, ja, es, fr, de, zh) gets new pages, each at
+    its own pace, and never two pages in one language on one day. The pace is set by how well Google
+    indexes that language's posts, not by how fast we can write: a post that is not indexed brings
+    no visit. The "Pace per language" table in `seo-roadmap.md` holds each language's current pace
+    and the rule for moving it (Alex, 2026-12-03). The steps are 2, 3, 5 and 7 pages a week; seven
+    a week in all seven languages is the ceiling, reached only when indexing supports it.
 17. **Rewrite what underperforms.** Alex dropped the 90-day rule on 2026-12-02. A post may be
     improved as soon as Search Console shows it needs it (see "Automated publishing"), but not
     more than once in 14 days, so each change has time to show an effect. Rule 14 still applies.
@@ -69,15 +73,17 @@ published nothing since 2026-11-08). It reads this file, `site-context.md`, `seo
 - **Health check first.** Every run checks the live site before any content work: the home pages
   and the newest post in each language answer 200, their title, description, canonical and hreflang
   sit inside `<head>`, and the newest posts are in `/sitemap.xml`.
-- **Indexing gate.** If five or more posts older than 14 days are still unknown to Google, the run
-  writes no new page. It works on getting the existing ones indexed instead (internal links, a list
-  of URLs to submit by hand in Search Console).
+- **Indexing watch.** When five or more posts older than 14 days are still unknown to Google, the
+  run still writes (Alex, 2026-12-02), and lists the unindexed URLs in its report so a person can
+  submit them by hand in Search Console.
 - **Pull requests, merged by the task.** The task never pushes to `main` directly. Every page and
   every edit is a pull request, and since 2026-12-02 the task squash-merges its own blog pull
   requests when the checks in "Automated publishing" pass.
-- Content goes out one page a day, never in bulk (Alex, 2026-10-25). The routine takes the next
-  row of the "Daily content queue" in `seo-roadmap.md`: Vietnamese and English pages alternate,
-  and both count toward the one page a day (rule 16).
+- Content goes out at each language's pace (rule 16 and "Pace per language" in `seo-roadmap.md`).
+  For each language that is due that day the routine takes that language's next row of the "Daily
+  content queue" in `seo-roadmap.md`, and adds five rows for a language whose rows have run out.
+  Each page is its own pull request. On Mondays the routine moves each language's pace up or
+  down by the rule in that table and says so in its report.
 - A pull request stays open as a draft, for a person, only when QA still fails after three rounds
   or when it touches anything outside blog content.
 
@@ -97,6 +103,11 @@ The task may squash-merge a pull request it opened only when all of these hold:
    every number sourced with two sources opened and matched, images, call to action).
 3. `npm run type-check`, `npm run lint` and `npm run build` pass, and the pull request's own checks
    on GitHub are green.
+
+Since 2026-12-03 this covers all seven blog languages. Posts in ja, es, fr, de and zh are written
+by a machine and go live without a native reader (Alex's decision), so for them the QA agent also
+checks the language itself: one language throughout, nothing translated word for word, and the
+food names, units and formats that market uses.
 
 After the deploy the task opens the page on the live site and confirms status 200, the title and the
 canonical. If the live check fails it opens a revert pull request, merges it and reports.

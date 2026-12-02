@@ -10,6 +10,7 @@ import { FinalCTA } from '@/components/sections/FinalCTA';
 import { LatestPosts } from '@/components/sections/LatestPosts';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
+import { blogHasPosts } from '@/lib/blog';
 import { isBlogLocale } from '@/lib/blog-locales';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { homeStructuredData } from '@/lib/structured-data';
@@ -32,8 +33,8 @@ export function HomePage({ language }: { language: HomeLanguage }) {
         <BentoFeatures />
         <Comparison />
         <Testimonials />
-        {/* Only the languages that have a blog show its latest posts. */}
-        {isBlogLocale(language) && <LatestPosts language={language} />}
+        {/* Only a language whose blog has posts shows its latest posts. */}
+        {isBlogLocale(language) && blogHasPosts(language) && <LatestPosts language={language} />}
         <FinalCTA />
       </AuroraBackground>
     </>

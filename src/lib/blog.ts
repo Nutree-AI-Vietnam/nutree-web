@@ -6,9 +6,9 @@ import { BLOG_LOCALES, BLOG_LOCALE_LIST, DEFAULT_BLOG_LOCALE, type BlogLocale } 
 import { getImageSize } from './image-size';
 
 /**
- * Vietnamese articles live in content/blog/<slug>.mdx, English ones in content/blog/en/<slug>.mdx and
- * Japanese ones in content/blog/ja/<slug>.mdx; content/blog/README.md documents the format. Each language is a separate blog with its own URLs
- * (see blog-locales.ts).
+ * Vietnamese articles live in content/blog/<slug>.mdx, every other language's in
+ * content/blog/<code>/<slug>.mdx (en, es, fr, de, ja, zh); content/blog/README.md documents the
+ * format. Each language is a separate blog with its own URLs (see blog-locales.ts).
  */
 export const POSTS_PER_PAGE = 12;
 
@@ -94,6 +94,16 @@ let cachedPosts: PostsByLocale | undefined;
  */
 export function getAllPosts(locale: BlogLocale): BlogPost[] {
   return loadPosts()[locale];
+}
+
+/**
+ * Whether a language's blog has at least one published post. A blog without one is kept out of
+ * search and navigation: noindex, no sitemap entry, no hreflang, no links from the site. The first
+ * post turns that off by itself. Client components cannot read files, so they ask blog-live.ts,
+ * which next.config.js fills in at build time from the same folders.
+ */
+export function blogHasPosts(locale: BlogLocale): boolean {
+  return getAllPosts(locale).length > 0;
 }
 
 function loadPosts(): PostsByLocale {

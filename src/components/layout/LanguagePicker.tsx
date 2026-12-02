@@ -4,7 +4,8 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { calculatorFromPath, CALCULATOR_PATHS } from '@/lib/calculator-tools';
 import { cn } from '@/lib/cn';
-import { BLOG_LOCALES, isBlogLocale } from '@/lib/blog-locales';
+import { isBlogLive } from '@/lib/blog-live';
+import { BLOG_LOCALES } from '@/lib/blog-locales';
 import { HOME_LANGUAGE_LINKS, htmlLang, type HomeLanguage } from '@/lib/intl-languages';
 import { pageFamilyFromPath, pageFamilyPath } from '@/lib/intl-page-paths';
 import { useLocale } from '@/lib/locale-context';
@@ -32,7 +33,7 @@ function CheckIcon({ className }: { className?: string }) {
  * Vietnamese and English keep the current page when it has a twin (the click goes through
  * setLocale, which also stores the choice). The other five have the same calculators (TDEE, BMI, protein), policy, FAQ and
  * account-deletion pages, and lead to that page; anywhere else they lead to their home page. On a
- * blog page, a language that has its own blog leads to that blog's index.
+ * blog page, a language whose blog has posts leads to that blog's index; an empty blog is skipped.
  */
 function useLanguageOptions() {
   const pathname = usePathname() ?? '/';
@@ -42,7 +43,7 @@ function useLanguageOptions() {
   const onBlog = Object.values(BLOG_LOCALES).some(({ path }) => pathname === path || pathname.startsWith(`${path}/`));
   return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
     const isSiteLocale = code === 'vi' || code === 'en';
-    const blogIndex = onBlog && isBlogLocale(code) ? BLOG_LOCALES[code].path : undefined;
+    const blogIndex = onBlog && isBlogLive(code) ? BLOG_LOCALES[code].path : undefined;
     const intlTarget =
       blogIndex ?? (calculator ? CALCULATOR_PATHS[calculator][code] : pageFamily ? pageFamilyPath(pageFamily, code) : href);
     const target = isSiteLocale ? languageSwitchHref(pathname, code) : intlTarget;

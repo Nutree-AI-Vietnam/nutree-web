@@ -26,9 +26,10 @@ import {
   parsePageNumber,
   toIsoDateTime,
 } from '@/lib/blog';
-import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from '@/lib/blog-locales';
+import { BLOG_LOCALES, type BlogLocale } from '@/lib/blog-locales';
 import { getBlogBreadcrumbs, getPostStructuredData } from '@/lib/blog-structured-data';
 import { pageFamilyPath } from '@/lib/intl-page-paths';
+import { blogIndexMetadata, listingMetadata } from '@/lib/blog-metadata';
 import { createPageMetadata, postPageTitle } from '@/lib/seo';
 
 /*
@@ -36,28 +37,10 @@ import { createPageMetadata, postPageTitle } from '@/lib/seo';
  * only pick the language and re-export these, so the two blogs never drift apart.
  */
 
-function listingMetadata(locale: BlogLocale, input: { title: string; description: string; path: string; languages?: Record<string, string> }) {
-  const config = BLOG_LOCALES[locale];
-  return createPageMetadata({
-    ...input,
-    ogLocale: config.ogLocale,
-    feed: { url: config.feedPath, title: config.name },
-  });
-}
-
-/** <locale path>: the blog index. Both languages always have one, so they pair with hreflang. */
+/** <locale path>: the blog index; metadata (noindex while empty) is in blog-metadata.ts. */
 export function blogIndexRoute(locale: BlogLocale) {
-  const config = BLOG_LOCALES[locale];
-
   return {
-    metadata: listingMetadata(locale, {
-      title: config.indexTitle,
-      description: config.description,
-      path: config.path,
-      languages: getLanguageAlternates(
-        Object.fromEntries(BLOG_LOCALE_LIST.map((item) => [item, BLOG_LOCALES[item].path]))
-      ),
-    }),
+    metadata: blogIndexMetadata(locale),
     Page: function BlogIndexPage() {
       return (
         <BlogListing

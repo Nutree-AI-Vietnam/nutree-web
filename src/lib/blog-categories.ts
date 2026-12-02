@@ -12,8 +12,8 @@ export interface BlogCategory {
 /**
  * Blog categories per language, defined with the rest of each language's settings in
  * blog-locales.ts. A post's `category` frontmatter must be one of its language's slugs, and each
- * slug becomes a page at /blog/chu-de/<slug> (Vietnamese), /en/blog/topic/<slug> (English) or
- * /ja/blog/topic/<slug> (Japanese). Categories that share an `id` are the same topic, and their
+ * slug becomes a page at /blog/chu-de/<slug> (Vietnamese) or /<code>/blog/topic/<slug> (every other
+ * language, such as /en/blog/topic/<slug> and /ja/blog/topic/<slug>). Categories that share an `id` are the same topic, and their
  * pages link to each other with hreflang; give a language-specific `id` to a topic with no twin.
  */
 export const BLOG_CATEGORIES = Object.fromEntries(

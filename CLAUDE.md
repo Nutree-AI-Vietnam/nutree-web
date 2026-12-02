@@ -22,7 +22,10 @@ steps are in `seo-roadmap.md`.
 Vietnamese articles live in `content/blog/<slug>.mdx` and are published at `/blog/<slug>`; English
 articles live in `content/blog/en/<slug>.mdx` and are published at `/en/blog/<slug>`, a separate blog
 paired with the Vietnamese one by `hreflang`. Japanese articles live in `content/blog/ja/<slug>.mdx` and
-are published at `/ja/blog/<slug>`, a third blog (see "Japanese posts" in `content/blog/README.md`). Before writing or
+are published at `/ja/blog/<slug>`, a third blog (see "Japanese posts" in `content/blog/README.md`). Spanish, French,
+German and Chinese blogs (`content/blog/<es|fr|de|zh>/`, published at `/<code>/blog/<slug>`) exist too but start empty
+and stay hidden (noindex, no sitemap, no links) until their first post; see "Spanish, French, German and Chinese posts"
+in `content/blog/README.md`. Before writing or
 editing a post, read `content/blog/README.md`: it defines the file name, frontmatter, categories,
 allowed components and the health-content rules. `npm run build` validates every post.
 
@@ -31,12 +34,14 @@ allowed components and the health-content rules. `npm run build` validates every
 - Categories: `src/lib/blog-categories.ts`
 - MDX components and styles: `src/components/blog/`
 - Routes: `src/components/blog/blog-routes.tsx`, re-exported by `src/app/(vi-static)/blog/` and
-  `src/app/(en)/en/blog/`; the languages under `/<lang>/` (today `/ja/blog`) go through
+  `src/app/(en)/en/blog/`; the languages under `/<lang>/` (`/es`, `/fr`, `/de`, `/ja`, `/zh` blogs) go through
   `src/components/blog/intl-blog-routes.tsx` and `src/app/(intl)/[lang]/blog/`
-  (RSS feeds at `/blog/feed.xml`, `/en/blog/feed.xml` and `/ja/blog/feed.xml`)
+  (RSS feeds at `/blog/feed.xml` and `/<code>/blog/feed.xml`)
+- Empty blogs: `blogHasPosts(locale)` in `src/lib/blog.ts` is the one test for "this blog has a post" (sitemap, index
+  metadata, home page). Client components use `src/lib/blog-live.ts`, filled by `next.config.js` from the same folders
 - Adding a language: add its code to `BlogLocale` and `BLOG_LOCALE_LIST`, add one entry to `BLOG_LOCALES`
   in `src/lib/blog-locales.ts` (text and categories included; `blog-locale-ja.ts` is the model) and put
-  its posts in the `contentDir` folder
+  its posts in the `contentDir` folder (keep a `.gitkeep` there until the first post)
 
 ## Architecture
 

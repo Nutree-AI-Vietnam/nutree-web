@@ -1,11 +1,15 @@
 const withPostHog = require('@posthog/nextjs-config').withPostHogConfig;
 
+const { liveBlogLocales } = require('./scripts/blog-live-locales.cjs');
+
 const hasPostHogSourceMapConfig =
   process.env.POSTHOG_PERSONAL_API_KEY && process.env.POSTHOG_ENV_ID;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  // The blog languages that have posts; an empty blog is hidden from the site navigation (src/lib/blog-live.ts).
+  env: { NEXT_PUBLIC_BLOG_LIVE_LOCALES: liveBlogLocales().join(',') },
   // The Vietnamese layout reads the request (path header, language cookie), so its pages render
   // per request and Next streams their metadata into <body> for every client it does not treat
   // as an "HTML-limited bot". Googlebot is not on that list, and search engines read the title,
