@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo';
 import { AppleIcon } from '@/components/ui/AppleIcon';
 import { AndroidIcon } from '@/components/ui/AndroidIcon';
+import { LanguagePicker } from './LanguagePicker';
 import { MobileMenu } from './MobileMenu';
 import { cn } from '@/lib/cn';
 import { appStoreUrl, NAV_LINKS, SITE_CONFIG } from '@/lib/constants';
@@ -18,7 +19,7 @@ const pillClass =
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { locale, language, intlHome, setLocale, t } = useLocale();
+  const { locale, language, intlHome, t } = useLocale();
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
   useEffect(() => {
@@ -60,28 +61,9 @@ export function Header() {
               ))}
             </nav>
 
-            {/* Desktop: Language Toggle + Store links */}
+            {/* Desktop: language picker + store links */}
             <div className="hidden items-center gap-3 md:flex">
-              <button
-                type="button"
-                onClick={() => setLocale(intlHome ? 'en' : locale === 'en' ? 'vi' : 'en')}
-                className="flex items-center gap-1.5 rounded-full border border-primary-forest/20 px-3 py-1.5 text-sm font-medium transition-colors hover:border-primary-forest/40"
-                aria-label={intlHome ? 'English' : locale === 'en' ? 'Tiếng Việt' : 'English'}
-              >
-                {intlHome ? (
-                  <>
-                    <span className="text-foreground">{language.toUpperCase()}</span>
-                    <span className="text-muted">/</span>
-                    <span className="text-muted">EN</span>
-                  </>
-                ) : (
-                  <>
-                    <span className={locale === 'en' ? 'text-foreground' : 'text-muted'}>EN</span>
-                    <span className="text-muted">/</span>
-                    <span className={locale === 'vi' ? 'text-foreground' : 'text-muted'}>VI</span>
-                  </>
-                )}
-              </button>
+              <LanguagePicker />
 
               {/* Visible store names stay inside the accessible name (WCAG 2.5.3). */}
               <a
