@@ -12,6 +12,18 @@ export const SITE_TITLE_EN = 'Nutree | AI nutrition assistant, calorie counter &
 /** Existing English product description from site config. */
 export const SITE_DESCRIPTION_EN = SITE_CONFIG.description;
 
+/**
+ * Search results cut a title at about 60 characters. A post title that already fills that space
+ * goes out on its own; shorter ones carry the brand. Google shows the site name on its own line
+ * above the title either way.
+ */
+const SEARCH_TITLE_LIMIT = 60;
+const BRAND_SUFFIX = ' | Nutree';
+
+export function postPageTitle(title: string): string {
+  return [...title].length + BRAND_SUFFIX.length <= SEARCH_TITLE_LIMIT ? `${title}${BRAND_SUFFIX}` : title;
+}
+
 export const DEFAULT_OG_IMAGE = {
   url: '/og-image.png',
   width: 1200,
