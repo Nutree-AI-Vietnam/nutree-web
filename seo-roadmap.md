@@ -225,6 +225,51 @@ quiz, where people actually buy.
   - "Thực phẩm giàu [X]" (a food list, Vinamilk's "thuc-pham-giau-X" pattern)
   - "[Situation] nên ăn gì" (Vinamilk's "nên ăn gì" pattern)
 
+## Content research: beyond dish calories (2026-12-02)
+
+Alex asked why every post is about calories and which keywords actually work. Two sources, both
+read on 2026-12-02. Neither gives search volumes; none are quoted here.
+
+**Our own Search Console (90 days to 2026-11-30):**
+
+- The 20 dish posts drew about 21,000 impressions and 32 clicks. Every one sits at position 5 to 8
+  with a CTR of 0.0 to 0.5%. Being shown is not the problem; being clicked is.
+- The pages with the best CTR are the ones about the app, not about a dish:
+  `/blog/chu-de/ung-dung-ai` 1.6%, `/blog/app-tinh-calo-bang-hinh-anh` 2.1%.
+- Outside "calo" and the brand name there are almost no queries, because there is almost no other
+  content. The few that appear point at three angles the dish posts only touch:
+  "ăn bún thịt nướng có mập không" (12 impressions, position 9.7), "ăn gỏi cuốn có giảm cân không"
+  (11, position 10.2); English "beef pho macros" and variants; and trust questions asked next to the
+  brand ("có uy tín không", "app này an toàn không", "giá đăng kí", "mã giảm giá").
+
+**Live Google results for 13 topic groups** (web search, composition of page one only; the tool
+could not show AI overviews, snippets or autocomplete, and searches from the US):
+
+| Language | Topic | Who is on page one | Verdict |
+|---|---|---|---|
+| EN | "calorie banking", "weekly calorie budget" | Small app and fitness blogs, a Cronometer forum thread; no major health site | Best fit: it is the feature Nutree is built on |
+| EN | "what to do after overeating one day" | Small blogs plus Cleveland Clinic and Healthline | Long tail only |
+| EN | "[app] alternative", "[A] vs [B]" | Almost only other apps' own blogs | Open, but about 20 apps compete |
+| EN | "how accurate are AI calorie apps" | Only app vendors' blogs | Open to a real test of our own |
+| EN | Vietnamese dish calories | Nutrition databases and trackers | Same format that gets no clicks in Vietnamese |
+| VI | "app đếm calo", "app tính calo tốt nhất" | Retailers' list articles (Hoàng Hà, FPT Shop, Coolmate) and store listings | Open; none says which app handles Vietnamese dishes |
+| VI | "tính TDEE", "tính macro" | Small tool sites (tdee.vn, thehinh.com) beside Decathlon, VnExpress | Open to a real calculator, not an article |
+| VI | "body recomposition là gì" | English pages only in the results seen | Looks thin in Vietnamese; check by hand |
+| VI | "skinny fat là gì" | Long Châu, AIA, gym brands | Crowded; long tail only |
+| VI | "thực đơn tăng cơ giảm mỡ" | Long Châu, Hoàn Mỹ plus small gym sites | Mixed |
+| VI | "thực đơn giảm cân 7 ngày", "tập gym nên ăn gì" | Pharmacity, Long Châu, Hello Bacsi | Out of reach (rule 12) |
+| VI | "100g ức gà bao nhiêu protein" | FPT Shop, Long Châu, Medlatec | A number answered on the results page; weak link to the app |
+| VI | Brand foods ("trà sữa Phúc Long bao nhiêu calo") | Aggregators and the brands | Avoid |
+
+**What changes:** dish-calorie posts drop to at most one page in four. The queue below leads with
+the feature (weekly budget), the app comparisons and the "có béo không" angle. A TDEE and macro
+calculator is a tool page, not a post, and is tracked separately.
+
+**Rules that still bind these pages:** a comparison says where the rival wins (rule 20), never ranks
+Nutree first (rule 8), names competitors without linking to them, and every claim about another app
+has a source. An accuracy page reports only numbers from a test we ran. The first page of each new
+category is a draft pull request (rule 19).
+
 ## Daily content queue (from 2026-10-26)
 
 Content goes out one page a day, never in bulk (Alex, 2026-10-25: "This should be daily job everyday
@@ -238,15 +283,21 @@ on to the next row the following day.
 | --- | --- | --- | --- | --- |
 | 1 | EN | `banh-mi-calories` (legacy dish translation; last EN dish post) | Legacy | Done 2026-11-08 |
 | 2 | VI | `banh-canh-bao-nhieu-calo` ("bánh canh bao nhiêu calo") | Approved | Done 2026-11-08 |
-| 3 | EN | First international EN page in `nutrition-basics` (pick keyword after live results + GSC; e.g. how many calories should I eat / what is TDEE) | New EN category: draft PR | Next |
-| 4 | VI | "Thực phẩm giàu chất xơ ít calo" (research notes below) | New category: draft PR | Next |
-| 5 | EN | First international EN page in `weight-loss-muscle-gain` (or next EN category if row 3 already approved) | New EN category: draft PR | Next |
-| 6 | VI | Next "[món] bao nhiêu calo" dish | Approved | Next |
-| 7 | EN | First international EN page in `meal-plans` or `ai-calorie-tracking` | New EN category: draft PR | Next |
-| 8 | VI | Next "[món] bao nhiêu calo" dish | Approved | Next |
+| 3 | EN | "calorie banking" / "weekly calorie budget" (explains the feature Nutree is built on) | New EN category `weekly-budget`: draft PR | Next |
+| 4 | VI | "app đếm calo" comparison: which apps recognise Vietnamese dishes, with a first-hand dish test | New category "[app] for [audience]": draft PR | Next |
+| 5 | EN | "went over calories one day" / "overate yesterday what to do" (the weekly budget as the answer) | `weekly-budget`, after row 3 is approved | Next |
+| 6 | VI | "ăn [món] có béo không" for a dish that has no post yet (see research notes) | Approved (dish template, new angle) | Next |
+| 7 | EN | "Cal AI alternative" or "MyFitnessPal alternative for Asian food" | New EN category "[competitor] alternative": draft PR | Next |
+| 8 | VI | "body recomposition là gì" / "ăn bao nhiêu calo để recomp" | New category: draft PR | Next |
+| 9 | EN | "how accurate are AI calorie apps": our own test on named dishes, numbers from the test only | New EN category `ai-calorie-tracking`: draft PR | Next |
+| 10 | VI | "thực đơn tăng cơ giảm mỡ" with gram weights and a calorie total per day | New category `thuc-don`: draft PR | Next |
+| 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | Next |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
+- **Research notes for row 6:** queries of the form "ăn [món] có béo/mập không" and "giảm cân ăn
+  [món] được không" already show impressions on the bún thịt nướng and gỏi cuốn posts. Those posts
+  are inside their 90 days, so do not edit them (rule 17); write the angle for a dish with no post.
 - **English rows** are international topics only. Until a category has an approved EN first page,
   every EN row is a draft pull request (rule 19), never a push to main. Check the English keyword
   on live results first (rule 11).
