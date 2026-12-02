@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { deleteAccountContent } from '@/lib/delete-account-content';
-import type { Locale } from '@/lib/translations';
+import { htmlLang, isIntlLanguage, type HomeLanguage } from '@/lib/intl-languages';
+import { INTL_PAGES } from '@/lib/intl-pages';
 
-export function DeleteAccountArticle({ locale }: { locale: Locale }) {
-  const copy = deleteAccountContent[locale];
+export function DeleteAccountArticle({ locale }: { locale: HomeLanguage }) {
+  const copy = isIntlLanguage(locale) ? INTL_PAGES[locale].deleteAccount : deleteAccountContent[locale];
 
   return (
-    <article lang={locale} className="container mx-auto max-w-3xl px-4 pb-16 pt-28 md:pt-32">
+    <article lang={htmlLang(locale)} className="container mx-auto max-w-3xl px-4 pb-16 pt-28 md:pt-32">
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-emerald">Nutree</p>
       <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-primary-forest md:text-5xl">
         {copy.heading}

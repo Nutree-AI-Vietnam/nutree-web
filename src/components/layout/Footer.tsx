@@ -5,7 +5,10 @@ import { BoCongThuongBadge } from '@/components/ui/BoCongThuongBadge';
 import { Logo } from '@/components/ui/Logo';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { LEGAL_COMPANY, LEGAL_LINKS } from '@/lib/legal-company';
-import { HOME_LANGUAGE_LINKS, htmlLang } from '@/lib/intl-languages';
+import { HOME_LANGUAGE_LINKS, htmlLang, isIntlLanguage } from '@/lib/intl-languages';
+import { pageFamilyPath } from '@/lib/intl-page-paths';
+import { INTL_PAGES_UI } from '@/lib/intl-pages-ui';
+import { INTL_LEGAL_SLUGS } from '@/lib/intl-pages/types';
 import { useLocale } from '@/lib/locale-context';
 import { TDEE_COPY, TDEE_PATH } from '@/lib/tdee-content';
 import { openCookieConsent } from '@/lib/cookie-consent-store';
@@ -20,6 +23,29 @@ export function Footer() {
   const taxIssuedPlace =
     legalLocale === 'vi' ? LEGAL_COMPANY.taxIssuedPlace : LEGAL_COMPANY.taxIssuedPlaceEn;
   const address = legalLocale === 'vi' ? LEGAL_COMPANY.address : LEGAL_COMPANY.addressEn;
+  // The five other languages have their own policy pages; Vietnamese and English use the existing URLs.
+  const intlUi = isIntlLanguage(language) ? INTL_PAGES_UI[language] : undefined;
+  const policyLinks = intlUi
+    ? INTL_LEGAL_SLUGS.map((slug) => ({ href: pageFamilyPath(slug, language), label: intlUi.legalLinks[slug] }))
+    : LEGAL_LINKS.map((item) => ({ href: privacyAwareHref(item.href, legalLocale), label: item.label[legalLocale] }));
+  const faqHref = intlUi ? pageFamilyPath('faq', language) : privacyAwareHref('/faq', locale);
+  const deleteAccountHref = intlUi
+    ? pageFamilyPath('delete-account', language)
+    : locale === 'en'
+      ? '/en/delete-account'
+      : '/delete-account';
+  const privacyHref = intlUi ? pageFamilyPath('privacy', language) : privacyPath(locale);
+  const termsHref = intlUi ? pageFamilyPath('terms', language) : privacyAwareHref('/terms', locale);
+  const usageHref = intlUi ? pageFamilyPath('usage', language) : privacyAwareHref('/usage', locale);
+  const cancellationHref = intlUi
+    ? pageFamilyPath('cancellation', language)
+    : privacyAwareHref('/cancellation', locale);
+  const usageLabel = intlUi ? intlUi.legalLinks.usage : legalLocale === 'vi' ? 'Chính sách sử dụng' : 'Usage';
+  const cancellationLabel = intlUi
+    ? intlUi.legalLinks.cancellation
+    : legalLocale === 'vi'
+      ? 'Hủy & hoàn tiền'
+      : 'Cancellation';
 
   return (
     <footer lang={htmlLang(language)} className="border-t border-border/40 bg-gradient-to-b from-background to-primary-forest/[0.03]">
@@ -64,16 +90,16 @@ export function Footer() {
               {legalLocale === 'vi' ? 'Chính sách' : 'Policies'}
             </h2>
             <nav
-              aria-label={legalLocale === 'vi' ? 'Chính sách pháp lý' : 'Legal policies'}
+              aria-label={intlUi ? intlUi.legalPolicies : legalLocale === 'vi' ? 'Chính sách pháp lý' : 'Legal policies'}
               className="mt-4 grid grid-cols-1 gap-2.5 text-sm text-muted sm:grid-cols-2 lg:grid-cols-1"
             >
-              {LEGAL_LINKS.map((item) => (
+              {policyLinks.map((item) => (
                 <Link
                   key={item.href}
-                  href={privacyAwareHref(item.href, legalLocale)}
+                  href={item.href}
                   className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
                 >
-                  {item.label[legalLocale]}
+                  {item.label}
                 </Link>
               ))}
               <Link
@@ -89,13 +115,13 @@ export function Footer() {
                 {t.footer.research}
               </Link>
               <Link
-                href={privacyAwareHref('/faq', locale)}
+                href={faqHref}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.faq}
               </Link>
               <Link
-                href={locale === 'en' ? '/en/delete-account' : '/delete-account'}
+                href={deleteAccountHref}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.deleteAccount}
@@ -147,17 +173,17 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs md:justify-end">
-            <Link href={privacyPath(locale)} className="hover:text-foreground">
+            <Link href={privacyHref} className="hover:text-foreground">
               {t.footer.privacyPolicy}
             </Link>
-            <Link href={privacyAwareHref('/terms', locale)} className="hover:text-foreground">
+            <Link href={termsHref} className="hover:text-foreground">
               {t.footer.termsOfService}
             </Link>
-            <Link href={privacyAwareHref('/usage', locale)} className="hover:text-foreground">
-              {legalLocale === 'vi' ? 'Chính sách sử dụng' : 'Usage'}
+            <Link href={usageHref} className="hover:text-foreground">
+              {usageLabel}
             </Link>
-            <Link href={privacyAwareHref('/cancellation', locale)} className="hover:text-foreground">
-              {legalLocale === 'vi' ? 'Hủy & hoàn tiền' : 'Cancellation'}
+            <Link href={cancellationHref} className="hover:text-foreground">
+              {cancellationLabel}
             </Link>
           </div>
         </div>

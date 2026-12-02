@@ -3,20 +3,37 @@
 import Link from 'next/link';
 import { useLocale } from '@/lib/locale-context';
 import { homePath } from '@/lib/home-language';
+import { htmlLang, INTL_HOME_PATH, type HomeLanguage, type IntlLanguage } from '@/lib/intl-languages';
 import { privacyAwareHref, privacyPath } from '@/lib/privacy-path';
-import { translations, type Locale } from '@/lib/translations';
+import { translations, type Locale, type TranslationStrings } from '@/lib/translations';
+import { intlTranslations } from '@/lib/translations-intl';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 
-export function FaqPageClient({ locale: forcedLocale }: { locale?: Locale } = {}) {
+/**
+ * One of the five other languages. Its FAQ text comes from the server page rather than being
+ * imported here, so the Vietnamese and English FAQ do not ship every language's pages.
+ */
+interface IntlFaq {
+  language: IntlLanguage;
+  faq: TranslationStrings['faq'];
+}
+
+export function FaqPageClient({ locale: forcedLocale, intl }: { locale?: Locale; intl?: IntlFaq } = {}) {
   const { locale: contextLocale, t: contextT } = useLocale();
   const locale = forcedLocale ?? contextLocale;
-  const t = forcedLocale ? translations[forcedLocale] : contextT;
+  const language: HomeLanguage = intl?.language ?? locale;
+  // Home-page strings (footer labels, "back home") exist in each language; the FAQ text is passed in.
+  const t = intl ? intlTranslations[intl.language] : forcedLocale ? translations[forcedLocale] : contextT;
+  const faq = intl?.faq ?? t.faq;
+  const homeHref = intl ? INTL_HOME_PATH[intl.language] : homePath(locale);
+  const privacyHref = intl ? `/${intl.language}/privacy` : privacyPath(locale);
+  const termsHref = intl ? `/${intl.language}/terms` : privacyAwareHref('/terms', locale);
 
   return (
-    <main lang={locale} className="min-h-screen bg-gradient-to-br from-white via-white to-primary-teal/5">
+    <main lang={htmlLang(language)} className="min-h-screen bg-gradient-to-br from-white via-white to-primary-teal/5">
       <div className="container mx-auto px-4 pb-20 pt-28 md:pt-32">
         <Link
-          href={homePath(locale)}
+          href={homeHref}
           aria-label={t.common.backHome}
           className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary-forest transition-colors hover:text-primary-teal"
         >
@@ -53,27 +70,27 @@ export function FaqPageClient({ locale: forcedLocale }: { locale?: Locale } = {}
             </div>
             <div>
               <h1 className="font-display text-3xl font-bold text-foreground md:text-4xl">
-                {t.faq.pageTitle}
+                {faq.pageTitle}
               </h1>
-              <p className="text-muted">{t.faq.pageDescription}</p>
+              <p className="text-muted">{faq.pageDescription}</p>
             </div>
           </div>
         </header>
 
-        <FaqAccordion sections={t.faq.sections} />
+        <FaqAccordion sections={faq.sections} />
 
         <footer className="mt-16 border-t border-border/50 pt-8 text-center text-sm text-muted">
           <p>&copy; {new Date().getFullYear()} {t.footer.copyright}</p>
           <p className="mt-2">
-            <Link href={privacyPath(locale)} className="text-primary-forest hover:text-primary-teal">
+            <Link href={privacyHref} className="text-primary-forest hover:text-primary-teal">
               {t.footer.privacyPolicy}
             </Link>
             <span className="mx-2">|</span>
-            <Link href={privacyAwareHref('/terms', locale)} className="text-primary-forest hover:text-primary-teal">
+            <Link href={termsHref} className="text-primary-forest hover:text-primary-teal">
               {t.footer.termsOfService}
             </Link>
             <span className="mx-2">|</span>
-            <Link href={homePath(locale)} className="text-primary-forest hover:text-primary-teal">
+            <Link href={homeHref} className="text-primary-forest hover:text-primary-teal">
               {t.common.home}
             </Link>
           </p>

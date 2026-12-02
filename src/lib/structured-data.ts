@@ -1,8 +1,8 @@
 import { SITE_CONFIG, STORE_RATING } from './constants';
-import { htmlLang, INTL_HOME_METADATA, type HomeLanguage } from './intl-languages';
+import { htmlLang, INTL_HOME_METADATA, type HomeLanguage, type IntlLanguage } from './intl-languages';
 import { LEGAL_COMPANY } from './legal-company';
 import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN } from './seo';
-import { translations } from './translations';
+import { translations, type Locale, type TranslationStrings } from './translations';
 
 export const ORGANIZATION_ID = `${SITE_CONFIG.url}/#organization`;
 export const WEBSITE_ID = `${SITE_CONFIG.url}/#website`;
@@ -81,12 +81,19 @@ export function homeStructuredData(language: HomeLanguage) {
 }
 
 /** FAQPage data for /faq and /en/faq, built from the same questions and answers the page shows. */
-export function faqStructuredData(language: 'vi' | 'en') {
+/** FAQPage JSON-LD. The five other languages pass their own FAQ text, since it is not in `translations`. */
+export function faqStructuredData(language: Locale): ReturnType<typeof buildFaqStructuredData>;
+export function faqStructuredData(language: IntlLanguage, faq: TranslationStrings['faq']): ReturnType<typeof buildFaqStructuredData>;
+export function faqStructuredData(language: HomeLanguage, faq?: TranslationStrings['faq']) {
+  return buildFaqStructuredData(language, faq ?? translations[language === 'vi' ? 'vi' : 'en'].faq);
+}
+
+function buildFaqStructuredData(language: HomeLanguage, faq: TranslationStrings['faq']) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: language,
-    mainEntity: translations[language].faq.sections.flatMap((section) =>
+    inLanguage: htmlLang(language),
+    mainEntity: faq.sections.flatMap((section) =>
       section.items.map((item) => ({
         '@type': 'Question',
         name: item.question,
