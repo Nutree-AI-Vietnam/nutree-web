@@ -97,12 +97,13 @@ test('unsupported ranking and accuracy claims are gone, and weight notes stay un
   assert.ok(html.includes('CH Play'));
   assert.ok(html.includes('4.7'));
   assert.equal(html.split('Essential Health &amp; Fitness Apps').length - 1, 2);
-  assert.ok(html.includes('5000+'));
+  assert.equal(html.includes('5000+'), false);
+  assert.ok(html.includes('App đếm calo bằng AI'));
   assert.equal(html.includes('100k'), false);
   assert.equal(html.includes('on the App Store'), false);
   assert.equal(translations.en.socialProof.essential, 'Essential Health & Fitness Apps');
-  assert.equal(translations.en.socialProof.ratingDetail, '5000+ ratings');
-  assert.equal(translations.vi.socialProof.ratingDetail, '5000+ đánh giá');
+  assert.equal(translations.en.socialProof.ratingLabel, 'AI calorie counter app');
+  assert.equal(translations.vi.socialProof.ratingLabel, 'App đếm calo bằng AI');
   for (const locale of ['en', 'vi'] as const) {
     const note = translations[locale].testimonials.disclaimer;
     assert.match(note, /estimate|ước tính/i);

@@ -22,6 +22,18 @@ export const SITE_CONFIG = {
   },
 } as const;
 
+/**
+ * Store listing figures, read from the listings themselves on 2026-12-02: App Store Vietnam
+ * (itunes.apple.com/lookup?id=6751159552&country=vn) shows 4.7 from 4,629 ratings, and Google Play
+ * shows 4.7. The home page shows `value`; the structured data also carries the App Store count.
+ * Re-read both listings before changing either number.
+ */
+export const STORE_RATING = {
+  value: '4.7',
+  appStoreRatingCount: 4629,
+  readOn: '2026-12-02',
+} as const;
+
 /** English quiz entry is an explicit path. Vietnamese keeps the quiz root, which the quiz localizes itself. */
 export function quizEntryUrl(locale: 'vi' | 'en'): string {
   return locale === 'en' ? SITE_CONFIG.quizEnglishUrl : SITE_CONFIG.quizUrl;

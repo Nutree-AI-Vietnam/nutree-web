@@ -264,8 +264,8 @@ export const translations: Record<Locale, TranslationStrings> = {
       appStore: 'App Store',
       playStore: 'Google Play',
       essential: 'Essential Health & Fitness Apps',
-      ratingLabel: 'Average rating',
-      ratingDetail: '5000+ ratings',
+      ratingLabel: 'AI calorie counter app',
+      ratingDetail: 'App Store & Google Play rating',
     },
     howItWorks: {
       eyebrow: 'Three steps a day',
@@ -793,8 +793,8 @@ export const translations: Record<Locale, TranslationStrings> = {
       appStore: 'App Store',
       playStore: 'CH Play',
       essential: 'Essential Health & Fitness Apps',
-      ratingLabel: 'Điểm trung bình',
-      ratingDetail: '5000+ đánh giá',
+      ratingLabel: 'App đếm calo bằng AI',
+      ratingDetail: 'Điểm trên App Store & CH Play',
     },
     howItWorks: {
       eyebrow: 'Ba bước mỗi ngày',

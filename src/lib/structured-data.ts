@@ -1,6 +1,7 @@
-import { SITE_CONFIG } from './constants';
+import { SITE_CONFIG, STORE_RATING } from './constants';
 import { LEGAL_COMPANY } from './legal-company';
 import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN } from './seo';
+import { translations } from './translations';
 
 export const ORGANIZATION_ID = `${SITE_CONFIG.url}/#organization`;
 export const WEBSITE_ID = `${SITE_CONFIG.url}/#website`;
@@ -22,7 +23,7 @@ export const organization = {
     addressLocality: 'Cần Thơ',
     addressCountry: 'VN',
   },
-  sameAs: [SITE_CONFIG.social.tiktok],
+  sameAs: [SITE_CONFIG.social.tiktok, SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
 };
 
 export const website = {
@@ -34,8 +35,9 @@ export const website = {
   publisher: { '@id': ORGANIZATION_ID },
 };
 
-// No aggregateRating: Google shows app rich results only with one, and it must come from
-// ratings shown on the page itself, which the site does not publish.
+// Google shows app rich results (stars in search) only with a rating and an offer. The rating is
+// the store figure the home page shows (STORE_RATING); the count is the App Store's. The offer is
+// the store price of the download: the listing is free to install and sells plans inside the app.
 const mobileApplication = {
   '@type': 'MobileApplication',
   name: SITE_CONFIG.name,
@@ -47,6 +49,13 @@ const mobileApplication = {
   operatingSystem: 'iOS, Android',
   applicationCategory: 'HealthApplication',
   downloadUrl: [SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: STORE_RATING.value,
+    ratingCount: STORE_RATING.appStoreRatingCount,
+    bestRating: '5',
+  },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
   publisher: { '@id': ORGANIZATION_ID },
 };
 
@@ -65,5 +74,21 @@ export function homeStructuredData(language: 'vi' | 'en') {
       { ...website, inLanguage: 'en', url: `${SITE_CONFIG.url}/en` },
       { ...mobileApplication, description: SITE_DESCRIPTION_EN, url: `${SITE_CONFIG.url}/en` },
     ],
+  };
+}
+
+/** FAQPage data for /faq and /en/faq, built from the same questions and answers the page shows. */
+export function faqStructuredData(language: 'vi' | 'en') {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: language,
+    mainEntity: translations[language].faq.sections.flatMap((section) =>
+      section.items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      }))
+    ),
   };
 }
