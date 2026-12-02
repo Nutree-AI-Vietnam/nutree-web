@@ -29,37 +29,38 @@ export function CookieConsent() {
 
   if (isAdmin || !hydrated || !bannerOpen) return null;
 
+  // A small card in the bottom-left corner on wider screens and a slim bar on phones, so it does
+  // not cover the page. Reject and Allow carry the same weight; nothing loads until one is chosen.
   return (
     <section
       aria-label={t.cookies.title}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-4 py-4 shadow-glass-lg"
+      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-border bg-white/95 p-4 shadow-glass-lg backdrop-blur sm:inset-x-auto sm:left-4 sm:bottom-4 sm:max-w-sm"
     >
-      <div className="container mx-auto flex max-w-5xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-base font-bold text-primary-forest">{t.cookies.title}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-muted">{t.cookies.body}</p>
-          <p className="mt-2">
-            <Link className="text-sm font-semibold text-primary-forest underline" href={privacyPath(locale)}>
-              {t.cookies.privacy}
-            </Link>
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 md:w-80">
-          <button
-            type="button"
-            className="min-h-12 rounded-full border-2 border-primary-forest px-4 text-sm font-semibold text-primary-forest"
-            onClick={() => chooseCookieConsent('denied')}
-          >
-            {t.cookies.reject}
-          </button>
-          <button
-            type="button"
-            className="min-h-12 rounded-full border-2 border-primary-forest bg-primary-forest px-4 text-sm font-semibold text-white"
-            onClick={() => chooseCookieConsent('accepted')}
-          >
-            {t.cookies.accept}
-          </button>
-        </div>
+      <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+        <span aria-hidden="true">🍪</span>
+        {t.cookies.title}
+      </p>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+        {t.cookies.body}{' '}
+        <Link className="font-medium text-primary-forest underline underline-offset-2" href={privacyPath(locale)}>
+          {t.cookies.privacy}
+        </Link>
+      </p>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          className="min-h-10 rounded-full border border-primary-forest/30 px-3 text-sm font-semibold text-primary-forest transition-colors hover:border-primary-forest"
+          onClick={() => chooseCookieConsent('denied')}
+        >
+          {t.cookies.reject}
+        </button>
+        <button
+          type="button"
+          className="min-h-10 rounded-full bg-primary-forest px-3 text-sm font-semibold text-white transition-colors hover:bg-primary-emerald"
+          onClick={() => chooseCookieConsent('accepted')}
+        >
+          {t.cookies.accept}
+        </button>
       </div>
     </section>
   );

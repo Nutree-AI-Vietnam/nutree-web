@@ -137,11 +137,11 @@ const es: HomeOverrides = {
     deleteAccount: 'Eliminar cuenta',
   },
   cookies: {
-    title: 'Medición opcional',
-    body: 'La medición opcional de TikTok permanece desactivada hasta que la permitas. La analítica de producto y la medición de anuncios de Google, cuando este sitio las usa, también. Rechazar y Permitir son un solo paso cada uno. Puedes cambiarlo más tarde desde el pie de página.',
+    title: 'Cookies',
+    body: 'Usamos cookies de TikTok, PostHog y Google para medir las visitas y mejorar nuestros anuncios. Solo se activan si las permites.',
     privacy: 'Política de privacidad',
     reject: 'Rechazar',
-    accept: 'Permitir',
+    accept: 'Permitir cookies',
   },
 };
 
@@ -268,11 +268,11 @@ const fr: HomeOverrides = {
     deleteAccount: 'Supprimer le compte',
   },
   cookies: {
-    title: 'Mesure facultative',
-    body: 'La mesure facultative TikTok reste désactivée tant que vous ne l’autorisez pas. L’analyse produit et la mesure publicitaire Google, lorsque ce site les utilise, restent désactivées aussi. Refuser et Autoriser se font chacun en une étape. Vous pouvez changer d’avis plus tard depuis le pied de page.',
+    title: 'Cookies',
+    body: 'Nous utilisons des cookies TikTok, PostHog et Google pour mesurer les visites et améliorer nos publicités. Ils restent désactivés tant que vous ne les autorisez pas.',
     privacy: 'Politique de confidentialité',
     reject: 'Refuser',
-    accept: 'Autoriser',
+    accept: 'Accepter',
   },
 };
 
@@ -399,11 +399,11 @@ const de: HomeOverrides = {
     deleteAccount: 'Konto löschen',
   },
   cookies: {
-    title: 'Optionale Messung',
-    body: 'Die optionale TikTok-Messung bleibt aus, bis du sie erlaubst. Produktanalyse und Google-Anzeigenmessung bleiben ebenfalls aus, sofern diese Website sie nutzt. Ablehnen und Erlauben sind jeweils ein Schritt. Du kannst das später im Footer ändern.',
+    title: 'Cookies',
+    body: 'Wir nutzen Cookies von TikTok, PostHog und Google, um Besuche zu messen und unsere Anzeigen zu verbessern. Sie bleiben aus, bis du sie erlaubst.',
     privacy: 'Datenschutzerklärung',
     reject: 'Ablehnen',
-    accept: 'Erlauben',
+    accept: 'Cookies erlauben',
   },
 };
 
@@ -527,8 +527,8 @@ const ja: HomeOverrides = {
     deleteAccount: 'アカウントを削除',
   },
   cookies: {
-    title: '任意の計測',
-    body: 'TikTokの任意の計測は、許可するまでオフのままです。プロダクト分析とGoogle広告の計測も、このサイトで設定されている場合はオフのままです。「拒否」と「許可」はどちらも1ステップです。あとでフッターから変更できます。',
+    title: 'Cookie',
+    body: '訪問の計測と広告の改善のため、TikTok、PostHog、GoogleのCookieを使用しています。許可するまでオフのままです。',
     privacy: 'プライバシーポリシー',
     reject: '拒否',
     accept: '許可',
@@ -653,8 +653,8 @@ const zh: HomeOverrides = {
     deleteAccount: '删除账户',
   },
   cookies: {
-    title: '可选的数据统计',
-    body: '在你允许之前，可选的 TikTok 统计保持关闭。产品分析和 Google 广告统计（如果本网站启用了它们）也保持关闭。“拒绝”和“允许”都只需一步。你之后可以在页脚更改。',
+    title: 'Cookie',
+    body: '我们使用 TikTok、PostHog 和 Google 的 Cookie 来统计访问并改进广告。在你允许之前，它们保持关闭。',
     privacy: '隐私政策',
     reject: '拒绝',
     accept: '允许',
