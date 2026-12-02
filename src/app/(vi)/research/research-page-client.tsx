@@ -3,21 +3,22 @@
 import Link from 'next/link';
 import { homePath } from '@/lib/home-language';
 import { useLocale } from '@/lib/locale-context';
-import { researchContent } from './research-content';
+import { researchContent, type ResearchContent } from './research-content';
 
-export function ResearchPageClient() {
-  const { locale, t } = useLocale();
-  const content = researchContent[locale];
+export function ResearchPageClient({ content: translated }: { content?: ResearchContent }) {
+  const { locale, t, intlHome } = useLocale();
+  // The five other languages pass their own text; every other page reads it from the locale.
+  const content = translated ?? researchContent[locale];
   const toc = [...content.sections.map(({ id, title }) => ({ id, title })), { id: 'references', title: content.referencesTitle }, { id: 'disclaimer', title: content.disclaimerTitle }];
 
   return (
     <div className="bg-background pb-16 pt-24 md:pt-32">
       <article className="container mx-auto max-w-4xl px-4">
-        <Link href={homePath(locale)} className="inline-flex min-h-11 items-center text-sm font-medium text-primary-forest underline-offset-4 hover:text-primary-teal hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-teal">
+        <Link href={intlHome ?? homePath(locale)} className="inline-flex min-h-11 items-center text-sm font-medium text-primary-forest underline-offset-4 hover:text-primary-teal hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-teal">
           ← {t.common.backHome}
         </Link>
         <header className="border-b border-border pb-10 pt-8">
-          <p className="text-sm font-semibold uppercase text-primary-teal">{content.eyebrow}</p>
+          <p className="text-sm font-semibold uppercase text-primary-forest">{content.eyebrow}</p>
           <h1 className="mt-3 font-display text-4xl font-extrabold text-foreground md:text-5xl">{content.title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{content.summary}</p>
           <p className="mt-5 text-sm text-muted">{content.reviewed}</p>

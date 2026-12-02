@@ -10,7 +10,8 @@ import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { INTL_PAGES_UI } from '@/lib/intl-pages-ui';
 import { INTL_LEGAL_SLUGS } from '@/lib/intl-pages/types';
 import { useLocale } from '@/lib/locale-context';
-import { TDEE_COPY, TDEE_PATH } from '@/lib/tdee-content';
+import { CALCULATOR_LABELS } from '@/lib/calculator-labels';
+import { CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
 import { openCookieConsent } from '@/lib/cookie-consent-store';
 import { privacyAwareHref, privacyPath } from '@/lib/privacy-path';
 import { getNavHref } from '@/lib/translations';
@@ -103,13 +104,13 @@ export function Footer() {
                 </Link>
               ))}
               <Link
-                href="/contact"
+                href={pageFamilyPath('contact', language)}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.contact}
               </Link>
               <Link
-                href="/research"
+                href={pageFamilyPath('research', language)}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.research}
@@ -133,14 +134,17 @@ export function Footer() {
               >
                 {t.footer.cookieChoices}
               </button>
+              {CALCULATOR_TOOLS.map((tool) => (
+                <Link
+                  key={tool}
+                  href={CALCULATOR_PATHS[tool][language]}
+                  className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
+                >
+                  {CALCULATOR_LABELS[tool][language]}
+                </Link>
+              ))}
               <Link
-                href={TDEE_PATH[language]}
-                className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
-              >
-                {TDEE_COPY[language].linkLabel}
-              </Link>
-              <Link
-                href="/why"
+                href={pageFamilyPath('why', language)}
                 className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
               >
                 {t.footer.why}

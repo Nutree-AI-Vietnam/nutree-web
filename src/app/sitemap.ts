@@ -10,7 +10,7 @@ import {
 } from '@/lib/blog';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from '@/lib/blog-locales';
 import { SITE_CONFIG } from '@/lib/constants';
-import { TDEE_LANGUAGE_ALTERNATES, TDEE_PATH, tdeeLanguageFromPath } from '@/lib/tdee-content';
+import { calculatorAlternates, calculatorFromPath, CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
 import { HOME_LANGUAGE_ALTERNATES, HOME_PATH } from '@/lib/home-language';
 import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl-languages';
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath, type PageFamily } from '@/lib/intl-page-paths';
@@ -18,9 +18,11 @@ import { PRIVACY_PATH } from '@/lib/privacy-path';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
-/** The translated policy, FAQ and delete-account pages use the same settings as their English twins. */
+/** The translated pages use the same settings as their Vietnamese and English twins. */
 function intlPageSettings(family: PageFamily): Pick<SitemapEntry, 'changeFrequency' | 'priority'> {
-  if (family === 'faq') return { changeFrequency: 'monthly', priority: 0.8 };
+  if (family === 'faq' || family === 'why') return { changeFrequency: 'monthly', priority: 0.8 };
+  if (family === 'research') return { changeFrequency: 'monthly', priority: 0.7 };
+  if (family === 'contact') return { changeFrequency: 'yearly', priority: 0.5 };
   if (family === 'delete-account') return { changeFrequency: 'yearly', priority: 0.4 };
   return { changeFrequency: 'yearly', priority: 0.3 };
 }
@@ -33,15 +35,20 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: HOME_PATH.vi, changeFrequency: 'weekly', priority: 1 },
   { path: HOME_PATH.en, changeFrequency: 'weekly', priority: 1 },
   ...INTL_LANGUAGES.map((language) => ({ path: INTL_HOME_PATH[language], changeFrequency: 'weekly' as const, priority: 0.9 })),
-  ...Object.values(TDEE_PATH).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 })),
+  ...CALCULATOR_TOOLS.flatMap((tool) =>
+    Object.values(CALCULATOR_PATHS[tool]).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 }))
+  ),
   { path: '/why', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/en/why', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/faq', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/en/faq', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/delete-account', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/en/delete-account', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/mua-goi', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/research', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/en/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },
+  { path: '/en/contact', changeFrequency: 'yearly', priority: 0.5 },
   { path: PRIVACY_PATH.vi, changeFrequency: 'yearly', priority: 0.3 },
   { path: PRIVACY_PATH.en, changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
@@ -115,17 +122,22 @@ const homeLanguages = Object.fromEntries(
   Object.entries(HOME_LANGUAGE_ALTERNATES).map(([lang, path]) => [lang, absoluteUrl(path)])
 );
 
-const tdeeLanguages = Object.fromEntries(
-  Object.entries(TDEE_LANGUAGE_ALTERNATES).map(([lang, path]) => [lang, absoluteUrl(path)])
-);
+function calculatorLanguages(path: string) {
+  const calculator = calculatorFromPath(path);
+  if (!calculator) return undefined;
+  return Object.fromEntries(
+    Object.entries(calculatorAlternates(calculator.tool)).map(([lang, href]) => [lang, absoluteUrl(href)])
+  );
+}
 
 function languagesForSitemapPath(path: string) {
-  // The nine page families (policies, FAQ, delete-account) list all seven languages from any of them.
+  // The twelve page families (policies, FAQ, delete-account, why, research, contact) list all seven languages from any of them.
   const page = pageFamilyFromPath(path);
   if (page) {
     return Object.fromEntries(Object.entries(pageFamilyAlternates(page.family)).map(([lang, href]) => [lang, absoluteUrl(href)]));
   }
-  if (tdeeLanguageFromPath(path)) return tdeeLanguages;
+  const calculator = calculatorLanguages(path);
+  if (calculator) return calculator;
   if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
   return undefined;
 }

@@ -17,7 +17,8 @@ test('English internal links use existing English routes and keep the query and 
   assert.equal(getNavHref('/blog', 'en'), '/en/blog');
   assert.equal(localizedPublicHref('/blog', 'en'), '/en/blog');
   assert.equal(localizedPublicHref('/delete-account', 'en'), '/en/delete-account');
-  assert.equal(localizedPublicHref('/why', 'en'), '/why');
+  assert.equal(localizedPublicHref('/why', 'en'), '/en/why');
+  assert.equal(localizedPublicHref('/contact', 'en'), '/en/contact');
   assert.equal(localizedPublicHref('/mua-goi', 'en'), '/mua-goi');
   assert.equal(localizedPublicHref('/api/tiktok-events', 'en'), '/api/tiktok-events');
   assert.equal(localizedPublicHref('/_next/static/chunk.js', 'en'), '/_next/static/chunk.js');
@@ -182,7 +183,7 @@ test('shared page titles follow the saved language and keep their canonical path
   assert.match(researchVi.title ?? '', /Khoa học & nguồn/);
   assert.equal(researchVi.canonical, 'https://nutreeai.com/research');
   const whyEn = await titleFor('/why', 'nutree-locale=en');
-  assert.match(whyEn.title ?? '', /Why Nutree Is the Best Solution/);
+  assert.match(whyEn.title ?? '', /Why Nutree fits busy people/);
   assert.equal(whyEn.canonical, 'https://nutreeai.com/why');
   const contactEn = await titleFor('/contact', 'nutree-locale=en');
   assert.match(contactEn.title ?? '', /How can we help\?/);
@@ -195,9 +196,10 @@ test('shared page titles follow the saved language and keep their canonical path
   assert.equal(alternatePath(englishHtml, 'en'), '/en');
   assert.equal(alternatePath(englishHtml, 'x-default'), '/en');
   const researchHtml = await (await fetch(`${base}/research`, { headers: { Cookie: 'nutree-locale=en' } })).text();
+  // The English twin exists now, so an English visitor on /research is offered it, while the page keeps its own canonical.
   assert.equal(
     parsedHttpLinks(researchHtml).some((url) => url.hostname === 'nutreeai.com' && url.pathname === '/en/research'),
-    false,
+    true,
   );
   const vietnameseHome = await titleFor('/', 'nutree-locale=vi');
   assert.equal(vietnameseHome.lang, 'vi');

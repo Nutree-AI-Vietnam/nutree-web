@@ -28,6 +28,7 @@ import {
 } from '@/lib/blog';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from '@/lib/blog-locales';
 import { getBlogBreadcrumbs, getPostStructuredData } from '@/lib/blog-structured-data';
+import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { createPageMetadata, postPageTitle } from '@/lib/seo';
 
 /*
@@ -328,7 +329,7 @@ export function postRoute(locale: BlogLocale) {
                 className="mt-10 rounded-2xl border border-border bg-white p-5 text-sm leading-relaxed text-muted"
               >
                 {text.disclaimer}{' '}
-                <Link href="/research" className={linkClassName}>
+                <Link href={pageFamilyPath('research', locale)} className={linkClassName}>
                   {text.disclaimerLink}
                 </Link>
                 {text.disclaimerEnd}

@@ -1,3 +1,4 @@
+import { calculatorFromPath, CALCULATOR_PATHS, CALCULATOR_TOOLS } from './calculator-tools';
 import { HOME_PATH } from './home-language';
 import { BLOG_LOCALES } from './blog-locales';
 import { intlLanguageFromPath, isIntlBlogLanguage } from './intl-languages';
@@ -14,22 +15,14 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (!pathname) return undefined;
   if (pathname === HOME_PATH.en) return 'en';
   if (pathname === PRIVACY_PATH.en || pathname.startsWith(`${PRIVACY_PATH.en}/`)) return 'en';
-  if (
-    pathname === '/en/terms' ||
-    pathname === '/en/payment' ||
-    pathname === '/en/cancellation' ||
-    pathname === '/en/pricing' ||
-    pathname === '/en/usage' ||
-    pathname === '/en/complaints' ||
-    pathname === '/en/faq'
-  ) {
-    return 'en';
-  }
+  // The twelve page families that exist in all seven languages: /en/terms, /en/faq, /en/why, …
+  if (pageFamilyFromPath(pathname)?.language === 'en') return 'en';
   if (pathname === '/en/blog' || pathname.startsWith('/en/blog/')) return 'en';
-  if (pathname === '/en/delete-account' || pathname === '/en/tdee-calculator') return 'en';
+  if (calculatorFromPath(pathname)?.language === 'en') return 'en';
   if (pathname === HOME_PATH.vi) return 'vi';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
-  if (pathname === '/delete-account' || pathname === '/tinh-tdee') return 'vi';
+  if (pathname === '/delete-account') return 'vi';
+  if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
   return undefined;
 }
 
@@ -46,7 +39,10 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/faq', '/en/faq'],
   ['/blog', '/en/blog'],
   ['/delete-account', '/en/delete-account'],
-  ['/tinh-tdee', '/en/tdee-calculator'],
+  ['/why', '/en/why'],
+  ['/research', '/en/research'],
+  ['/contact', '/en/contact'],
+  ...CALCULATOR_TOOLS.map((tool) => [CALCULATOR_PATHS[tool].vi, CALCULATOR_PATHS[tool].en] as const),
 ];
 
 function withoutTrailingSlash(pathname: string): string {
@@ -56,7 +52,7 @@ function withoutTrailingSlash(pathname: string): string {
 
 /**
  * Where the language control should go. Blog posts without a twin fall back to that language's
- * blog home. Pages with no English URL, such as /why, stay put so a reload can follow the cookie.
+ * blog home. Pages with no English URL stay put so a reload can follow the cookie.
  */
 export function languageSwitchHref(pathname: string, target: Locale): string {
   const path = withoutTrailingSlash(pathname.split('?')[0].split('#')[0] || '/');
@@ -66,7 +62,8 @@ export function languageSwitchHref(pathname: string, target: Locale): string {
     if (isIntlBlogLanguage(intlLanguage) && path.startsWith(BLOG_LOCALES[intlLanguage].path)) {
       return target === 'en' ? BLOG_LOCALES.en.path : BLOG_LOCALES.vi.path;
     }
-    if (path.endsWith('/tdee-calculator')) return target === 'en' ? '/en/tdee-calculator' : '/tinh-tdee';
+    const calculator = calculatorFromPath(path);
+    if (calculator) return CALCULATOR_PATHS[calculator.tool][target];
     const page = pageFamilyFromPath(path);
     if (page) return pageFamilyPath(page.family, target);
     return target === 'en' ? HOME_PATH.en : HOME_PATH.vi;

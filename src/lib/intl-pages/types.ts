@@ -1,3 +1,4 @@
+import type { ResearchContent } from '../../app/(vi)/research/research-content';
 import type { DeleteAccountCopy } from '../delete-account-content';
 import type { LegalPageContent } from '../legal-content';
 import type { TranslationStrings } from '../translations';
@@ -5,6 +6,12 @@ import type { TranslationStrings } from '../translations';
 /** The seven policy pages, by the URL segment they are served under (`/es/privacy`, …). */
 export const INTL_LEGAL_SLUGS = ['privacy', 'terms', 'usage', 'pricing', 'payment', 'cancellation', 'complaints'] as const;
 export type IntlLegalSlug = (typeof INTL_LEGAL_SLUGS)[number];
+
+/**
+ * Every page published in all seven languages besides the home page and the TDEE calculator: the
+ * seven policies, the FAQ, the account-deletion page, and Why Nutree, Science & Sources and Contact.
+ */
+export const INTL_SUBPAGE_SLUGS = [...INTL_LEGAL_SLUGS, 'faq', 'delete-account', 'why', 'research', 'contact'] as const;
 
 /** Labels the shared page chrome needs, which the Vietnamese and English pages keep inline. */
 export interface IntlPagesUi {
@@ -33,5 +40,16 @@ export interface IntlPagesContent {
   legal: Record<IntlLegalSlug, LegalPageContent>;
   deleteAccount: DeleteAccountCopy;
   faq: TranslationStrings['faq'];
+  why: IntlPage<TranslationStrings['whyNutree']>;
+  research: IntlPage<ResearchContent>;
+  contact: IntlPage<TranslationStrings['contact']>;
   ui: IntlPagesUi;
+}
+
+/** A page's search-result text, and the text shown on the page itself. */
+export interface IntlPage<Copy> {
+  /** The whole `<title>`, brand suffix included where the page has one. */
+  title: string;
+  description: string;
+  copy: Copy;
 }

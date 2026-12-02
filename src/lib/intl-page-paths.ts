@@ -1,11 +1,12 @@
 import { INTL_LANGUAGES, isIntlLanguage, type HomeLanguage } from './intl-languages';
-import { INTL_LEGAL_SLUGS, type IntlLegalSlug } from './intl-pages/types';
+import { INTL_LEGAL_SLUGS, INTL_SUBPAGE_SLUGS, type IntlLegalSlug } from './intl-pages/types';
 
 /**
- * The nine page families published in all seven languages: the seven policies, the FAQ and the
- * account-deletion page. Vietnamese keeps `/<slug>`, English is `/en/<slug>`, the rest `/<lang>/<slug>`.
+ * The twelve page families published in all seven languages: the seven policies, the FAQ, the
+ * account-deletion page, Why Nutree, Science & Sources and Contact. Vietnamese keeps `/<slug>`,
+ * English is `/en/<slug>`, the rest `/<lang>/<slug>`.
  */
-export const PAGE_FAMILIES = [...INTL_LEGAL_SLUGS, 'faq', 'delete-account'] as const;
+export const PAGE_FAMILIES = INTL_SUBPAGE_SLUGS;
 export type PageFamily = (typeof PAGE_FAMILIES)[number];
 
 export function isPageFamily(value: string | null | undefined): value is PageFamily {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageFamilyAlternates } from '@/lib/intl-page-paths';
 import { savedLocale } from '@/lib/saved-locale';
 import { createPageMetadata } from '@/lib/seo';
 import { translations } from '@/lib/translations';
@@ -12,6 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: copy.description,
     path: '/contact',
     ogLocale: locale === 'en' ? 'en_US' : 'vi_VN',
+    languages: pageFamilyAlternates('contact'),
   });
 }
 
