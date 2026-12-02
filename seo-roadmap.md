@@ -306,7 +306,7 @@ on to the next row the following day.
 | --- | --- | --- | --- | --- |
 | 1 | EN | `banh-mi-calories` (legacy dish translation; last EN dish post) | Legacy | Done 2026-11-08 |
 | 2 | VI | `banh-canh-bao-nhieu-calo` ("bánh canh bao nhiêu calo") | Approved | Done 2026-11-08 |
-| 3 | EN | "calorie banking" / "weekly calorie budget" (explains the feature Nutree is built on) | New EN category `weekly-budget`: draft PR | Next |
+| 3 | EN | "calorie banking" / "weekly calorie budget" (explains the feature Nutree is built on) | New EN category `weekly-budget`: draft PR | PR #90 2026-12-02 (`/en/blog/calorie-banking`, category `weight-loss-muscle-gain`) |
 | 4 | VI | "app đếm calo" comparison: which apps recognise Vietnamese dishes, with a first-hand dish test | New category "[app] for [audience]": draft PR | Next |
 | 5 | EN | "went over calories one day" / "overate yesterday what to do" (the weekly budget as the answer) | `weekly-budget`, after row 3 is approved | Next |
 | 6 | VI | "ăn [món] có béo không" for a dish that has no post yet (see research notes) | Approved (dish template, new angle) | Next |
