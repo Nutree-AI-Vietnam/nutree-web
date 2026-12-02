@@ -1,0 +1,36 @@
+# Nutree
+
+> Nutree is an AI nutrition assistant for iOS and Android, made by Nutree AI Vietnam. It logs meals from a photo, a barcode or a sentence, tracks calories and macros, suggests meals, and adjusts daily targets from a weekly calorie budget. The site is in Vietnamese (https://nutreeai.com/) and English (https://nutreeai.com/en).
+
+Calorie and macro figures in the app are AI estimates, not medical advice.
+
+## Product
+
+- [Home, Vietnamese](https://nutreeai.com/): what Nutree does and how it differs from a calorie counter
+- [Home, English](https://nutreeai.com/en)
+- [FAQ, Vietnamese](https://nutreeai.com/faq): meal logging, weekly budget rules, plans, account deletion, support
+- [FAQ, English](https://nutreeai.com/en/faq)
+- [Research](https://nutreeai.com/research): the formulas and sources behind the targets
+- [Why Nutree](https://nutreeai.com/why)
+
+## Blog
+
+- [Vietnamese blog](https://nutreeai.com/blog): calories in Vietnamese dishes, TDEE, macros, weight loss and meal ideas, with sources
+- [English blog](https://nutreeai.com/en/blog)
+- [Calories in Vietnamese dishes](https://nutreeai.com/blog/chu-de/calo-mon-viet)
+- [Vietnamese RSS feed](https://nutreeai.com/blog/feed.xml)
+- [English RSS feed](https://nutreeai.com/en/blog/feed.xml)
+
+## Policies
+
+- [Pricing policy](https://nutreeai.com/pricing)
+- [Payment](https://nutreeai.com/payment)
+- [Cancellation and refunds](https://nutreeai.com/cancellation)
+- [Privacy](https://nutreeai.com/privacy)
+- [Terms](https://nutreeai.com/terms)
+
+## Contact
+
+- support@nutreeai.com
+- [App Store](https://apps.apple.com/vn/app/nutree-eat-with-science/id6751159552)
+- [Google Play](https://play.google.com/store/apps/details?id=com.nutreeai.mobile)

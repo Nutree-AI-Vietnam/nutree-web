@@ -7,6 +7,7 @@ import { Comparison } from '@/components/sections/Comparison';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { StartupPartners } from '@/components/sections/StartupPartners';
 import { FinalCTA } from '@/components/sections/FinalCTA';
+import { LatestPosts } from '@/components/sections/LatestPosts';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { homeStructuredData } from '@/lib/structured-data';
@@ -29,6 +30,7 @@ export function HomePage({ language }: { language: 'vi' | 'en' }) {
         <BentoFeatures />
         <Comparison />
         <Testimonials />
+        <LatestPosts language={language} />
         <FinalCTA />
       </AuroraBackground>
     </>

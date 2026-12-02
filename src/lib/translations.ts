@@ -248,7 +248,7 @@ export const translations: Record<Locale, TranslationStrings> = {
       download: 'Download',
     },
     hero: {
-      badge: 'AI Nutrition Assistant',
+      badge: 'AI calorie counter & nutrition assistant',
       headlines: ['IDEAS.', 'TRACK.', 'THRIVE.'],
       subheadline:
         'Not another calorie counter. Nutree adapts your daily targets, plans your meals, and tracks every macro — automatically.',
@@ -776,7 +776,7 @@ export const translations: Record<Locale, TranslationStrings> = {
       download: 'Tải app',
     },
     hero: {
-      badge: 'Trợ lý dinh dưỡng AI',
+      badge: 'App đếm calo & trợ lý dinh dưỡng AI',
       headlines: ['GỢI Ý.', 'THEO DÕI.', 'ĐẠT GOAL.'],
       subheadline:
         'Không phải app đếm calo bình thường. Nutree tự điều chỉnh mục tiêu mỗi ngày, gợi ý bữa ăn và track macro giúp bạn — tự động hoàn toàn.',
