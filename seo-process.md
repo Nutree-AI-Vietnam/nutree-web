@@ -17,8 +17,9 @@ context (audience, competitors, tone, what we must never claim) is in `site-cont
 6. **Update the sitemap after every new page.**
 7. **Never invent a number, a quote, a review or a source.** If a fact is missing, ask.
 8. **Never rank Nutree first in a list of tools or providers.**
-9. **Show the diff before publishing on a page that already gets clicks.** No change goes live on
-   such a page until it has been approved.
+9. **Every change is a pull request that shows the diff.** Since 2026-12-02 the daily task merges
+   its own blog pull requests once the checks in "Automated publishing" below pass; nobody has to
+   approve them first. Changes to anything other than blog content still wait for a person.
 
 ## Campaign rules (from Paul Vengeons' guide, adopted 2026-10-18)
 
@@ -44,8 +45,9 @@ Source: "The complete 20-prompt SEO campaign process with Claude Opus 5.5" (X po
     that wasn't asked for. Check every ranking we claim on the live Google results that day.
 16. **Pace.** At most one new page a day. On 2026-10-18 the team chose one a day. The guide
     suggests about one a week for a site with little authority.
-17. **The 90-day rule.** After a real change, leave the page alone for 90 days. If someone asks
-    how to improve it in that time, the answer is "nothing, work on the next keyword".
+17. **Rewrite what underperforms.** Alex dropped the 90-day rule on 2026-12-02. A post may be
+    improved as soon as Search Console shows it needs it (see "Automated publishing"), but not
+    more than once in 14 days, so each change has time to show an effect. Rule 14 still applies.
 18. **Links in this order.**
     - Internal links come first.
     - Start homepage links from day one.
@@ -53,8 +55,8 @@ Source: "The complete 20-prompt SEO campaign process with Claude Opus 5.5" (X po
       results have.
     - Never buy a link to a page less than 90 days old.
     - Never do A-to-B link exchanges.
-19. **One page by hand per category first.** Build the first page of a category with the team in
-    the loop. Later pages in that category copy it as their template.
+19. **The first page of a category sets the template.** Later pages in that category copy it.
+    Since 2026-12-02 it no longer waits for the team as a draft.
 20. **Honest comparisons.** A comparison page says where the rival wins.
 
 ## The daily content routine
@@ -70,14 +72,40 @@ published nothing since 2026-11-08). It reads this file, `site-context.md`, `seo
 - **Indexing gate.** If five or more posts older than 14 days are still unknown to Google, the run
   writes no new page. It works on getting the existing ones indexed instead (internal links, a list
   of URLs to submit by hand in Search Console).
-- **Pull requests only.** The task never pushes to `main` and never merges. Every page and every
-  edit goes to the team as a pull request, at most two open at a time.
+- **Pull requests, merged by the task.** The task never pushes to `main` directly. Every page and
+  every edit is a pull request, and since 2026-12-02 the task squash-merges its own blog pull
+  requests when the checks in "Automated publishing" pass.
 - Content goes out one page a day, never in bulk (Alex, 2026-10-25). The routine takes the next
   row of the "Daily content queue" in `seo-roadmap.md`: Vietnamese and English pages alternate,
   and both count toward the one page a day (rule 16).
-- A page in a category whose first page is already approved is a normal pull request. The first
-  page of a new category is a draft pull request (rule 19).
-- Any change to a page that gets clicks is a pull request that shows the diff (rule 9).
+- A pull request stays open as a draft, for a person, only when QA still fails after three rounds
+  or when it touches anything outside blog content.
+
+## Automated publishing (decided by Alex on 2026-12-02)
+
+Alex asked for the blog to run without his approval: write, check, publish, track, rewrite. Rules 9,
+17 and 19 above were changed for that. Rules 7 and 8 and section 7 of `site-context.md` were not:
+no invented numbers, quotes, reviews or sources, no prices, no medical promises. The QA step exists
+to enforce them without a person reading every post.
+
+The task may squash-merge a pull request it opened only when all of these hold:
+
+1. The diff touches only `content/blog/**`, blog images under `public/` and the queue rows in
+   `seo-roadmap.md`. A pull request that touches code, configuration, rule files or any other page
+   is never merged by the task.
+2. An independent QA agent passed the post (readability, no machine-writing tells, search basics,
+   every number sourced with two sources opened and matched, images, call to action).
+3. `npm run type-check`, `npm run lint` and `npm run build` pass, and the pull request's own checks
+   on GitHub are green.
+
+After the deploy the task opens the page on the live site and confirms status 200, the title and the
+canonical. If the live check fails it opens a revert pull request, merges it and reports.
+
+Each week the task also audits existing posts with Search Console and rewrites those that
+underperform: impressions but a position worse than 10, or a click rate well under what the position
+should give. At most three rewrites a week, none on a post changed in the last 14 days, and never by
+removing a section that already brings clicks (rule 14). A rewrite follows the same QA and merge
+path as a new post.
 
 ## How each rule works in this repo
 
