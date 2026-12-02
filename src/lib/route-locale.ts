@@ -1,5 +1,6 @@
 import { HOME_PATH } from './home-language';
 import { intlLanguageFromPath } from './intl-languages';
+import { pageFamilyFromPath, pageFamilyPath } from './intl-page-paths';
 import { PRIVACY_PATH } from './privacy-path';
 import type { Locale } from './translations';
 
@@ -60,6 +61,8 @@ export function languageSwitchHref(pathname: string, target: Locale): string {
   const path = withoutTrailingSlash(pathname.split('?')[0].split('#')[0] || '/');
   if (intlLanguageFromPath(path)) {
     if (path.endsWith('/tdee-calculator')) return target === 'en' ? '/en/tdee-calculator' : '/tinh-tdee';
+    const page = pageFamilyFromPath(path);
+    if (page) return pageFamilyPath(page.family, target);
     return target === 'en' ? HOME_PATH.en : HOME_PATH.vi;
   }
   for (const [vi, en] of LANGUAGE_PAIRS) {

@@ -29,6 +29,11 @@ test('English legal routes lock the locale and pair hreflang with the Vietnamese
     assert.deepEqual(languageAlternatesFor(viPath), {
       vi: viPath,
       en: `/en${viPath}`,
+      es: `/es${viPath}`,
+      fr: `/fr${viPath}`,
+      de: `/de${viPath}`,
+      ja: `/ja${viPath}`,
+      zh: `/zh${viPath}`,
       'x-default': viPath,
     });
     assert.equal(privacyAwareHref(viPath, 'en'), `/en${viPath}`);

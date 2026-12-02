@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { cancellationPolicyContent } from '../src/lib/cancellation-policy-content';
+import { complaintsPolicyContent } from '../src/lib/complaints-policy-content';
+import { deleteAccountContent } from '../src/lib/delete-account-content';
+import { INTL_LANGUAGES } from '../src/lib/intl-languages';
+import { INTL_LEGAL_SLUGS, INTL_PAGES, type IntlLegalSlug } from '../src/lib/intl-pages';
+import { privacyContent, type LegalPageContent } from '../src/lib/legal-content';
+import { paymentPolicyContent } from '../src/lib/payment-policy-content';
+import { pricingPolicyContent } from '../src/lib/pricing-policy-content';
+import { termsContent } from '../src/lib/terms-content';
+import { translations } from '../src/lib/translations';
+import { usagePolicyContent } from '../src/lib/usage-policy-content';
+
+/**
+ * The five translated languages must carry the same structure as the English source: nothing
+ * dropped, merged or added. This cannot judge wording, only that every piece is there and that
+ * the things a translator must not touch (links, emails, dates, images) came through intact.
+ */
+const ENGLISH: Record<IntlLegalSlug, LegalPageContent> = {
+  privacy: privacyContent.en,
+  terms: termsContent.en,
+  usage: usagePolicyContent.en,
+  pricing: pricingPolicyContent.en,
+  payment: paymentPolicyContent.en,
+  cancellation: cancellationPolicyContent.en,
+  complaints: complaintsPolicyContent.en,
+};
+
+const TRANSLATED_PATHS = [...INTL_LEGAL_SLUGS, 'faq', 'delete-account'];
+
+/** `/es/privacy` and `/en/privacy` both name the page `/privacy`; other hrefs are left as written. */
+function pageOf(href: string): string {
+  const match = href.match(/^\/(?:en|es|fr|de|ja|zh)\/([a-z-]+)$/);
+  return match && TRANSLATED_PATHS.includes(match[1]) ? `/${match[1]}` : href;
+}
+
+const sorted = (values: string[]) => [...values].sort();
+const markdownHrefs = (text: string) => [...text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((m) => pageOf(m[1]));
+const emails = (text: string) => text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) ?? [];
+const allText = (page: LegalPageContent) =>
+  page.sections.flatMap((section) => [...(section.body ?? []), ...(section.table ?? []).flat()]).join('\n');
+
+for (const language of INTL_LANGUAGES) {
+  const pages = INTL_PAGES[language];
+
+  for (const slug of INTL_LEGAL_SLUGS) {
+    test(`${language}/${slug} has the structure of the English page`, () => {
+      const source = ENGLISH[slug];
+      const page = pages.legal[slug];
+      assert.equal(page.sections.length, source.sections.length, 'sections');
+      assert.equal(page.version, source.version, 'version');
+      assert.equal(page.tableHeaders?.length, source.tableHeaders?.length, 'table headers');
+      source.sections.forEach((section, index) => {
+        const translated = page.sections[index];
+        const where = `section ${index + 1} "${section.title}"`;
+        assert.equal(translated.body?.length, section.body?.length, `${where}: paragraphs`);
+        assert.equal(translated.table?.length, section.table?.length, `${where}: table rows`);
+        assert.deepEqual(
+          translated.images?.map((image) => image.src),
+          section.images?.map((image) => image.src),
+          `${where}: images`
+        );
+        (section.body ?? []).forEach((paragraph, p) => {
+          assert.deepEqual(
+            sorted(markdownHrefs(translated.body?.[p] ?? '')),
+            sorted(markdownHrefs(paragraph)),
+            `${where}, paragraph ${p + 1}: links`
+          );
+        });
+      });
+      assert.deepEqual(sorted(emails(allText(page))), sorted(emails(allText(source))), 'email addresses');
+    });
+
+    test(`${language}/${slug} links stay inside ${language}`, () => {
+      for (const href of [...allText(pages.legal[slug]).matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1])) {
+        const page = pageOf(href);
+        if (page !== href || TRANSLATED_PATHS.includes(href.slice(1))) {
+          assert.ok(href.startsWith(`/${language}/`), `${href} should be /${language}${page}`);
+        }
+      }
+    });
+  }
+
+  test(`${language} FAQ has every English question`, () => {
+    const source = translations.en.faq;
+    assert.equal(pages.faq.sections.length, source.sections.length);
+    source.sections.forEach((section, index) => {
+      assert.equal(pages.faq.sections[index].items.length, section.items.length, `FAQ section ${index + 1}`);
+    });
+  });
+
+  test(`${language} delete-account and labels are complete`, () => {
+    for (const [key, value] of Object.entries(pages.deleteAccount)) assert.ok(value.trim().length > 0, key);
+    assert.equal(Object.keys(pages.deleteAccount).length, Object.keys(deleteAccountContent.en).length);
+    assert.equal(pages.deleteAccount.cancellationHref, `/${language}/cancellation`);
+    assert.equal(pages.deleteAccount.faqHref, `/${language}/faq`);
+    assert.deepEqual(sorted(Object.keys(pages.ui.legalLinks)), sorted([...INTL_LEGAL_SLUGS]));
+    assert.ok(!/prevail|binding/i.test(pages.ui.translationNotice));
+  });
+}

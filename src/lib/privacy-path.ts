@@ -1,3 +1,4 @@
+import { pageFamilyAlternates, type PageFamily } from './intl-page-paths';
 import type { Locale } from './translations';
 
 /** Stable privacy URLs. Vietnamese keeps /privacy; English is /en/privacy. */
@@ -22,12 +23,10 @@ const PAIRED_PUBLIC_PATHS = [
   '/faq',
 ] as const;
 
+/** All seven languages plus x-default (the Vietnamese URL) for one of the paired pages. */
 export function languageAlternatesFor(viPath: (typeof PAIRED_PUBLIC_PATHS)[number]): Record<string, string> {
-  return {
-    vi: viPath,
-    en: `/en${viPath}`,
-    'x-default': viPath,
-  };
+  // Every entry of PAIRED_PUBLIC_PATHS is a page family's slug with a leading slash.
+  return pageFamilyAlternates(viPath.slice(1) as PageFamily);
 }
 
 const ENGLISH_PATHS: Record<string, string> = {
@@ -108,11 +107,7 @@ export function privacyAwareHref(href: string, locale: Locale): string {
 }
 
 /**
- * hreflang pair for the privacy policy. x-default stays on Vietnamese, matching the blog.
- * Values are existing URLs, not a second copy of the policy.
+ * hreflang set for the privacy policy: all seven languages. x-default stays on Vietnamese, matching
+ * the blog. Values are existing URLs, not a second copy of the policy.
  */
-export const PRIVACY_LANGUAGE_ALTERNATES: Record<string, string> = {
-  vi: PRIVACY_PATH.vi,
-  en: PRIVACY_PATH.en,
-  'x-default': PRIVACY_PATH.vi,
-};
+export const PRIVACY_LANGUAGE_ALTERNATES: Record<string, string> = pageFamilyAlternates('privacy');

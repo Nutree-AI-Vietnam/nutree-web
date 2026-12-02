@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/cn';
 import { HOME_LANGUAGE_LINKS, htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { pageFamilyFromPath, pageFamilyPath } from '@/lib/intl-page-paths';
 import { useLocale } from '@/lib/locale-context';
 import { languageSwitchHref } from '@/lib/route-locale';
 import { TDEE_PATH, tdeeLanguageFromPath } from '@/lib/tdee-content';
@@ -28,16 +29,17 @@ function CheckIcon({ className }: { className?: string }) {
 /**
  * Every language as a real link, so the choice works without script and crawlers can follow it.
  * Vietnamese and English keep the current page when it has a twin (the click goes through
- * setLocale, which also stores the choice). The other five exist as home pages only, so they lead there.
+ * setLocale, which also stores the choice). The other five have the same calculator, policy, FAQ and
+ * account-deletion pages, and lead to that page; anywhere else they lead to their home page.
  */
 function useLanguageOptions() {
   const pathname = usePathname() ?? '/';
   const { language, setLocale } = useLocale();
   const onCalculator = tdeeLanguageFromPath(pathname) !== undefined;
+  const pageFamily = pageFamilyFromPath(pathname)?.family;
   return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
     const isSiteLocale = code === 'vi' || code === 'en';
-    // On the calculator the five other languages have the same page; elsewhere only a home page.
-    const intlTarget = onCalculator ? TDEE_PATH[code] : href;
+    const intlTarget = onCalculator ? TDEE_PATH[code] : pageFamily ? pageFamilyPath(pageFamily, code) : href;
     const target = isSiteLocale ? languageSwitchHref(pathname, code) : intlTarget;
     const onClick = isSiteLocale
       ? (event: MouseEvent<HTMLAnchorElement>) => {

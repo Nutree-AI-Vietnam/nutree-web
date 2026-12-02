@@ -490,7 +490,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'What languages does Nutree support?',
-              answer: 'The Nutree app supports seven languages: English, Vietnamese, Spanish, French, German, Japanese, and Simplified Chinese. The nutreeai.com website is available in English and Vietnamese.',
+              answer: 'The Nutree app supports seven languages: English, Vietnamese, Spanish, French, German, Japanese, and Simplified Chinese. The main pages of nutreeai.com are available in the same seven languages; the blog is in English and Vietnamese.',
             },
           ],
         },
@@ -1017,7 +1017,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'Nutree hỗ trợ những ngôn ngữ nào?',
-              answer: 'App Nutree hỗ trợ 7 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Website nutreeai.com hiện có tiếng Anh và tiếng Việt.',
+              answer: 'App Nutree hỗ trợ 7 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Các trang chính của nutreeai.com có đủ 7 ngôn ngữ này; blog có tiếng Anh và tiếng Việt.',
             },
           ],
         },

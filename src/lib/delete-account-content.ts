@@ -1,15 +1,13 @@
 import { SITE_CONFIG } from './constants';
+import { pageFamilyAlternates } from './intl-page-paths';
 import type { Locale } from './translations';
 
 export const DELETE_ACCOUNT_PATH = { vi: '/delete-account', en: '/en/delete-account' } as const;
 
-export const DELETE_ACCOUNT_LANGUAGES = {
-  vi: DELETE_ACCOUNT_PATH.vi,
-  en: DELETE_ACCOUNT_PATH.en,
-  'x-default': DELETE_ACCOUNT_PATH.vi,
-} as const;
+/** hreflang set: all seven languages, x-default on the Vietnamese URL. */
+export const DELETE_ACCOUNT_LANGUAGES: Record<string, string> = pageFamilyAlternates('delete-account');
 
-interface DeleteAccountCopy {
+export interface DeleteAccountCopy {
   title: string;
   description: string;
   heading: string;

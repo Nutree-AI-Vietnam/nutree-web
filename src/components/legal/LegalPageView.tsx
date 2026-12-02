@@ -3,22 +3,62 @@ import Link from 'next/link';
 import type { LegalPageContent, LegalSection } from '@/lib/legal-content';
 import { LEGAL_LINKS } from '@/lib/legal-company';
 import { homePath } from '@/lib/home-language';
+import { htmlLang, INTL_HOME_PATH, isIntlLanguage, type HomeLanguage, type IntlLanguage } from '@/lib/intl-languages';
+import { INTL_LEGAL_SLUGS, type IntlLegalSlug, type IntlPagesUi } from '@/lib/intl-pages/types';
 import { localizedPublicHref, privacyAwareHref, sameSiteAppPath } from '@/lib/privacy-path';
 import type { Locale } from '@/lib/translations';
 
-interface LegalPageViewProps {
+type LegalPageViewProps = {
   page: LegalPageContent;
-  locale: Locale;
   siblingHref: '/privacy' | '/terms';
   siblingKey: 'privacy' | 'terms';
+} & (
+  | { locale: Locale; ui?: undefined; slug?: undefined }
+  // The five other languages bring their own labels and the policy's slug, for the link to the English page.
+  | { locale: IntlLanguage; ui: IntlPagesUi; slug: IntlLegalSlug }
+);
+
+/** The wording and links around the policy text, which depend on the language. */
+function pageChrome(locale: HomeLanguage, siblingHref: '/privacy' | '/terms', ui?: IntlPagesUi) {
+  if (isIntlLanguage(locale) && ui) {
+    return {
+      home: INTL_HOME_PATH[locale],
+      effectiveDate: ui.effectiveDate,
+      lastUpdated: ui.lastUpdated,
+      version: ui.version,
+      legalPolicies: ui.legalPolicies,
+      policyLinks: INTL_LEGAL_SLUGS.map((slug) => ({ href: `/${locale}/${slug}`, label: ui.legalLinks[slug] })),
+      siblingHref: `/${locale}${siblingHref}`,
+      // The translators already wrote internal links as /<lang>/…, so they are not rewritten.
+      rewriteLocale: undefined,
+    };
+  }
+  const siteLocale: Locale = locale === 'vi' ? 'vi' : 'en';
+  return {
+    home: homePath(siteLocale),
+    effectiveDate: siteLocale === 'vi' ? 'Ngày hiệu lực' : 'Effective Date',
+    lastUpdated: siteLocale === 'vi' ? 'Cập nhật lần cuối' : 'Last Updated',
+    version: siteLocale === 'vi' ? 'Phiên bản' : 'Version',
+    legalPolicies: siteLocale === 'vi' ? 'Các chính sách pháp lý' : 'Legal policies',
+    policyLinks: LEGAL_LINKS.map((item) => ({
+      href: privacyAwareHref(item.href, siteLocale),
+      label: item.label[siteLocale],
+    })),
+    siblingHref: privacyAwareHref(siblingHref, siteLocale),
+    rewriteLocale: siteLocale,
+  };
 }
 
-/** Presentational legal page. Callers pass one language's existing copy; this file does not store policy text. */
-export function LegalPageView({ page, locale, siblingHref, siblingKey }: LegalPageViewProps) {
+/**
+ * Presentational legal page. Callers pass one language's existing copy; this file does not store policy text.
+ * `locale` is the page's language: Vietnamese or English, or one of the five others with its `ui` labels.
+ */
+export function LegalPageView({ page, locale, siblingKey, siblingHref, ui, slug }: LegalPageViewProps) {
+  const chrome = pageChrome(locale, siblingHref, ui);
   return (
-    <main lang={locale} className="min-h-screen bg-gradient-to-br from-white via-white to-primary-teal/5">
+    <main lang={htmlLang(locale)} className="min-h-screen bg-gradient-to-br from-white via-white to-primary-teal/5">
       <div className="container mx-auto max-w-3xl px-4 pb-20 pt-28 md:pt-32">
-        <Link href={homePath(locale)} className="mb-8 inline-flex text-sm font-medium text-primary-forest hover:text-primary-teal">
+        <Link href={chrome.home} className="mb-8 inline-flex text-sm font-medium text-primary-forest hover:text-primary-teal">
           {page.backHome}
         </Link>
 
@@ -26,10 +66,18 @@ export function LegalPageView({ page, locale, siblingHref, siblingKey }: LegalPa
           <h1 className="font-display text-3xl font-bold text-foreground md:text-4xl">{page.title}</h1>
           <p className="mt-3 text-muted">{page.description}</p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted">
-            <span><strong>{locale === 'vi' ? 'Ngày hiệu lực' : 'Effective Date'}:</strong> {page.effectiveDate}</span>
-            <span><strong>{locale === 'vi' ? 'Cập nhật lần cuối' : 'Last Updated'}:</strong> {page.updatedDate}</span>
-            <span><strong>{locale === 'vi' ? 'Phiên bản' : 'Version'}:</strong> {page.version}</span>
+            <span><strong>{chrome.effectiveDate}:</strong> {page.effectiveDate}</span>
+            <span><strong>{chrome.lastUpdated}:</strong> {page.updatedDate}</span>
+            <span><strong>{chrome.version}:</strong> {page.version}</span>
           </div>
+          {ui && slug ? (
+            <p className="mt-4 text-sm text-muted/80">
+              {ui.translationNotice}{' '}
+              <Link href={`/en/${slug}`} hrefLang="en" className="text-primary-forest underline-offset-2 hover:text-primary-teal hover:underline">
+                {ui.englishVersion}
+              </Link>
+            </p>
+          ) : null}
         </header>
 
         <TableOfContents page={page} />
@@ -41,23 +89,23 @@ export function LegalPageView({ page, locale, siblingHref, siblingKey }: LegalPa
               index={index + 1}
               section={section}
               headers={page.tableHeaders}
-              locale={locale}
+              rewriteLocale={chrome.rewriteLocale}
             />
           ))}
         </div>
 
         <nav
-          aria-label={locale === 'vi' ? 'Chính sách pháp lý' : 'Legal policies'}
+          aria-label={chrome.legalPolicies}
           className="mt-14 rounded-xl border border-border/50 bg-white/50 p-5"
         >
           <h2 className="font-display mb-3 text-sm font-semibold text-foreground">
-            {locale === 'vi' ? 'Các chính sách pháp lý' : 'Legal policies'}
+            {chrome.legalPolicies}
           </h2>
           <ul className="grid gap-2 text-sm sm:grid-cols-2">
-            {LEGAL_LINKS.map((item) => (
+            {chrome.policyLinks.map((item) => (
               <li key={item.href}>
-                <Link href={privacyAwareHref(item.href, locale)} className="text-primary-forest hover:text-primary-teal">
-                  {item.label[locale]}
+                <Link href={item.href} className="text-primary-forest hover:text-primary-teal">
+                  {item.label}
                 </Link>
               </li>
             ))}
@@ -67,11 +115,11 @@ export function LegalPageView({ page, locale, siblingHref, siblingKey }: LegalPa
         <footer className="mt-16 border-t border-border/50 pt-8 text-center text-sm text-muted">
           <p>&copy; {new Date().getFullYear()} {page.copyright}</p>
           <p className="mt-2">
-            <Link href={privacyAwareHref(siblingHref, locale)} className="text-primary-forest hover:text-primary-teal">
+            <Link href={chrome.siblingHref} className="text-primary-forest hover:text-primary-teal">
               {page.links[siblingKey]}
             </Link>
             <span className="mx-2">|</span>
-            <Link href={homePath(locale)} className="text-primary-forest hover:text-primary-teal">{page.home}</Link>
+            <Link href={chrome.home} className="text-primary-forest hover:text-primary-teal">{page.home}</Link>
           </p>
         </footer>
       </div>
@@ -94,7 +142,7 @@ function TableOfContents({ page }: { page: LegalPageContent }) {
   );
 }
 
-function LegalSectionView({ index, section, headers, locale }: { index: number; section: LegalSection; headers?: [string, string, string]; locale: Locale }) {
+function LegalSectionView({ index, section, headers, rewriteLocale }: { index: number; section: LegalSection; headers?: [string, string, string]; rewriteLocale?: Locale }) {
   return (
     <section id={`section-${index}`} className="scroll-mt-8">
       <h2 className="mb-4 flex items-center gap-3 font-display text-xl font-semibold text-foreground">
@@ -104,7 +152,7 @@ function LegalSectionView({ index, section, headers, locale }: { index: number; 
       <div className="space-y-4 pl-11">
         {section.body?.map((paragraph) => (
           <p key={paragraph}>
-            <RichLegalText text={paragraph} locale={locale} />
+            <RichLegalText text={paragraph} rewriteLocale={rewriteLocale} />
           </p>
         ))}
         {section.images?.map((image) => (
@@ -150,8 +198,11 @@ function LegalSectionView({ index, section, headers, locale }: { index: number; 
   );
 }
 
-/** Renders markdown-style [label](href) plus bare emails and https URLs as links. */
-function RichLegalText({ text, locale }: { text: string; locale: Locale }) {
+/**
+ * Renders markdown-style [label](href) plus bare emails and https URLs as links. Internal links
+ * follow the English URL map when `rewriteLocale` is 'en'; without it they stay as written.
+ */
+function RichLegalText({ text, rewriteLocale }: { text: string; rewriteLocale?: Locale }) {
   const linkClass = 'text-primary-forest underline-offset-2 hover:text-primary-teal hover:underline';
   // Split on [label](href), emails, and https URLs while keeping delimiters
   const tokenPattern =
@@ -165,7 +216,11 @@ function RichLegalText({ text, locale }: { text: string; locale: Locale }) {
         if (md) {
           const [, label, href] = md;
           const sourcePath = sameSiteAppPath(href);
-          const internal = sourcePath ? sameSiteAppPath(localizedPublicHref(href, locale)) : null;
+          const internal = !sourcePath
+            ? null
+            : rewriteLocale
+              ? sameSiteAppPath(localizedPublicHref(href, rewriteLocale))
+              : sourcePath;
           if (internal) {
             return (
               <Link key={`${i}-${internal}`} href={internal} className={linkClass}>

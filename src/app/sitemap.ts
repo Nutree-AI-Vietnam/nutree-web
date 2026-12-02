@@ -13,9 +13,21 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { TDEE_LANGUAGE_ALTERNATES, TDEE_PATH, tdeeLanguageFromPath } from '@/lib/tdee-content';
 import { HOME_LANGUAGE_ALTERNATES, HOME_PATH } from '@/lib/home-language';
 import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl-languages';
-import { languageAlternatesFor, PRIVACY_LANGUAGE_ALTERNATES, PRIVACY_PATH } from '@/lib/privacy-path';
+import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath, type PageFamily } from '@/lib/intl-page-paths';
+import { PRIVACY_PATH } from '@/lib/privacy-path';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
+
+/** The translated policy, FAQ and delete-account pages use the same settings as their English twins. */
+function intlPageSettings(family: PageFamily): Pick<SitemapEntry, 'changeFrequency' | 'priority'> {
+  if (family === 'faq') return { changeFrequency: 'monthly', priority: 0.8 };
+  if (family === 'delete-account') return { changeFrequency: 'yearly', priority: 0.4 };
+  return { changeFrequency: 'yearly', priority: 0.3 };
+}
+
+const INTL_PAGE_ROUTES = PAGE_FAMILIES.flatMap((family) =>
+  INTL_LANGUAGES.map((language) => ({ path: pageFamilyPath(family, language), ...intlPageSettings(family) }))
+);
 
 const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path: string }> = [
   { path: HOME_PATH.vi, changeFrequency: 'weekly', priority: 1 },
@@ -44,6 +56,7 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: '/en/cancellation', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/complaints', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/en/complaints', changeFrequency: 'yearly', priority: 0.3 },
+  ...INTL_PAGE_ROUTES,
 ];
 
 /** Newest `updated` date among the posts, so a listing changes date whenever one of its posts does. */
@@ -98,10 +111,6 @@ function blogEntries(locale: BlogLocale): MetadataRoute.Sitemap {
   ];
 }
 
-const privacyLanguages = Object.fromEntries(
-  Object.entries(PRIVACY_LANGUAGE_ALTERNATES).map(([lang, path]) => [lang, absoluteUrl(path)])
-);
-
 const homeLanguages = Object.fromEntries(
   Object.entries(HOME_LANGUAGE_ALTERNATES).map(([lang, path]) => [lang, absoluteUrl(path)])
 );
@@ -110,20 +119,15 @@ const tdeeLanguages = Object.fromEntries(
   Object.entries(TDEE_LANGUAGE_ALTERNATES).map(([lang, path]) => [lang, absoluteUrl(path)])
 );
 
-const PAIRED_VI_PATHS = ['/terms', '/usage', '/pricing', '/payment', '/cancellation', '/complaints', '/faq'] as const;
-
 function languagesForSitemapPath(path: string) {
-  if (path === PRIVACY_PATH.vi || path === PRIVACY_PATH.en) return privacyLanguages;
+  // The nine page families (policies, FAQ, delete-account) list all seven languages from any of them.
+  const page = pageFamilyFromPath(path);
+  if (page) {
+    return Object.fromEntries(Object.entries(pageFamilyAlternates(page.family)).map(([lang, href]) => [lang, absoluteUrl(href)]));
+  }
   if (tdeeLanguageFromPath(path)) return tdeeLanguages;
   if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
-  const viPath = path.startsWith('/en/') ? path.slice(3) : path;
-  if (!(PAIRED_VI_PATHS as readonly string[]).includes(viPath)) return undefined;
-  return Object.fromEntries(
-    Object.entries(languageAlternatesFor(viPath as (typeof PAIRED_VI_PATHS)[number])).map(([lang, href]) => [
-      lang,
-      absoluteUrl(href),
-    ])
-  );
+  return undefined;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
