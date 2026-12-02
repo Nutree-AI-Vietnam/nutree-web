@@ -18,7 +18,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Welche Sprachen unterstützt Nutree?',
-          answer: 'Die Nutree-App unterstützt sieben Sprachen: Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch und vereinfachtes Chinesisch. Die wichtigsten Seiten von nutreeai.com gibt es in denselben sieben Sprachen; der Blog ist auf Englisch und Vietnamesisch verfügbar.',
+          answer: 'Die Nutree-App unterstützt sieben Sprachen: Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch und vereinfachtes Chinesisch. Die wichtigsten Seiten von nutreeai.com gibt es in denselben sieben Sprachen; der Blog ist auf Englisch, Vietnamesisch und Japanisch verfügbar.',
         },
       ],
     },

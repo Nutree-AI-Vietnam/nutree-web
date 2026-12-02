@@ -1,6 +1,7 @@
 import { calculatorFromPath, CALCULATOR_PATHS, CALCULATOR_TOOLS } from './calculator-tools';
 import { HOME_PATH } from './home-language';
-import { intlLanguageFromPath } from './intl-languages';
+import { BLOG_LOCALES } from './blog-locales';
+import { intlLanguageFromPath, isIntlBlogLanguage } from './intl-languages';
 import { pageFamilyFromPath, pageFamilyPath } from './intl-page-paths';
 import { PRIVACY_PATH } from './privacy-path';
 import type { Locale } from './translations';
@@ -55,7 +56,12 @@ function withoutTrailingSlash(pathname: string): string {
  */
 export function languageSwitchHref(pathname: string, target: Locale): string {
   const path = withoutTrailingSlash(pathname.split('?')[0].split('#')[0] || '/');
-  if (intlLanguageFromPath(path)) {
+  const intlLanguage = intlLanguageFromPath(path);
+  if (intlLanguage) {
+    // A blog page has no Vietnamese or English twin of its own: lead to that blog's index.
+    if (isIntlBlogLanguage(intlLanguage) && path.startsWith(BLOG_LOCALES[intlLanguage].path)) {
+      return target === 'en' ? BLOG_LOCALES.en.path : BLOG_LOCALES.vi.path;
+    }
     const calculator = calculatorFromPath(path);
     if (calculator) return CALCULATOR_PATHS[calculator.tool][target];
     const page = pageFamilyFromPath(path);

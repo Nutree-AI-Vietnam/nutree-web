@@ -2,18 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { BLOG_CATEGORIES, getCategory, type BlogCategory } from './blog-categories';
-import {
-  BLOG_LOCALES,
-  BLOG_LOCALE_LIST,
-  DEFAULT_BLOG_LOCALE,
-  otherLocale,
-  type BlogLocale,
-} from './blog-locales';
+import { BLOG_LOCALES, BLOG_LOCALE_LIST, DEFAULT_BLOG_LOCALE, type BlogLocale } from './blog-locales';
 import { getImageSize } from './image-size';
 
 /**
- * Vietnamese articles live in content/blog/<slug>.mdx and English ones in content/blog/en/<slug>.mdx;
- * content/blog/README.md documents the format. Each language is a separate blog with its own URLs
+ * Vietnamese articles live in content/blog/<slug>.mdx, English ones in content/blog/en/<slug>.mdx and
+ * Japanese ones in content/blog/ja/<slug>.mdx; content/blog/README.md documents the format. Each language is a separate blog with its own URLs
  * (see blog-locales.ts).
  */
 export const POSTS_PER_PAGE = 12;
@@ -34,8 +28,6 @@ const ALLOWED_FIELDS = [
 ];
 /** Custom components a post may use; src/components/blog/mdx.tsx provides them. */
 export const POST_COMPONENT_NAMES: readonly string[] = ['Callout', 'AppCta'];
-// Vietnamese words are single syllables, so this runs faster than English reading speeds.
-const WORDS_PER_MINUTE: Record<BlogLocale, number> = { vi: 230, en: 200 };
 /** Largest image file a post may use. Keep in sync with MAX_BYTES in scripts/blog-image.mjs. */
 export const MAX_IMAGE_BYTES = 400 * 1024;
 // Google Discover and large image previews in search want pictures at least 1200 px wide.
@@ -74,17 +66,20 @@ export interface BlogPost {
   draft: boolean;
   readingMinutes: number;
   wordCount: number;
-  /** Slug of the same article in the other language; set on both posts of a translated pair. */
-  translationSlug?: string;
+  /**
+   * Slugs of the same article in the other languages. Set on every post of a translated group, so
+   * each one lists all the others; empty for an article that exists in one language only.
+   */
+  translations: Partial<Record<BlogLocale, string>>;
   /** MDX body without the frontmatter. */
   body: string;
 }
 
-interface ParsedFile {
+export interface ParsedFile {
   post: BlogPost;
   file: string;
-  /** The `translationOf` frontmatter: slug of the original article in the other language. */
-  translationOf?: string;
+  /** The `translationOf` frontmatter: the article in another language this one is a translation of. */
+  translationOf?: { locale: BlogLocale; slug: string };
 }
 
 type PostsByLocale = Record<BlogLocale, BlogPost[]>;
@@ -163,32 +158,55 @@ function loadPosts(): PostsByLocale {
 }
 
 /**
- * Links each `translationOf` post with its original in the other language, both ways, so either
- * page can point search engines and readers to the other.
+ * Joins posts that are the same article in different languages. `translationOf` on one post names
+ * its counterpart, and every post in the resulting group then lists all the others, so hreflang
+ * stays reciprocal even when three languages are linked through one of them.
  */
-function pairTranslations(visible: Record<BlogLocale, ParsedFile[]>): string[] {
+export function pairTranslations(visible: Record<BlogLocale, ParsedFile[]>): string[] {
   const errors: string[] = [];
+  const parent = new Map<string, string>();
+  const nodeOf = (post: BlogPost) => `${post.locale}:${post.slug}`;
+  const find = (node: string): string => {
+    const up = parent.get(node) ?? node;
+    return up === node ? node : find(up);
+  };
+  const posts = new Map<string, BlogPost>();
 
   for (const locale of BLOG_LOCALE_LIST) {
-    const other = otherLocale(locale);
+    for (const { post } of visible[locale]) posts.set(nodeOf(post), post);
+  }
+  for (const locale of BLOG_LOCALE_LIST) {
     for (const { post, file, translationOf } of visible[locale]) {
       if (!translationOf) continue;
-      const target = visible[other].find((candidate) => candidate.post.slug === translationOf)?.post;
+      const target = posts.get(`${translationOf.locale}:${translationOf.slug}`);
       if (!target) {
         errors.push(
-          `${file}\n  - "translationOf": no published post in ${BLOG_LOCALES[other].contentDir}/ has the slug "${translationOf}"`
-        );
-      } else if (
-        (target.translationSlug && target.translationSlug !== post.slug) ||
-        (post.translationSlug && post.translationSlug !== target.slug)
-      ) {
-        errors.push(
-          `${file}\n  - "translationOf": ${target.url} is already paired with another post; each article has at most one translation`
+          `${file}\n  - "translationOf": no published post in ${BLOG_LOCALES[translationOf.locale].contentDir}/ has the slug "${translationOf.slug}"`
         );
       } else {
-        post.translationSlug = target.slug;
-        target.translationSlug = post.slug;
+        parent.set(find(nodeOf(post)), find(nodeOf(target)));
       }
+    }
+  }
+
+  const groups = new Map<string, BlogPost[]>();
+  for (const post of posts.values()) {
+    const root = find(nodeOf(post));
+    groups.set(root, [...(groups.get(root) ?? []), post]);
+  }
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const locales = group.map((post) => post.locale);
+    if (new Set(locales).size < locales.length) {
+      errors.push(
+        `translationOf: ${group.map((post) => post.url).join(', ')} are linked as one article, but an article has at most one post per language`
+      );
+      continue;
+    }
+    for (const post of group) {
+      post.translations = Object.fromEntries(
+        group.filter((other) => other !== post).map((other) => [other.locale, other.slug])
+      );
     }
   }
   return errors;
@@ -198,9 +216,13 @@ export function getPostBySlug(locale: BlogLocale, slug: string): BlogPost | unde
   return getAllPosts(locale).find((post) => post.slug === slug);
 }
 
-/** The same article in the other language, if it has been translated. */
-export function getTranslation(post: BlogPost): BlogPost | undefined {
-  return post.translationSlug ? getPostBySlug(otherLocale(post.locale), post.translationSlug) : undefined;
+/** The same article in the other languages, in the order of BLOG_LOCALE_LIST; empty if it has none. */
+export function getTranslations(post: BlogPost): BlogPost[] {
+  return BLOG_LOCALE_LIST.flatMap((locale) => {
+    const slug = post.translations[locale];
+    const translation = slug ? getPostBySlug(locale, slug) : undefined;
+    return translation ? [translation] : [];
+  });
 }
 
 export function getPostsByCategory(locale: BlogLocale, categorySlug: string): BlogPost[] {
@@ -238,8 +260,7 @@ export function getLanguageAlternates(
 
 /** Paths of a post and its translation, keyed by language. */
 export function getPostPaths(post: BlogPost): Partial<Record<BlogLocale, string>> {
-  const translation = getTranslation(post);
-  return { [post.locale]: post.url, ...(translation && { [translation.locale]: translation.url }) };
+  return Object.fromEntries([post, ...getTranslations(post)].map((item) => [item.locale, item.url]));
 }
 
 /** Paths of a category page in every language where that topic has posts. */
@@ -327,10 +348,9 @@ function listPostFiles(contentDir: string): string[] {
 function parsePostFile(
   locale: BlogLocale,
   fileName: string
-): { post?: BlogPost; translationOf?: string; errors: string[] } {
+): { post?: BlogPost; translationOf?: ParsedFile['translationOf']; errors: string[] } {
   const errors: string[] = [];
   const config = BLOG_LOCALES[locale];
-  const other = BLOG_LOCALES[otherLocale(locale)];
   const slug = fileName.replace(/\.mdx$/, '');
   // Route segments under the blog path that a post slug would collide with.
   const reserved = new Set([config.categorySegment, config.pageSegment, 'feed']);
@@ -384,18 +404,16 @@ function parsePostFile(
     errors.push(`"category" must be one of: ${BLOG_CATEGORIES[locale].map((item) => item.slug).join(', ')}`);
   }
 
-  let translationOf: string | undefined;
-  if (data.translationOf !== undefined) {
-    if (typeof data.translationOf !== 'string' || !SLUG_PATTERN.test(data.translationOf)) {
-      errors.push(`"translationOf" must be the slug of the original post in ${other.contentDir}/, e.g. pho-bo-bao-nhieu-calo`);
-    } else {
-      translationOf = data.translationOf;
-    }
+  const translationOf = data.translationOf === undefined ? undefined : parseTranslationOf(locale, data.translationOf);
+  if (data.translationOf !== undefined && !translationOf) {
+    errors.push(
+      '"translationOf" must be the slug of the original post, e.g. pho-bo-bao-nhieu-calo, or "<language>:<slug>" such as en:pho-calories; a Vietnamese or English post may leave the language out to mean the other of the two'
+    );
   }
   // A translation may reuse its original's pictures instead of copying them.
   const imageFolders = [
     `${config.path}/${slug}/`,
-    ...(translationOf ? [`${other.path}/${translationOf}/`] : []),
+    ...(translationOf ? [`${BLOG_LOCALES[translationOf.locale].path}/${translationOf.slug}/`] : []),
   ];
 
   let tags: string[] = [];
@@ -438,7 +456,7 @@ function parsePostFile(
     return { errors };
   }
 
-  const wordCount = countWords(body);
+  const wordCount = countWords(body, config.readingSpeed.unit);
 
   return {
     errors,
@@ -456,11 +474,25 @@ function parsePostFile(
       image,
       images: image ? [image, ...bodyImages] : bodyImages,
       draft: data.draft === true,
-      readingMinutes: Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE[locale])),
+      readingMinutes: Math.max(1, Math.round(wordCount / config.readingSpeed.perMinute)),
       wordCount,
+      translations: {},
       body,
     },
   };
+}
+
+/**
+ * "slug" names the other of Vietnamese and English, the first pair of languages; any other language
+ * says which one it means, as in "en:pho-calories".
+ */
+export function parseTranslationOf(locale: BlogLocale, value: unknown): ParsedFile['translationOf'] {
+  if (typeof value !== 'string') return undefined;
+  const [prefix, rest] = value.includes(':') ? value.split(':', 2) : [undefined, value];
+  const original = prefix ?? (locale === 'vi' ? 'en' : locale === 'en' ? 'vi' : undefined);
+  const target = BLOG_LOCALE_LIST.find((item) => item === original);
+  if (!target || target === locale || !SLUG_PATTERN.test(rest)) return undefined;
+  return { locale: target, slug: rest };
 }
 
 function requireText(value: unknown, field: string, maxLength: number, errors: string[]): string | undefined {
@@ -492,6 +524,11 @@ function requireDate(value: unknown, field: string, errors: string[]): string | 
   return value;
 }
 
+/** Language of a blog link by its URL prefix: "" is /blog/..., "en" is /en/blog/..., "ja" is /ja/blog/... */
+const LOCALE_BY_PREFIX = new Map<string, BlogLocale>(
+  BLOG_LOCALE_LIST.map((locale) => [BLOG_LOCALES[locale].path.replace(/\/blog$/, '').slice(1), locale])
+);
+
 interface LinkTargets {
   slugs: Set<string>;
   categorySlugs: Set<string>;
@@ -503,12 +540,13 @@ interface LinkTargets {
  */
 function findBrokenBlogLinks(body: string, targets: Record<BlogLocale, LinkTargets>): string[] {
   const errors: string[] = [];
-  const pattern = /(?:\]\(|href=["'])(?:https:\/\/nutreeai\.com)?(\/en)?\/blog\/([^)"'\s#?]+)/g;
+  const prefixes = [...LOCALE_BY_PREFIX.keys()].filter(Boolean).join('|');
+  const pattern = new RegExp(`(?:\\]\\(|href=["'])(?:https://nutreeai\\.com)?(?:/(${prefixes}))?/blog/([^)"'\\s#?]+)`, 'g');
   // Images live under /blog/<slug>/ too; readBodyImages checks those.
   const links = withoutCode(body).replace(BODY_IMAGE_PATTERN, '');
 
-  for (const [, en, target] of links.matchAll(pattern)) {
-    const locale: BlogLocale = en ? 'en' : 'vi';
+  for (const [, prefix, target] of links.matchAll(pattern)) {
+    const locale = LOCALE_BY_PREFIX.get(prefix ?? '') ?? DEFAULT_BLOG_LOCALE;
     const { path: blogPath, categorySegment, pageSegment } = BLOG_LOCALES[locale];
     const { slugs, categorySlugs } = targets[locale];
     const parts = target.replace(/\/$/, '').split('/');
@@ -652,12 +690,13 @@ function withoutCode(body: string): string {
   return body.replace(/^(```|~~~)[\s\S]*?^\1/gm, '').replace(/`[^`\n]*`/g, '');
 }
 
-function countWords(body: string): number {
+/** Words, or characters for a language written without spaces; markup does not count. */
+function countWords(body: string, unit: 'words' | 'characters'): number {
   const text = withoutCode(body)
     .replace(/<[^>]+>/g, ' ')
     .replace(/\]\([^)]*\)/g, ']')
     .replace(/[#>*_`|[\]-]/g, ' ');
-  return text.split(/\s+/).filter(Boolean).length;
+  return unit === 'characters' ? [...text.replace(/\s+/g, '')].length : text.split(/\s+/).filter(Boolean).length;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

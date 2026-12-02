@@ -141,6 +141,29 @@ following vinamilk.com.vn/blogs.
   4. Do not queue English translations of bánh mì, cơm tấm, bún bò Huế, bún chả or any other
      Vietnamese dish.
 
+## Japanese blog (added 2026-12-02)
+
+`/ja/blog` is a third blog, written in Japanese for Japanese searchers (`content/blog/ja/`, see "Japanese
+posts" in `content/blog/README.md`). The first three posts were opened as one draft pull request, a
+one-off exception to the one-page-a-day pace (rule 16) because Alex asked for the blog and its first
+three posts together. After approval, new Japanese pages follow the daily pace. A native reader has to
+check the Japanese before the pull request is marked ready: it was written by a machine.
+
+Keyword research (web search from the US on 2026-12-02; the tool shows page-one titles, not volumes, and no
+Japanese Search Console data exists for the site yet):
+
+| Keyword | Who is on page one | Verdict |
+|---|---|---|
+| ラーメン カロリー | Food brands, health-company columns, dietitian-supervised articles | Out of reach; skipped |
+| 味噌汁 カロリー 具材別 | Recipe sites and media (Oggi, Benesse, price-comparison sites) | Crowded; skipped |
+| おにぎり カロリー | Convenience-store comparison pages, small food and diet blogs, a calorie database page | Picked: an article format a small site can match, and the numbers can come from the MEXT table |
+| PFCバランス, PFCバランス 計算 | Gyms, supplement and meal-kit companies, clinics | The head term is out of reach; picked the long tail "PFCバランス 1食" |
+| 写真 カロリー計算 アプリ | App Store listings and "best apps" lists | Out of reach, and a list would break rule 8; picked the question "写真でカロリー計算" (accuracy) |
+
+Each post links to the other two and to the TDEE calculator. Rule 3 asks for five incoming links; three
+pages cannot give each other five, so each page has two links from the other posts plus links from `/ja`
+(latest posts) and `/ja/blog`. Add more Japanese pages before judging.
+
 ## Lessons from vinamilk.com.vn/blogs (studied 2026-10-25)
 
 What their blog does, and what we take from it. We learn from their structure and do not copy their
@@ -292,6 +315,9 @@ on to the next row the following day.
 | 9 | EN | "how accurate are AI calorie apps": our own test on named dishes, numbers from the test only | New EN category `ai-calorie-tracking`: draft PR | Next |
 | 10 | VI | "thực đơn tăng cơ giảm mỡ" with gram weights and a calorie total per day | New category `thuc-don`: draft PR | Next |
 | 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | Next |
+| 12 | JA | `onigiri-calorie` ("おにぎり カロリー") | New JA blog, category `food-calories`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
+| 13 | JA | `pfc-balance-1shoku` ("PFCバランス 1食") | New JA blog, category `nutrition-basics`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
+| 14 | JA | `photo-calorie-keisan` ("写真でカロリー計算") | New JA blog, category `ai-calorie-tracking`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.

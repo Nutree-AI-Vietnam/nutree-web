@@ -21,7 +21,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: '¿Qué idiomas admite Nutree?',
           answer:
-            'La app de Nutree admite siete idiomas: inglés, vietnamita, español, francés, alemán, japonés y chino simplificado. Las páginas principales de nutreeai.com están disponibles en esos mismos siete idiomas; el blog está en inglés y vietnamita.',
+            'La app de Nutree admite siete idiomas: inglés, vietnamita, español, francés, alemán, japonés y chino simplificado. Las páginas principales de nutreeai.com están disponibles en esos mismos siete idiomas; el blog está en inglés, vietnamita y japonés.',
         },
       ],
     },

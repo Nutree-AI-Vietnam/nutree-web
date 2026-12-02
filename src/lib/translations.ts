@@ -1,4 +1,7 @@
+import { BLOG_LOCALES } from './blog-locales';
+import { isIntlBlogLanguage } from './intl-languages';
 import { WHY_COPY_EN, WHY_COPY_VI, type WhyCopy } from './why-content';
+
 export type Locale = 'en' | 'vi';
 
 /** Map nav link href to translated label */
@@ -17,10 +20,12 @@ export function getNavLabel(
 /**
  * Nav link target in the given language. English home anchors stay on /en. On a home page in
  * another language (`intlHome`, such as '/es') the anchors stay on that page; its other links are
- * the English ones.
+ * the English ones, except the blog of a language that has its own (such as '/ja' → '/ja/blog').
  */
 export function getNavHref(href: string, locale: Locale, intlHome?: string): string {
   if (intlHome && href.startsWith('/#')) return `${intlHome}${href.slice(1)}`;
+  const intlLanguage = intlHome?.slice(1);
+  if (href === '/blog' && isIntlBlogLanguage(intlLanguage)) return BLOG_LOCALES[intlLanguage].path;
   if (locale !== 'en') return href;
   if (href === '/blog') return '/en/blog';
   if (href.startsWith('/#')) return `/en${href.slice(1)}`;
@@ -428,7 +433,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'What languages does Nutree support?',
-              answer: 'The Nutree app supports seven languages: English, Vietnamese, Spanish, French, German, Japanese, and Simplified Chinese. The main pages of nutreeai.com are available in the same seven languages; the blog is in English and Vietnamese.',
+              answer: 'The Nutree app supports seven languages: English, Vietnamese, Spanish, French, German, Japanese, and Simplified Chinese. The main pages of nutreeai.com are available in the same seven languages; the blog is in English, Vietnamese and Japanese.',
             },
           ],
         },
@@ -823,7 +828,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'Nutree hỗ trợ những ngôn ngữ nào?',
-              answer: 'App Nutree hỗ trợ 7 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Các trang chính của nutreeai.com có đủ 7 ngôn ngữ này; blog có tiếng Anh và tiếng Việt.',
+              answer: 'App Nutree hỗ trợ 7 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Các trang chính của nutreeai.com có đủ 7 ngôn ngữ này; blog có tiếng Anh, tiếng Việt và tiếng Nhật.',
             },
           ],
         },

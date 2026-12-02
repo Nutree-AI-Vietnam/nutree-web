@@ -25,9 +25,14 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 
 - [Vietnamese blog](https://nutreeai.com/blog): calories in Vietnamese dishes, TDEE, macros, weight loss and meal ideas, with sources
 - [English blog](https://nutreeai.com/en/blog)
+- [Japanese blog](https://nutreeai.com/ja/blog): calories of everyday Japanese foods, PFC balance and AI food logging, with sources
+- [おにぎり カロリー：具材別の目安を食品成分表から計算する](https://nutreeai.com/ja/blog/onigiri-calorie)
+- [PFCバランス 1食の考え方：和定食とざるそばで計算してみる](https://nutreeai.com/ja/blog/pfc-balance-1shoku)
+- [写真でカロリー計算は正確？AI食事記録の誤差と上手な使い方](https://nutreeai.com/ja/blog/photo-calorie-keisan)
 - [Calories in Vietnamese dishes](https://nutreeai.com/blog/chu-de/calo-mon-viet)
 - [Vietnamese RSS feed](https://nutreeai.com/blog/feed.xml)
 - [English RSS feed](https://nutreeai.com/en/blog/feed.xml)
+- [Japanese RSS feed](https://nutreeai.com/ja/blog/feed.xml)
 
 ## Policies
 

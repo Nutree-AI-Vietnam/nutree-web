@@ -10,6 +10,7 @@ import { FinalCTA } from '@/components/sections/FinalCTA';
 import { LatestPosts } from '@/components/sections/LatestPosts';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
+import { isBlogLocale } from '@/lib/blog-locales';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { homeStructuredData } from '@/lib/structured-data';
 
@@ -31,8 +32,8 @@ export function HomePage({ language }: { language: HomeLanguage }) {
         <BentoFeatures />
         <Comparison />
         <Testimonials />
-        {/* The blog exists in Vietnamese and English only. */}
-        {(language === 'vi' || language === 'en') && <LatestPosts language={language} />}
+        {/* Only the languages that have a blog show its latest posts. */}
+        {isBlogLocale(language) && <LatestPosts language={language} />}
         <FinalCTA />
       </AuroraBackground>
     </>

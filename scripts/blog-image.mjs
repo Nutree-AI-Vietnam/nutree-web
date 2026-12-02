@@ -1,4 +1,4 @@
-// Turns blog illustrations into the JPEGs a post publishes, under public/blog/<slug>/.
+// Turns blog illustrations into the JPEGs a post publishes, under public/blog/<slug>/ (or public/<lang>/blog/<slug>/ for a language's own blog).
 // See "Images" in content/blog/README.md.
 //
 //   npm run blog:image -- --input content/blog/images/<slug>/<name>.json --out /blog/<slug>/<name>.jpg --ai
@@ -18,7 +18,7 @@ const MIN_WIDTH = 1200;
 const MAX_WIDTH = 2400;
 // Keep in sync with MAX_IMAGE_BYTES in src/lib/blog.ts.
 const MAX_BYTES = 400 * 1024;
-const OUT_PATTERN = /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/;
+const OUT_PATTERN = /^\/(?:[a-z]{2}\/)?blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/;
 // JPEG has no transparency, so transparent areas get the site background.
 const BACKGROUND = '#FAFCFB';
 // Pictures are drawn at twice the output size, so edges and gradients stay smooth after the downscale.

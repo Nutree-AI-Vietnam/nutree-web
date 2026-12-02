@@ -22,7 +22,7 @@ import {
   getPostPaths,
   getPostsByCategory,
   getRelatedPosts,
-  getTranslation,
+  getTranslations,
   parsePageNumber,
   toIsoDateTime,
 } from '@/lib/blog';
@@ -240,7 +240,7 @@ export function postRoute(locale: BlogLocale) {
 
       const { content, headings } = await renderPostBody(post);
       const relatedPosts = getRelatedPosts(post);
-      const translation = getTranslation(post);
+      const translations = getTranslations(post);
 
       return (
         <>
@@ -279,17 +279,20 @@ export function postRoute(locale: BlogLocale) {
                   <span aria-hidden="true">·</span>
                   <span>{text.minutesRead(post.readingMinutes)}</span>
                 </p>
-                {translation && (
-                  <p className="mt-3 text-sm">
-                    {/* The link text is in the other language, so it is marked as such. */}
-                    <Link
-                      href={translation.url}
-                      hrefLang={BLOG_LOCALES[translation.locale].htmlLang}
-                      lang={BLOG_LOCALES[translation.locale].htmlLang}
-                      className={linkClassName}
-                    >
-                      {text.readIn}
-                    </Link>
+                {translations.length > 0 && (
+                  <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    {/* Each link text is in the language it leads to, so it is marked as such. */}
+                    {translations.map((translation) => (
+                      <Link
+                        key={translation.locale}
+                        href={translation.url}
+                        hrefLang={BLOG_LOCALES[translation.locale].htmlLang}
+                        lang={BLOG_LOCALES[translation.locale].htmlLang}
+                        className={linkClassName}
+                      >
+                        {BLOG_LOCALES[translation.locale].text.readThisArticle}
+                      </Link>
+                    ))}
                   </p>
                 )}
               </header>
@@ -329,7 +332,7 @@ export function postRoute(locale: BlogLocale) {
                 <Link href={pageFamilyPath('research', locale)} className={linkClassName}>
                   {text.disclaimerLink}
                 </Link>
-                .
+                {text.disclaimerEnd}
               </aside>
             </article>
 
