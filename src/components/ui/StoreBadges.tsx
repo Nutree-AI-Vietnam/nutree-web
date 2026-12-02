@@ -21,12 +21,12 @@ interface StoreBadgesProps {
 }
 
 export function StoreBadges({ className, size = 'md', onClick }: StoreBadgesProps) {
-  const { locale, t } = useLocale();
+  const { locale, language, t } = useLocale();
   const dims = BADGE_SIZES[size];
 
   return (
     <div className={cn('flex flex-wrap items-center gap-3', className)}>
-      <a href={appStoreUrl(locale)} onClick={onClick} className={badgeLinkClass}>
+      <a href={appStoreUrl(language)} onClick={onClick} className={badgeLinkClass}>
         <Image
           src={`/badges/app-store-${locale}.svg`}
           alt={t.common.appStoreDownloadLabel}

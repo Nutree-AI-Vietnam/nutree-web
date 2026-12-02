@@ -2,12 +2,21 @@
 
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { htmlLang, intlLanguageFromPath, INTL_HOME_PATH, type HomeLanguage } from './intl-languages';
 import { localePreferenceCookie, LOCALE_PREFERENCE_COOKIE, readLocaleCookie } from './locale-preference';
 import { getRouteLocale, languageSwitchHref } from './route-locale';
 import { Locale, translations } from './translations';
+import { intlTranslations } from './translations-intl';
 
 interface LocaleContextValue {
   locale: Locale;
+  /**
+   * Language of the text on screen. Equals `locale` except on /es, /fr, /de, /ja and /zh, where
+   * `locale` stays 'en' (their links lead to English pages) and this names the page's language.
+   */
+  language: HomeLanguage;
+  /** Home path of the current page when it is one of those five, such as '/es'. */
+  intlHome?: string;
   /** False until the saved cookie or localStorage choice has been applied on the client. */
   preferenceReady: boolean;
   setLocale: (l: Locale) => void;
@@ -16,6 +25,7 @@ interface LocaleContextValue {
 
 const LocaleContext = createContext<LocaleContextValue>({
   locale: 'vi',
+  language: 'vi',
   preferenceReady: false,
   setLocale: () => {},
   t: translations.vi,
@@ -67,8 +77,11 @@ function getInitialLocale(): Locale {
 export function LocaleProvider({ children, initialLocale }: { children: ReactNode; initialLocale?: Locale }) {
   const [storedLocale, setStoredLocale] = useState<Locale>(initialLocale ?? 'vi');
   const [preferenceReady, setPreferenceReady] = useState(initialLocale != null);
-  const routeLocale = getRouteLocale(usePathname());
-  const locale = routeLocale ?? storedLocale;
+  const pathname = usePathname();
+  const intl = intlLanguageFromPath(pathname);
+  const routeLocale = getRouteLocale(pathname);
+  const locale = intl ? 'en' : routeLocale ?? storedLocale;
+  const language: HomeLanguage = intl ?? locale;
 
   // One update applies the saved choice and marks it ready, so children never see the vi default in between.
   useEffect(() => {
@@ -77,8 +90,8 @@ export function LocaleProvider({ children, initialLocale }: { children: ReactNod
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+    document.documentElement.lang = htmlLang(language);
+  }, [language]);
 
   // Keep cookie and localStorage together after a real English entry.
   // A Vietnamese choice writes vi first; this does not run again until the route changes.
@@ -107,10 +120,11 @@ export function LocaleProvider({ children, initialLocale }: { children: ReactNod
     [routeLocale]
   );
 
-  const t = translations[locale];
+  const t = intl ? intlTranslations[intl] : translations[locale];
+  const intlHome = intl ? INTL_HOME_PATH[intl] : undefined;
 
   return (
-    <LocaleContext.Provider value={{ locale, preferenceReady, setLocale, t }}>
+    <LocaleContext.Provider value={{ locale, language, intlHome, preferenceReady, setLocale, t }}>
       {children}
     </LocaleContext.Provider>
   );

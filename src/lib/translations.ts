@@ -13,8 +13,13 @@ export function getNavLabel(
   return '';
 }
 
-/** Nav link target in the given language. English home anchors stay on /en. */
-export function getNavHref(href: string, locale: Locale): string {
+/**
+ * Nav link target in the given language. English home anchors stay on /en. On a home page in
+ * another language (`intlHome`, such as '/es') the anchors stay on that page; its other links are
+ * the English ones.
+ */
+export function getNavHref(href: string, locale: Locale, intlHome?: string): string {
+  if (intlHome && href.startsWith('/#')) return `${intlHome}${href.slice(1)}`;
   if (locale !== 'en') return href;
   if (href === '/blog') return '/en/blog';
   if (href.startsWith('/#')) return `/en${href.slice(1)}`;
@@ -31,7 +36,7 @@ export interface FaqSection {
   items: FaqItem[];
 }
 
-interface TranslationStrings {
+export interface TranslationStrings {
   common: {
     backHome: string;
     home: string;

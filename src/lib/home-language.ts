@@ -1,3 +1,4 @@
+import { INTL_HOME_PATH } from './intl-languages';
 import { readLocaleCookie } from './locale-preference';
 
 /**
@@ -24,6 +25,7 @@ export function homePath(locale: 'vi' | 'en'): string {
 export const HOME_LANGUAGE_ALTERNATES: Record<string, string> = {
   vi: HOME_PATH.vi,
   en: HOME_PATH.en,
+  ...INTL_HOME_PATH,
   'x-default': HOME_PATH.en,
 };
 

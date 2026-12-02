@@ -11,6 +11,7 @@ import {
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from '@/lib/blog-locales';
 import { SITE_CONFIG } from '@/lib/constants';
 import { HOME_LANGUAGE_ALTERNATES, HOME_PATH } from '@/lib/home-language';
+import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl-languages';
 import { languageAlternatesFor, PRIVACY_LANGUAGE_ALTERNATES, PRIVACY_PATH } from '@/lib/privacy-path';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
@@ -18,6 +19,7 @@ type SitemapEntry = MetadataRoute.Sitemap[number];
 const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path: string }> = [
   { path: HOME_PATH.vi, changeFrequency: 'weekly', priority: 1 },
   { path: HOME_PATH.en, changeFrequency: 'weekly', priority: 1 },
+  ...INTL_LANGUAGES.map((language) => ({ path: INTL_HOME_PATH[language], changeFrequency: 'weekly' as const, priority: 0.9 })),
   { path: '/why', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/faq', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/en/faq', changeFrequency: 'monthly', priority: 0.8 },
@@ -106,7 +108,7 @@ const PAIRED_VI_PATHS = ['/terms', '/usage', '/pricing', '/payment', '/cancellat
 
 function languagesForSitemapPath(path: string) {
   if (path === PRIVACY_PATH.vi || path === PRIVACY_PATH.en) return privacyLanguages;
-  if (path === HOME_PATH.vi || path === HOME_PATH.en) return homeLanguages;
+  if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
   const viPath = path.startsWith('/en/') ? path.slice(3) : path;
   if (!(PAIRED_VI_PATHS as readonly string[]).includes(viPath)) return undefined;
   return Object.fromEntries(

@@ -23,7 +23,7 @@ const iconSizes = {
 };
 
 export function Logo({ size = 'md', className, linkHome = true }: LogoProps) {
-  const { locale } = useLocale();
+  const { locale, intlHome } = useLocale();
   const iconSize = iconSizes[size];
 
   const logoContent = (
@@ -54,7 +54,7 @@ export function Logo({ size = 'md', className, linkHome = true }: LogoProps) {
 
   if (linkHome) {
     return (
-      <Link href={homePath(locale)} className="inline-block">
+      <Link href={intlHome ?? homePath(locale)} className="inline-block">
         {logoContent}
       </Link>
     );

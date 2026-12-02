@@ -62,13 +62,13 @@ function Award({
 
 export function SocialProof() {
   const { ref, isInView } = useInView({ threshold: 0.3 });
-  const { locale, t } = useLocale();
+  const { language, t } = useLocale();
 
   return (
     <section ref={ref} data-inview={isInView} className="relative z-10 py-2 md:py-4">
       <div className="container mx-auto px-4">
         <div className="reveal mx-auto flex max-w-[980px] flex-wrap items-end justify-center gap-x-5 gap-y-8 md:flex-nowrap md:gap-x-8">
-          <Award href={appStoreUrl(locale)} contentClassName="w-[9.75rem] sm:w-[11rem]">
+          <Award href={appStoreUrl(language)} contentClassName="w-[9.75rem] sm:w-[11rem]">
             <span className="flex h-8 items-end justify-center">
               <img alt="" aria-hidden="true" src="/awards/app-store.svg" className="h-7 w-7" />
             </span>

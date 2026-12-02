@@ -1,4 +1,5 @@
 import { SITE_CONFIG, STORE_RATING } from './constants';
+import { htmlLang, INTL_HOME_METADATA, type HomeLanguage } from './intl-languages';
 import { LEGAL_COMPANY } from './legal-company';
 import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN } from './seo';
 import { translations } from './translations';
@@ -65,14 +66,16 @@ export const HOME_STRUCTURED_DATA = {
   '@graph': [organization, website, mobileApplication],
 };
 
-export function homeStructuredData(language: 'vi' | 'en') {
+export function homeStructuredData(language: HomeLanguage) {
   if (language === 'vi') return HOME_STRUCTURED_DATA;
+  const url = `${SITE_CONFIG.url}/${language}`;
+  const description = language === 'en' ? SITE_DESCRIPTION_EN : INTL_HOME_METADATA[language].description;
   return {
     '@context': 'https://schema.org',
     '@graph': [
       organization,
-      { ...website, inLanguage: 'en', url: `${SITE_CONFIG.url}/en` },
-      { ...mobileApplication, description: SITE_DESCRIPTION_EN, url: `${SITE_CONFIG.url}/en` },
+      { ...website, inLanguage: htmlLang(language), url },
+      { ...mobileApplication, description, url },
     ],
   };
 }

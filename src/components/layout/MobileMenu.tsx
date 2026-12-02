@@ -19,7 +19,7 @@ const STAGGER_MS = 70;
 const rowDelay = (index: number) => ({ animationDelay: `${index * STAGGER_MS}ms` });
 
 export function MobileMenu({ onClose }: MobileMenuProps) {
-  const { locale, setLocale, t } = useLocale();
+  const { locale, intlHome, setLocale, t } = useLocale();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // While open the page behind holds still and Escape closes. Focus starts on the close button
@@ -82,7 +82,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
           {NAV_LINKS.map((link, index) => (
             <div key={link.href} className="menu-item-in" style={rowDelay(index)}>
               <Link
-                href={getNavHref(link.href, locale)}
+                href={getNavHref(link.href, locale, intlHome)}
                 className="font-display text-2xl font-semibold text-foreground transition-colors hover:text-primary-emerald"
                 onClick={onClose}
               >
@@ -95,7 +95,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
           <div className="menu-item-in flex items-center gap-4" style={rowDelay(NAV_LINKS.length)}>
             <button
               onClick={() => { setLocale('en'); onClose(); }}
-              className={cn('text-lg font-semibold', locale === 'en' ? 'text-primary-forest' : 'text-muted')}
+              className={cn('text-lg font-semibold', locale === 'en' && !intlHome ? 'text-primary-forest' : 'text-muted')}
             >
               English
             </button>

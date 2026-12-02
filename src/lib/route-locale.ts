@@ -1,4 +1,5 @@
 import { HOME_PATH } from './home-language';
+import { intlLanguageFromPath } from './intl-languages';
 import { PRIVACY_PATH } from './privacy-path';
 import type { Locale } from './translations';
 
@@ -56,6 +57,7 @@ function withoutTrailingSlash(pathname: string): string {
  */
 export function languageSwitchHref(pathname: string, target: Locale): string {
   const path = withoutTrailingSlash(pathname.split('?')[0].split('#')[0] || '/');
+  if (intlLanguageFromPath(path)) return target === 'en' ? HOME_PATH.en : HOME_PATH.vi;
   for (const [vi, en] of LANGUAGE_PAIRS) {
     if (path === vi || path === en) return target === 'en' ? en : vi;
   }
@@ -67,5 +69,6 @@ export function languageSwitchHref(pathname: string, target: Locale): string {
 
 /** Unlocked pages follow the saved language, so their HTML must not be shared across cookies. */
 export function pageLanguageDependsOnCookie(pathname: string): boolean {
+  if (intlLanguageFromPath(pathname)) return false;
   return getRouteLocale(pathname) === undefined;
 }

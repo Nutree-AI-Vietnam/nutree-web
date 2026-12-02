@@ -8,6 +8,7 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 
 - [Home, Vietnamese](https://nutreeai.com/): what Nutree does and how it differs from a calorie counter
 - [Home, English](https://nutreeai.com/en)
+- Home in other languages: [Español](https://nutreeai.com/es), [Français](https://nutreeai.com/fr), [Deutsch](https://nutreeai.com/de), [日本語](https://nutreeai.com/ja), [简体中文](https://nutreeai.com/zh)
 - [FAQ, Vietnamese](https://nutreeai.com/faq): meal logging, weekly budget rules, plans, account deletion, support
 - [FAQ, English](https://nutreeai.com/en/faq)
 - [Research](https://nutreeai.com/research): the formulas and sources behind the targets

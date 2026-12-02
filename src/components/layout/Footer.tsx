@@ -5,6 +5,7 @@ import { BoCongThuongBadge } from '@/components/ui/BoCongThuongBadge';
 import { Logo } from '@/components/ui/Logo';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { LEGAL_COMPANY, LEGAL_LINKS } from '@/lib/legal-company';
+import { HOME_LANGUAGE_LINKS, htmlLang } from '@/lib/intl-languages';
 import { useLocale } from '@/lib/locale-context';
 import { openCookieConsent } from '@/lib/cookie-consent-store';
 import { privacyAwareHref, privacyPath } from '@/lib/privacy-path';
@@ -12,7 +13,7 @@ import { getNavHref } from '@/lib/translations';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const { t, locale } = useLocale();
+  const { t, locale, language } = useLocale();
   const legalLocale = locale === 'vi' ? 'vi' : 'en';
   const companyName = legalLocale === 'vi' ? LEGAL_COMPANY.legalName : LEGAL_COMPANY.legalNameEn;
   const taxIssuedPlace =
@@ -20,7 +21,7 @@ export function Footer() {
   const address = legalLocale === 'vi' ? LEGAL_COMPANY.address : LEGAL_COMPANY.addressEn;
 
   return (
-    <footer lang={locale} className="border-t border-border/40 bg-gradient-to-b from-background to-primary-forest/[0.03]">
+    <footer lang={htmlLang(language)} className="border-t border-border/40 bg-gradient-to-b from-background to-primary-forest/[0.03]">
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr_0.95fr] lg:gap-12">
           <div className="space-y-4">
@@ -154,6 +155,24 @@ export function Footer() {
           </div>
         </div>
       </div>
+      {/* Plain links, so every page points crawlers at each language's home page. */}
+      <nav
+        aria-label="Languages"
+        className="container mx-auto flex flex-wrap justify-center gap-x-5 gap-y-2 px-4 pb-8 text-xs text-muted"
+      >
+        {HOME_LANGUAGE_LINKS.map(({ code, href, name }) => (
+          <a
+            key={code}
+            href={href}
+            hrefLang={code}
+            lang={htmlLang(code)}
+            aria-current={code === language ? 'true' : undefined}
+            className={code === language ? 'font-semibold text-foreground' : 'hover:text-foreground'}
+          >
+            {name}
+          </a>
+        ))}
+      </nav>
     </footer>
   );
 }
