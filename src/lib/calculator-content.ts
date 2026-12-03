@@ -10,6 +10,9 @@ import { WATER_INTAKE_CARD } from './calculators/water-intake/card';
 import { BODY_FAT_CARD } from './calculators/body-fat/card';
 import { IDEAL_WEIGHT_CARD } from './calculators/ideal-weight/card';
 import { WAIST_TO_HEIGHT_CARD } from './calculators/waist-to-height/card';
+import { HEART_RATE_ZONES_CARD } from './calculators/heart-rate-zones/card';
+import { CALORIES_BURNED_CARD } from './calculators/calories-burned/card';
+import { SLEEP_CARD } from './calculators/sleep/card';
 // --- add new tool imports above this line ---
 
 interface CalculatorRegistration {
@@ -51,6 +54,15 @@ export const CALCULATOR_CONTENT: Record<CalculatorTool, CalculatorRegistration> 
     card: WAIST_TO_HEIGHT_CARD,
     content: () => import('./waist-to-height-content').then((m) => m.WAIST_TO_HEIGHT_CONTENT),
   },
+  'heart-rate-zones': {
+    card: HEART_RATE_ZONES_CARD,
+    content: () => import('./heart-rate-zones-content').then((m) => m.HEART_RATE_ZONES_CONTENT),
+  },
+  'calories-burned': {
+    card: CALORIES_BURNED_CARD,
+    content: () => import('./calories-burned-content').then((m) => m.CALORIES_BURNED_CONTENT),
+  },
+  sleep: { card: SLEEP_CARD, content: () => import('./sleep-content').then((m) => m.SLEEP_CONTENT) },
   // --- add new tools above this line ---
 };
 
