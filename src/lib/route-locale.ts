@@ -5,6 +5,7 @@ import {
   toolsIndexFromPath,
   TOOLS_INDEX_PATHS,
 } from './calculator-tools';
+import { compareFromPath, compareIndexFromPath, compareSwitchTarget } from './compare/registry';
 import { HOME_PATH } from './home-language';
 import { BLOG_LOCALES } from './blog-locales';
 import { intlLanguageFromPath, isIntlBlogLanguage } from './intl-languages';
@@ -26,11 +27,13 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (pathname === '/en/blog' || pathname.startsWith('/en/blog/')) return 'en';
   if (calculatorFromPath(pathname)?.language === 'en') return 'en';
   if (toolsIndexFromPath(pathname) === 'en') return 'en';
+  if (compareFromPath(pathname)?.language === 'en' || compareIndexFromPath(pathname) === 'en') return 'en';
   if (pathname === HOME_PATH.vi) return 'vi';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
   if (pathname === '/delete-account') return 'vi';
   if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
   if (toolsIndexFromPath(pathname) === 'vi') return 'vi';
+  if (compareFromPath(pathname)?.language === 'vi' || compareIndexFromPath(pathname) === 'vi') return 'vi';
   return undefined;
 }
 
@@ -71,12 +74,18 @@ export function languageSwitchHref(pathname: string, target: Locale): string {
     if (isIntlBlogLanguage(intlLanguage) && path.startsWith(BLOG_LOCALES[intlLanguage].path)) {
       return target === 'en' ? BLOG_LOCALES.en.path : BLOG_LOCALES.vi.path;
     }
+    const comparison = compareSwitchTarget(path, target);
+    if (comparison) return comparison;
     const calculator = calculatorFromPath(path);
     if (calculator) return CALCULATOR_PATHS[calculator.tool][target];
     if (toolsIndexFromPath(path)) return TOOLS_INDEX_PATHS[target];
     const page = pageFamilyFromPath(path);
     if (page) return pageFamilyPath(page.family, target);
     return target === 'en' ? HOME_PATH.en : HOME_PATH.vi;
+  }
+  // A comparison page has a twin only in the languages the competitor has a page in.
+  if (compareFromPath(path) || compareIndexFromPath(path)) {
+    return compareSwitchTarget(path, target) ?? (target === 'en' ? HOME_PATH.en : HOME_PATH.vi);
   }
   for (const [vi, en] of LANGUAGE_PAIRS) {
     if (path === vi || path === en) return target === 'en' ? en : vi;

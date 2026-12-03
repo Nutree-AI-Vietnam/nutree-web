@@ -131,7 +131,8 @@ The team confirmed these apply everywhere. Rules 2 to 8 match the health content
 6. Never claim Nutree is free, 100% accurate or a medical tool. Never cite user numbers, ratings
    or store rankings.
 7. Never call the quiz free or say how long it takes.
-8. Never link to other calorie-counting apps.
+8. Never link to other calorie-counting apps, except on comparison pages, where the competitor's official
+   pages may be linked as `rel="nofollow noopener"` sources and nowhere else (see "Competitors" below).
 
 **Decisions by Alex on 2026-12-02 (they narrow rules 3 and 6 for the home page only):**
 
@@ -145,6 +146,23 @@ The team confirmed these apply everywhere. Rules 2 to 8 match the health content
 
 **Tone of voice:** friendly.
 
-**Competitors:** the team said yes when asked whether content may name competitors (MacroFactor,
-MyFitnessPal, Dietfit) and compare Nutree with them. Rule 8 still applies, so name them but don't
-link to them. Rules 3 and 4 still apply, so every comparison claim needs a source.
+**Competitors (decided by Alex on 2026-12-03):** comparison pages ("<app> alternative", under `/so-sanh`,
+`/en/compare` and `/<lang>/compare`; see `docs/adding-a-comparison.md`) may name competitors, compare
+Nutree with them, and cite their official pages as `nofollow` sources. Everywhere else, including blog
+posts, rule 8 applies as written: name them if needed, never link to them. Rules 3 and 4 still apply,
+so every statement about a competitor needs a source on that competitor's own official website, help
+centre or store listing (never review sites, forums or "best apps" lists). On compare pages only:
+
+- Competitor links appear only in the Sources list, with `rel="nofollow noopener"`.
+- Say where the competitor is stronger. No denigrating adjectives, no claims about a rival's accuracy,
+  bugs or business, nothing that cannot be pointed to on its own page.
+- The word "free" and its translations may describe a competitor's plan as that competitor's own page
+  describes it. Never describe Nutree, its quiz or its download as free. Still no prices for anyone
+  (competitors included), no "best", no ratings, rankings, user counts or testimonials.
+- Nutree is never declared the winner; the page helps the reader choose. Nutree facts come only from
+  what this repo states; what it does not state is shown as "not stated".
+
+Competitor list (the pages to build, one per app):
+
+- Global: MyFitnessPal (done), Cal AI, Lose It!, Cronometer, MacroFactor, Yazio, Lifesum, Foodvisor.
+- Regional: あすけん and カロミル for Japanese; Fitia for Spanish; 薄荷健康 for Chinese.

@@ -13,6 +13,8 @@ import { useLocale } from '@/lib/locale-context';
 import { calculatorName } from '@/lib/calculator-content';
 import { ALL_TOOLS_LABEL } from '@/lib/calculator-labels';
 import { CALCULATOR_PATHS, toolsIndexPath, type CalculatorTool } from '@/lib/calculator-tools';
+import { COMPARE_LINK_LABEL } from '@/lib/compare/link-labels';
+import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
 
 import { openCookieConsent } from '@/lib/cookie-consent-store';
 import { privacyAwareHref, privacyPath } from '@/lib/privacy-path';
@@ -145,6 +147,14 @@ export function Footer() {
               >
                 {ALL_TOOLS_LABEL[language]}
               </Link>
+              {compareIndexAvailable(language) && (
+                <Link
+                  href={compareIndexPath(language)}
+                  className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
+                >
+                  {COMPARE_LINK_LABEL[language]}
+                </Link>
+              )}
               {FOOTER_TOOLS.map((tool) => (
                 <Link
                   key={tool}

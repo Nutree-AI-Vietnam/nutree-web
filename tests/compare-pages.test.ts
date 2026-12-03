@@ -1,0 +1,168 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { renderToStaticMarkup } from 'react-dom/server';
+import sitemap from '../src/app/sitemap';
+import { CompareIndexPage } from '../src/components/compare/CompareIndexPage';
+import { ComparePage } from '../src/components/compare/ComparePage';
+import { COMPARE_CONTENT, competitorName } from '../src/lib/compare/content';
+import {
+  COMPARE_LANGUAGES,
+  COMPETITOR_IDS,
+  compareAlternates,
+  compareFromPath,
+  compareIndexAlternates,
+  compareIndexAvailable,
+  compareIndexFromPath,
+  compareIndexPath,
+  comparePath,
+  compareParams,
+  competitorForSlug,
+  competitorLanguages,
+  competitorsIn,
+} from '../src/lib/compare/registry';
+import { intlLanguageFromPath, INTL_LANGUAGES } from '../src/lib/intl-languages';
+import { getRouteLocale, languageSwitchHref } from '../src/lib/route-locale';
+
+test('the documented URLs: /so-sanh for Vietnamese, /en/compare for English, /<lang>/compare for the rest', () => {
+  assert.equal(compareIndexPath('vi'), '/so-sanh');
+  assert.equal(compareIndexPath('en'), '/en/compare');
+  for (const language of INTL_LANGUAGES) assert.equal(compareIndexPath(language), `/${language}/compare`);
+  assert.equal(comparePath('myfitnesspal', 'vi'), '/so-sanh/myfitnesspal-alternative');
+  assert.equal(comparePath('myfitnesspal', 'en'), '/en/compare/myfitnesspal-alternative');
+  assert.equal(comparePath('myfitnesspal', 'ja'), '/ja/compare/myfitnesspal-alternative');
+});
+
+test('MyFitnessPal has a page in all seven languages', () => {
+  assert.deepEqual([...competitorLanguages('myfitnesspal')].sort(), [...COMPARE_LANGUAGES].sort());
+});
+
+test('hreflang lists exactly the languages the competitor has, plus x-default', () => {
+  for (const id of COMPETITOR_IDS) {
+    const languages = competitorLanguages(id);
+    const alternates = compareAlternates(id);
+    assert.deepEqual(Object.keys(alternates).filter((key) => key !== 'x-default').sort(), [...languages].sort(), id);
+    for (const language of languages) assert.equal(alternates[language], comparePath(id, language));
+    assert.equal(alternates['x-default'], comparePath(id, languages.includes('en') ? 'en' : languages[0]), id);
+  }
+  const indexes = compareIndexAlternates();
+  assert.deepEqual(
+    Object.keys(indexes).filter((key) => key !== 'x-default').sort(),
+    COMPARE_LANGUAGES.filter(compareIndexAvailable).sort(),
+  );
+});
+
+test('a path maps back to its competitor and language, and unknown slugs match nothing', () => {
+  for (const id of COMPETITOR_IDS) {
+    for (const language of competitorLanguages(id)) {
+      assert.deepEqual(compareFromPath(comparePath(id, language)), { id, language });
+      assert.deepEqual(compareFromPath(`${comparePath(id, language)}/`), { id, language });
+      assert.equal(competitorForSlug(comparePath(id, language).split('/').pop()!, language), id);
+    }
+  }
+  for (const language of COMPARE_LANGUAGES) assert.equal(compareIndexFromPath(compareIndexPath(language)), language);
+  assert.equal(compareFromPath('/en/compare/no-such-app-alternative'), undefined);
+  assert.equal(compareFromPath('/en/blog'), undefined);
+  assert.equal(competitorForSlug('no-such-app-alternative', 'en'), undefined);
+  const params = compareParams(INTL_LANGUAGES);
+  assert.equal(params.length, COMPETITOR_IDS.flatMap((id) => competitorLanguages(id).filter((l) => (INTL_LANGUAGES as readonly string[]).includes(l))).length);
+});
+
+test('the five other languages own their compare pages, and Vietnamese and English have a fixed locale', () => {
+  for (const id of COMPETITOR_IDS) {
+    for (const language of competitorLanguages(id)) {
+      const path = comparePath(id, language);
+      if ((INTL_LANGUAGES as readonly string[]).includes(language)) {
+        assert.equal(intlLanguageFromPath(path), language);
+        assert.equal(getRouteLocale(path), undefined);
+      }
+      assert.equal(getRouteLocale(comparePath(id, 'vi')), 'vi');
+      assert.equal(getRouteLocale(comparePath(id, 'en')), 'en');
+    }
+  }
+  for (const language of INTL_LANGUAGES) assert.equal(intlLanguageFromPath(compareIndexPath(language)), language);
+  assert.equal(intlLanguageFromPath('/es/compare/no-such-app-alternative'), undefined);
+  assert.equal(intlLanguageFromPath('/es/compare/myfitnesspal-alternative/extra'), undefined);
+  assert.equal(getRouteLocale('/so-sanh'), 'vi');
+  assert.equal(getRouteLocale('/en/compare'), 'en');
+});
+
+test('the language picker keeps the visitor on the same comparison, or the index when it has no twin', () => {
+  for (const id of COMPETITOR_IDS) {
+    for (const from of competitorLanguages(id)) {
+      for (const target of ['vi', 'en'] as const) {
+        const expected = competitorLanguages(id).includes(target)
+          ? comparePath(id, target)
+          : compareIndexAvailable(target)
+            ? compareIndexPath(target)
+            : target === 'en'
+              ? '/en'
+              : '/';
+        assert.equal(languageSwitchHref(comparePath(id, from), target), expected, `${id} ${from} to ${target}`);
+      }
+    }
+  }
+  for (const from of COMPARE_LANGUAGES) {
+    assert.equal(languageSwitchHref(compareIndexPath(from), 'vi'), '/so-sanh');
+    assert.equal(languageSwitchHref(compareIndexPath(from), 'en'), '/en/compare');
+  }
+});
+
+test('the sitemap contains every comparison page and index, with hreflang for the competitor’s languages only', () => {
+  const entries = sitemap();
+  const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
+  for (const id of COMPETITOR_IDS) {
+    for (const language of competitorLanguages(id)) {
+      const entry = byUrl.get(`https://nutreeai.com${comparePath(id, language)}`);
+      assert.ok(entry, `${id} ${language} missing from the sitemap`);
+      const languages = (entry.alternates?.languages ?? {}) as Record<string, string>;
+      assert.deepEqual(
+        Object.keys(languages).filter((key) => key !== 'x-default').sort(),
+        [...competitorLanguages(id)].sort(),
+      );
+    }
+  }
+  for (const language of COMPARE_LANGUAGES.filter(compareIndexAvailable)) {
+    assert.ok(byUrl.has(`https://nutreeai.com${compareIndexPath(language)}`), `${language} index`);
+  }
+  const urls = entries.map((entry) => entry.url);
+  assert.equal(new Set(urls).size, urls.length, 'duplicate sitemap URLs');
+});
+
+test('the index lists each competitor once per language, and only where it has a page', () => {
+  for (const language of COMPARE_LANGUAGES.filter(compareIndexAvailable)) {
+    const ids = competitorsIn(language);
+    assert.equal(new Set(ids).size, ids.length);
+    const html = renderToStaticMarkup(CompareIndexPage({ language }));
+    for (const id of COMPETITOR_IDS) {
+      const href = `href="${comparePath(id, language)}"`;
+      const count = html.split(href).length - 1;
+      assert.equal(count, ids.includes(id) ? 1 : 0, `${id} in the ${language} index`);
+      if (ids.includes(id)) assert.ok(html.includes(competitorName(id, language)));
+    }
+    assert.equal(html.split('<h1').length - 1, 1, `${language} index h1`);
+  }
+});
+
+test('a rendered page has one h1, links competitors only in the sources with rel="nofollow noopener", and no price', async () => {
+  for (const id of COMPETITOR_IDS) {
+    const { facts } = await COMPARE_CONTENT[id].content();
+    for (const language of competitorLanguages(id)) {
+      const html = renderToStaticMarkup(await ComparePage({ id, language }));
+      assert.equal(html.split('<h1').length - 1, 1, `${id} ${language} h1`);
+      const anchors = [...html.matchAll(/<a [^>]*>/g)].map((match) => match[0]);
+      const competitorHosts = facts.officialDomains;
+      const external = anchors.filter((tag) => {
+        const href = /href="([^"]*)"/.exec(tag)?.[1] ?? '';
+        return competitorHosts.some((domain) => href.includes(domain));
+      });
+      assert.equal(external.length, facts.sources.filter((s) => competitorHosts.some((d) => s.url.includes(d))).length, `${id} ${language}`);
+      for (const tag of external) assert.match(tag, /rel="nofollow noopener"/);
+      // Store listings of the competitor are also only in the sources list.
+      const storeLinks = anchors.filter((tag) => /apps\.apple\.com\/[a-z]{2}\/app\/myfitnesspal|play\.google\.com\/store\/apps\/details\?id=com\.myfitnesspal/.test(tag));
+      for (const tag of storeLinks) assert.match(tag, /rel="nofollow noopener"/);
+      assert.ok(html.includes('id="sources"'));
+      assert.ok(html.includes('quiz.nutreeai.com'));
+      assert.ok(!/[$€£¥₫]\s?\d|\d\s?[$€£¥₫]/.test(html.replace(/<[^>]*>/g, ' ')), `${id} ${language} price in markup`);
+    }
+  }
+});

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { calculatorFromPath, CALCULATOR_PATHS, toolsIndexFromPath, TOOLS_INDEX_PATHS } from '@/lib/calculator-tools';
 import { cn } from '@/lib/cn';
+import { compareSwitchTarget } from '@/lib/compare/registry';
 import { isBlogLive } from '@/lib/blog-live';
 import { BLOG_LOCALES } from '@/lib/blog-locales';
 import { HOME_LANGUAGE_LINKS, htmlLang, type HomeLanguage } from '@/lib/intl-languages';
@@ -47,6 +48,7 @@ function useLanguageOptions() {
     const blogIndex = onBlog && isBlogLive(code) ? BLOG_LOCALES[code].path : undefined;
     const intlTarget =
       blogIndex ??
+      compareSwitchTarget(pathname, code) ??
       (calculator
         ? CALCULATOR_PATHS[calculator][code]
         : onToolsIndex
