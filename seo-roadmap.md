@@ -345,9 +345,9 @@ as that day's post.
 | 1 | EN | `banh-mi-calories` (legacy dish translation; last EN dish post) | Legacy | Done 2026-11-08 |
 | 2 | VI | `banh-canh-bao-nhieu-calo` ("bánh canh bao nhiêu calo") | Approved | Done 2026-11-08 |
 | 3 | EN | "calorie banking" / "weekly calorie budget" (explains the feature Nutree is built on) | New EN category `weekly-budget`: draft PR | PR #90 2026-12-02 (`/en/blog/calorie-banking`, category `weight-loss-muscle-gain`) |
-| 4 | VI | "app đếm calo" comparison: which apps recognise Vietnamese dishes, with a first-hand dish test | New category "[app] for [audience]": draft PR | Next |
+| 4 | VI | "app đếm calo" comparison: which apps recognise Vietnamese dishes, with a first-hand dish test | New category "[app] for [audience]": draft PR | Next (needs a first-hand dish test in the app; the daily job skips it until a person runs that test) |
 | 5 | EN | "went over calories one day" / "overate yesterday what to do" (the weekly budget as the answer) | `weekly-budget`, after row 3 is approved | Next |
-| 6 | VI | "ăn [món] có béo không" for a dish that has no post yet (see research notes) | Approved (dish template, new angle) | Next |
+| 6 | VI | "ăn [món] có béo không" for a dish that has no post yet (see research notes) | Approved (dish template, new angle) | PR #95 2026-12-03 (`/blog/an-bun-ca-co-beo-khong`, keyword "ăn bún cá có béo không") |
 | 7 | EN | "Cal AI alternative" or "MyFitnessPal alternative for Asian food" | New EN category "[competitor] alternative": draft PR | Next |
 | 8 | VI | "body recomposition là gì" / "ăn bao nhiêu calo để recomp" | New category: draft PR | Next |
 | 9 | EN | "how accurate are AI calorie apps": our own test on named dishes, numbers from the test only | New EN category `ai-calorie-tracking`: draft PR | Next |
