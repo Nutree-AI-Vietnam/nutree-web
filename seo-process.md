@@ -89,6 +89,10 @@ published nothing since 2026-11-08). It reads this file, `site-context.md`, `seo
 
 ## Automated publishing (decided by Alex on 2026-12-02)
 
+Since 2026-12-03 the task runs as a cloud routine, so it runs whether or not anyone's computer is on.
+Its full brief is `docs/seo/daily-job-cloud.md` and its memory is `seo-run-log.md`; both live in this
+repo. The task may append to the run log but never edits its own brief.
+
 Alex asked for the blog to run without his approval: write, check, publish, track, rewrite. Rules 9,
 17 and 19 above were changed for that. Rules 7 and 8 and section 7 of `site-context.md` were not:
 no invented numbers, quotes, reviews or sources, no prices, no medical promises. The QA step exists
@@ -96,8 +100,8 @@ to enforce them without a person reading every post.
 
 The task may squash-merge a pull request it opened only when all of these hold:
 
-1. The diff touches only `content/blog/**`, blog images under `public/` and the queue rows in
-   `seo-roadmap.md`. A pull request that touches code, configuration, rule files or any other page
+1. The diff touches only `content/blog/**`, blog images under `public/`, the queue rows and pace
+   table in `seo-roadmap.md`, and the run log `seo-run-log.md`. A pull request that touches code, configuration, rule files or any other page
    is never merged by the task.
 2. An independent QA agent passed the post (readability, no machine-writing tells, search basics,
    every number sourced with two sources opened and matched, images, call to action).
