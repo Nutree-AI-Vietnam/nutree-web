@@ -58,10 +58,21 @@ test('privacy URLs stay paired without a second policy document', () => {
   assert.ok(vietnameseIntro.startsWith('Chính sách này giải thích'));
 });
 
+/** Removes every match and repeats until nothing changes, so no fragment is left that forms a new match. */
+function removeAll(text: string, pattern: RegExp): string {
+  let previous: string;
+  let current = text;
+  do {
+    previous = current;
+    current = current.replace(pattern, '');
+  } while (current !== previous);
+  return current;
+}
+
 function hrefsForLabel(html: string, label: string): string[] {
   const anchors = decodeHtml(html).match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
   return anchors
-    .filter((anchor) => anchor.replace(/<[^>]+>/g, '') === label)
+    .filter((anchor) => removeAll(anchor, /<[^>]+>/g) === label)
     .map((anchor) => anchor.match(/href="([^"]+)"/)?.[1] ?? '');
 }
 
