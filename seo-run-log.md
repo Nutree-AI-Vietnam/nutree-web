@@ -43,3 +43,13 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - Found: the WHO obesity fact sheet no longer contains "the fundamental cause … is an energy imbalance", which several older VI posts quote with that link. Left for a person.
 - Found: PR #93 moved this job to a cloud routine on 12-03 while the desktop task still runs; both could write on the same day.
 - Open `seo/` drafts: none.
+
+## 2026-12-03 (Thu), cloud routine run 1 (first run of the cloud routine)
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, `/blog/an-bun-ca-co-beo-khong`, `/en/blog/calorie-banking`, `/ja/blog`, `/ja/blog/photo-calorie-keisan`, the blog index and newest post of ES, FR, DE, ZH, `/tinh-tdee`, `/en/tdee-calculator`, `/tinh-bmi` all 200. Title, description, canonical (self) and robots in `<head>`; hreflang `<link>`s in `<head>` on index and home pages (posts have no twins); `lang` right (`zh-Hans` on `/zh`). Sitemap 200, 173 URLs, all 39 posts listed. PASS.
+- GSC quota: the plan reads "15 pulls a day, 40 a month" in `list_plan`, but the connector counts 35 a month; after this run 3 pulls are left until 2027-01-01. `search_analytics` skipped: the desktop run pulled the same 7 days earlier today (VI 72 clicks / 6,973 impressions; EN 5 / 492; other languages no rows).
+- Indexed (inspected 12-03, crawled 12-02 about 04:50 UTC): `xoi`, `bun-dau-mam-tom` (both `-bao-nhieu-calo`). Of the ten from 12-02, 8 are confirmed indexed; not re-inspected: `mi-quang`, `banh-bao`.
+- Indexing gate: 2 known unindexed posts older than 14 days (last known state). Under 5.
+- Due today: none. VI, ES, FR, DE, ZH each published on 12-03 (desktop run; never two in a language a day); EN published 12-02 and needs one clear day; JA has 3 in the last 7 days.
+- Pages in the last 7 days / last page: VI 1 / 12-03; EN 1 / 12-02; JA 3 / 12-02; ES 1 / 12-03; FR 1 / 12-03; DE 1 / 12-03; ZH 1 / 12-03.
+- GitHub from the cloud: `git push` and `gh api` REST open/merge results recorded in this PR's description.
+- Open `seo/` drafts: none. Other open PR: #38 (not this job's).
