@@ -24,6 +24,9 @@ interface CompareEntry {
 /** One competitor per line, in the order the index lists them. */
 export const COMPARE_REGISTRY = [
   { id: 'myfitnesspal', slug: 'myfitnesspal-alternative', languages: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] },
+  { id: 'macrofactor', slug: 'macrofactor-alternative', languages: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] },
+  { id: 'yazio', slug: 'yazio-alternative', languages: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] },
+  { id: 'lifesum', slug: 'lifesum-alternative', languages: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] },
   // --- add new competitors above this line ---
 ] as const satisfies readonly CompareEntry[];
 

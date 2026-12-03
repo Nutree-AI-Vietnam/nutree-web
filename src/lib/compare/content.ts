@@ -5,6 +5,9 @@ import {
   type CompetitorId,
 } from './registry';
 import type { CompareContent, CompetitorCard } from './types';
+import { MACROFACTOR_CARD } from './competitors/macrofactor/card';
+import { YAZIO_CARD } from './competitors/yazio/card';
+import { LIFESUM_CARD } from './competitors/lifesum/card';
 // --- add new competitor card imports above this line ---
 
 interface CompareRegistration {
@@ -28,6 +31,18 @@ export const COMPARE_CONTENT: Record<CompetitorId, CompareRegistration> = {
   myfitnesspal: {
     card: MYFITNESSPAL_CARD,
     content: () => import('./competitors/myfitnesspal/content').then((m) => m.MYFITNESSPAL_CONTENT),
+  },
+  macrofactor: {
+    card: MACROFACTOR_CARD,
+    content: () => import('./competitors/macrofactor/content').then((m) => m.MACROFACTOR_CONTENT),
+  },
+  yazio: {
+    card: YAZIO_CARD,
+    content: () => import('./competitors/yazio/content').then((m) => m.YAZIO_CONTENT),
+  },
+  lifesum: {
+    card: LIFESUM_CARD,
+    content: () => import('./competitors/lifesum/content').then((m) => m.LIFESUM_CONTENT),
   },
   // --- add new competitors above this line ---
 };
