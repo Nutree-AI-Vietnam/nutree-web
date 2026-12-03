@@ -110,7 +110,7 @@ test('GET /sitemap.xml lists both privacy URLs', http, async () => {
   const { response, html } = await get('/sitemap.xml');
   assert.equal(response.status, 200);
   // Compare whole <loc> values: a substring test would also pass for a longer URL that contains one of these.
-  const locs = [...html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.ok(locs.includes('https://nutreeai.com/privacy'));
-  assert.ok(locs.includes('https://nutreeai.com/en/privacy'));
+  const locs = new Set([...html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+  assert.ok(locs.has('https://nutreeai.com/privacy'));
+  assert.ok(locs.has('https://nutreeai.com/en/privacy'));
 });
