@@ -366,6 +366,11 @@ as that day's post.
 | 22 | FR | "calories galette de sarrasin complète" `calories-galette-sarrasin-complete`: about half the titles have it, small and app sites, borderline | `food-calories` | Next |
 | 23 | FR | "différence entre calorie et kcal" `difference-calorie-kcal`: about 3 of 9 titles, informational, small sites | `nutrition-basics` | Next |
 | 24 | FR | "les calories du soir font-elles plus grossir" `calories-du-soir-grossir`: no exact title match, but the broad query ("manger le soir fait-il grossir") is crowded; needs study-backed sources | `weight-loss` | Next |
+| 25 | DE | "Brezel oder Brötchen, was hat mehr Kalorien" `brezel-oder-broetchen-kalorien`: 1 of 9 page-one titles has the phrase, small sites rank beside t-online and wmn | `food-calories` | PR #97 2026-12-03 (`/de/blog/brezel-oder-broetchen-kalorien`) |
+| 26 | DE | "Kalorien zählen ohne Waage" `kalorien-zaehlen-ohne-waage`: thin results (abnehmen.de, gutefrage); needs a DGE or similar source for portion sizes before writing | `nutrition-basics` | Next |
+| 27 | DE | "Rösti Kalorien" `kalorien-roesti`: Swiss and Austrian angle; 7 of 9 titles match but no big brand ranks; use a calorie-table page, not a recipe | `food-calories` | Next |
+| 28 | DE | "Kalorien Weißwurst" `kalorien-weisswurst`: mostly databases plus small bayernpur and eatsmarter; only winnable with a Weißwurstfrühstück angle | `food-calories` | Next |
+| 29 | DE | "Kartoffeln oder Nudeln Kalorien" `kartoffeln-oder-nudeln-kalorien`: same comparison format as row 25; brands rank, but 0 of 9 titles use the exact phrase | `nutrition-basics` | Next |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
