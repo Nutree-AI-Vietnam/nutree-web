@@ -361,6 +361,11 @@ as that day's post.
 | 17 | ES | "cuánto aceite absorben los alimentos fritos" `cuanto-aceite-absorben-los-alimentos-fritos`: 2 of 9 titles, small sites and a PDF rank; ties to logging fried food | `nutrition-basics` | Next |
 | 18 | ES | "cuántas calorías tiene una tortilla de maíz" `cuantas-calorias-tiene-una-tortilla-de-maiz`: about 2 of 9 titles, two media sites beside small sites | `food-calories` | Next |
 | 19 | ES | "pesar los alimentos en crudo o cocidos" `pesar-los-alimentos-en-crudo-o-cocidos`: about 6 of 9 titles carry a variant (borderline), but only apps and small blogs rank | `nutrition-basics` | Next |
+| 20 | FR | "combien de calories dans une tranche de pain de mie" `calories-tranche-pain-de-mie`: no page-one title has the exact phrase, small and app sites rank | `food-calories` | PR #96 2026-12-03 (`/fr/blog/calories-tranche-pain-de-mie`) |
+| 21 | FR | "calories lentilles cuites" `calories-lentilles-cuites`: about 3 of 9 titles have it, small sites rank | `food-calories` | Next |
+| 22 | FR | "calories galette de sarrasin complète" `calories-galette-sarrasin-complete`: about half the titles have it, small and app sites, borderline | `food-calories` | Next |
+| 23 | FR | "différence entre calorie et kcal" `difference-calorie-kcal`: about 3 of 9 titles, informational, small sites | `nutrition-basics` | Next |
+| 24 | FR | "les calories du soir font-elles plus grossir" `calories-du-soir-grossir`: no exact title match, but the broad query ("manger le soir fait-il grossir") is crowded; needs study-backed sources | `weight-loss` | Next |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
