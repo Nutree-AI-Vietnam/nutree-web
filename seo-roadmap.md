@@ -356,6 +356,11 @@ as that day's post.
 | 12 | JA | `onigiri-calorie` ("おにぎり カロリー") | New JA blog, category `food-calories`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
 | 13 | JA | `pfc-balance-1shoku` ("PFCバランス 1食") | New JA blog, category `nutrition-basics`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
 | 14 | JA | `photo-calorie-keisan` ("写真でカロリー計算") | New JA blog, category `ai-calorie-tracking`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
+| 15 | ES | "cuántas calorías tiene una taza de arroz cocido" `cuantas-calorias-tiene-una-taza-de-arroz-cocido`: about 2 of 9 page-one titles carry the phrase, app blogs and small sites rank | `food-calories` | PR #94 2026-12-03 (`/es/blog/cuantas-calorias-tiene-una-taza-de-arroz-cocido`) |
+| 16 | ES | "cuántas calorías tiene una arepa" `cuantas-calorias-tiene-una-arepa`: 1 of 9 titles has the phrase, small app blogs rank; source the Colombian food table (ICBF, TCAC) | `food-calories` | Next |
+| 17 | ES | "cuánto aceite absorben los alimentos fritos" `cuanto-aceite-absorben-los-alimentos-fritos`: 2 of 9 titles, small sites and a PDF rank; ties to logging fried food | `nutrition-basics` | Next |
+| 18 | ES | "cuántas calorías tiene una tortilla de maíz" `cuantas-calorias-tiene-una-tortilla-de-maiz`: about 2 of 9 titles, two media sites beside small sites | `food-calories` | Next |
+| 19 | ES | "pesar los alimentos en crudo o cocidos" `pesar-los-alimentos-en-crudo-o-cocidos`: about 6 of 9 titles carry a variant (borderline), but only apps and small blogs rank | `nutrition-basics` | Next |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
