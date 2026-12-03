@@ -371,6 +371,11 @@ as that day's post.
 | 27 | DE | "Rösti Kalorien" `kalorien-roesti`: Swiss and Austrian angle; 7 of 9 titles match but no big brand ranks; use a calorie-table page, not a recipe | `food-calories` | Next |
 | 28 | DE | "Kalorien Weißwurst" `kalorien-weisswurst`: mostly databases plus small bayernpur and eatsmarter; only winnable with a Weißwurstfrühstück angle | `food-calories` | Next |
 | 29 | DE | "Kartoffeln oder Nudeln Kalorien" `kartoffeln-oder-nudeln-kalorien`: same comparison format as row 25; brands rank, but 0 of 9 titles use the exact phrase | `nutrition-basics` | Next |
+| 30 | ZH | "一碗米饭多少热量" `yi-wan-mi-fan-duo-shao-re-liang`: about 3 of 9 page-one titles carry the phrase, small calorie sites rank | `food-calories` | PR #99 2026-12-03 (`/zh/blog/yi-wan-mi-fan-duo-shao-re-liang`) |
+| 31 | ZH | "热量缺口怎么算" `re-liang-que-kou-zen-me-suan`: Baidu leads but small sites rank; links to the TDEE calculator | `nutrition-basics` | Next |
+| 32 | ZH | "海南鸡饭热量" `hai-nan-ji-fan-re-liang`: no exact-title match among the top results, fits Malaysia and Singapore readers; a source for the numbers must be found first | `food-calories` | Next |
+| 33 | ZH | "糙米饭和白米饭哪个热量低" `cao-mi-fan-he-bai-mi-fan-na-ge-re-liang-di`: Baidu variants plus familydoctor and fh21, no exact match, moderate | `food-calories` | Next |
+| 34 | ZH | "吃米饭会胖吗" `chi-mi-fan-hui-pang-ma`: mixed zhihu, Baidu and small sites, moderate | `nutrition-basics` | Next |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
