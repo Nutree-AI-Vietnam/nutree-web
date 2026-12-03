@@ -6,8 +6,20 @@ import { translations } from '../src/lib/translations';
 const base = process.env.BASE_URL?.replace(/\/$/, '');
 const http = { skip: base ? false : 'set BASE_URL to check rendered HTML' } as const;
 
+/** Removes every match and repeats until nothing changes, so no fragment is left that forms a new match. */
+function removeAll(text: string, pattern: RegExp): string {
+  let previous: string;
+  let current = text;
+  do {
+    previous = current;
+    current = current.replace(pattern, '');
+  } while (current !== previous);
+  return current;
+}
+
 function visibleHtml(html: string) {
-  return decodeHtml(html.replace(/<script[\s\S]*?<\/script>/gi, ''));
+  // The end tag may carry spaces or attributes (`</script >`), which browsers accept.
+  return decodeHtml(removeAll(html, /<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi));
 }
 
 function decodeHtml(html: string) {
@@ -97,6 +109,8 @@ test('GET /faq includes every current answer in the document', http, async () =>
 test('GET /sitemap.xml lists both privacy URLs', http, async () => {
   const { response, html } = await get('/sitemap.xml');
   assert.equal(response.status, 200);
-  assert.ok(html.includes('https://nutreeai.com/privacy'));
-  assert.ok(html.includes('https://nutreeai.com/en/privacy'));
+  // Compare whole <loc> values: a substring test would also pass for a longer URL that contains one of these.
+  const locs = new Set([...html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+  assert.ok(locs.has('https://nutreeai.com/privacy'));
+  assert.ok(locs.has('https://nutreeai.com/en/privacy'));
 });
