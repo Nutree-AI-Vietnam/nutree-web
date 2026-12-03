@@ -2,8 +2,8 @@ import type { ExtraFactKey, FactKey, NutreeFact } from './types';
 
 /**
  * What Nutree really does, for the comparison pages. Built ONLY from what this repo already states
- * (`src/lib/translations.ts` English home, features and FAQ; `site-context.md`;
- * `docs/aso/store-listings.md`). Every fact names the file and the text it comes from. Anything the
+ * (`src/lib/translations.ts` English home, features and FAQ; `site-context.md`, including the list
+ * "App features confirmed by Alex on 2026-12-03"; `docs/aso/store-listings.md`). Every fact names the file and the text it comes from. Anything the
  * repo does not state is `unknown` and the pages say "not stated"; never fill one in from memory or
  * from the live app. To change a fact, change the text it comes from first.
  */
@@ -12,6 +12,8 @@ const STORE_LISTINGS = 'docs/aso/store-listings.md';
 const SITE_CONTEXT = 'site-context.md';
 
 const LOG_SOURCE = `${TRANSLATIONS}, en.faq "How do I log a meal?": "You can log a meal by taking a photo, scanning a barcode, or describing your meal in plain text. The AI decomposes ingredients and calculates macros automatically."`;
+
+const CONFIRMED = `${SITE_CONTEXT}, "App features confirmed by Alex on 2026-12-03"`;
 
 function notStated(what: string): NutreeFact {
   return {
@@ -29,13 +31,13 @@ export const NUTREE_FACTS: Record<FactKey, NutreeFact> = {
   photoLogging: { status: 'yes', source: LOG_SOURCE },
   barcodeScan: { status: 'yes', source: LOG_SOURCE },
   textLogging: { status: 'yes', source: LOG_SOURCE },
-  voiceLogging: notStated('logging a meal by voice'),
-  foodSearch: notStated('searching a food database by name'),
+  voiceLogging: { status: 'yes', source: `${CONFIRMED}: "logging a meal by voice"` },
+  foodSearch: { status: 'yes', source: `${CONFIRMED}: "searching the food database by name"` },
   macros: {
     status: 'yes',
     source: `${STORE_LISTINGS}, Español description: "Obtén el desglose de calorías, proteína, carbohidratos, grasa y fibra" (translation of the live English description); ${TRANSLATIONS}, en.howItWorks step 2: "AI breaks down macros and rebalances your weekly budget automatically".`,
   },
-  micronutrients: notStated('vitamins, minerals or other micronutrients (only calories, protein, carbohydrates, fat and fibre are named)'),
+  micronutrients: { status: 'yes', source: `${CONFIRMED}: "vitamins and minerals (micronutrients) as well as calories and macros"` },
   weeklyBudget: {
     status: 'yes',
     source: `${TRANSLATIONS}, en.features item "Adaptive Daily Targets": "Nutree uses a weekly calorie budget. Leftover or extra calories are shared across remaining days — tomorrow does not reset to your original daily plan."`,
@@ -44,9 +46,13 @@ export const NUTREE_FACTS: Record<FactKey, NutreeFact> = {
     status: 'yes',
     source: `${TRANSLATIONS}, en.features item "Daily Meal Guidance": "Personalized meals with exact portions and step-by-step recipes tailored to your goals."`,
   },
-  exerciseLogging: notStated('logging workouts or steps'),
-  waterTracking: notStated('water or hydration tracking in the app'),
-  integrations: notStated('Apple Health, Health Connect, wearables or other app and device connections'),
+  exerciseLogging: { status: 'yes', source: `${CONFIRMED}: "logging workouts and steps"` },
+  waterTracking: { status: 'yes', source: `${CONFIRMED}: "water tracking"` },
+  integrations: {
+    status: 'yes',
+    detail: 'Apple Health, Health Connect, smartwatch',
+    source: `${CONFIRMED}: "Apple Health sync; Health Connect sync on Android; smartwatch connection"`,
+  },
   languages: {
     status: 'yes',
     detail: 'EN, VI, ES, FR, DE, JA, ZH',
@@ -55,9 +61,9 @@ export const NUTREE_FACTS: Record<FactKey, NutreeFact> = {
 };
 
 export const NUTREE_EXTRA_FACTS: Record<ExtraFactKey, NutreeFact> = {
-  aiCoach: notStated('a chat or coach feature'),
+  aiCoach: { status: 'yes', source: `${CONFIRMED}: "an AI assistant you can chat with"` },
   medicationTracking: notStated('medication tracking'),
-  intermittentFasting: notStated('a fasting tracker'),
+  intermittentFasting: { status: 'no', source: `${CONFIRMED}: the app does not have "an intermittent-fasting tracker"` },
   adaptiveTargets: {
     status: 'yes',
     source: `${TRANSLATIONS}, en.faq "How does Nutree adjust when my day changes?": "Automatically. Unused or extra calories are split across the days still left this week, with daily swing caps. The original daily plan is the baseline, not a next-day reset."; en.comparison: "Protein stays fixed; carbs and fat move."`,

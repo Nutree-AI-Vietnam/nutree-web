@@ -18,6 +18,17 @@ Anything still open is marked _Missing_ or "not yet defined".
   it, and an article says the app does something only when it really does.
 - **Price:** We sell at several price variants. Never state a specific price in content.
 
+### App features confirmed by Alex on 2026-12-03
+
+Asked directly for the comparison pages. Content may state these; `src/lib/compare/nutree-facts.ts`
+cites this list.
+
+- **The app has:** logging a meal by voice; searching the food database by name; vitamins and
+  minerals (micronutrients) as well as calories and macros; logging workouts and steps; water
+  tracking; Apple Health sync; Health Connect sync on Android; smartwatch connection; an AI assistant
+  you can chat with.
+- **The app does not have:** an intermittent-fasting tracker; a web version (it is a phone app only).
+
 ## 3. Who buys
 
 - **Buyer situations (all count):**
