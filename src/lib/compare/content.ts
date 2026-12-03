@@ -5,6 +5,11 @@ import {
   type CompetitorId,
 } from './registry';
 import type { CompareContent, CompetitorCard } from './types';
+import { FOODVISOR_CARD } from './competitors/foodvisor/card';
+import { ASKEN_CARD } from './competitors/asken/card';
+import { CALOMEAL_CARD } from './competitors/calomeal/card';
+import { FITIA_CARD } from './competitors/fitia/card';
+import { BOOHEE_CARD } from './competitors/boohee/card';
 // --- add new competitor card imports above this line ---
 
 interface CompareRegistration {
@@ -29,6 +34,11 @@ export const COMPARE_CONTENT: Record<CompetitorId, CompareRegistration> = {
     card: MYFITNESSPAL_CARD,
     content: () => import('./competitors/myfitnesspal/content').then((m) => m.MYFITNESSPAL_CONTENT),
   },
+  foodvisor: { card: FOODVISOR_CARD, content: () => import('./competitors/foodvisor/content').then((m) => m.FOODVISOR_CONTENT) },
+  asken: { card: ASKEN_CARD, content: () => import('./competitors/asken/content').then((m) => m.ASKEN_CONTENT) },
+  calomeal: { card: CALOMEAL_CARD, content: () => import('./competitors/calomeal/content').then((m) => m.CALOMEAL_CONTENT) },
+  fitia: { card: FITIA_CARD, content: () => import('./competitors/fitia/content').then((m) => m.FITIA_CONTENT) },
+  boohee: { card: BOOHEE_CARD, content: () => import('./competitors/boohee/content').then((m) => m.BOOHEE_CONTENT) },
   // --- add new competitors above this line ---
 };
 
