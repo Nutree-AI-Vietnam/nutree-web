@@ -8,6 +8,9 @@ import type { CompareContent, CompetitorCard } from './types';
 import { CAL_AI_CARD } from './competitors/cal-ai/card';
 import { CRONOMETER_CARD } from './competitors/cronometer/card';
 import { LOSE_IT_CARD } from './competitors/lose-it/card';
+import { MACROFACTOR_CARD } from './competitors/macrofactor/card';
+import { YAZIO_CARD } from './competitors/yazio/card';
+import { LIFESUM_CARD } from './competitors/lifesum/card';
 // --- add new competitor card imports above this line ---
 
 interface CompareRegistration {
@@ -35,6 +38,18 @@ export const COMPARE_CONTENT: Record<CompetitorId, CompareRegistration> = {
   'cal-ai': { card: CAL_AI_CARD, content: () => import('./competitors/cal-ai/content').then((m) => m.CAL_AI_CONTENT) },
   'lose-it': { card: LOSE_IT_CARD, content: () => import('./competitors/lose-it/content').then((m) => m.LOSE_IT_CONTENT) },
   cronometer: { card: CRONOMETER_CARD, content: () => import('./competitors/cronometer/content').then((m) => m.CRONOMETER_CONTENT) },
+  macrofactor: {
+    card: MACROFACTOR_CARD,
+    content: () => import('./competitors/macrofactor/content').then((m) => m.MACROFACTOR_CONTENT),
+  },
+  yazio: {
+    card: YAZIO_CARD,
+    content: () => import('./competitors/yazio/content').then((m) => m.YAZIO_CONTENT),
+  },
+  lifesum: {
+    card: LIFESUM_CARD,
+    content: () => import('./competitors/lifesum/content').then((m) => m.LIFESUM_CONTENT),
+  },
   // --- add new competitors above this line ---
 };
 
