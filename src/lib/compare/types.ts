@@ -25,6 +25,14 @@ export const FACT_KEYS = [
 ] as const;
 export type FactKey = (typeof FACT_KEYS)[number];
 
+/**
+ * Rows a competitor may leave out: the table shows them for every page, "not stated" when the
+ * competitor's facts have no entry. Added later than `FACT_KEYS`, so competitor files written
+ * before them still type-check.
+ */
+export const OPTIONAL_FACT_KEYS = ['webApp', 'fasting'] as const;
+export type OptionalFactKey = (typeof OPTIONAL_FACT_KEYS)[number];
+
 /** Extra facts a page may mention outside the table (the "stronger" and "differently" sections). */
 export const EXTRA_FACT_KEYS = [
   'aiCoach',
@@ -76,7 +84,7 @@ export interface CompetitorFacts {
   /** Hosts a source URL may be on besides the app stores (`apps.apple.com`, `play.google.com`). */
   officialDomains: string[];
   sources: CompareSource[];
-  facts: Record<FactKey, CompetitorFact>;
+  facts: Record<FactKey, CompetitorFact> & Partial<Record<OptionalFactKey, CompetitorFact>>;
   extras: Partial<Record<ExtraFactKey, CompetitorFact>>;
   plan: {
     /** Whether its own pages describe a no-cost tier. */
@@ -92,6 +100,8 @@ export interface ComparePoint {
   text: string;
   /** Source ids (from the competitor's facts) the statement rests on; shown as numbered references. */
   sourceIds: string[];
+  /** Set on a point about the competitor's own plans: only there may "free" (and translations) appear. */
+  competitorPlan?: boolean;
 }
 
 export interface FaqItem {

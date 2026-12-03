@@ -1,4 +1,4 @@
-import type { CompareLanguage, FactKey, StatusLabels } from './types';
+import type { CompareLanguage, FactKey, OptionalFactKey, StatusLabels } from './types';
 
 /**
  * Wording every comparison page shares, in seven languages: section headings, the table labels,
@@ -10,7 +10,7 @@ import type { CompareLanguage, FactKey, StatusLabels } from './types';
 export interface CompareLabels {
   status: StatusLabels;
   featureHeading: string;
-  rows: Record<FactKey, string>;
+  rows: Record<FactKey | OptionalFactKey, string>;
   plansRow: string;
   appColumn: (name: string) => string;
   answerTitle: string;
@@ -77,6 +77,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       waterTracking: 'Theo dõi lượng nước uống',
       integrations: 'Kết nối với thiết bị và ứng dụng khác',
       languages: 'Ngôn ngữ ứng dụng (mã)',
+      webApp: 'Có bản web',
+      fasting: 'Công cụ theo dõi nhịn ăn gián đoạn',
     },
     plansRow: 'Gói dùng',
     appColumn: (name) => name,
@@ -90,8 +92,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       'Phần này chỉ gồm những gì chính trang của Nutree nêu. Điều gì các trang ấy không nói tới thì bảng trên ghi “chưa nêu” thay vì đoán.',
     differentPoints: [
       {
-        title: 'Ghi bữa ăn bằng ảnh, mã vạch hoặc một câu',
-        text: 'Bạn có thể chụp ảnh bữa ăn, quét mã vạch hoặc mô tả món bằng chữ. AI tách bữa ăn thành từng nguyên liệu rồi tính macro; sau đó bạn vẫn sửa được nguyên liệu và khẩu phần.',
+        title: 'Ghi bữa ăn bằng ảnh, mã vạch, giọng nói hoặc một câu',
+        text: 'Bạn có thể chụp ảnh bữa ăn, quét mã vạch, đọc bằng giọng nói hoặc mô tả món bằng chữ, và cũng có thể tìm món theo tên trong cơ sở dữ liệu. AI tách bữa ăn thành từng nguyên liệu rồi tính macro; sau đó bạn vẫn sửa được nguyên liệu và khẩu phần.',
       },
       {
         title: 'Ngân sách calo theo tuần',
@@ -102,8 +104,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
         text: 'Mục tiêu xuất phát từ số đo cơ thể, mức vận động và mục đích (giảm mỡ, tăng cơ hoặc tái cấu trúc cơ thể), dùng TDEE và macro tính theo cân nặng (g/kg).',
       },
       {
-        title: 'Gợi ý bữa ăn và bảy ngôn ngữ',
-        text: 'Món gợi ý có khẩu phần cụ thể và công thức từng bước. Ứng dụng dùng được bằng tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể.',
+        title: 'Gợi ý bữa ăn, trợ lý AI và bảy ngôn ngữ',
+        text: 'Món gợi ý có khẩu phần cụ thể và công thức từng bước, và bạn có thể trò chuyện với một trợ lý AI. Ứng dụng dùng được bằng tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Đây là ứng dụng điện thoại, không có bản web.',
       },
     ],
     priceTitle: 'Cách tính giá',
@@ -155,6 +157,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       waterTracking: 'Water tracking',
       integrations: 'Connections to devices and other apps',
       languages: 'App languages (codes)',
+      webApp: 'Web version',
+      fasting: 'Intermittent-fasting tracker',
     },
     plansRow: 'Plans',
     appColumn: (name) => name,
@@ -168,8 +172,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       'This section holds only what Nutree’s own pages state. Where they do not say whether the app does something, the table reads “not stated” instead of guessing.',
     differentPoints: [
       {
-        title: 'Log from a photo, a barcode or a sentence',
-        text: 'You can log a meal by taking a photo, scanning a barcode or describing it in plain text. The AI breaks the meal into ingredients and works out the macros, and you can edit the ingredients and portions afterwards.',
+        title: 'Log from a photo, a barcode, your voice or a sentence',
+        text: 'You can log a meal by taking a photo, scanning a barcode, speaking it or describing it in plain text, and you can also search the food database by name. The AI breaks the meal into ingredients and works out the macros, and you can edit the ingredients and portions afterwards.',
       },
       {
         title: 'A weekly calorie budget',
@@ -180,8 +184,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
         text: 'Targets start from your body measurements, activity level and goal (cut, bulk or recomposition), using TDEE and weight-based macros (g per kg).',
       },
       {
-        title: 'Meal suggestions and seven languages',
-        text: 'Suggested meals come with portions and step-by-step recipes, and the app runs in English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese.',
+        title: 'Meal suggestions, an AI assistant and seven languages',
+        text: 'Suggested meals come with portions and step-by-step recipes, and you can chat with an AI assistant. The app runs in English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese. It is a phone app only, with no web version.',
       },
     ],
     priceTitle: 'How the price model differs',
@@ -232,6 +236,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       waterTracking: 'Control del agua',
       integrations: 'Conexión con dispositivos y otras apps',
       languages: 'Idiomas de la app (códigos)',
+      webApp: 'Versión web',
+      fasting: 'Registro de ayuno intermitente',
     },
     plansRow: 'Planes',
     appColumn: (name) => name,
@@ -245,8 +251,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       'Esta sección recoge solo lo que dicen las propias páginas de Nutree. Cuando no indican si la app hace algo, la tabla pone «no indicado» en lugar de suponerlo.',
     differentPoints: [
       {
-        title: 'Registrar con una foto, un código de barras o una frase',
-        text: 'Puedes registrar una comida haciendo una foto, escaneando un código de barras o describiéndola con texto. La IA separa la comida en ingredientes y calcula los macros, y después puedes editar ingredientes y raciones.',
+        title: 'Registrar con una foto, un código de barras, la voz o una frase',
+        text: 'Puedes registrar una comida haciendo una foto, escaneando un código de barras, dictándola o describiéndola con texto, y también buscar en la base de datos de alimentos por nombre. La IA separa la comida en ingredientes y calcula los macros, y después puedes editar ingredientes y raciones.',
       },
       {
         title: 'Un presupuesto calórico semanal',
@@ -257,8 +263,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
         text: 'Los objetivos parten de tus medidas, tu nivel de actividad y tu meta (definir, ganar volumen o recomposición), con TDEE y macros según el peso (g por kg).',
       },
       {
-        title: 'Sugerencias de comidas y siete idiomas',
-        text: 'Las comidas sugeridas incluyen raciones y recetas paso a paso, y la app funciona en inglés, vietnamita, español, francés, alemán, japonés y chino simplificado.',
+        title: 'Sugerencias de comidas, un asistente de IA y siete idiomas',
+        text: 'Las comidas sugeridas incluyen raciones y recetas paso a paso, y puedes conversar con un asistente de IA. La app funciona en inglés, vietnamita, español, francés, alemán, japonés y chino simplificado. Es solo una app para el móvil, sin versión web.',
       },
     ],
     priceTitle: 'Cómo se plantea el precio',
@@ -309,6 +315,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       waterTracking: 'Suivi de l’eau',
       integrations: 'Connexion à des appareils et à d’autres applis',
       languages: 'Langues de l’appli (codes)',
+      webApp: 'Version web',
+      fasting: 'Suivi du jeûne intermittent',
     },
     plansRow: 'Offres',
     appColumn: (name) => name,
@@ -322,8 +330,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       'Cette section ne reprend que ce que disent les pages de Nutree elles-mêmes. Quand elles ne disent pas si l’appli fait quelque chose, le tableau indique « non précisé » plutôt que de deviner.',
     differentPoints: [
       {
-        title: 'Noter un repas avec une photo, un code-barres ou une phrase',
-        text: 'Vous pouvez enregistrer un repas en le photographiant, en scannant un code-barres ou en le décrivant par écrit. L’IA découpe le repas en ingrédients et calcule les macros ; vous pouvez ensuite modifier les ingrédients et les portions.',
+        title: 'Noter un repas avec une photo, un code-barres, la voix ou une phrase',
+        text: 'Vous pouvez enregistrer un repas en le photographiant, en scannant un code-barres, en le dictant ou en le décrivant par écrit, et aussi chercher un aliment par son nom dans la base. L’IA découpe le repas en ingrédients et calcule les macros ; vous pouvez ensuite modifier les ingrédients et les portions.',
       },
       {
         title: 'Un budget calorique hebdomadaire',
@@ -334,8 +342,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
         text: 'Les objectifs partent de vos mensurations, de votre niveau d’activité et de votre but (sèche, prise de masse ou recomposition), avec le TDEE et des macros calculées selon le poids (g par kg).',
       },
       {
-        title: 'Des idées de repas et sept langues',
-        text: 'Les repas suggérés viennent avec les portions et des recettes pas à pas, et l’appli fonctionne en anglais, vietnamien, espagnol, français, allemand, japonais et chinois simplifié.',
+        title: 'Des idées de repas, un assistant IA et sept langues',
+        text: 'Les repas suggérés viennent avec les portions et des recettes pas à pas, et vous pouvez discuter avec un assistant IA. L’appli fonctionne en anglais, vietnamien, espagnol, français, allemand, japonais et chinois simplifié. C’est une appli pour téléphone uniquement, sans version web.',
       },
     ],
     priceTitle: 'Le modèle de prix en mots',
@@ -386,6 +394,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       waterTracking: 'Wasser protokollieren',
       integrations: 'Verbindung mit Geräten und anderen Apps',
       languages: 'App-Sprachen (Kürzel)',
+      webApp: 'Web-Version',
+      fasting: 'Tracker für intermittierendes Fasten',
     },
     plansRow: 'Tarife',
     appColumn: (name) => name,
@@ -399,8 +409,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       'Dieser Abschnitt enthält nur, was die eigenen Seiten von Nutree angeben. Wo sie nicht sagen, ob die App etwas kann, steht in der Tabelle „nicht angegeben“, statt zu raten.',
     differentPoints: [
       {
-        title: 'Erfassen per Foto, Barcode oder Satz',
-        text: 'Du kannst eine Mahlzeit per Foto, Barcode-Scan oder als Text beschreiben erfassen. Die KI zerlegt die Mahlzeit in Zutaten und berechnet die Makros; Zutaten und Portionen kannst du danach anpassen.',
+        title: 'Erfassen per Foto, Barcode, Stimme oder Satz',
+        text: 'Du kannst eine Mahlzeit per Foto, Barcode-Scan, Spracheingabe oder als Text beschreiben erfassen und außerdem die Lebensmitteldatenbank nach Namen durchsuchen. Die KI zerlegt die Mahlzeit in Zutaten und berechnet die Makros; Zutaten und Portionen kannst du danach anpassen.',
       },
       {
         title: 'Ein Kalorienbudget für die Woche',
@@ -411,8 +421,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
         text: 'Die Ziele gehen von deinen Körperdaten, deinem Aktivitätsniveau und deinem Vorhaben aus (Definition, Aufbau oder Rekomposition) und nutzen TDEE sowie gewichtsbezogene Makros (g pro kg).',
       },
       {
-        title: 'Mahlzeitenvorschläge und sieben Sprachen',
-        text: 'Vorgeschlagene Mahlzeiten kommen mit Portionen und Rezepten Schritt für Schritt, und die App läuft auf Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch und in vereinfachtem Chinesisch.',
+        title: 'Mahlzeitenvorschläge, ein KI-Assistent und sieben Sprachen',
+        text: 'Vorgeschlagene Mahlzeiten kommen mit Portionen und Rezepten Schritt für Schritt, und mit einem KI-Assistenten kannst du chatten. Die App läuft auf Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch und in vereinfachtem Chinesisch. Sie ist nur eine Handy-App, ohne Web-Version.',
       },
     ],
     priceTitle: 'Das Preismodell in Worten',
@@ -463,6 +473,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       waterTracking: '水分の記録',
       integrations: '機器や他のアプリとの連携',
       languages: 'アプリの対応言語(コード)',
+      webApp: 'Web版',
+      fasting: '断食(ファスティング)の記録',
     },
     plansRow: 'プラン',
     appColumn: (name) => name,
@@ -476,8 +488,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       'ここではNutree自身のページに書かれていることだけを挙げています。アプリができるかどうかが書かれていない項目は、推測せず表で「記載なし」としています。',
     differentPoints: [
       {
-        title: '写真・バーコード・一文で記録',
-        text: '食事は、写真を撮る、バーコードをスキャンする、文章で説明する、のいずれかで記録できます。AIが食事を食材ごとに分けてPFCを計算し、あとから食材や量を修正できます。',
+        title: '写真・バーコード・音声・一文で記録',
+        text: '食事は、写真を撮る、バーコードをスキャンする、声で入力する、文章で説明する、のいずれかで記録でき、食品データベースを名前で検索することもできます。AIが食事を食材ごとに分けてPFCを計算し、あとから食材や量を修正できます。',
       },
       {
         title: '1週間単位のカロリー予算',
@@ -488,8 +500,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
         text: '目標は、体の数値、活動量、目的(減量・増量・リコンプ)から出発し、TDEEと体重あたりのPFC(g/kg)を使います。',
       },
       {
-        title: '食事の提案と7言語',
-        text: '提案される食事には分量と手順つきのレシピがあり、アプリは英語、ベトナム語、スペイン語、フランス語、ドイツ語、日本語、簡体字中国語で使えます。',
+        title: '食事の提案、AIアシスタント、7言語',
+        text: '提案される食事には分量と手順つきのレシピがあり、AIアシスタントとチャットもできます。アプリは英語、ベトナム語、スペイン語、フランス語、ドイツ語、日本語、簡体字中国語で使えます。スマートフォン専用のアプリで、Web版はありません。',
       },
     ],
     priceTitle: '料金の考え方',
@@ -540,6 +552,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
       waterTracking: '饮水记录',
       integrations: '与设备和其他应用连接',
       languages: '应用语言(代码)',
+      webApp: '网页版',
+      fasting: '间歇性断食记录',
     },
     plansRow: '方案',
     appColumn: (name) => name,
@@ -552,8 +566,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
     differentIntro: '这一部分只写 Nutree 自己的页面明确说明的内容。页面没有说明某项功能时,表格里写“未说明”,而不是猜测。',
     differentPoints: [
       {
-        title: '用照片、条形码或一句话记录',
-        text: '你可以拍照、扫描条形码,或用文字描述来记录一餐。AI 会把这一餐拆成各种食材并算出宏量营养素,之后你还可以修改食材和份量。',
+        title: '用照片、条形码、语音或一句话记录',
+        text: '你可以拍照、扫描条形码、用语音或文字描述来记录一餐,也可以按名称搜索食物数据库。AI 会把这一餐拆成各种食材并算出宏量营养素,之后你还可以修改食材和份量。',
       },
       {
         title: '按周计算的热量预算',
@@ -564,8 +578,8 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
         text: '目标从你的身体数据、活动量和目的(减脂、增肌或体重重组)出发,使用 TDEE 和按体重计算的宏量营养素(每公斤克数)。',
       },
       {
-        title: '饮食建议与七种语言',
-        text: '推荐的餐食附带份量和分步食谱,应用支持英语、越南语、西班牙语、法语、德语、日语和简体中文。',
+        title: '饮食建议、AI 助手与七种语言',
+        text: '推荐的餐食附带份量和分步食谱,你还可以和 AI 助手聊天。应用支持英语、越南语、西班牙语、法语、德语、日语和简体中文。它只有手机应用,没有网页版。',
       },
     ],
     priceTitle: '收费方式',

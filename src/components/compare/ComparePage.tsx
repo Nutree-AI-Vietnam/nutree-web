@@ -7,8 +7,8 @@ import { COMPARE_CONTENT, competitorName } from '@/lib/compare/content';
 import { COMPARE_LABELS, formatCheckedDate, type CompareLabels } from '@/lib/compare/labels';
 import { compareIndexPath, comparePath, competitorsIn, type CompareLanguage, type CompetitorId } from '@/lib/compare/registry';
 import { compareStructuredData } from '@/lib/compare/structured-data';
-import { NUTREE_FACTS } from '@/lib/compare/nutree-facts';
-import { FACT_KEYS, type CompetitorFact, type FactValue } from '@/lib/compare/types';
+import { NUTREE_FACTS, NUTREE_OPTIONAL_FACTS } from '@/lib/compare/nutree-facts';
+import { FACT_KEYS, OPTIONAL_FACT_KEYS, type CompetitorFact, type FactValue } from '@/lib/compare/types';
 import { TDEE_COPY } from '@/lib/tdee-content';
 
 /** Calculators linked from every comparison: the ones people reach for when choosing a daily target. */
@@ -89,6 +89,13 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
                       <th scope="row" className="px-4 py-3 font-medium text-foreground">{labels.rows[key]}</th>
                       <td className="px-4 py-3">{cellText(NUTREE_FACTS[key], labels)}</td>
                       <td className="px-4 py-3">{cellText(facts.facts[key], labels)}</td>
+                    </tr>
+                  ))}
+                  {OPTIONAL_FACT_KEYS.map((key) => (
+                    <tr key={key} className="border-b border-primary-forest/5 align-top">
+                      <th scope="row" className="px-4 py-3 font-medium text-foreground">{labels.rows[key]}</th>
+                      <td className="px-4 py-3">{cellText(NUTREE_OPTIONAL_FACTS[key], labels)}</td>
+                      <td className="px-4 py-3">{cellText(facts.facts[key] ?? { status: 'unknown' }, labels)}</td>
                     </tr>
                   ))}
                   <tr className="align-top">

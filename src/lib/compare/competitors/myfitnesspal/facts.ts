@@ -85,6 +85,7 @@ export const MYFITNESSPAL_FACTS: CompetitorFacts = {
       detail: 'Apple Watch, Fitbit, Garmin, Samsung Health, Google Fit, Health Connect',
       sourceIds: ['premium'],
     },
+    fasting: { status: 'yes', sourceIds: ['home'], tier: 'paid' },
     languages: {
       status: 'yes',
       detail: 'DA, NL, EN, FR, DE, ID, IT, JA, KO, MS, NB, PL, PT, RU, ZH, ES, SV, TR',

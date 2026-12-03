@@ -1,4 +1,4 @@
-import type { ExtraFactKey, FactKey, NutreeFact } from './types';
+import type { ExtraFactKey, FactKey, NutreeFact, OptionalFactKey } from './types';
 
 /**
  * What Nutree really does, for the comparison pages. Built ONLY from what this repo already states
@@ -26,7 +26,7 @@ export const NUTREE_FACTS: Record<FactKey, NutreeFact> = {
   platforms: {
     status: 'yes',
     detail: 'iOS, Android',
-    source: `${TRANSLATIONS}, en.faq "How do I cancel my subscription?": "iOS: Settings → Apple ID → Subscriptions → Nutree → Cancel … Android: Google Play → Profile → Payments & subscriptions → Subscriptions → Nutree → Cancel"; ${STORE_LISTINGS}: listing text for App Store Connect and Google Play Console. A web app is not stated.`,
+    source: `${TRANSLATIONS}, en.faq "How do I cancel my subscription?": "iOS: Settings → Apple ID → Subscriptions → Nutree → Cancel … Android: Google Play → Profile → Payments & subscriptions → Subscriptions → Nutree → Cancel"; ${STORE_LISTINGS}: listing text for App Store Connect and Google Play Console. The app is phone-only (${CONFIRMED}: no web version).`,
   },
   photoLogging: { status: 'yes', source: LOG_SOURCE },
   barcodeScan: { status: 'yes', source: LOG_SOURCE },
@@ -58,6 +58,12 @@ export const NUTREE_FACTS: Record<FactKey, NutreeFact> = {
     detail: 'EN, VI, ES, FR, DE, JA, ZH',
     source: `${TRANSLATIONS}, en.faq "What languages does Nutree support?": "The Nutree app supports seven languages: English, Vietnamese, Spanish, French, German, Japanese, and Simplified Chinese."`,
   },
+};
+
+/** Optional table rows (see OPTIONAL_FACT_KEYS). */
+export const NUTREE_OPTIONAL_FACTS: Record<OptionalFactKey, NutreeFact> = {
+  webApp: { status: 'no', source: `${CONFIRMED}: the app does not have "a web version (it is a phone app only)"` },
+  fasting: { status: 'no', source: `${CONFIRMED}: the app does not have "an intermittent-fasting tracker"` },
 };
 
 export const NUTREE_EXTRA_FACTS: Record<ExtraFactKey, NutreeFact> = {

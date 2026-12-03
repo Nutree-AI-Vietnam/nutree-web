@@ -8,8 +8,8 @@ export const MYFITNESSPAL_VI: ComparePageCopy = {
   intro:
     'Bạn đang tìm một ứng dụng thay thế MyFitnessPal, hay chỉ muốn đặt nó cạnh một ứng dụng khác để cân nhắc? Trang này đặt MyFitnessPal cạnh Nutree, một ứng dụng dinh dưỡng dùng AI, dựa trên chính các trang của từng bên, và nói thẳng những chỗ MyFitnessPal mạnh hơn.',
   answer: [
-    'Nếu bạn muốn một ứng dụng lo cả ăn uống, tập luyện, nước uống và các dưỡng chất ngoài macro, lại kết nối được với đồng hồ hoặc ứng dụng khác, MyFitnessPal được làm cho nhu cầu đó và rất có thể bạn nên ở lại với nó.',
-    'Nếu bạn chủ yếu cần ghi bữa ăn nhanh bằng ảnh, mã vạch hoặc một câu, cộng với ngân sách calo theo tuần để một ngày ăn lệch được chia cho những ngày còn lại, Nutree có thể hợp với bạn. Cả hai ứng dụng đều ghi được bằng ảnh hoặc mã vạch; khác biệt nằm ở những gì đi kèm việc ghi.',
+    "Nếu bạn cần công cụ theo dõi nhịn ăn gián đoạn, ghi thuốc GLP-1, hoặc kết nối có tên cụ thể với Fitbit, Garmin, Samsung Health, Google Fit và cân thông minh, MyFitnessPal có những thứ đó và rất có thể bạn nên ở lại với nó.",
+    "Hai ứng dụng trùng nhau khá nhiều: đều ghi bằng ảnh, mã vạch và giọng nói, tìm món trong cơ sở dữ liệu, theo dõi vi chất, bài tập, số bước chân và nước uống, và kết nối với ứng dụng sức khỏe và đồng hồ. Nếu điều khiến bạn nghiêng về một bên là ngân sách calo theo tuần chia một ngày ăn lệch cho những ngày còn lại, mục tiêu dựa trên cơ thể và mục đích của bạn, và gợi ý bữa ăn có công thức, Nutree có thể hợp với bạn."
   ],
   competitorPlanCell: 'Có bản miễn phí; gói trả phí tên là Premium và Premium Plus',
   competitorPlan:
@@ -18,56 +18,77 @@ export const MYFITNESSPAL_VI: ComparePageCopy = {
     'Những điểm dưới đây lấy từ chính các trang của MyFitnessPal và là thế mạnh thật. Chúng có quan trọng với bạn hay không còn tùy bạn muốn theo dõi gì.',
   stronger: [
     {
-      title: 'Không chỉ ăn uống: cả tập luyện, số bước chân và nước',
-      text: 'Trang cửa hàng của MyFitnessPal mô tả công cụ ghi bài tập và số bước chân tích hợp sẵn cùng bộ theo dõi nước uống, đặt cạnh phần ghi món ăn, nên một ứng dụng có thể chứa cả bữa ăn, vận động và lượng nước. Các trang đó còn nhắc tới công cụ theo dõi nhịn ăn gián đoạn và ghi thuốc GLP-1.',
-      sourceIds: ['app-store', 'google-play', 'home'],
+      "title": "Bản miễn phí để bắt đầu",
+      "text": "Các trang của chính MyFitnessPal nói đây là ứng dụng đếm calo miễn phí, có bản miễn phí với công cụ cơ bản và các gói trả phí tên là Premium và Premium Plus. Bạn có thể bắt đầu với công cụ cơ bản mà không cần đăng ký gói; Nutree là ứng dụng trả phí theo gói đăng ký.",
+      "sourceIds": [
+        "home",
+        "premium"
+      ],
+      "competitorPlan": true
     },
     {
-      title: 'Dưỡng chất ngoài macro',
-      text: 'Trang chủ của họ nói ứng dụng theo dõi macro, vitamin và các vi chất khác, còn trang App Store nhắc tới mục tiêu tùy chỉnh cho đạm, natri, chất xơ và hơn nữa. Nếu bạn để ý nhiều hơn calo và macro thì độ sâu này có giá trị.',
-      sourceIds: ['home', 'app-store'],
+      "title": "Kết nối có tên cụ thể ngoài Apple Health và đồng hồ",
+      "text": "Cả hai ứng dụng đều kết nối với nền tảng sức khỏe và đồng hồ. Trang Premium của MyFitnessPal đi xa hơn khi nêu tên Fitbit, Garmin, Samsung Health, Google Fit và cân thông minh, cùng nhiều thứ khác. Nếu bạn dùng một trong các thương hiệu đó, hãy xem trang cửa hàng của cả hai ứng dụng trước khi chọn.",
+      "sourceIds": [
+        "premium"
+      ]
     },
     {
-      title: 'Kết nối với thiết bị và ứng dụng khác',
-      text: 'Trang Premium nói ứng dụng kết nối với Apple Watch, Fitbit, Garmin, Samsung Health, Google Fit, Health Connect, cân thông minh và nhiều thứ khác. Các trang của chính Nutree không nêu kết nối nào như vậy.',
-      sourceIds: ['premium'],
+      "title": "Công cụ theo dõi nhịn ăn gián đoạn",
+      "text": "Trang web của MyFitnessPal liệt kê Intermittent Fasting trong các công cụ Premium, nên bạn có thể theo một lịch nhịn ăn ngay cạnh nhật ký món ăn. Nutree không có công cụ theo dõi nhịn ăn.",
+      "sourceIds": [
+        "home"
+      ]
     },
     {
-      title: 'Nhiều cách ghi hơn và có tìm kiếm món ăn',
-      text: 'Ngoài mã vạch và ảnh, các trang của họ mô tả ghi bằng giọng nói, tìm món ăn gồm cả món trong thực đơn nhà hàng lẫn công thức bạn tự lưu, và một huấn luyện viên AI để bạn hỏi về dinh dưỡng.',
-      sourceIds: ['home', 'premium', 'app-store'],
+      "title": "Ghi thuốc GLP-1",
+      "text": "Các trang của họ mô tả việc ghi liều và tác dụng phụ cạnh phần dinh dưỡng, cùng nhắc lịch dùng thuốc, dành cho người dùng thuốc GLP-1. Các trang của Nutree không nêu việc ghi thuốc. Câu hỏi về chính loại thuốc nên hỏi người kê đơn.",
+      "sourceIds": [
+        "home",
+        "app-store"
+      ]
     },
     {
-      title: 'Nhiều ngôn ngữ ứng dụng hơn',
-      text: 'Trang App Store của họ nêu những ngôn ngữ Nutree không có, như Ý, Hàn và Bồ Đào Nha. Tiếng Việt không nằm trong số đó.',
-      sourceIds: ['app-store'],
+      "title": "Món trong thực đơn nhà hàng và công thức của riêng bạn khi tìm món",
+      "text": "Các trang của họ mô tả cơ sở dữ liệu món ăn gồm món của các chuỗi nhà hàng và công thức bạn tự lưu, nên bạn ghi chúng bằng cách tìm kiếm. Cả hai ứng dụng đều tìm món theo tên; ý ở đây là những gì các trang của MyFitnessPal nói cơ sở dữ liệu của họ có.",
+      "sourceIds": [
+        "home",
+        "app-store"
+      ]
     },
+    {
+      "title": "Nhiều ngôn ngữ ứng dụng hơn",
+      "text": "Trang App Store của họ nêu nhiều ngôn ngữ hơn bảy ngôn ngữ của Nutree, như Ý, Hàn, Bồ Đào Nha, Indonesia và Ba Lan. Tiếng Việt không nằm trong số đó.",
+      "sourceIds": [
+        "app-store"
+      ]
+    }
   ],
   suits: {
-    competitor: [
-      'muốn một ứng dụng lo cả ăn uống, tập luyện, nước uống và dưỡng chất ngoài macro',
-      'dùng đồng hồ, cân thông minh hoặc ứng dụng thể dục khác và muốn kết nối chúng',
-      'cần một ngôn ngữ mà Nutree không có',
-      'thích bắt đầu với bộ công cụ cơ bản rồi mới nâng lên gói trả phí',
+    "competitor": [
+      "muốn công cụ theo dõi nhịn ăn hoặc ghi thuốc GLP-1 ngay trong một ứng dụng",
+      "dùng Fitbit, Garmin, Samsung Health, Google Fit hoặc cân thông minh và muốn kết nối chúng",
+      "cần một ngôn ngữ mà Nutree không có",
+      "thích bắt đầu với bộ công cụ cơ bản rồi mới nâng lên gói trả phí"
     ],
-    nutree: [
-      'chủ yếu ghi bằng ảnh, mã vạch hoặc một câu rồi chỉnh lại kết quả',
-      'muốn ngân sách theo tuần tự cân bằng lại những ngày còn lại sau một ngày ăn lệch',
-      'muốn mục tiêu dựa trên cơ thể và mục đích của mình, cùng gợi ý bữa ăn có công thức',
-      'dùng ứng dụng bằng tiếng Việt, Tây Ban Nha, Pháp, Đức, Nhật hoặc Trung bên cạnh tiếng Anh',
-      'thoải mái với một ứng dụng trả phí theo gói đăng ký',
-    ],
+    "nutree": [
+      "chủ yếu ghi bằng ảnh, mã vạch, giọng nói hoặc một câu rồi chỉnh lại kết quả",
+      "muốn ngân sách theo tuần tự cân bằng lại những ngày còn lại sau một ngày ăn lệch",
+      "muốn mục tiêu dựa trên cơ thể và mục đích của mình, cùng gợi ý bữa ăn có công thức và một trợ lý AI để trò chuyện",
+      "dùng ứng dụng bằng tiếng Việt, Tây Ban Nha, Pháp, Đức, Nhật hoặc Trung bên cạnh tiếng Anh",
+      "thoải mái với một ứng dụng trả phí theo gói đăng ký, chỉ chạy trên điện thoại"
+    ]
   },
   faq: [
     {
       question: 'Có ứng dụng nào như MyFitnessPal mà ghi bữa ăn bằng ảnh không?',
       answer:
-        'Có, và không chỉ một. Nutree ghi bữa ăn từ ảnh, mã vạch hoặc mô tả bằng chữ, rồi AI tách bữa ăn thành nguyên liệu và macro. MyFitnessPal cũng có Meal Scan dùng camera, được các trang của họ xếp vào Premium. Bảng ở trên cho thấy phần còn lại của hai ứng dụng khác nhau thế nào.',
+        "Có, và không chỉ một. Nutree ghi bữa ăn từ ảnh, mã vạch, giọng nói hoặc mô tả bằng chữ, rồi AI tách bữa ăn thành nguyên liệu và macro. MyFitnessPal cũng có Meal Scan dùng camera, được các trang của họ xếp vào Premium. Bảng ở trên cho thấy hai ứng dụng so với nhau thế nào ở những phần còn lại.",
     },
     {
-      question: 'Nutree có kết nối với Apple Health hoặc thiết bị thể dục không?',
+      question: "Nutree có kết nối với Apple Health hoặc thiết bị thể dục không?",
       answer:
-        'Các trang của chính Nutree không nêu kết nối với Apple Health, Health Connect hay thiết bị đeo, nên trang này không thể trả lời là có. Trang Premium của MyFitnessPal liệt kê Apple Watch, Fitbit, Garmin, Samsung Health, Google Fit và Health Connect. Nếu việc đồng bộ thiết bị quan trọng với bạn, hãy xem trang cửa hàng trước khi đăng ký.',
+        "Có. Nutree đồng bộ với Apple Health, kết nối Health Connect trên Android và kết nối với đồng hồ thông minh. Trang Premium của MyFitnessPal nêu tên nhiều thương hiệu hơn: Apple Watch, Fitbit, Garmin, Samsung Health, Google Fit, Health Connect và cân thông minh. Nếu bạn phụ thuộc vào một thiết bị hay ứng dụng cụ thể, hãy xem trang cửa hàng của từng ứng dụng trước.",
     },
     {
       question: 'Ngân sách calo theo tuần khác mục tiêu theo ngày ở điểm nào?',

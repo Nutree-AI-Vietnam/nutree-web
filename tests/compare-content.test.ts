@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { COMPARE_CONTENT } from '../src/lib/compare/content';
 import { COMPARE_LABELS } from '../src/lib/compare/labels';
-import { NUTREE_EXTRA_FACTS, NUTREE_FACTS, NUTREE_PLAN } from '../src/lib/compare/nutree-facts';
+import { NUTREE_EXTRA_FACTS, NUTREE_FACTS, NUTREE_OPTIONAL_FACTS, NUTREE_PLAN } from '../src/lib/compare/nutree-facts';
 import {
   COMPARE_LANGUAGES,
   COMPARE_REGISTRY,
@@ -10,7 +10,7 @@ import {
   competitorLanguages,
   type CompareLanguage,
 } from '../src/lib/compare/registry';
-import { EXTRA_FACT_KEYS, FACT_KEYS, type CompareContent } from '../src/lib/compare/types';
+import { EXTRA_FACT_KEYS, FACT_KEYS, OPTIONAL_FACT_KEYS, type CompareContent } from '../src/lib/compare/types';
 
 // Rules for comparison pages (site-context.md section 7, seo-process.md rules 8 and 20).
 const FREE_WORDS =
@@ -175,19 +175,25 @@ test('every competitor fact shown has a source with an official URL and a check 
 
 test('Nutree facts each name their source in this repo; what the repo does not state is unknown', () => {
   const repoFiles = /src\/lib\/translations\.ts|site-context\.md|docs\/aso\/store-listings\.md/;
-  for (const [key, fact] of [...Object.entries(NUTREE_FACTS), ...Object.entries(NUTREE_EXTRA_FACTS)]) {
+  for (const [key, fact] of [
+    ...Object.entries(NUTREE_FACTS),
+    ...Object.entries(NUTREE_EXTRA_FACTS),
+    ...Object.entries(NUTREE_OPTIONAL_FACTS),
+  ]) {
     assert.ok(repoFiles.test(fact.source) && fact.source.length > 40, `Nutree fact ${key} source`);
     assert.ok(['yes', 'no', 'unknown'].includes(fact.status), key);
   }
   assert.ok(repoFiles.test(NUTREE_PLAN.source));
   for (const key of FACT_KEYS) assert.ok(NUTREE_FACTS[key], `Nutree fact for ${key}`);
-  // Never claimed without the repo saying so.
-  for (const key of ['voiceLogging', 'foodSearch', 'micronutrients', 'exerciseLogging', 'waterTracking', 'integrations'] as const) {
-    assert.equal(NUTREE_FACTS[key].status, 'unknown', key);
-  }
-  for (const key of ['photoLogging', 'barcodeScan', 'textLogging', 'weeklyBudget'] as const) {
+  // Stated by the repo, including the list Alex confirmed on 2026-12-03.
+  for (const key of ['photoLogging', 'barcodeScan', 'textLogging', 'weeklyBudget', 'voiceLogging', 'foodSearch', 'micronutrients', 'exerciseLogging', 'waterTracking', 'integrations'] as const) {
     assert.equal(NUTREE_FACTS[key].status, 'yes', key);
   }
+  assert.equal(NUTREE_OPTIONAL_FACTS.webApp.status, 'no');
+  assert.equal(NUTREE_OPTIONAL_FACTS.fasting.status, 'no');
+  // Still not stated, so the pages must not claim it.
+  assert.equal(NUTREE_EXTRA_FACTS.medicationTracking.status, 'unknown');
+  for (const key of OPTIONAL_FACT_KEYS) assert.ok(NUTREE_OPTIONAL_FACTS[key], key);
 });
 
 test('no price, number with a currency or monthly/yearly rate appears on any comparison page', async () => {
@@ -210,6 +216,9 @@ test('"free" and its translations appear only in the competitor plan fields', as
     for (const language of competitorLanguages(id)) {
       for (const { path, text } of pageStrings(content, language)) {
         if (/^copy\.competitorPlan(Cell)?$/.test(path)) continue;
+        // A point about the competitor's own plans may say "free", and only a point flagged as such.
+        const point = /^copy\.stronger\[(\d+)\]\.(title|text)$/.exec(path);
+        if (point && content.copy[language]!.stronger[Number(point[1])].competitorPlan) continue;
         assert.ok(!FREE_WORDS.test(text), `${id} ${language} ${path}: ${text}`);
       }
     }
@@ -258,7 +267,7 @@ test('the shared labels cover every table row and give the index a fitting title
   const titles = new Set<string>();
   for (const language of COMPARE_LANGUAGES) {
     const labels = COMPARE_LABELS[language];
-    for (const key of FACT_KEYS) assert.ok(labels.rows[key].length > 0, `${language} ${key}`);
+    for (const key of [...FACT_KEYS, ...OPTIONAL_FACT_KEYS]) assert.ok(labels.rows[key].length > 0, `${language} ${key}`);
     assert.equal(labels.differentPoints.length, 4, language);
     const { index } = labels;
     assert.ok(length(index.metaTitle) <= 60, `${language} index title is ${length(index.metaTitle)}`);

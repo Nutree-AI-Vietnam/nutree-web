@@ -8,8 +8,8 @@ export const MYFITNESSPAL_EN: ComparePageCopy = {
   intro:
     'Looking for a MyFitnessPal alternative, or just weighing it against another app? This page sets MyFitnessPal next to Nutree, an AI nutrition app, using each app’s own pages, and says plainly where MyFitnessPal is the stronger choice.',
   answer: [
-    'If you want one app for food, exercise, water and nutrients beyond the macros, and you want it connected to your watch or other apps, MyFitnessPal is built for that and you may well stay with it.',
-    'If you mostly want quick logging from a photo, a barcode or a sentence, plus a weekly calorie budget that spreads a heavy day across the days you have left, Nutree may suit you. Both apps can log from a photo or a barcode; the difference is in what surrounds the logging.',
+    "If you want a fasting tracker, GLP-1 medication logging, or named connections to Fitbit, Garmin, Samsung Health, Google Fit and smart scales, MyFitnessPal offers those and you may well stay with it.",
+    "The two apps overlap a lot: both log by photo, barcode and voice, search a food database, track micronutrients, workouts, steps and water, and connect to health apps and watches. If what tips it for you is a weekly calorie budget that spreads a heavy day across the days you have left, targets built from your body and goal, and meal suggestions with recipes, Nutree may suit you."
   ],
   competitorPlanCell: 'Has a free tier; paid plans called Premium and Premium Plus',
   competitorPlan:
@@ -18,56 +18,77 @@ export const MYFITNESSPAL_EN: ComparePageCopy = {
     'These points come from MyFitnessPal’s own pages, and they are real strengths. Whether they matter depends on what you want to track.',
   stronger: [
     {
-      title: 'More than food: exercise, steps and water',
-      text: 'MyFitnessPal’s store listings describe an integrated tracker for workouts and steps and a built-in water tracker next to food logging, so one app can hold meals, activity and hydration. Its pages also mention a fasting tracker and logging for GLP-1 medication.',
-      sourceIds: ['app-store', 'google-play', 'home'],
+      "title": "A free tier to start with",
+      "text": "MyFitnessPal’s own pages say it is a free calorie tracker app, with a basic free version and paid plans named Premium and Premium Plus. You can begin with its basic tools without subscribing; Nutree is a paid subscription app.",
+      "sourceIds": [
+        "home",
+        "premium"
+      ],
+      "competitorPlan": true
     },
     {
-      title: 'Nutrients beyond the macros',
-      text: 'Its site says it tracks macros, vitamins and other micronutrients, and its App Store listing mentions custom targets for protein, sodium, fiber and more. If you watch more than calories and macros, that depth matters.',
-      sourceIds: ['home', 'app-store'],
+      "title": "Named connections beyond Apple Health and a smartwatch",
+      "text": "Both apps connect to health platforms and watches. MyFitnessPal’s Premium page goes further and names Fitbit, Garmin, Samsung Health, Google Fit and smart scales, among many others. If you use one of those brands, check both store listings before you choose.",
+      "sourceIds": [
+        "premium"
+      ]
     },
     {
-      title: 'Connections to your devices and other apps',
-      text: 'Its Premium page says it connects to Apple Watch, Fitbit, Garmin, Samsung Health, Google Fit, Health Connect, smart scales and many more. Nutree’s own pages do not state any such connection.',
-      sourceIds: ['premium'],
+      "title": "An intermittent-fasting tracker",
+      "text": "MyFitnessPal’s site lists Intermittent Fasting among its Premium tools, so you can follow a fasting routine next to your food log. Nutree has no fasting tracker.",
+      "sourceIds": [
+        "home"
+      ]
     },
     {
-      title: 'More ways to log, and a food search',
-      text: 'Besides barcode and photo, its pages describe voice logging, a food search that includes restaurant menu items and recipes you save yourself, and an AI coach you can ask about your nutrition.',
-      sourceIds: ['home', 'premium', 'app-store'],
+      "title": "Logging for GLP-1 medication",
+      "text": "Its pages describe logging doses and side effects alongside nutrition, and medication reminders, for people on GLP-1 medication. Nutree’s pages do not state medication logging. Questions about the medication itself are for whoever prescribed it.",
+      "sourceIds": [
+        "home",
+        "app-store"
+      ]
     },
     {
-      title: 'More app languages',
-      text: 'Its App Store listing names languages Nutree does not list, such as Italian, Korean and Portuguese. Vietnamese is not among them.',
-      sourceIds: ['app-store'],
+      "title": "Restaurant menu items and your own recipes in the food search",
+      "text": "Its pages describe a food database that includes menu items from restaurant brands and recipes you save yourself, so you can log them by search. Both apps can search a food database by name; this is about what MyFitnessPal’s pages say its database holds.",
+      "sourceIds": [
+        "home",
+        "app-store"
+      ]
     },
+    {
+      "title": "More app languages",
+      "text": "Its App Store listing names more languages than Nutree’s seven, such as Italian, Korean, Portuguese, Indonesian and Polish. Vietnamese is not among them.",
+      "sourceIds": [
+        "app-store"
+      ]
+    }
   ],
   suits: {
-    competitor: [
-      'want one app for food, exercise, water and nutrients beyond the macros',
-      'use a watch, smart scale or other fitness apps that you want connected',
-      'need a language that Nutree does not list',
-      'like to begin with the basic tools and add a paid plan later',
+    "competitor": [
+      "want a fasting tracker or GLP-1 medication logging in the same app",
+      "use Fitbit, Garmin, Samsung Health, Google Fit or a smart scale and want it connected",
+      "need a language that Nutree does not list",
+      "like to begin with the basic tools and add a paid plan later"
     ],
-    nutree: [
-      'mostly log from a photo, a barcode or a sentence and edit the result afterwards',
-      'want a weekly budget that rebalances the days you have left after a heavy day',
-      'want targets built from your body and goal, plus meal suggestions with recipes',
-      'use the app in Vietnamese, Spanish, French, German, Japanese or Chinese as well as English',
-      'are fine with a paid subscription app',
-    ],
+    "nutree": [
+      "mostly log from a photo, a barcode, your voice or a sentence and edit the result afterwards",
+      "want a weekly budget that rebalances the days you have left after a heavy day",
+      "want targets built from your body and goal, plus meal suggestions with recipes and an AI assistant to chat with",
+      "use the app in Vietnamese, Spanish, French, German, Japanese or Chinese as well as English",
+      "are fine with a paid subscription app that runs on your phone only"
+    ]
   },
   faq: [
     {
       question: 'Is there an app like MyFitnessPal that logs from a photo?',
       answer:
-        'Yes, more than one. Nutree logs a meal from a photo, a barcode or a plain-text description, and the AI breaks the meal into ingredients and macros. MyFitnessPal also has a camera-based Meal Scan, which its pages list under Premium. The table above shows how the rest of the two apps differ.',
+        "Yes, more than one. Nutree logs a meal from a photo, a barcode, your voice or a plain-text description, and the AI breaks the meal into ingredients and macros. MyFitnessPal also has a camera-based Meal Scan, which its pages list under Premium. The table above shows how the two compare on the rest.",
     },
     {
-      question: 'Does Nutree connect to Apple Health or fitness devices?',
+      question: "Does Nutree connect to Apple Health or fitness devices?",
       answer:
-        'Nutree’s own pages do not state a connection to Apple Health, Health Connect or wearables, so this page cannot say yes. MyFitnessPal’s Premium page lists Apple Watch, Fitbit, Garmin, Samsung Health, Google Fit and Health Connect. If device sync matters to you, check the store listing before you subscribe.',
+        "Yes. Nutree syncs with Apple Health, connects to Health Connect on Android and connects to a smartwatch. MyFitnessPal’s Premium page names more brands: Apple Watch, Fitbit, Garmin, Samsung Health, Google Fit, Health Connect and smart scales. If you rely on one specific device or app, check each store listing first.",
     },
     {
       question: 'How is a weekly calorie budget different from a daily goal?',

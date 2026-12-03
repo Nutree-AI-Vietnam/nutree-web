@@ -8,8 +8,8 @@ export const MYFITNESSPAL_ZH: ComparePageCopy = {
   intro:
     '想找一款 MyFitnessPal 替代应用,或者只是想拿它和别的应用比一比?本页把 MyFitnessPal 与 AI 营养应用 Nutree 放在一起,只依据两款应用各自的页面,并直接写出 MyFitnessPal 更强的地方。',
   answer: [
-    '如果你想用一款应用管理饮食、运动、饮水和宏量营养素以外的营养素,还想连接手表或其他应用,MyFitnessPal 正是为此设计的,继续用它很可能是更好的选择。',
-    '如果你主要想用照片、条形码或一句话快速记录,并希望有每周热量预算,把吃多的一天分摊到剩下的日子,Nutree 可能更适合你。两款应用都能拍照或扫码记录,区别在于记录之外还有什么。',
+    "如果你想要间歇性断食记录、GLP-1 药物记录,或与 Fitbit、Garmin、Samsung Health、Google Fit 和智能体重秤的具体连接,MyFitnessPal 都有,继续用它很可能是更好的选择。",
+    "两款应用有很多重合:都能用照片、条形码和语音记录,都能搜索食物数据库,都能追踪微量营养素、运动、步数和饮水,也都能连接健康应用和手表。如果让你倾向其中一边的是每周热量预算(把吃多的一天分摊到剩下的日子)、根据身体和目标设定的目标,以及带食谱的饮食建议,Nutree 可能更适合你。"
   ],
   competitorPlanCell: '有免费版;付费方案名为 Premium 和 Premium Plus',
   competitorPlan:
@@ -17,56 +17,77 @@ export const MYFITNESSPAL_ZH: ComparePageCopy = {
   strongerIntro: '下面这些来自 MyFitnessPal 自己的页面,都是实实在在的优势。它们对你是否重要,取决于你想记录什么。',
   stronger: [
     {
-      title: '不止饮食:还有运动、步数和饮水',
-      text: 'MyFitnessPal 在应用商店的页面介绍了内置的运动与步数记录,以及与饮食记录并列的饮水记录,所以一款应用就能装下饮食、活动和饮水。它的页面还提到间歇性断食记录和 GLP-1 药物记录。',
-      sourceIds: ['app-store', 'google-play', 'home'],
+      "title": "可以从免费版开始",
+      "text": "MyFitnessPal 自己的页面称它是免费的热量计算应用,有带基础工具的免费版,以及名为 Premium 和 Premium Plus 的付费方案。你可以不订阅,先用基础工具;Nutree 是订阅制的付费应用。",
+      "sourceIds": [
+        "home",
+        "premium"
+      ],
+      "competitorPlan": true
     },
     {
-      title: '宏量营养素以外的营养素',
-      text: '它的官网写明可以追踪宏量营养素、维生素和其他微量营养素,App Store 页面还提到可以为蛋白质、钠、膳食纤维等设定自己的目标。如果你关注的不止热量和宏量营养素,这样的深度很有用。',
-      sourceIds: ['home', 'app-store'],
+      "title": "除 Apple Health 和智能手表之外的具体连接",
+      "text": "两款应用都能连接健康平台和手表。MyFitnessPal 的 Premium 页面写得更具体,点名了 Fitbit、Garmin、Samsung Health、Google Fit 和智能体重秤等许多设备和应用。如果你用的是这些品牌,选择之前请先看两款应用的商店页面。",
+      "sourceIds": [
+        "premium"
+      ]
     },
     {
-      title: '连接你的设备和其他应用',
-      text: 'Premium 页面写明可以连接 Apple Watch、Fitbit、Garmin、Samsung Health、Google Fit、Health Connect、智能体重秤等许多设备和应用。Nutree 自己的页面没有提到这类连接。',
-      sourceIds: ['premium'],
+      "title": "间歇性断食记录",
+      "text": "MyFitnessPal 的官网把 Intermittent Fasting 列在 Premium 工具里,所以你可以在饮食记录旁边跟进断食安排。Nutree 没有断食记录功能。",
+      "sourceIds": [
+        "home"
+      ]
     },
     {
-      title: '更多记录方式,还有食物搜索',
-      text: '除了条形码和拍照,它的页面还介绍了语音记录、包含餐厅菜品和自己保存的食谱的食物搜索,以及可以咨询营养问题的 AI 教练。',
-      sourceIds: ['home', 'premium', 'app-store'],
+      "title": "GLP-1 药物记录",
+      "text": "它的页面介绍了为使用 GLP-1 药物的人记录剂量和副作用,并与营养记录放在一起,还有服药提醒。Nutree 的页面没有提到药物记录。关于药物本身的问题,请咨询开处方的人。",
+      "sourceIds": [
+        "home",
+        "app-store"
+      ]
     },
     {
-      title: '支持更多应用语言',
-      text: 'App Store 页面列出了 Nutree 没有的语言,例如意大利语、韩语和葡萄牙语。越南语不在其中。',
-      sourceIds: ['app-store'],
+      "title": "搜索里有餐厅菜品和你自己的食谱",
+      "text": "它的页面介绍的食物数据库包含餐厅连锁品牌的菜品和你自己保存的食谱,可以直接搜索记录。两款应用都能按名称搜索食物;这里说的是 MyFitnessPal 页面写明它的数据库包含什么。",
+      "sourceIds": [
+        "home",
+        "app-store"
+      ]
     },
+    {
+      "title": "支持更多应用语言",
+      "text": "App Store 页面列出的语言比 Nutree 的七种更多,例如意大利语、韩语、葡萄牙语、印尼语和波兰语。越南语不在其中。",
+      "sourceIds": [
+        "app-store"
+      ]
+    }
   ],
   suits: {
-    competitor: [
-      '想用一款应用管理饮食、运动、饮水和宏量营养素以外的营养素',
-      '用手表、智能体重秤或其他健身应用,并希望把它们连接起来',
-      '需要 Nutree 没有的语言',
-      '想先用基础工具,以后再考虑付费方案',
+    "competitor": [
+      "想在同一款应用里做断食记录或 GLP-1 药物记录",
+      "用 Fitbit、Garmin、Samsung Health、Google Fit 或智能体重秤,并希望把它们连接起来",
+      "需要 Nutree 没有的语言",
+      "想先用基础工具,以后再考虑付费方案"
     ],
-    nutree: [
-      '主要用照片、条形码或一句话记录,事后再修改结果',
-      '希望吃多的一天之后,由每周预算自动重新平衡剩下的日子',
-      '想要根据自己身体和目标设定的目标,以及带食谱的饮食建议',
-      '除了英语,还想用越南语、西班牙语、法语、德语、日语或中文使用应用',
-      '接受订阅制的付费应用',
-    ],
+    "nutree": [
+      "主要用照片、条形码、语音或一句话记录,事后再修改结果",
+      "希望吃多的一天之后,由每周预算自动重新平衡剩下的日子",
+      "想要根据自己身体和目标设定的目标、带食谱的饮食建议,以及可以聊天的 AI 助手",
+      "除了英语,还想用越南语、西班牙语、法语、德语、日语或中文使用应用",
+      "接受只在手机上运行的订阅制付费应用"
+    ]
   },
   faq: [
     {
       question: '有没有像 MyFitnessPal 一样可以拍照记录饮食的应用?',
       answer:
-        '有,而且不止一款。Nutree 可以通过照片、条形码或文字描述记录一餐,AI 会把这一餐拆成食材和宏量营养素。MyFitnessPal 也有用摄像头的餐食扫描,它自己的页面把这项功能列在 Premium 之下。其余方面两款应用有何不同,请看上面的表格。',
+        "有,而且不止一款。Nutree 可以通过照片、条形码、语音或文字描述记录一餐,AI 会把这一餐拆成食材和宏量营养素。MyFitnessPal 也有用摄像头的餐食扫描,它自己的页面把这项功能列在 Premium 之下。其余方面的对比请看上面的表格。",
     },
     {
-      question: 'Nutree 能连接 Apple Health 或健身设备吗?',
+      question: "Nutree 能连接 Apple Health 或健身设备吗?",
       answer:
-        'Nutree 自己的页面没有提到与 Apple Health、Health Connect 或可穿戴设备的连接,所以本页无法回答“可以”。MyFitnessPal 的 Premium 页面列出了 Apple Watch、Fitbit、Garmin、Samsung Health、Google Fit 和 Health Connect。如果设备同步对你很重要,订阅前请先查看应用商店页面。',
+        "可以。Nutree 能与 Apple Health 同步,在 Android 上连接 Health Connect,也能连接智能手表。MyFitnessPal 的 Premium 页面点名了更多品牌:Apple Watch、Fitbit、Garmin、Samsung Health、Google Fit、Health Connect 和智能体重秤。如果你离不开某个具体的设备或应用,请先看各自的商店页面。",
     },
     {
       question: '每周热量预算和每日目标有什么不同?',
