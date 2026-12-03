@@ -10,8 +10,9 @@ import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { INTL_PAGES_UI } from '@/lib/intl-pages-ui';
 import { INTL_LEGAL_SLUGS } from '@/lib/intl-pages/types';
 import { useLocale } from '@/lib/locale-context';
-import { CALCULATOR_LABELS } from '@/lib/calculator-labels';
-import { CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
+import { calculatorName } from '@/lib/calculator-content';
+import { ALL_TOOLS_LABEL } from '@/lib/calculator-labels';
+import { CALCULATOR_PATHS, CALCULATOR_TOOLS, toolsIndexPath } from '@/lib/calculator-tools';
 import { openCookieConsent } from '@/lib/cookie-consent-store';
 import { privacyAwareHref, privacyPath } from '@/lib/privacy-path';
 import { getNavHref } from '@/lib/translations';
@@ -134,13 +135,19 @@ export function Footer() {
               >
                 {t.footer.cookieChoices}
               </button>
+              <Link
+                href={toolsIndexPath(language)}
+                className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
+              >
+                {ALL_TOOLS_LABEL[language]}
+              </Link>
               {CALCULATOR_TOOLS.map((tool) => (
                 <Link
                   key={tool}
                   href={CALCULATOR_PATHS[tool][language]}
                   className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
                 >
-                  {CALCULATOR_LABELS[tool][language]}
+                  {calculatorName(tool, language)}
                 </Link>
               ))}
               <Link

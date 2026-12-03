@@ -5,7 +5,7 @@ import { PROTEIN_FR } from './calculators/protein/fr';
 import { PROTEIN_JA } from './calculators/protein/ja';
 import { PROTEIN_VI } from './calculators/protein/vi';
 import { PROTEIN_ZH } from './calculators/protein/zh';
-import type { CalculatorSource, ProteinCopy } from './calculators/types';
+import type { CalculatorContent, CalculatorSource, ProteinCopy } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
 
@@ -52,3 +52,5 @@ export const PROTEIN_SOURCES: CalculatorSource[] = [
     href: 'https://doi.org/10.1016/j.jamda.2013.05.021',
   },
 ];
+
+export const PROTEIN_CONTENT: CalculatorContent = { copy: PROTEIN_COPY, sources: () => PROTEIN_SOURCES };

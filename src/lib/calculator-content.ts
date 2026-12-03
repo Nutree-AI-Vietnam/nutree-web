@@ -1,0 +1,47 @@
+import { BMI_CARD } from './calculators/bmi/card';
+import { CALORIE_DEFICIT_CARD } from './calculators/calorie-deficit/card';
+import { PROTEIN_CARD } from './calculators/protein/card';
+import { TDEE_CARD } from './calculators/tdee/card';
+import type { CalculatorCard, CalculatorContent } from './calculators/types';
+import type { CalculatorLanguage, CalculatorTool } from './calculator-tools';
+// --- add new tool imports above this line ---
+
+interface CalculatorRegistration {
+  /** Name and one-sentence description in seven languages: small, safe to import from the footer. */
+  card: CalculatorCard;
+  /** The tool's full page copy and sources, loaded on demand (the shared tests and tooling use it). */
+  content: () => Promise<CalculatorContent>;
+}
+
+/**
+ * Each tool's own content, in one place. A new tool adds ONE import line above (its card) and ONE
+ * entry below; everything shared (tools index, footer, related links, generic tests) reads from
+ * here, so the shared files never name a tool. The map is typed against the registry, so a tool in
+ * `calculator-tools.ts` without an entry here fails `npm run type-check`.
+ *
+ * The full copy is behind a dynamic import on purpose: the footer is in every page's client
+ * bundle and needs only the names, not the copy of every calculator in seven languages.
+ */
+export const CALCULATOR_CONTENT: Record<CalculatorTool, CalculatorRegistration> = {
+  tdee: {
+    card: TDEE_CARD,
+    content: () => import('./tdee-content').then((m) => ({ copy: m.TDEE_COPY, sources: () => [...m.TDEE_SOURCES] })),
+  },
+  bmi: { card: BMI_CARD, content: () => import('./bmi-content').then((m) => m.BMI_CONTENT) },
+  protein: { card: PROTEIN_CARD, content: () => import('./protein-content').then((m) => m.PROTEIN_CONTENT) },
+  'calorie-deficit': {
+    card: CALORIE_DEFICIT_CARD,
+    content: () => import('./calorie-deficit-content').then((m) => m.CALORIE_DEFICIT_CONTENT),
+  },
+  // --- add new tools above this line ---
+};
+
+/** Short name of a tool in a language: the anchor text of every link to it. */
+export function calculatorName(tool: CalculatorTool, language: CalculatorLanguage): string {
+  return CALCULATOR_CONTENT[tool].card[language].name;
+}
+
+/** One-sentence description of a tool in a language, for its card on the tools index. */
+export function calculatorSummary(tool: CalculatorTool, language: CalculatorLanguage): string {
+  return CALCULATOR_CONTENT[tool].card[language].summary;
+}

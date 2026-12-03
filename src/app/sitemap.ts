@@ -11,7 +11,15 @@ import {
 } from '@/lib/blog';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from '@/lib/blog-locales';
 import { SITE_CONFIG } from '@/lib/constants';
-import { calculatorAlternates, calculatorFromPath, CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
+import {
+  calculatorAlternates,
+  calculatorFromPath,
+  CALCULATOR_PATHS,
+  CALCULATOR_TOOLS,
+  toolsIndexAlternates,
+  toolsIndexFromPath,
+  TOOLS_INDEX_PATHS,
+} from '@/lib/calculator-tools';
 import { HOME_LANGUAGE_ALTERNATES, HOME_PATH } from '@/lib/home-language';
 import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl-languages';
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath, type PageFamily } from '@/lib/intl-page-paths';
@@ -39,6 +47,7 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   ...CALCULATOR_TOOLS.flatMap((tool) =>
     Object.values(CALCULATOR_PATHS[tool]).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 }))
   ),
+  ...Object.values(TOOLS_INDEX_PATHS).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 })),
   { path: '/why', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/en/why', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/faq', changeFrequency: 'monthly', priority: 0.8 },
@@ -143,6 +152,9 @@ function languagesForSitemapPath(path: string) {
   }
   const calculator = calculatorLanguages(path);
   if (calculator) return calculator;
+  if (toolsIndexFromPath(path)) {
+    return Object.fromEntries(Object.entries(toolsIndexAlternates()).map(([lang, href]) => [lang, absoluteUrl(href)]));
+  }
   if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
   return undefined;
 }

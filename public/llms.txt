@@ -14,6 +14,7 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 - [TDEE calculator](https://nutreeai.com/en/tdee-calculator): daily calories, a weekly budget and a protein range from the Mifflin-St Jeor equation; also at /tinh-tdee (Vietnamese) and /es, /fr, /de, /ja, /zh + /tdee-calculator
 - [BMI calculator](https://nutreeai.com/en/bmi-calculator): body mass index with the WHO adult categories and the WHO action points for Asian populations; also at /tinh-bmi (Vietnamese) and /es, /fr, /de, /ja, /zh + /bmi-calculator
 - [Protein calculator](https://nutreeai.com/en/protein-calculator): daily protein from body weight, with sourced g/kg references for adults, people over 65 and people who train; also at /tinh-protein (Vietnamese) and /es, /fr, /de, /ja, /zh + /protein-calculator
+- [All calculators](https://nutreeai.com/en/tools): the index of every calculator, each with its method, limits and sources; also at /cong-cu (Vietnamese) and /es, /fr, /de, /ja, /zh + /tools
 - [Research, Vietnamese](https://nutreeai.com/research): the formulas and sources behind the targets
 - [Research, English](https://nutreeai.com/en/research)
 - Research in other languages: [Español](https://nutreeai.com/es/research), [Français](https://nutreeai.com/fr/research), [Deutsch](https://nutreeai.com/de/research), [日本語](https://nutreeai.com/ja/research), [简体中文](https://nutreeai.com/zh/research)

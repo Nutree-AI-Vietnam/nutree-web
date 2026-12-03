@@ -1,7 +1,8 @@
 /**
  * Registry of the free-standing calculators and their URL in each of the seven languages. The
- * language picker, the footer, the sitemap, the routing helpers and the page metadata all read
- * from here, so adding a tool is one entry in `SLUGS` plus its pages.
+ * language picker, the footer, the sitemap, the tools index, the routing helpers and the page
+ * metadata all read from here, so adding a tool is one line in `CALCULATOR_REGISTRY` (plus its
+ * own files; see docs/adding-a-calculator.md).
  *
  * Vietnamese keeps its own slug (`/tinh-bmi`); English is `/en/<slug>` and the other five are
  * `/<lang>/<slug>`, all with the same English slug.
@@ -9,20 +10,45 @@
 export const CALCULATOR_LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] as const;
 export type CalculatorLanguage = (typeof CALCULATOR_LANGUAGES)[number];
 
-export const CALCULATOR_TOOLS = ['tdee', 'bmi', 'protein'] as const;
-export type CalculatorTool = (typeof CALCULATOR_TOOLS)[number];
+/** Headings on the tools index: energy and weight; body measurements; activity, sleep and hydration. */
+export const CALCULATOR_GROUPS = ['energy', 'body', 'lifestyle'] as const;
+export type CalculatorGroup = (typeof CALCULATOR_GROUPS)[number];
 
-const SLUGS: Record<CalculatorTool, { vi: string; other: string }> = {
-  tdee: { vi: 'tinh-tdee', other: 'tdee-calculator' },
-  bmi: { vi: 'tinh-bmi', other: 'bmi-calculator' },
-  protein: { vi: 'tinh-protein', other: 'protein-calculator' },
-};
+interface CalculatorEntry {
+  /** Key used in the content registry (`calculator-content.ts`). */
+  id: string;
+  /** Vietnamese slug, served at `/<vi>`. */
+  vi: string;
+  /** Slug under /en, /es, /fr, /de, /ja and /zh. */
+  other: string;
+  group: CalculatorGroup;
+}
+
+/** One tool per line, in the order the index and the footer list them within a group. */
+export const CALCULATOR_REGISTRY = [
+  { id: 'tdee', vi: 'tinh-tdee', other: 'tdee-calculator', group: 'energy' },
+  { id: 'bmi', vi: 'tinh-bmi', other: 'bmi-calculator', group: 'body' },
+  { id: 'protein', vi: 'tinh-protein', other: 'protein-calculator', group: 'energy' },
+  { id: 'calorie-deficit', vi: 'tinh-tham-hut-calo', other: 'calorie-deficit-calculator', group: 'energy' },
+  // --- add new tools above this line ---
+] as const satisfies readonly CalculatorEntry[];
+
+export type CalculatorTool = (typeof CALCULATOR_REGISTRY)[number]['id'];
+export const CALCULATOR_TOOLS: readonly CalculatorTool[] = CALCULATOR_REGISTRY.map((entry) => entry.id);
+
+const ENTRIES: Record<CalculatorTool, CalculatorEntry> = Object.fromEntries(
+  CALCULATOR_REGISTRY.map((entry) => [entry.id, entry]),
+) as Record<CalculatorTool, CalculatorEntry>;
+
+export function calculatorGroup(tool: CalculatorTool): CalculatorGroup {
+  return ENTRIES[tool].group;
+}
 
 /** Slug used under /en, /es, /fr, /de, /ja and /zh. */
-export const INTL_CALCULATOR_SLUGS: string[] = CALCULATOR_TOOLS.map((tool) => SLUGS[tool].other);
+export const INTL_CALCULATOR_SLUGS: string[] = CALCULATOR_TOOLS.map((tool) => ENTRIES[tool].other);
 
 export function calculatorPath(tool: CalculatorTool, language: CalculatorLanguage): string {
-  return language === 'vi' ? `/${SLUGS[tool].vi}` : `/${language}/${SLUGS[tool].other}`;
+  return language === 'vi' ? `/${ENTRIES[tool].vi}` : `/${language}/${ENTRIES[tool].other}`;
 }
 
 function pathsFor(tool: CalculatorTool): Record<CalculatorLanguage, string> {
@@ -32,27 +58,53 @@ function pathsFor(tool: CalculatorTool): Record<CalculatorLanguage, string> {
   >;
 }
 
-export const CALCULATOR_PATHS: Record<CalculatorTool, Record<CalculatorLanguage, string>> = {
-  tdee: pathsFor('tdee'),
-  bmi: pathsFor('bmi'),
-  protein: pathsFor('protein'),
-};
+export const CALCULATOR_PATHS: Record<CalculatorTool, Record<CalculatorLanguage, string>> = Object.fromEntries(
+  CALCULATOR_TOOLS.map((tool) => [tool, pathsFor(tool)]),
+) as Record<CalculatorTool, Record<CalculatorLanguage, string>>;
 
 /** hreflang → path for one tool: the seven languages, and x-default on English (as the home page does). */
 export function calculatorAlternates(tool: CalculatorTool): Record<string, string> {
   return { ...CALCULATOR_PATHS[tool], 'x-default': CALCULATOR_PATHS[tool].en };
 }
 
+function cleanPath(pathname: string | null | undefined): string | undefined {
+  if (!pathname) return undefined;
+  const clean = pathname.split('?')[0].split('#')[0];
+  return clean.length > 1 ? clean.replace(/\/$/, '') : clean;
+}
+
 /** Which tool and language a path belongs to, ignoring a trailing slash, a query and a hash. */
 export function calculatorFromPath(
   pathname: string | null | undefined,
 ): { tool: CalculatorTool; language: CalculatorLanguage } | undefined {
-  if (!pathname) return undefined;
-  const clean = pathname.split('?')[0].split('#')[0];
-  const path = clean.length > 1 ? clean.replace(/\/$/, '') : clean;
+  const path = cleanPath(pathname);
+  if (!path) return undefined;
   for (const tool of CALCULATOR_TOOLS) {
     const language = CALCULATOR_LANGUAGES.find((item) => CALCULATOR_PATHS[tool][item] === path);
     if (language) return { tool, language };
   }
   return undefined;
+}
+
+/** The tools index: `/cong-cu`, `/en/tools`, `/<lang>/tools`. */
+const TOOLS_INDEX_SLUG = { vi: 'cong-cu', other: 'tools' } as const;
+export const INTL_TOOLS_INDEX_SLUG: string = TOOLS_INDEX_SLUG.other;
+
+export function toolsIndexPath(language: CalculatorLanguage): string {
+  return language === 'vi' ? `/${TOOLS_INDEX_SLUG.vi}` : `/${language}/${TOOLS_INDEX_SLUG.other}`;
+}
+
+export const TOOLS_INDEX_PATHS: Record<CalculatorLanguage, string> = Object.fromEntries(
+  CALCULATOR_LANGUAGES.map((language) => [language, toolsIndexPath(language)]),
+) as Record<CalculatorLanguage, string>;
+
+/** hreflang → path for the tools index: seven languages, x-default on English. */
+export function toolsIndexAlternates(): Record<string, string> {
+  return { ...TOOLS_INDEX_PATHS, 'x-default': TOOLS_INDEX_PATHS.en };
+}
+
+/** Which language's tools index a path is, if it is one. */
+export function toolsIndexFromPath(pathname: string | null | undefined): CalculatorLanguage | undefined {
+  const path = cleanPath(pathname);
+  return CALCULATOR_LANGUAGES.find((language) => TOOLS_INDEX_PATHS[language] === path);
 }

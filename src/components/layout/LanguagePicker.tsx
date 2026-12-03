@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
-import { calculatorFromPath, CALCULATOR_PATHS } from '@/lib/calculator-tools';
+import { calculatorFromPath, CALCULATOR_PATHS, toolsIndexFromPath, TOOLS_INDEX_PATHS } from '@/lib/calculator-tools';
 import { cn } from '@/lib/cn';
 import { isBlogLive } from '@/lib/blog-live';
 import { BLOG_LOCALES } from '@/lib/blog-locales';
@@ -39,13 +39,21 @@ function useLanguageOptions() {
   const pathname = usePathname() ?? '/';
   const { language, setLocale } = useLocale();
   const calculator = calculatorFromPath(pathname)?.tool;
+  const onToolsIndex = toolsIndexFromPath(pathname) !== undefined;
   const pageFamily = pageFamilyFromPath(pathname)?.family;
   const onBlog = Object.values(BLOG_LOCALES).some(({ path }) => pathname === path || pathname.startsWith(`${path}/`));
   return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
     const isSiteLocale = code === 'vi' || code === 'en';
     const blogIndex = onBlog && isBlogLive(code) ? BLOG_LOCALES[code].path : undefined;
     const intlTarget =
-      blogIndex ?? (calculator ? CALCULATOR_PATHS[calculator][code] : pageFamily ? pageFamilyPath(pageFamily, code) : href);
+      blogIndex ??
+      (calculator
+        ? CALCULATOR_PATHS[calculator][code]
+        : onToolsIndex
+          ? TOOLS_INDEX_PATHS[code]
+          : pageFamily
+            ? pageFamilyPath(pageFamily, code)
+            : href);
     const target = isSiteLocale ? languageSwitchHref(pathname, code) : intlTarget;
     const onClick = isSiteLocale
       ? (event: MouseEvent<HTMLAnchorElement>) => {
