@@ -161,7 +161,17 @@ test('a rendered page has one h1, links competitors only in the sources with rel
       const storeLinks = anchors.filter((tag) => /apps\.apple\.com\/[a-z]{2}\/app\/myfitnesspal|play\.google\.com\/store\/apps\/details\?id=com\.myfitnesspal/.test(tag));
       for (const tag of storeLinks) assert.match(tag, /rel="nofollow noopener"/);
       assert.ok(html.includes('id="sources"'));
-      assert.ok(html.includes('quiz.nutreeai.com'));
+      // The quiz call to action: a link whose host is the quiz, read from the parsed URL.
+      const quizLinks = anchors.filter((tag) => {
+        const href = /href="([^"]+)"/.exec(tag)?.[1];
+        if (!href) return false;
+        try {
+          return new URL(href.replace(/&amp;/g, '&'), 'https://nutreeai.com').hostname === 'quiz.nutreeai.com';
+        } catch {
+          return false;
+        }
+      });
+      assert.ok(quizLinks.length > 0, `${id} ${language} quiz link`);
       assert.ok(!/[$€£¥₫]\s?\d|\d\s?[$€£¥₫]/.test(html.replace(/<[^>]*>/g, ' ')), `${id} ${language} price in markup`);
     }
   }
