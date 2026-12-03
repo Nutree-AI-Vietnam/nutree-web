@@ -79,20 +79,12 @@ test('every tool has a page copy for every language, with a unique title ending 
   }
 });
 
-/**
- * TDEE shipped before the 60/160 limits were written down, and its metadata must not change, so its
- * over-long entries are listed here with their current length as a ceiling. No other tool is exempt.
- */
-const LEGACY_OVER_LIMIT: Partial<Record<string, { title?: Record<string, number>; description?: Record<string, number> }>> = {
-  tdee: { title: { es: 65, fr: 61 }, description: { en: 169, es: 170, fr: 176, de: 166 } },
-};
-
 test('titles (with the brand suffix) are at most 60 characters and descriptions at most 160', async () => {
   for (const { tool, content } of await loaded()) {
     for (const language of CALCULATOR_LANGUAGES) {
       const { metaTitle, metaDescription } = content.copy[language];
-      const titleMax = LEGACY_OVER_LIMIT[tool]?.title?.[language] ?? 60;
-      const descriptionMax = LEGACY_OVER_LIMIT[tool]?.description?.[language] ?? 160;
+      const titleMax = 60;
+      const descriptionMax = 160;
       assert.ok([...metaTitle].length <= titleMax, `${tool} ${language} title is ${[...metaTitle].length}`);
       assert.ok([...metaDescription].length <= descriptionMax, `${tool} ${language} description is ${[...metaDescription].length}`);
     }

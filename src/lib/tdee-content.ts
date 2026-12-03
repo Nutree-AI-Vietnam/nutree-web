@@ -119,7 +119,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   en: {
     metaTitle: 'TDEE calculator: daily calories and a weekly budget | Nutree',
     metaDescription:
-      'Calculate your TDEE and BMR with the Mifflin-St Jeor equation. Enter age, height, weight and activity to get daily calories, a weekly calorie budget and a protein range.',
+      'Calculate your TDEE and BMR with the Mifflin-St Jeor equation. Enter age, height, weight and activity to get daily calories, a weekly budget and protein.',
     h1: 'TDEE calculator',
     intro:
       'Enter a few details to estimate your TDEE (the energy your body uses in a day), a calorie target for your goal and a calorie budget for the week.',
@@ -181,9 +181,9 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
     },
   },
   es: {
-    metaTitle: 'Calculadora TDEE: calorías diarias y presupuesto semanal | Nutree',
+    metaTitle: 'Calculadora TDEE: calorías diarias y semanales | Nutree',
     metaDescription:
-      'Calcula tu TDEE y tu metabolismo basal con la ecuación de Mifflin-St Jeor. Indica edad, altura, peso y actividad y obtén calorías diarias, presupuesto semanal y proteína.',
+      'Calcula tu TDEE y tu metabolismo basal con la ecuación de Mifflin-St Jeor: edad, altura, peso y actividad para obtener calorías diarias y proteína.',
     h1: 'Calculadora de TDEE',
     intro:
       'Introduce unos datos para estimar tu TDEE (la energía que tu cuerpo gasta al día), un objetivo de calorías para tu meta y un presupuesto de calorías para la semana.',
@@ -245,9 +245,9 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
     },
   },
   fr: {
-    metaTitle: 'Calculateur TDEE : calories par jour et budget hebdo | Nutree',
+    metaTitle: 'Calculateur TDEE : calories par jour et par semaine | Nutree',
     metaDescription:
-      'Calculez votre TDEE et votre métabolisme de base avec l’équation de Mifflin-St Jeor. Âge, taille, poids, activité : obtenez calories par jour, budget hebdomadaire et protéines.',
+      'Calculez votre TDEE et votre métabolisme de base avec l’équation de Mifflin-St Jeor : calories par jour, budget de la semaine et protéines.',
     h1: 'Calculateur de TDEE',
     intro:
       'Saisissez quelques données pour estimer votre TDEE (l’énergie que votre corps dépense en une journée), un objectif calorique selon votre but et un budget calorique pour la semaine.',
@@ -311,7 +311,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   de: {
     metaTitle: 'TDEE-Rechner: Kalorien pro Tag und Wochenbudget | Nutree',
     metaDescription:
-      'Berechne TDEE und Grundumsatz mit der Mifflin-St-Jeor-Formel. Alter, Größe, Gewicht und Aktivität eingeben und Tageskalorien, Wochenbudget und Proteinbedarf erhalten.',
+      'Berechne TDEE und Grundumsatz mit der Mifflin-St-Jeor-Formel: Alter, Größe, Gewicht und Aktivität eingeben, Tageskalorien und Proteinbedarf erhalten.',
     h1: 'TDEE-Rechner',
     intro:
       'Gib ein paar Angaben ein, um deinen TDEE (die Energie, die dein Körper am Tag verbraucht), ein Kalorienziel für dein Vorhaben und ein Kalorienbudget für die Woche zu schätzen.',
