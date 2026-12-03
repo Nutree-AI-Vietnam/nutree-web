@@ -11,10 +11,12 @@
 //   node scripts/gsc.mjs analytics --start 2026-11-01 --end 2026-11-28 --dimensions query,page
 //   node scripts/gsc.mjs inspect https://nutreeai.com/blog/pho-bo-bao-nhieu-calo [more urls]
 //
-// --site picks the property (default sc-domain:nutreeai.com). Output is JSON on stdout.
+// --site picks the property (default https://nutreeai.com/, or GSC_SITE). Output is JSON on stdout.
 import { createSign } from 'node:crypto';
 
-const DEFAULT_SITE = 'sc-domain:nutreeai.com';
+// The URL-prefix property: the one the service account is a user of. It covers every page under
+// https://nutreeai.com/, which is all the SEO job looks at (not quiz.nutreeai.com).
+const DEFAULT_SITE = process.env.GSC_SITE || 'https://nutreeai.com/';
 const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
 
 function fail(message) {
