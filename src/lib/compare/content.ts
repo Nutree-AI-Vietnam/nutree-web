@@ -5,6 +5,9 @@ import {
   type CompetitorId,
 } from './registry';
 import type { CompareContent, CompetitorCard } from './types';
+import { CAL_AI_CARD } from './competitors/cal-ai/card';
+import { CRONOMETER_CARD } from './competitors/cronometer/card';
+import { LOSE_IT_CARD } from './competitors/lose-it/card';
 // --- add new competitor card imports above this line ---
 
 interface CompareRegistration {
@@ -29,6 +32,9 @@ export const COMPARE_CONTENT: Record<CompetitorId, CompareRegistration> = {
     card: MYFITNESSPAL_CARD,
     content: () => import('./competitors/myfitnesspal/content').then((m) => m.MYFITNESSPAL_CONTENT),
   },
+  'cal-ai': { card: CAL_AI_CARD, content: () => import('./competitors/cal-ai/content').then((m) => m.CAL_AI_CONTENT) },
+  'lose-it': { card: LOSE_IT_CARD, content: () => import('./competitors/lose-it/content').then((m) => m.LOSE_IT_CONTENT) },
+  cronometer: { card: CRONOMETER_CARD, content: () => import('./competitors/cronometer/content').then((m) => m.CRONOMETER_CONTENT) },
   // --- add new competitors above this line ---
 };
 
