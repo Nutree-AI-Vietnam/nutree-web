@@ -62,13 +62,45 @@ Count the posts older than 14 days that Search Console reports as not indexed ("
 
 Alex asked on 2026-12-02 for one SEO page every day, so this count no longer stops step 4. Always go on to step 4. When the count is five or more, also list the unindexed URLs in the report so a person can use "Request indexing" in Search Console, and say that new pages are going out faster than Google is indexing them.
 
+## Step 3b: keyword research and variety (every run, added 2026-12-03)
+
+Alex's instruction: research keywords on every run so each page can actually win, never publish the same kind of page over and over, and remember that Nutree is about whole health, not only food. So no page is written from the queue alone: for every language that is due, do this first.
+
+**The seven pillars.** Every post belongs to one:
+
+| Pillar | Blog category slug (vi / en / the other five) |
+| --- | --- |
+| 1. Food and calories | `calo-mon-viet` / `vietnamese-food-calories` (legacy, no new posts) / `food-calories` |
+| 2. Nutrition basics (macros, protein, fibre, micronutrients, hydration as nutrition) | `dinh-duong` / `nutrition-basics` / `nutrition-basics` |
+| 3. Weight and body composition | `giam-can-tang-co` / `weight-loss-muscle-gain` / `weight-loss` |
+| 4. Meal planning and eating well | `thuc-don` / `meal-plans` / `meal-plans` |
+| 5. Exercise and movement (walking, strength, cardio, steps, recovery) | `van-dong` / `fitness` / `fitness` |
+| 6. Sleep, stress and daily habits (sleep, stress, water, routines, energy) | `song-khoe` / `healthy-living` / `healthy-living` |
+| 7. Apps and AI tracking | `ung-dung-ai` / `ai-calorie-tracking` / `ai-calorie-tracking` |
+
+**Variety rules, per language** (read the last posts with `git log origin/main --diff-filter=A --name-only -- content/blog/<dir>` and their `category` frontmatter):
+1. Never two posts in a row in the same pillar.
+2. Never two posts in a row with the same title pattern. "<food> calories" twice running is the case to avoid; so is "<food>: does it make you fat" twice.
+3. Pillar 1 is at most one post in four.
+4. Start with the pillar that language has gone longest without (a pillar with no post yet comes first), and move to the next longest only if step 3b finds no winnable keyword in it.
+5. Different languages should not all publish the same topic on the same day: each language's topic comes from its own research, so if two land on the same subject by chance, keep the stronger one and re-pick the other.
+
+**Research, for the pillar chosen** (about 10 minutes per language; write down what you find):
+1. Gaps we already show for: `node scripts/gsc.mjs analytics --days 28 --dimensions query,page --filter page:contains:/<prefix>/ --row-limit 1000`. A query with impressions whose page does not answer it, or that no page targets, is the best candidate there is.
+2. What people type: Google's suggestions for three or four seed phrases of that pillar in that language, `curl -s "https://suggestqueries.google.com/complete/search?client=firefox&hl=<lang>&gl=<country>&q=<seed>"` (URL-encode the seed; `hl`/`gl` such as `ja`/`jp`, `es`/`es`, `fr`/`fr`, `de`/`de`, `zh-CN`/`sg`, `vi`/`vn`, `en`/`us`). Add a letter or a question word after the seed to get the long tail. If the endpoint does not answer, use web search for the seed and read "people also ask" and related searches instead.
+3. Collect at least eight candidate keywords. For the best three, read today's page one with web search and judge it as rule 11 and rule 12 say: who ranks (brands, clinics, hospitals and big media mean out of reach; forums, small blogs, thin or outdated pages mean winnable), what page type ranks, and what those pages leave out.
+4. Check rule 1 for the winner: no page of ours already targets it (`rg -i` in `content/blog`, the sitemap, and the query list from point 1).
+5. Pick one. In the pull request description and the run log, give the keyword, the two runners-up and why they lost, who is on page one, and the angle that makes our page better. Put the unused good candidates into the "Daily content queue" as "Next" rows for that language with a note, so the queue fills from research and not from guesses. A queue row is a lead, not an order: if today's research finds something better in the right pillar, take that and leave the row.
+
+**Whole health, safely.** Pillars 5 and 6 are health content, so `content/blog/README.md` and section 7 of `site-context.md` apply in full: every claim has a source you opened today (WHO, a national health authority, a guideline body, a peer-reviewed study), no promise of an outcome, no diagnosis or treatment advice, a line telling people with a condition to ask a professional. Stay with everyday questions (how many steps a day, how much sleep an adult needs, how much water, how to start strength training); leave diseases, medication, supplements for conditions, pregnancy and mental-health crises alone. Say only what the app really does: check the feature list in `site-context.md` and the home page text before writing that Nutree tracks or does something, and where the app has nothing to do with the topic, link the quiz in one plain sentence and do not bend the article toward the product.
+
 ## Step 4: one page in every language (only when step 1 allows it)
 
-First work out which languages are due today from the "Pace per language" table and the run log (pages published per language in the last 7 days, and the date of each language's last page). List in the report which languages were due and which were not. Then do steps 4, 4b and 4c once for each due language, in this order: `vi`, `en`, `ja`, `es`, `fr`, `de`, `zh`. For each language take the first row marked "Next" for that language in the "Daily content queue" of `seo-roadmap.md` that you are allowed to do. When a language has no "Next" row, add five rows for it first, the way that section says, in the same pull request as the post.
+First work out which languages are due today from the "Pace per language" table and the run log (pages published per language in the last 7 days, and the date of each language's last page). List in the report which languages were due and which were not. Then do steps 4, 4b and 4c once for each due language, in this order: `vi`, `en`, `ja`, `es`, `fr`, `de`, `zh`. For each language write the keyword that step 3b chose for it. When a language has no "Next" row, add five rows for it first, the way that section says, in the same pull request as the post.
 
 You may draft the languages at the same time with one subagent each (Agent tool, model `sonnet`, each in its own git worktree from `origin/main`, made outside the repo folder so the repo's ESLint config is not picked up twice), but publish them one after another: before each merge, rebase the branch on the latest `origin/main` so the queue rows in `seo-roadmap.md` do not conflict, and start the next merge only after the one before is merged. A language that fails does not stop the others.
 
-For `ja`, `es`, `fr`, `de` and `zh`: write natively, as a careful writer of that language would for readers in that market. Japanese in です・ます調; Spanish that reads naturally in both Spain and Latin America (say which variety a food name belongs to); German with Sie; Simplified Chinese. Pick long-tail keywords a small site can win (a food plus "calories" in that language, a single plain question), not head terms held by brands, clinics and big media. Take numbers from that country's food-composition table where one exists (MEXT for Japan, BEDCA for Spain, Ciqual/ANSES for France, the Bundeslebensmittelschlüssel or a source that cites it for Germany, the China Food Composition Tables) or from USDA FoodData Central, and link the page you opened. These posts are written by a machine and no native reader checks them before they go live; that is Alex's decision. It makes step 4b the only check, so do not weaken it.
+For `ja`, `es`, `fr`, `de` and `zh`: write natively, as a careful writer of that language would for readers in that market. Japanese in です・ます調; Spanish that reads naturally in both Spain and Latin America (say which variety a food name belongs to); German with Sie; Simplified Chinese. Pick long-tail keywords a small site can win (a single plain question people type), not head terms held by brands, clinics and big media, and follow the variety rules of step 3b. Take numbers from that country's food-composition table where one exists (MEXT for Japan, BEDCA for Spain, Ciqual/ANSES for France, the Bundeslebensmittelschlüssel or a source that cites it for Germany, the China Food Composition Tables) or from USDA FoodData Central, and link the page you opened. These posts are written by a machine and no native reader checks them before they go live; that is Alex's decision. It makes step 4b the only check, so do not weaken it.
 
 Before writing: confirm no existing page targets the keyword (rule 1: the sitemap, `rg '^title:' content/blog`, and Search Console queries); read today's live Google results for the keyword with web search and match the page type that ranks (rule 11); prefer a keyword that already shows impressions in Search Console with no page of its own. Say plainly when a keyword is out of reach (rule 12) and take the next one.
 

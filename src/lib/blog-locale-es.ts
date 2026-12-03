@@ -57,6 +57,20 @@ export const ES_BLOG_LOCALE: BlogLocaleConfig = {
       description:
         'Cómo reconoce la IA un plato a partir de una foto y cómo sacarle partido para llevar el registro de lo que comes.',
     },
+    {
+      id: 'es-fitness',
+      slug: 'fitness',
+      label: 'Ejercicio y movimiento',
+      description:
+        'Caminar, entrenar fuerza, cardio y moverse más cada día: cuánto hace falta, qué se gasta y cómo empezar con seguridad.',
+    },
+    {
+      id: 'es-healthy-living',
+      slug: 'healthy-living',
+      label: 'Sueño, estrés y hábitos',
+      description:
+        'Sueño, estrés, hidratación y los pequeños hábitos diarios que cuidan tu salud, explicados con fuentes.',
+    },
   ],
   text: {
     home: 'Inicio',

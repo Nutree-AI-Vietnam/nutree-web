@@ -53,6 +53,20 @@ export const JA_BLOG_LOCALE: BlogLocaleConfig = {
       label: 'AI・食事記録アプリ',
       description: '写真から料理を認識するAI食事記録の仕組みと、上手な使い方を紹介します。',
     },
+    {
+      id: 'ja-fitness',
+      slug: 'fitness',
+      label: '運動・トレーニング',
+      description:
+        'ウォーキング、筋トレ、有酸素運動など、毎日の運動の目安と始め方を出典つきで解説します。',
+    },
+    {
+      id: 'ja-healthy-living',
+      slug: 'healthy-living',
+      label: '睡眠・ストレス・生活習慣',
+      description:
+        '睡眠、ストレス、水分補給など、毎日の体調を整える生活習慣を出典つきで解説します。',
+    },
   ],
   text: {
     home: 'ホーム',

@@ -306,6 +306,17 @@ notes in the Type column are history: since 2026-12-02 a first page of a categor
 a draft (rule 19). ES, FR, DE and ZH have no rows yet; their blogs went in on 2026-12-03 and stay
 hidden from the sitemap and navigation until each has its first post.
 
+### What to write: research first, seven pillars (Alex, 2026-12-03)
+
+Nutree is about whole health, not only food, and the blog had drifted into one page type ("<food>
+calories"). From 2026-12-03 every page starts from keyword research done that day, and each language
+rotates through seven pillars: food and calories; nutrition basics; weight and body composition; meal
+planning; exercise and movement; sleep, stress and daily habits; apps and AI tracking. Never two posts
+in a row in one pillar or with one title pattern, and food-calorie posts are at most one in four. The
+method and the rules are in "Step 3b" of `docs/seo/daily-job-cloud.md`. Rows in the queue below are leads
+from earlier research, not orders. Two blog categories were added for the new pillars in every language:
+`van-dong` / `fitness` and `song-khoe` / `healthy-living`.
+
 ### Pace per language
 
 Starting point on 2026-12-03: Google had indexed 42 of the site's pages and left 34 out, 21 of them blog

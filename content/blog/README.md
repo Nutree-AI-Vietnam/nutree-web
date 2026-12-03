@@ -71,6 +71,8 @@ imageAlt: "Tô phở bò tái chín trong bát thuỷ tinh, bên cạnh đĩa ra
 | `dinh-duong` | Dinh dưỡng & đếm calo | Basics: calories, macros, TDEE, how to track meals |
 | `thuc-don` | Thực đơn & ăn lành mạnh | Meal plans, breakfast ideas, meal prep, healthy swaps |
 | `ung-dung-ai` | App & công nghệ AI | Calorie-counting apps, AI food recognition, tracking tools |
+| `van-dong` | Vận động & tập luyện | Walking, strength training, cardio, everyday movement |
+| `song-khoe` | Giấc ngủ, stress & thói quen | Sleep, stress, hydration, daily habits |
 
 Pick the closest category. Adding a category is a code change in `src/lib/blog-categories.ts`, not part of
 writing a post.
@@ -374,6 +376,8 @@ search engines index and rank each language separately:
   | `nutrition-basics` | Nutrition & calorie counting | `dinh-duong` | Yes |
   | `meal-plans` | Meal plans & healthy eating | `thuc-don` | Yes |
   | `ai-calorie-tracking` | Apps & AI | `ung-dung-ai` | Yes |
+  | `fitness` | Exercise & movement | `van-dong` | Yes |
+  | `healthy-living` | Sleep, stress & habits | `song-khoe` | Yes |
 
 - **Not translations of Vietnamese dish posts.** English pages are written for English keywords.
   `translationOf` is allowed only when the same international topic truly exists in both languages
@@ -407,7 +411,7 @@ The Japanese blog is a third blog, at `/ja/blog`, for people searching Google in
   an English or Vietnamese post. Check the live Japanese Google results first, as for any page. The slug
   is the romanised search phrase (`onigiri-calorie`), since file names are ASCII.
 - **Categories** use these slugs: `food-calories`, `weight-loss`, `nutrition-basics`, `meal-plans`,
-  `ai-calorie-tracking`. None is paired by hreflang with a Vietnamese or English category.
+  `ai-calorie-tracking`, `fitness`, `healthy-living`. None is paired by hreflang with a Vietnamese or English category.
 - **hreflang.** A Japanese post is alone unless the same topic really exists in another language. Then add
   `translationOf: "en:<slug>"` (or `vi:<slug>`) to one of the two posts; the language prefix is required
   for Japanese. Posts linked through a third language are paired automatically. The `/ja/blog` index
@@ -446,7 +450,7 @@ start with no posts: drop the first `.mdx` file into the folder and the blog swi
   romanised or English search phrase in lowercase ASCII (`cuantas-calorias-tiene-una-tortilla`, `calories-baguette`,
   `kalorien-brezel`, `mi-fan-re-liang`); Chinese posts use pinyin or English words, never characters.
 - **Categories** use the same slugs as Japanese: `food-calories`, `weight-loss`, `nutrition-basics`,
-  `meal-plans`, `ai-calorie-tracking`. None is paired by hreflang with another language's category.
+  `meal-plans`, `ai-calorie-tracking`, `fitness`, `healthy-living`. None is paired by hreflang with another language's category.
 - **hreflang.** A post is alone unless the same topic really exists in another language. Then add
   `translationOf: "<language>:<slug>"` (such as `en:pho-calories`) to one of the two posts; the language prefix is
   required. Posts linked through a third language are paired automatically. The index of each blog that has posts

@@ -13,6 +13,9 @@ Anything still open is marked _Missing_ or "not yet defined".
 
 - **Product:** Nutree, a paid mobile app. There is no free tier.
 - **For whom:** People everywhere who care about health and wellness.
+- **Content scope (Alex, 2026-12-03):** whole health, not only eating: nutrition, weight, movement and
+  exercise, sleep, stress, hydration and daily habits. Health content rules in section 7 apply to all of
+  it, and an article says the app does something only when it really does.
 - **Price:** We sell at several price variants. Never state a specific price in content.
 
 ## 3. Who buys

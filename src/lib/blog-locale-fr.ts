@@ -58,6 +58,20 @@ export const FR_BLOG_LOCALE: BlogLocaleConfig = {
       description:
         'Comment l’IA reconnaît un plat à partir d’une photo, et comment s’en servir pour suivre plus facilement son alimentation.',
     },
+    {
+      id: 'fr-fitness',
+      slug: 'fitness',
+      label: 'Activité physique',
+      description:
+        'Marche, renforcement musculaire, cardio et mouvement au quotidien : combien en faire, ce que cela dépense et comment débuter sans risque.',
+    },
+    {
+      id: 'fr-healthy-living',
+      slug: 'healthy-living',
+      label: 'Sommeil, stress et habitudes',
+      description:
+        'Sommeil, stress, hydratation et petites habitudes du quotidien qui soutiennent la santé, expliqués avec leurs sources.',
+    },
   ],
   text: {
     home: 'Accueil',
