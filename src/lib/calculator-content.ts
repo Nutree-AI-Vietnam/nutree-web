@@ -4,6 +4,9 @@ import { PROTEIN_CARD } from './calculators/protein/card';
 import { TDEE_CARD } from './calculators/tdee/card';
 import type { CalculatorCard, CalculatorContent } from './calculators/types';
 import type { CalculatorLanguage, CalculatorTool } from './calculator-tools';
+import { BODY_FAT_CARD } from './calculators/body-fat/card';
+import { IDEAL_WEIGHT_CARD } from './calculators/ideal-weight/card';
+import { WAIST_TO_HEIGHT_CARD } from './calculators/waist-to-height/card';
 // --- add new tool imports above this line ---
 
 interface CalculatorRegistration {
@@ -32,6 +35,15 @@ export const CALCULATOR_CONTENT: Record<CalculatorTool, CalculatorRegistration> 
   'calorie-deficit': {
     card: CALORIE_DEFICIT_CARD,
     content: () => import('./calorie-deficit-content').then((m) => m.CALORIE_DEFICIT_CONTENT),
+  },
+  'body-fat': { card: BODY_FAT_CARD, content: () => import('./body-fat-content').then((m) => m.BODY_FAT_CONTENT) },
+  'ideal-weight': {
+    card: IDEAL_WEIGHT_CARD,
+    content: () => import('./ideal-weight-content').then((m) => m.IDEAL_WEIGHT_CONTENT),
+  },
+  'waist-to-height': {
+    card: WAIST_TO_HEIGHT_CARD,
+    content: () => import('./waist-to-height-content').then((m) => m.WAIST_TO_HEIGHT_CONTENT),
   },
   // --- add new tools above this line ---
 };
