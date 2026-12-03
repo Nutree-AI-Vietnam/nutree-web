@@ -10,6 +10,7 @@
 //   node scripts/gsc.mjs analytics --days 7 --dimensions page [--row-limit 500] [--filter page:contains:/ja/]
 //   node scripts/gsc.mjs analytics --start 2026-11-01 --end 2026-11-28 --dimensions query,page
 //   node scripts/gsc.mjs inspect https://nutreeai.com/blog/pho-bo-bao-nhieu-calo [more urls]
+//   node scripts/gsc.mjs submit-sitemap [https://nutreeai.com/sitemap.xml]
 //
 // --site picks the property (default sc-domain:nutreeai.com, or GSC_SITE). Output is JSON on stdout.
 import { createSign } from 'node:crypto';
@@ -18,7 +19,9 @@ import { createSign } from 'node:crypto';
 // came from. The service account is also a user of the URL-prefix property https://nutreeai.com/;
 // pass --site https://nutreeai.com/ (or set GSC_SITE) to read that one instead.
 const DEFAULT_SITE = process.env.GSC_SITE || 'sc-domain:nutreeai.com';
-const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
+const READ_SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
+// Only submit-sitemap asks for the write scope.
+const WRITE_SCOPE = 'https://www.googleapis.com/auth/webmasters';
 
 function fail(message) {
   console.error(`gsc: ${message}`);
@@ -39,11 +42,11 @@ function readKey() {
 
 const base64url = (value) => Buffer.from(value).toString('base64url');
 
-async function accessToken(key) {
+async function accessToken(key, scope = READ_SCOPE) {
   const now = Math.floor(Date.now() / 1000);
   const header = base64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const claims = base64url(
-    JSON.stringify({ iss: key.client_email, scope: SCOPE, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 600 })
+    JSON.stringify({ iss: key.client_email, scope, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 600 })
   );
   const signature = createSign('RSA-SHA256').update(`${header}.${claims}`).sign(key.private_key).toString('base64url');
   const response = await fetch('https://oauth2.googleapis.com/token', {
@@ -59,16 +62,16 @@ async function accessToken(key) {
   return body.access_token;
 }
 
-async function call(token, url, body) {
+async function call(token, url, body, method = body ? 'POST' : 'GET') {
   const response = await fetch(url, {
-    method: body ? 'POST' : 'GET',
+    method,
     headers: { authorization: `Bearer ${token}`, ...(body && { 'content-type': 'application/json' }) },
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await response.text();
   let json;
   try {
-    json = JSON.parse(text);
+    json = text ? JSON.parse(text) : {};
   } catch {
     json = { raw: text.slice(0, 500) };
   }
@@ -122,13 +125,13 @@ function filters(options) {
 
 const [command, ...rest] = process.argv.slice(2);
 if (!command || command === '--help') {
-  console.error('usage: node scripts/gsc.mjs sites | sitemaps | analytics [--days N] [--dimensions a,b] | inspect <url>...');
+  console.error('usage: node scripts/gsc.mjs sites | sitemaps | submit-sitemap | analytics [--days N] [--dimensions a,b] | inspect <url>...');
   process.exit(command ? 0 : 1);
 }
 const { options, positional } = parseArgs(rest);
 const site = options.site?.[0] ?? DEFAULT_SITE;
 const sitePath = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}`;
-const token = await accessToken(readKey());
+const token = await accessToken(readKey(), command === 'submit-sitemap' ? WRITE_SCOPE : READ_SCOPE);
 let result;
 
 if (command === 'sites') {
@@ -165,6 +168,12 @@ if (command === 'sites') {
       fetch: index.pageFetchState,
     });
   }
+} else if (command === 'submit-sitemap') {
+  // Asks Google to fetch the sitemap again. It is the supported way to tell Google about new pages
+  // from a script: the "Request indexing" button has no API.
+  const sitemap = positional[0] ?? 'https://nutreeai.com/sitemap.xml';
+  await call(token, `${sitePath}/sitemaps/${encodeURIComponent(sitemap)}`, undefined, 'PUT');
+  result = { site, submitted: sitemap };
 } else fail(`unknown command "${command}"`);
 
 console.log(JSON.stringify(result, null, 2));
