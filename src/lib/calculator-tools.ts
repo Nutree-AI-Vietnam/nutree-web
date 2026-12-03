@@ -30,6 +30,9 @@ export const CALCULATOR_REGISTRY = [
   { id: 'bmi', vi: 'tinh-bmi', other: 'bmi-calculator', group: 'body' },
   { id: 'protein', vi: 'tinh-protein', other: 'protein-calculator', group: 'energy' },
   { id: 'calorie-deficit', vi: 'tinh-tham-hut-calo', other: 'calorie-deficit-calculator', group: 'energy' },
+  { id: 'macro', vi: 'tinh-macro', other: 'macro-calculator', group: 'energy' },
+  { id: 'bmr', vi: 'tinh-bmr', other: 'bmr-calculator', group: 'energy' },
+  { id: 'water-intake', vi: 'tinh-luong-nuoc', other: 'water-intake-calculator', group: 'lifestyle' },
   // --- add new tools above this line ---
 ] as const satisfies readonly CalculatorEntry[];
 

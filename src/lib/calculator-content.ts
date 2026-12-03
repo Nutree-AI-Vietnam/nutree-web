@@ -4,6 +4,9 @@ import { PROTEIN_CARD } from './calculators/protein/card';
 import { TDEE_CARD } from './calculators/tdee/card';
 import type { CalculatorCard, CalculatorContent } from './calculators/types';
 import type { CalculatorLanguage, CalculatorTool } from './calculator-tools';
+import { MACRO_CARD } from './calculators/macro/card';
+import { BMR_CARD } from './calculators/bmr/card';
+import { WATER_INTAKE_CARD } from './calculators/water-intake/card';
 // --- add new tool imports above this line ---
 
 interface CalculatorRegistration {
@@ -33,6 +36,9 @@ export const CALCULATOR_CONTENT: Record<CalculatorTool, CalculatorRegistration> 
     card: CALORIE_DEFICIT_CARD,
     content: () => import('./calorie-deficit-content').then((m) => m.CALORIE_DEFICIT_CONTENT),
   },
+  macro: { card: MACRO_CARD, content: () => import('./macro-content').then((m) => m.MACRO_CONTENT) },
+  bmr: { card: BMR_CARD, content: () => import('./bmr-content').then((m) => m.BMR_CONTENT) },
+  'water-intake': { card: WATER_INTAKE_CARD, content: () => import('./water-intake-content').then((m) => m.WATER_INTAKE_CONTENT) },
   // --- add new tools above this line ---
 };
 
