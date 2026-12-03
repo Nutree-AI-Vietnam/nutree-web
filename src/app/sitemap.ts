@@ -20,6 +20,18 @@ import {
   toolsIndexFromPath,
   TOOLS_INDEX_PATHS,
 } from '@/lib/calculator-tools';
+import {
+  COMPARE_LANGUAGES,
+  COMPETITOR_IDS,
+  compareAlternates,
+  compareFromPath,
+  compareIndexAlternates,
+  compareIndexAvailable,
+  compareIndexFromPath,
+  compareIndexPath,
+  comparePath,
+  competitorLanguages,
+} from '@/lib/compare/registry';
 import { HOME_LANGUAGE_ALTERNATES, HOME_PATH } from '@/lib/home-language';
 import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl-languages';
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath, type PageFamily } from '@/lib/intl-page-paths';
@@ -48,6 +60,14 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
     Object.values(CALCULATOR_PATHS[tool]).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 }))
   ),
   ...Object.values(TOOLS_INDEX_PATHS).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 })),
+  ...COMPARE_LANGUAGES.filter(compareIndexAvailable).map((language) => ({
+    path: compareIndexPath(language),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  })),
+  ...COMPETITOR_IDS.flatMap((id) =>
+    competitorLanguages(id).map((language) => ({ path: comparePath(id, language), changeFrequency: 'monthly' as const, priority: 0.8 }))
+  ),
   { path: '/why', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/en/why', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/faq', changeFrequency: 'monthly', priority: 0.8 },
@@ -136,6 +156,10 @@ const homeLanguages = Object.fromEntries(
   Object.entries(HOME_LANGUAGE_ALTERNATES).map(([lang, path]) => [lang, absoluteUrl(path)])
 );
 
+function absoluteAll(alternates: Record<string, string>) {
+  return Object.fromEntries(Object.entries(alternates).map(([lang, href]) => [lang, absoluteUrl(href)]));
+}
+
 function calculatorLanguages(path: string) {
   const calculator = calculatorFromPath(path);
   if (!calculator) return undefined;
@@ -152,6 +176,9 @@ function languagesForSitemapPath(path: string) {
   }
   const calculator = calculatorLanguages(path);
   if (calculator) return calculator;
+  const comparison = compareFromPath(path);
+  if (comparison) return absoluteAll(compareAlternates(comparison.id));
+  if (compareIndexFromPath(path)) return absoluteAll(compareIndexAlternates());
   if (toolsIndexFromPath(path)) {
     return Object.fromEntries(Object.entries(toolsIndexAlternates()).map(([lang, href]) => [lang, absoluteUrl(href)]));
   }

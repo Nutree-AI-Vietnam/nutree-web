@@ -145,7 +145,11 @@ path as a new post.
    page has to be added to `ROUTES` in `src/app/sitemap.ts` by hand.
 7. **Missing facts:** this is the same rule as the README's "Invent nothing" and rule 3 in
    `site-context.md`.
-8. **Tool lists:** competitors may be named but never linked (rule 8 in `site-context.md`).
+8. **Tool lists:** outside comparison pages, competitors may be named but never linked (rule 8 in
+   `site-context.md`). On comparison pages (decided by Alex on 2026-12-03) they are named and compared,
+   and their official pages are linked only in the Sources list as `rel="nofollow noopener"`; every
+   statement about them needs a source on their own site and the page says where they are stronger
+   (rule 20). The rules for that page type are in section 7 of `site-context.md`.
 9. **Pages with clicks:** the list of pages that get clicks is in section 6 of `site-context.md`.
 
 10. **Two languages:** the Vietnamese blog is `/blog`, the English one `/en/blog` (see "English posts"

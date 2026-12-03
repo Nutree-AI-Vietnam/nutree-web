@@ -1,13 +1,14 @@
 /**
  * Pages in the app's other five languages: /es, /fr, /de, /ja, /zh.
  *
- * Besides the home page they have every calculator in the registry, the tools index, the seven policies, the FAQ, the
+ * Besides the home page they have every calculator in the registry, the tools index, the comparison pages that exist in their language, the seven policies, the FAQ, the
  * account-deletion page, Why Nutree, Science & Sources and Contact. Everything else they link to (blog, quiz) is the English version, so the
  * rest of the site keeps treating these pages as English: the `Locale` they run under is 'en',
  * and only the text and a few links differ.
  */
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from './blog-locales';
 import { INTL_CALCULATOR_SLUGS, INTL_TOOLS_INDEX_SLUG } from './calculator-tools';
+import { isIntlComparePath } from './compare/registry';
 import { INTL_SUBPAGE_SLUGS } from './intl-pages/types';
 
 export const INTL_LANGUAGES = ['es', 'fr', 'de', 'ja', 'zh'] as const;
@@ -41,9 +42,12 @@ export function isIntlBlogLanguage(value: string | null | undefined): value is I
  */
 export function intlLanguageFromPath(pathname: string | null | undefined): IntlLanguage | undefined {
   if (!pathname) return undefined;
-  const [segment, subpage, ...rest] = pathname.replace(/\/$/, '').slice(1).split('/');
+  const segments = pathname.replace(/\/$/, '').slice(1).split('/');
+  const [segment, subpage, ...rest] = segments;
   if (!isIntlLanguage(segment)) return undefined;
   if (subpage === 'blog' && isIntlBlogLanguage(segment)) return segment;
+  // The comparison index and the comparison pages that exist in this language.
+  if (isIntlComparePath(segments)) return segment;
   if (rest.length > 0) return undefined;
   if (subpage !== undefined && !INTL_SUBPAGES.some((item) => item === subpage)) return undefined;
   return segment;

@@ -3,6 +3,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { calculatorName, calculatorSummary } from '@/lib/calculator-content';
 import { toolsIndexStructuredData } from '@/lib/calculator-structured-data';
 import { calculatorGroup, CALCULATOR_GROUPS, CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
+import { COMPARE_LINK_LABEL, COMPARE_TOOLS_PROMPT } from '@/lib/compare/link-labels';
+import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { TOOLS_INDEX_COPY } from '@/lib/tools-index-content';
 
@@ -55,6 +57,18 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
             </ul>
           </section>
         ))}
+
+        {compareIndexAvailable(language) && (
+          <p className="mt-12 max-w-2xl text-base leading-relaxed text-muted">
+            {COMPARE_TOOLS_PROMPT[language]}{' '}
+            <Link
+              href={compareIndexPath(language)}
+              className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2 hover:text-foreground"
+            >
+              {COMPARE_LINK_LABEL[language]}
+            </Link>
+          </p>
+        )}
 
         <p className="mt-12 max-w-2xl text-sm leading-relaxed text-muted">{copy.note}</p>
       </div>
