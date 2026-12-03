@@ -20,3 +20,26 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - Found: `/research` lists Hall 2011 as PMID 21872749, which is Swinburn's paper. The right PMID is 21872751. This is code (`src/app/(vi)/research/research-content.ts`); left for a person.
 - Blocked/skipped: FAO page behind a Cloudflare challenge (skipped, not bypassed); the GSC Search-Console keyword check in step 4 (quota).
 - Open `seo/` drafts: none.
+
+## 2026-12-03 (Thu), desktop task run 2
+- Health (browser on nutreeai.com, `fetch` with credentials omitted): `/`, `/en`, `/blog`, `/en/blog`, `/blog/banh-canh-bao-nhieu-calo`, `/en/blog/calorie-banking`, `/ja/blog`, `/ja/blog/photo-calorie-keisan`, `/ja/blog/onigiri-calorie`, `/tinh-tdee`, `/en/tdee-calculator`, `/tinh-bmi` all 200; title, description, canonical, robots (and hreflang where paired) in `<head>`; `lang` right. Sitemap 160 URLs with all 34 posts. PASS.
+- GSC, 7 days (11-24..12-01 vs 11-16..11-23), summed by page:
+  - VI: 72 clicks (was 104), 6,973 impressions (was 6,160). `/blog/com-tam-bao-nhieu-calo` fell from 735 to 7 impressions.
+  - EN: 5 clicks (was 5), 492 impressions (was 357). JA, ES, FR, DE, ZH: no rows.
+- GSC quota: the connector's free plan is 35 pulls a month, not 25 a day. This run used 5 (1 search_analytics, 4 inspect_url); 5 are left until 2027-01-01.
+- Indexed (inspected 12-03, crawled 12-02 about 05:00 UTC): `com-chien`, `ca-phe-sua-da`, `cha-gio` (all `-bao-nhieu-calo`). Of the ten from 12-02, 6 are confirmed indexed; not re-inspected: `xoi`, `bun-dau-mam-tom`, `mi-quang`, `banh-bao`.
+- `/`: indexed, user-declared canonical now `https://nutreeai.com/` (crawl 12-03 02:07 UTC). Open issue 1 is closed.
+- Due today: VI, ES, FR, DE, ZH. Not due: EN (page on 12-02, needs one clear day), JA (3 pages in the last 7 days).
+- Published, each squash-merged after QA, build and green checks:
+  - VI `/blog/an-bun-ca-co-beo-khong`, queue row 6, PR #95, QA pass round 3 (r1: alt text; r2: three numbers attributed to Life Space that its page lacks, removed). Links in from bun-rieu, bun-bo-hue, hu-tieu, banh-canh, bun-thit-nuong.
+  - ES `/es/blog/cuantas-calorias-tiene-una-taza-de-arroz-cocido`, PR #94, QA pass round 1.
+  - FR `/fr/blog/calories-tranche-pain-de-mie`, PR #96, QA pass round 2.
+  - DE `/de/blog/brezel-oder-broetchen-kalorien`, PR #97, QA pass round 2.
+  - ZH `/zh/blog/yi-wan-mi-fan-duo-shao-re-liang`, PR #99, QA pass round 3; merged with this entry.
+  - Live checks (200, title, canonical, in sitemap): ES, VI, FR, DE done before this entry; ZH after.
+- Queue: VI row 4 annotated (needs a first-hand app test); rows 15–19 ES, 20–24 FR, 25–29 DE, 30–34 ZH added. VI next: row 8.
+- Pages in the last 7 days / last page: VI 1 / 12-03; EN 1 / 12-02; JA 3 / 12-02; ES 1 / 12-03; FR 1 / 12-03; DE 1 / 12-03; ZH 1 / 12-03.
+- Sources: USDA `fdc.nal.usda.gov/food-details/<id>/nutrients` pages need JavaScript (bots get a 404 shell); check the same record at `fdc.nal.usda.gov/portal-data/external/<id>` (curl works). `api.nal.usda.gov` with DEMO_KEY hit its rate limit. Ciqual answered "Maintenance en cours" (503) all day. BEDCA has no stable URLs.
+- Found: the WHO obesity fact sheet no longer contains "the fundamental cause … is an energy imbalance", which several older VI posts quote with that link. Left for a person.
+- Found: PR #93 moved this job to a cloud routine on 12-03 while the desktop task still runs; both could write on the same day.
+- Open `seo/` drafts: none.
