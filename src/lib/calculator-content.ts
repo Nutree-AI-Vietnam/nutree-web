@@ -4,6 +4,9 @@ import { PROTEIN_CARD } from './calculators/protein/card';
 import { TDEE_CARD } from './calculators/tdee/card';
 import type { CalculatorCard, CalculatorContent } from './calculators/types';
 import type { CalculatorLanguage, CalculatorTool } from './calculator-tools';
+import { HEART_RATE_ZONES_CARD } from './calculators/heart-rate-zones/card';
+import { CALORIES_BURNED_CARD } from './calculators/calories-burned/card';
+import { SLEEP_CARD } from './calculators/sleep/card';
 // --- add new tool imports above this line ---
 
 interface CalculatorRegistration {
@@ -33,6 +36,15 @@ export const CALCULATOR_CONTENT: Record<CalculatorTool, CalculatorRegistration> 
     card: CALORIE_DEFICIT_CARD,
     content: () => import('./calorie-deficit-content').then((m) => m.CALORIE_DEFICIT_CONTENT),
   },
+  'heart-rate-zones': {
+    card: HEART_RATE_ZONES_CARD,
+    content: () => import('./heart-rate-zones-content').then((m) => m.HEART_RATE_ZONES_CONTENT),
+  },
+  'calories-burned': {
+    card: CALORIES_BURNED_CARD,
+    content: () => import('./calories-burned-content').then((m) => m.CALORIES_BURNED_CONTENT),
+  },
+  sleep: { card: SLEEP_CARD, content: () => import('./sleep-content').then((m) => m.SLEEP_CONTENT) },
   // --- add new tools above this line ---
 };
 
