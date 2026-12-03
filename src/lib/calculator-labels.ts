@@ -1,38 +1,14 @@
-import type { CalculatorLanguage, CalculatorTool } from './calculator-tools';
+import type { CalculatorLanguage } from './calculator-tools';
 
-/**
- * Short name of each calculator in each language. It is the anchor text of every link to the
- * tool (footer, "other calculators" block), so each tool keeps one label per language and no two
- * tools share one (seo-process rule 4).
- */
-export const CALCULATOR_LABELS: Record<CalculatorTool, Record<CalculatorLanguage, string>> = {
-  tdee: {
-    vi: 'Tính TDEE',
-    en: 'TDEE calculator',
-    es: 'Calculadora TDEE',
-    fr: 'Calculateur TDEE',
-    de: 'TDEE-Rechner',
-    ja: 'TDEE計算',
-    zh: 'TDEE 计算器',
-  },
-  bmi: {
-    vi: 'Tính BMI',
-    en: 'BMI calculator',
-    es: 'Calculadora de IMC',
-    fr: "Calculateur d'IMC",
-    de: 'BMI-Rechner',
-    ja: 'BMI計算',
-    zh: 'BMI 计算器',
-  },
-  protein: {
-    vi: 'Tính protein',
-    en: 'Protein calculator',
-    es: 'Calculadora de proteínas',
-    fr: 'Calculateur de protéines',
-    de: 'Proteinrechner',
-    ja: 'タンパク質計算',
-    zh: '蛋白质计算器',
-  },
+/** Link text for the tools index ("all tools"), in each language. Per-tool names live in each tool's own copy. */
+export const ALL_TOOLS_LABEL: Record<CalculatorLanguage, string> = {
+  vi: 'Tất cả công cụ',
+  en: 'All tools',
+  es: 'Todas las herramientas',
+  fr: 'Tous les outils',
+  de: 'Alle Rechner',
+  ja: 'すべてのツール',
+  zh: '所有工具',
 };
 
 /** Heading of the "other calculators" block, in each language. */

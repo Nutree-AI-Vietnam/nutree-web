@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   calculatorAlternates,
+  toolsIndexAlternates,
+  toolsIndexFromPath,
+  toolsIndexPath,
+  TOOLS_INDEX_PATHS,
   calculatorFromPath,
   calculatorPath,
   CALCULATOR_LANGUAGES,
@@ -19,6 +23,9 @@ test('each tool has the documented URL in every language', () => {
   assert.equal(calculatorPath('protein', 'de'), '/de/protein-calculator');
   assert.equal(calculatorPath('tdee', 'vi'), '/tinh-tdee');
   assert.equal(calculatorPath('tdee', 'zh'), '/zh/tdee-calculator');
+  assert.equal(calculatorPath('calorie-deficit', 'vi'), '/tinh-tham-hut-calo');
+  assert.equal(calculatorPath('calorie-deficit', 'en'), '/en/calorie-deficit-calculator');
+  assert.equal(calculatorPath('calorie-deficit', 'ja'), '/ja/calorie-deficit-calculator');
 });
 
 test('hreflang has seven languages and x-default on English', () => {
@@ -58,4 +65,48 @@ test('the pages in the five other languages are recognised, and Vietnamese and E
     assert.equal(getRouteLocale(calculatorPath(tool, 'en')), 'en');
     assert.equal(getRouteLocale(calculatorPath(tool, 'es')), undefined);
   }
+});
+
+test('no two tools or index pages share a URL', () => {
+  const paths = [
+    ...CALCULATOR_TOOLS.flatMap((tool) => CALCULATOR_LANGUAGES.map((language) => calculatorPath(tool, language))),
+    ...CALCULATOR_LANGUAGES.map((language) => toolsIndexPath(language)),
+  ];
+  assert.equal(new Set(paths).size, paths.length);
+});
+
+test('the tools index has the documented URL in every language', () => {
+  assert.equal(toolsIndexPath('vi'), '/cong-cu');
+  assert.equal(toolsIndexPath('en'), '/en/tools');
+  for (const language of ['es', 'fr', 'de', 'ja', 'zh'] as const) assert.equal(toolsIndexPath(language), `/${language}/tools`);
+});
+
+test('the tools index has seven hreflang entries and x-default on English', () => {
+  const alternates = toolsIndexAlternates();
+  assert.equal(Object.keys(alternates).length, 8);
+  assert.equal(alternates['x-default'], '/en/tools');
+  for (const language of CALCULATOR_LANGUAGES) assert.equal(alternates[language], TOOLS_INDEX_PATHS[language]);
+});
+
+test('an index path maps back to its language and is not a tool', () => {
+  for (const language of CALCULATOR_LANGUAGES) {
+    assert.equal(toolsIndexFromPath(toolsIndexPath(language)), language);
+    assert.equal(toolsIndexFromPath(`${toolsIndexPath(language)}/`), language);
+    assert.equal(calculatorFromPath(toolsIndexPath(language)), undefined);
+  }
+  assert.equal(toolsIndexFromPath('/en/blog'), undefined);
+  assert.equal(toolsIndexFromPath(null), undefined);
+});
+
+test('the language picker moves between the seven index pages, and the five languages own theirs', () => {
+  for (const from of CALCULATOR_LANGUAGES) {
+    assert.equal(languageSwitchHref(toolsIndexPath(from), 'vi'), '/cong-cu');
+    assert.equal(languageSwitchHref(toolsIndexPath(from), 'en'), '/en/tools');
+  }
+  for (const language of ['es', 'fr', 'de', 'ja', 'zh'] as const) {
+    assert.equal(intlLanguageFromPath(toolsIndexPath(language)), language);
+    assert.equal(getRouteLocale(toolsIndexPath(language)), undefined);
+  }
+  assert.equal(getRouteLocale('/cong-cu'), 'vi');
+  assert.equal(getRouteLocale('/en/tools'), 'en');
 });

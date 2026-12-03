@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  AGE_GROUPS,
+  calculateSleepTimes,
+  CYCLE_MINUTES,
+  formatClock,
+  parseClock,
+  RECOMMENDATIONS,
+  type SleepInput,
+} from '../src/lib/sleep';
+
+const adultWake: SleepInput = { ageGroup: 'adult', mode: 'wake', clock: '07:00', latencyMinutes: 15 };
+const times = (options: Array<{ time: number }> | undefined) => options?.map((option) => formatClock(option.time, false));
+
+test('recommended durations follow the AASM statements', () => {
+  assert.deepEqual(RECOMMENDATIONS.adult, { minHours: 7, maxHours: null, options: [7, 8, 9] });
+  assert.deepEqual(RECOMMENDATIONS.teen, { minHours: 8, maxHours: 10, options: [8, 9, 10] });
+  assert.deepEqual(RECOMMENDATIONS.child, { minHours: 9, maxHours: 12, options: [9, 10, 11, 12] });
+  for (const group of AGE_GROUPS) {
+    const { minHours, maxHours, options } = RECOMMENDATIONS[group];
+    assert.equal(options[0], minHours);
+    if (maxHours !== null) assert.equal(options[options.length - 1], maxHours);
+  }
+  assert.equal(CYCLE_MINUTES, 90);
+});
+
+test('known value: adult waking at 07:00, 15 minutes to fall asleep', () => {
+  const result = calculateSleepTimes(adultWake);
+  assert.ok(result);
+  // 07:00 − 7 h − 15 min = 23:45; 8 h → 22:45; 9 h → 21:45.
+  assert.deepEqual(times(result.durations), ['23:45', '22:45', '21:45']);
+  assert.deepEqual(result.durations.map((d) => d.hours), [7, 8, 9]);
+  // 5 cycles = 7 h 30 → 23:15; 6 cycles = 9 h → 21:45.
+  assert.deepEqual(times(result.cycles), ['23:15', '21:45']);
+  assert.deepEqual(result.cycles.map((c) => c.sleepMinutes), [450, 540]);
+});
+
+test('known value: adult going to bed at 23:00, 15 minutes to fall asleep, wraps past midnight', () => {
+  const result = calculateSleepTimes({ ...adultWake, mode: 'bed', clock: '23:00' });
+  assert.ok(result);
+  // 23:00 + 15 min + 7 h = 06:15; 8 h → 07:15; 9 h → 08:15.
+  assert.deepEqual(times(result.durations), ['06:15', '07:15', '08:15']);
+  // 5 cycles: 23:00 + 0:15 + 7:30 = 06:45; 6 cycles: 08:15.
+  assert.deepEqual(times(result.cycles), ['06:45', '08:15']);
+});
+
+test('midnight wrap, bedtime side: waking at 00:30 puts 8 hours of sleep at 16:15', () => {
+  const result = calculateSleepTimes({ ...adultWake, clock: '00:30' });
+  assert.ok(result);
+  assert.equal(formatClock(result.durations[1].time, false), '16:15'); // 00:30 − 8:15 = −7:45 → 16:15
+});
+
+test('midnight wrap, wake side: 23:50 plus 30 minutes and 9 hours is 09:20', () => {
+  const result = calculateSleepTimes({ ...adultWake, mode: 'bed', clock: '23:50', latencyMinutes: 30 });
+  assert.ok(result);
+  assert.equal(formatClock(result.durations[2].time, false), '09:20');
+});
+
+test('exactly midnight is 00:00 and 12:00 AM, never 24:00', () => {
+  // 08:00 − 8 h = 00:00 exactly.
+  const midnight = calculateSleepTimes({ ...adultWake, clock: '08:00', latencyMinutes: 0 });
+  assert.ok(midnight);
+  assert.equal(midnight.durations[1].time, 0);
+  assert.equal(formatClock(0, false), '00:00');
+  assert.equal(formatClock(0, true), '12:00 AM');
+});
+
+test('known value: child (6 to 12) waking at 06:45 with no time to fall asleep', () => {
+  const result = calculateSleepTimes({ ageGroup: 'child', mode: 'wake', clock: '06:45', latencyMinutes: 0 });
+  assert.ok(result);
+  // 9 h → 21:45, 10 h → 20:45, 11 h → 19:45, 12 h → 18:45.
+  assert.deepEqual(times(result.durations), ['21:45', '20:45', '19:45', '18:45']);
+  assert.deepEqual(result.cycles, []);
+});
+
+test('known value: teenager going to bed at 22:00 with 20 minutes to fall asleep', () => {
+  const result = calculateSleepTimes({ ageGroup: 'teen', mode: 'bed', clock: '22:00', latencyMinutes: 20 });
+  assert.ok(result);
+  // 22:00 + 20 min + 8 h = 06:20; 9 h → 07:20; 10 h → 08:20.
+  assert.deepEqual(times(result.durations), ['06:20', '07:20', '08:20']);
+  assert.deepEqual(result.cycles, []);
+});
+
+test('cycles are shown for adults only', () => {
+  for (const ageGroup of ['child', 'teen'] as const) {
+    assert.deepEqual(calculateSleepTimes({ ...adultWake, ageGroup })?.cycles, []);
+  }
+  assert.equal(calculateSleepTimes(adultWake)?.cycles.length, 2);
+});
+
+test('going to bed at the bedtime found for a wake time gives that wake time back', () => {
+  for (const clock of ['00:00', '05:45', '07:00', '12:30', '23:59']) {
+    for (const latencyMinutes of [0, 15, 45, 120]) {
+      const bedtimes = calculateSleepTimes({ ...adultWake, clock, latencyMinutes });
+      assert.ok(bedtimes);
+      for (const option of bedtimes.durations) {
+        const bed = formatClock(option.time, false);
+        const wake = calculateSleepTimes({ ...adultWake, mode: 'bed', clock: bed, latencyMinutes });
+        const match = wake?.durations.find((d) => d.hours === option.hours);
+        assert.equal(match && formatClock(match.time, false), clock, `${clock} ${latencyMinutes} ${bed}`);
+      }
+    }
+  }
+});
+
+test('12-hour and 24-hour formatting', () => {
+  assert.equal(formatClock(7 * 60 + 5, false), '07:05');
+  assert.equal(formatClock(23 * 60 + 45, false), '23:45');
+  assert.equal(formatClock(7 * 60 + 5, true), '7:05 AM');
+  assert.equal(formatClock(12 * 60, true), '12:00 PM');
+  assert.equal(formatClock(12 * 60 + 30, true), '12:30 PM');
+  assert.equal(formatClock(13 * 60, true), '1:00 PM');
+  assert.equal(formatClock(23 * 60 + 45, true), '11:45 PM');
+  assert.equal(formatClock(30, true), '12:30 AM');
+});
+
+test('parseClock accepts 24-hour HH:MM only', () => {
+  assert.equal(parseClock('00:00'), 0);
+  assert.equal(parseClock('07:30'), 450);
+  assert.equal(parseClock('23:59'), 1439);
+  for (const bad of ['', '7:30', '24:00', '12:60', '07:30:00', 'ab:cd', '07-30', ' 07:30']) {
+    assert.equal(parseClock(bad), null, bad);
+  }
+});
+
+test('invalid input gives no result', () => {
+  assert.equal(calculateSleepTimes({ ...adultWake, clock: '' }), null);
+  assert.equal(calculateSleepTimes({ ...adultWake, clock: '25:00' }), null);
+  assert.equal(calculateSleepTimes({ ...adultWake, ageGroup: 'infant' as never }), null);
+  assert.equal(calculateSleepTimes({ ...adultWake, latencyMinutes: -1 }), null);
+  assert.equal(calculateSleepTimes({ ...adultWake, latencyMinutes: 121 }), null);
+  assert.equal(calculateSleepTimes({ ...adultWake, latencyMinutes: 10.5 }), null);
+  assert.equal(calculateSleepTimes({ ...adultWake, latencyMinutes: Number.NaN }), null);
+  assert.ok(calculateSleepTimes({ ...adultWake, latencyMinutes: 0 }));
+  assert.ok(calculateSleepTimes({ ...adultWake, latencyMinutes: 120 }));
+});

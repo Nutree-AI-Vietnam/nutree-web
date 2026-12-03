@@ -10,11 +10,16 @@ import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { INTL_PAGES_UI } from '@/lib/intl-pages-ui';
 import { INTL_LEGAL_SLUGS } from '@/lib/intl-pages/types';
 import { useLocale } from '@/lib/locale-context';
-import { CALCULATOR_LABELS } from '@/lib/calculator-labels';
-import { CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
+import { calculatorName } from '@/lib/calculator-content';
+import { ALL_TOOLS_LABEL } from '@/lib/calculator-labels';
+import { CALCULATOR_PATHS, toolsIndexPath, type CalculatorTool } from '@/lib/calculator-tools';
+
 import { openCookieConsent } from '@/lib/cookie-consent-store';
 import { privacyAwareHref, privacyPath } from '@/lib/privacy-path';
 import { getNavHref } from '@/lib/translations';
+
+/** The footer names four tools and links the index for the rest, so it stays short as tools are added. */
+const FOOTER_TOOLS: readonly CalculatorTool[] = ['tdee', 'calorie-deficit', 'bmi', 'protein'];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -134,13 +139,19 @@ export function Footer() {
               >
                 {t.footer.cookieChoices}
               </button>
-              {CALCULATOR_TOOLS.map((tool) => (
+              <Link
+                href={toolsIndexPath(language)}
+                className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
+              >
+                {ALL_TOOLS_LABEL[language]}
+              </Link>
+              {FOOTER_TOOLS.map((tool) => (
                 <Link
                   key={tool}
                   href={CALCULATOR_PATHS[tool][language]}
                   className="min-h-9 inline-flex items-center transition-colors hover:text-primary-forest"
                 >
-                  {CALCULATOR_LABELS[tool][language]}
+                  {calculatorName(tool, language)}
                 </Link>
               ))}
               <Link

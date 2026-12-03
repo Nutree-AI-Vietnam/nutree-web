@@ -5,7 +5,7 @@ import { BMI_FR } from './calculators/bmi/fr';
 import { BMI_JA } from './calculators/bmi/ja';
 import { BMI_VI } from './calculators/bmi/vi';
 import { BMI_ZH } from './calculators/bmi/zh';
-import type { BmiCopy, CalculatorSource } from './calculators/types';
+import type { BmiCopy, CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
 
@@ -66,3 +66,5 @@ export function bmiSources(language: HomeLanguage): CalculatorSource[] {
   if (language === 'zh') return [...WHO_SOURCES, ...CHINA_SOURCES];
   return WHO_SOURCES;
 }
+
+export const BMI_CONTENT: CalculatorContent = { copy: BMI_COPY, sources: bmiSources };

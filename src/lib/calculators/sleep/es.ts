@@ -1,0 +1,86 @@
+import type { SleepCopy } from './types';
+
+export const SLEEP_ES: SleepCopy = {
+  metaTitle: 'Calculadora de sueño: hora de dormir y despertar | Nutree',
+  metaDescription:
+    'Calcula horas de acostarte o despertar que encajen con el sueño que recomienda la AASM para tu edad, con minutos para dormirte y ciclos de 90 minutos.',
+  h1: 'Calculadora de sueño',
+  intro:
+    'Elige un grupo de edad, introduce la hora a la que necesitas despertar o a la que piensas acostarte y añade los minutos que tardas en dormirte, para ver horas que encajan con la cantidad de sueño recomendada, con las fuentes y los límites.',
+  form: {
+    legend: 'Tus datos',
+    ageGroup: 'Grupo de edad',
+    ageGroups: {
+      child: { label: 'Niño, de 6 a 12 años', hint: 'AASM: de 9 a 12 horas de sueño' },
+      teen: { label: 'Adolescente, de 13 a 17 años', hint: 'AASM: de 8 a 10 horas de sueño' },
+      adult: { label: 'Adulto, de 18 años en adelante', hint: 'AASM y Sleep Research Society: 7 o más horas de sueño' },
+    },
+    modeLegend: 'Conozco mi',
+    modeWake: 'Hora de despertar',
+    modeBed: 'Hora de acostarme',
+    wakeTime: 'Hora de despertar',
+    bedTime: 'Hora de acostarme',
+    latency: 'Minutos para dormirme',
+    latencyHint: 'Un valor inicial de 15 para que lo cambies; no es un promedio.',
+    outOfRange: 'Introduce una hora y un número entero de minutos para dormirte, de 0 a 120.',
+  },
+  result: {
+    title: 'Tu resultado',
+    bedtimes: 'Acuéstate a las',
+    wakeTimes: 'Despierta a las',
+    recommended: {
+      child: 'La AASM recomienda de 9 a 12 horas de sueño cada 24 horas para niños de 6 a 12 años, de forma habitual.',
+      teen: 'La AASM recomienda de 8 a 10 horas de sueño cada 24 horas para adolescentes de 13 a 18 años, de forma habitual.',
+      adult: 'La AASM y la Sleep Research Society recomiendan 7 o más horas de sueño por noche para adultos, de forma habitual.',
+    },
+    duration: (hours) => `${hours} horas de sueño`,
+    cyclesTitle: 'En ciclos de 90 minutos',
+    cyclesNote:
+      'Un ciclo de sueño vuelve a empezar cada 80 a 100 minutos, así que 90 minutos es una cifra redondeada, y los ciclos varían entre personas y a lo largo de la noche. La duración recomendada de arriba es la parte con respaldo científico; los ciclos son solo otra forma de leer las mismas horas.',
+    cycle: (count, hours, minutes) => `${count} ciclos, ${minutes === '0' ? `${hours} h` : `${hours} h ${minutes} min`}`,
+    evidenceNote:
+      'Las horas suponen que te duermes tras los minutos que introdujiste y que luego duermes seguido. Encajan con la duración recomendada; no prometen cómo te sentirás.',
+    hour12: false,
+  },
+  how: {
+    title: 'Cómo se calcula',
+    paragraphs: [
+      'La página calcula hacia atrás o hacia delante a partir de una hora. Si introduces la hora de despertar, resta la duración del sueño y los minutos que tardas en dormirte para dar una hora de acostarse. Si introduces la hora de acostarte, suma los minutos para dormirte y la duración del sueño para dar una hora de despertar. Las horas pasan de medianoche: despertar a las 07:00 con 8 horas de sueño y 15 minutos para dormirse da las 22:45 de la noche anterior.',
+      'Las duraciones salen de dos declaraciones de consenso de la American Academy of Sleep Medicine (AASM). Para adultos, la AASM y la Sleep Research Society recomiendan 7 o más horas por noche de forma habitual, y añaden que más de 9 horas puede ser adecuado en adultos jóvenes, en personas que recuperan deuda de sueño y en personas con enfermedades. Para niños de 6 a 12 años la AASM recomienda de 9 a 12 horas cada 24 horas, y para adolescentes de 13 a 18 años, de 8 a 10 horas. La página muestra horas enteras dentro de esos rangos; para adultos, 7, 8 y 9 horas.',
+      'Para adultos la página muestra además las horas como múltiplos de 90 minutos. El NHLBI indica que un ciclo de sueño vuelve a empezar cada 80 a 100 minutos y que suele haber de cuatro a seis ciclos por noche, así que 90 minutos es una cifra redondeada; cinco ciclos son 7 horas y 30 minutos y seis son 9 horas. La mezcla de fases del sueño también cambia a lo largo de la noche, y la duración recomendada es la parte con respaldo científico, así que los ciclos son solo otra forma de leer las mismas horas. No se muestran para niños y adolescentes, porque el NHLBI señala que los patrones de sueño cambian con la edad.',
+      'Las declaraciones de la AASM para menores de 6 años cuentan las siestas dentro de las 24 horas, así que a partir de ellas no se puede calcular una hora de acostarse solo para la noche, y esas edades no se incluyen.',
+    ],
+  },
+  limits: {
+    title: 'Límites de la calculadora',
+    text: 'Las duraciones recomendadas son cantidades de sueño para grupos de personas, no una promesa de cómo te sentirás ni de lo bien que dormirás, y la necesidad individual de sueño varía por factores genéticos, de comportamiento, médicos y ambientales, como señala la declaración de la AASM. La herramienta supone que te duermes tras los minutos que introduces y que duermes seguido; las noches reales son menos regulares. Las horas son información general, no un consejo médico, y la herramienta no diagnostica ni trata ningún problema de sueño. Si tienes problemas de sueño persistentes, habla con un médico. Consulta también con un médico si estás embarazada, eres menor de 18 años o tienes una enfermedad y no sabes cuánto sueño te conviene.',
+  },
+  faqTitle: 'Preguntas frecuentes',
+  faq: [
+    {
+      question: '¿Cuántas horas de sueño necesito?',
+      answer:
+        'La AASM y la Sleep Research Society recomiendan 7 o más horas por noche para adultos, de forma habitual. La AASM recomienda de 9 a 12 horas para niños de 6 a 12 años y de 8 a 10 horas para adolescentes de 13 a 18 años. La necesidad individual varía, así que son recomendaciones para grupos, no una cifra que valga para todas las personas.',
+    },
+    {
+      question: 'Si despierto a las 06:30, ¿a qué hora debo acostarme?',
+      answer:
+        'Si tardas 15 minutos en dormirte, 7 horas de sueño significan estar en la cama a las 23:15, 8 horas a las 22:15 y 9 horas a las 21:15. Introduce arriba tu propia hora de despertar y tus minutos para dormirte para ver tus horas.',
+    },
+    {
+      question: '¿Un ciclo de sueño dura de verdad 90 minutos?',
+      answer:
+        'Más o menos. El NHLBI indica que un ciclo vuelve a empezar cada 80 a 100 minutos, con normalmente de cuatro a seis ciclos por noche, y que el sueño profundo es más frecuente al principio de la noche y el sueño REM más tarde. Así que 90 minutos es una cifra redondeada, y contar ciclos no sustituye a la duración recomendada.',
+    },
+    {
+      question: '¿Por qué no hay horas para bebés y niños pequeños?',
+      answer:
+        'Las recomendaciones de la AASM para menores de 6 años se dan por cada 24 horas incluyendo siestas, así que no se convierten en una sola hora de acostarse para la noche. Para lactantes menores de 4 meses la AASM no dio ninguna recomendación, por la gran variación normal y la escasa evidencia.',
+    },
+    {
+      question: '¿Puede esta herramienta ayudar con el insomnio o el mal sueño?',
+      answer:
+        'No. Solo hace cálculos con la duración recomendada y las horas que introduces, y no diagnostica ni trata nada. Si tienes problemas de sueño persistentes, habla con un médico.',
+    },
+  ],
+};

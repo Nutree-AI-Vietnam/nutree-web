@@ -1,0 +1,63 @@
+import Link from 'next/link';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { calculatorName, calculatorSummary } from '@/lib/calculator-content';
+import { toolsIndexStructuredData } from '@/lib/calculator-structured-data';
+import { calculatorGroup, CALCULATOR_GROUPS, CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
+import type { HomeLanguage } from '@/lib/intl-languages';
+import { TOOLS_INDEX_COPY } from '@/lib/tools-index-content';
+
+/**
+ * The tools index in one language: every calculator in the registry as a card (its name and
+ * one-sentence description, from the tool's own content), under the three group headings. A group
+ * with no tool is left out. It grows by itself as tools are added to the registry.
+ */
+export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
+  const copy = TOOLS_INDEX_COPY[language];
+  const groups = CALCULATOR_GROUPS.map((group) => ({
+    group,
+    tools: CALCULATOR_TOOLS.filter((tool) => calculatorGroup(tool) === group),
+  })).filter(({ tools }) => tools.length > 0);
+  const ordered = groups.flatMap(({ tools }) => tools);
+
+  return (
+    <div className="bg-[#EEF4F0]">
+      <JsonLd
+        data={toolsIndexStructuredData({
+          language,
+          name: copy.h1,
+          description: copy.metaDescription,
+          items: ordered.map((tool) => ({ name: calculatorName(tool, language), path: CALCULATOR_PATHS[tool][language] })),
+        })}
+      />
+      <div className="container mx-auto px-4 pb-20 pt-28 sm:px-6 md:pt-32 lg:px-10 xl:px-16">
+        <header className="max-w-2xl">
+          <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-primary-forest md:text-5xl">
+            {copy.h1}
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted">{copy.intro}</p>
+        </header>
+
+        {groups.map(({ group, tools }) => (
+          <section key={group} className="mt-12">
+            <h2 className="font-display text-2xl font-bold text-foreground">{copy.groups[group]}</h2>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {tools.map((tool) => (
+                <li key={tool}>
+                  <Link
+                    href={CALCULATOR_PATHS[tool][language]}
+                    className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+                  >
+                    <h3 className="font-display text-lg font-bold text-primary-forest">{calculatorName(tool, language)}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-muted">{calculatorSummary(tool, language)}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <p className="mt-12 max-w-2xl text-sm leading-relaxed text-muted">{copy.note}</p>
+      </div>
+    </div>
+  );
+}

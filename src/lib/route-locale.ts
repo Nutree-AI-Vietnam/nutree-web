@@ -1,4 +1,10 @@
-import { calculatorFromPath, CALCULATOR_PATHS, CALCULATOR_TOOLS } from './calculator-tools';
+import {
+  calculatorFromPath,
+  CALCULATOR_PATHS,
+  CALCULATOR_TOOLS,
+  toolsIndexFromPath,
+  TOOLS_INDEX_PATHS,
+} from './calculator-tools';
 import { HOME_PATH } from './home-language';
 import { BLOG_LOCALES } from './blog-locales';
 import { intlLanguageFromPath, isIntlBlogLanguage } from './intl-languages';
@@ -19,10 +25,12 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (pageFamilyFromPath(pathname)?.language === 'en') return 'en';
   if (pathname === '/en/blog' || pathname.startsWith('/en/blog/')) return 'en';
   if (calculatorFromPath(pathname)?.language === 'en') return 'en';
+  if (toolsIndexFromPath(pathname) === 'en') return 'en';
   if (pathname === HOME_PATH.vi) return 'vi';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
   if (pathname === '/delete-account') return 'vi';
   if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
+  if (toolsIndexFromPath(pathname) === 'vi') return 'vi';
   return undefined;
 }
 
@@ -42,6 +50,7 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/why', '/en/why'],
   ['/research', '/en/research'],
   ['/contact', '/en/contact'],
+  [TOOLS_INDEX_PATHS.vi, TOOLS_INDEX_PATHS.en],
   ...CALCULATOR_TOOLS.map((tool) => [CALCULATOR_PATHS[tool].vi, CALCULATOR_PATHS[tool].en] as const),
 ];
 
@@ -64,6 +73,7 @@ export function languageSwitchHref(pathname: string, target: Locale): string {
     }
     const calculator = calculatorFromPath(path);
     if (calculator) return CALCULATOR_PATHS[calculator.tool][target];
+    if (toolsIndexFromPath(path)) return TOOLS_INDEX_PATHS[target];
     const page = pageFamilyFromPath(path);
     if (page) return pageFamilyPath(page.family, target);
     return target === 'en' ? HOME_PATH.en : HOME_PATH.vi;

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { bmiSources } from '../src/lib/bmi-content';
 import {
   asianActionPoint,
   bodyMassIndex,
@@ -77,4 +78,13 @@ test('no result for children, or for heights and weights outside the adult range
 test('imperial units convert exactly', () => {
   assert.equal(inchesToCm(10), 25.4);
   assert.ok(Math.abs(poundsToKg(100) - 45.359237) < 1e-9);
+});
+
+test('every source link is https and the Japanese and Chinese pages cite their national standard', () => {
+  for (const language of ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] as const) {
+    for (const source of bmiSources(language)) assert.ok(source.href.startsWith('https://'));
+  }
+  assert.ok(bmiSources('ja').some((source) => source.href.includes('mhlw.go.jp')));
+  assert.ok(bmiSources('zh').some((source) => source.href.includes('gov.cn')));
+  assert.equal(bmiSources('en').length, 2);
 });

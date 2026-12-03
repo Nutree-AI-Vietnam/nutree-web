@@ -1,13 +1,13 @@
 /**
  * Pages in the app's other five languages: /es, /fr, /de, /ja, /zh.
  *
- * Besides the home page they have the three calculators (TDEE, BMI, protein), the seven policies, the FAQ, the
+ * Besides the home page they have every calculator in the registry, the tools index, the seven policies, the FAQ, the
  * account-deletion page, Why Nutree, Science & Sources and Contact. Everything else they link to (blog, quiz) is the English version, so the
  * rest of the site keeps treating these pages as English: the `Locale` they run under is 'en',
  * and only the text and a few links differ.
  */
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from './blog-locales';
-import { INTL_CALCULATOR_SLUGS } from './calculator-tools';
+import { INTL_CALCULATOR_SLUGS, INTL_TOOLS_INDEX_SLUG } from './calculator-tools';
 import { INTL_SUBPAGE_SLUGS } from './intl-pages/types';
 
 export const INTL_LANGUAGES = ['es', 'fr', 'de', 'ja', 'zh'] as const;
@@ -21,7 +21,7 @@ export function isIntlLanguage(value: string | null | undefined): value is IntlL
 }
 
 /** Pages that exist under each of the five languages, besides the home page. Not blog or the quiz. */
-const INTL_SUBPAGES: readonly string[] = [...INTL_CALCULATOR_SLUGS, ...INTL_SUBPAGE_SLUGS];
+const INTL_SUBPAGES: readonly string[] = [...INTL_CALCULATOR_SLUGS, INTL_TOOLS_INDEX_SLUG, ...INTL_SUBPAGE_SLUGS];
 
 /** The languages among the five that have a blog (all five). Their blog lives at /<code>/blog. */
 export type IntlBlogLanguage = BlogLocale & IntlLanguage;
