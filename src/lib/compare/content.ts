@@ -11,6 +11,11 @@ import { LOSE_IT_CARD } from './competitors/lose-it/card';
 import { MACROFACTOR_CARD } from './competitors/macrofactor/card';
 import { YAZIO_CARD } from './competitors/yazio/card';
 import { LIFESUM_CARD } from './competitors/lifesum/card';
+import { FOODVISOR_CARD } from './competitors/foodvisor/card';
+import { ASKEN_CARD } from './competitors/asken/card';
+import { CALOMEAL_CARD } from './competitors/calomeal/card';
+import { FITIA_CARD } from './competitors/fitia/card';
+import { BOOHEE_CARD } from './competitors/boohee/card';
 // --- add new competitor card imports above this line ---
 
 interface CompareRegistration {
@@ -50,6 +55,11 @@ export const COMPARE_CONTENT: Record<CompetitorId, CompareRegistration> = {
     card: LIFESUM_CARD,
     content: () => import('./competitors/lifesum/content').then((m) => m.LIFESUM_CONTENT),
   },
+  foodvisor: { card: FOODVISOR_CARD, content: () => import('./competitors/foodvisor/content').then((m) => m.FOODVISOR_CONTENT) },
+  asken: { card: ASKEN_CARD, content: () => import('./competitors/asken/content').then((m) => m.ASKEN_CONTENT) },
+  calomeal: { card: CALOMEAL_CARD, content: () => import('./competitors/calomeal/content').then((m) => m.CALOMEAL_CONTENT) },
+  fitia: { card: FITIA_CARD, content: () => import('./competitors/fitia/content').then((m) => m.FITIA_CONTENT) },
+  boohee: { card: BOOHEE_CARD, content: () => import('./competitors/boohee/content').then((m) => m.BOOHEE_CONTENT) },
   // --- add new competitors above this line ---
 };
 

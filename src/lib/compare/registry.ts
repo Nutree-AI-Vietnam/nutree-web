@@ -30,6 +30,11 @@ export const COMPARE_REGISTRY = [
   { id: 'macrofactor', slug: 'macrofactor-alternative', languages: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] },
   { id: 'yazio', slug: 'yazio-alternative', languages: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] },
   { id: 'lifesum', slug: 'lifesum-alternative', languages: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] },
+  { id: 'foodvisor', slug: 'foodvisor-alternative', languages: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] },
+  { id: 'asken', slug: 'asken-alternative', languages: ['ja', 'en'] },
+  { id: 'calomeal', slug: 'calomeal-alternative', languages: ['ja', 'en'] },
+  { id: 'fitia', slug: 'fitia-alternative', languages: ['es', 'en'] },
+  { id: 'boohee', slug: 'boohee-alternative', languages: ['zh', 'en'] },
   // --- add new competitors above this line ---
 ] as const satisfies readonly CompareEntry[];
 
