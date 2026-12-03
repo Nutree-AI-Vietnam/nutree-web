@@ -75,8 +75,8 @@ test('the five other languages own their compare pages, and Vietnamese and Engli
         assert.equal(intlLanguageFromPath(path), language);
         assert.equal(getRouteLocale(path), undefined);
       }
-      assert.equal(getRouteLocale(comparePath(id, 'vi')), 'vi');
-      assert.equal(getRouteLocale(comparePath(id, 'en')), 'en');
+      // A competitor exists only in the languages it declares (a regional app may have no Vietnamese page).
+      if (language === 'vi' || language === 'en') assert.equal(getRouteLocale(path), language);
     }
   }
   for (const language of INTL_LANGUAGES) assert.equal(intlLanguageFromPath(compareIndexPath(language)), language);
