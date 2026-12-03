@@ -7,6 +7,9 @@ import type { CalculatorLanguage, CalculatorTool } from './calculator-tools';
 import { MACRO_CARD } from './calculators/macro/card';
 import { BMR_CARD } from './calculators/bmr/card';
 import { WATER_INTAKE_CARD } from './calculators/water-intake/card';
+import { BODY_FAT_CARD } from './calculators/body-fat/card';
+import { IDEAL_WEIGHT_CARD } from './calculators/ideal-weight/card';
+import { WAIST_TO_HEIGHT_CARD } from './calculators/waist-to-height/card';
 // --- add new tool imports above this line ---
 
 interface CalculatorRegistration {
@@ -39,6 +42,15 @@ export const CALCULATOR_CONTENT: Record<CalculatorTool, CalculatorRegistration> 
   macro: { card: MACRO_CARD, content: () => import('./macro-content').then((m) => m.MACRO_CONTENT) },
   bmr: { card: BMR_CARD, content: () => import('./bmr-content').then((m) => m.BMR_CONTENT) },
   'water-intake': { card: WATER_INTAKE_CARD, content: () => import('./water-intake-content').then((m) => m.WATER_INTAKE_CONTENT) },
+  'body-fat': { card: BODY_FAT_CARD, content: () => import('./body-fat-content').then((m) => m.BODY_FAT_CONTENT) },
+  'ideal-weight': {
+    card: IDEAL_WEIGHT_CARD,
+    content: () => import('./ideal-weight-content').then((m) => m.IDEAL_WEIGHT_CONTENT),
+  },
+  'waist-to-height': {
+    card: WAIST_TO_HEIGHT_CARD,
+    content: () => import('./waist-to-height-content').then((m) => m.WAIST_TO_HEIGHT_CONTENT),
+  },
   // --- add new tools above this line ---
 };
 

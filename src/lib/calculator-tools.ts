@@ -33,6 +33,9 @@ export const CALCULATOR_REGISTRY = [
   { id: 'macro', vi: 'tinh-macro', other: 'macro-calculator', group: 'energy' },
   { id: 'bmr', vi: 'tinh-bmr', other: 'bmr-calculator', group: 'energy' },
   { id: 'water-intake', vi: 'tinh-luong-nuoc', other: 'water-intake-calculator', group: 'lifestyle' },
+  { id: 'body-fat', vi: 'tinh-ty-le-mo', other: 'body-fat-calculator', group: 'body' },
+  { id: 'ideal-weight', vi: 'tinh-can-nang-ly-tuong', other: 'ideal-weight-calculator', group: 'body' },
+  { id: 'waist-to-height', vi: 'tinh-vong-eo-chieu-cao', other: 'waist-to-height-ratio-calculator', group: 'body' },
   // --- add new tools above this line ---
 ] as const satisfies readonly CalculatorEntry[];
 
