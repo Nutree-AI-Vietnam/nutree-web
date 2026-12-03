@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import sitemap from '../src/app/sitemap';
 import {
+  blogHasPosts,
   formatPostDate,
   getActiveCategories,
   getAllPosts,
@@ -64,8 +65,8 @@ test('Japanese blog pages belong to /ja, and look-alike paths belong to no langu
 
 test('the header link and the language switch lead to the right blog', () => {
   assert.equal(getNavHref('/blog', 'en', '/ja'), '/ja/blog');
-  // Spanish has a blog, but while it has no post the Spanish pages keep linking to the English one.
-  assert.equal(getNavHref('/blog', 'en', '/es'), '/en/blog');
+  // A blog with no post yet is not linked: its pages keep linking to the English blog until then.
+  assert.equal(getNavHref('/blog', 'en', '/es'), blogHasPosts('es') ? '/es/blog' : '/en/blog');
   assert.equal(getNavHref('/#features', 'en', '/ja'), '/ja#features');
   assert.equal(languageSwitchHref('/ja/blog', 'vi'), '/blog');
   assert.equal(languageSwitchHref('/ja/blog/onigiri-calorie', 'en'), '/en/blog');
@@ -74,7 +75,9 @@ test('the header link and the language switch lead to the right blog', () => {
 
 test('the three Japanese posts load with Japanese dates, reading time and an own-language canonical path', () => {
   const posts = getAllPosts('ja');
-  assert.deepEqual(posts.map((post) => post.slug).sort(), ['onigiri-calorie', 'pfc-balance-1shoku', 'photo-calorie-keisan']);
+  // The daily job adds posts; the first three must stay.
+  const slugs = posts.map((post) => post.slug);
+  for (const slug of ['onigiri-calorie', 'pfc-balance-1shoku', 'photo-calorie-keisan']) assert.ok(slugs.includes(slug), slug);
   for (const post of posts) {
     assert.equal(post.locale, 'ja');
     assert.equal(post.url, `/ja/blog/${post.slug}`);
@@ -182,12 +185,12 @@ test('the sitemap lists the Japanese blog, its posts and the index pairing with 
   const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
   const index = byUrl.get('https://nutreeai.com/ja/blog');
   assert.ok(index);
-  assert.deepEqual(index.alternates?.languages, {
-    vi: 'https://nutreeai.com/blog',
-    en: 'https://nutreeai.com/en/blog',
-    ja: 'https://nutreeai.com/ja/blog',
-    'x-default': 'https://nutreeai.com/blog',
-  });
+  // Every blog that has a post is listed, keyed by its hreflang tag; which ones do changes daily.
+  const expected: Record<string, string> = { 'x-default': 'https://nutreeai.com/blog' };
+  for (const locale of BLOG_LOCALE_LIST.filter(blogHasPosts)) {
+    expected[BLOG_LOCALES[locale].htmlLang] = `https://nutreeai.com${BLOG_LOCALES[locale].path}`;
+  }
+  assert.deepEqual(index.alternates?.languages, expected);
   for (const post of getAllPosts('ja')) {
     const entry = byUrl.get(`https://nutreeai.com${post.url}`);
     assert.ok(entry, post.url);
@@ -195,8 +198,8 @@ test('the sitemap lists the Japanese blog, its posts and the index pairing with 
     assert.equal(entry.alternates, undefined);
   }
   assert.ok(byUrl.has('https://nutreeai.com/ja/blog/topic/food-calories'));
-  // Blogs without posts are not in the sitemap yet.
-  assert.equal(byUrl.has('https://nutreeai.com/es/blog'), false);
+  // A blog is in the sitemap only once it has a post.
+  assert.equal(byUrl.has('https://nutreeai.com/es/blog'), blogHasPosts('es'));
 });
 
 test('rendered Japanese blog', http, async () => {

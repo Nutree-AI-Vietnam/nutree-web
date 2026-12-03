@@ -149,6 +149,20 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
         description:
           'Ứng dụng đếm calo, chụp ảnh món ăn bằng AI và cách công nghệ giúp theo dõi dinh dưỡng dễ hơn mỗi ngày.',
       },
+      {
+        id: 'van-dong',
+        slug: 'van-dong',
+        label: 'Vận động & tập luyện',
+        description:
+          'Đi bộ, tập gym, cardio và vận động hằng ngày: tập bao nhiêu là đủ, đốt bao nhiêu calo và bắt đầu thế nào cho an toàn.',
+      },
+      {
+        id: 'song-khoe',
+        slug: 'song-khoe',
+        label: 'Giấc ngủ, stress & thói quen',
+        description:
+          'Giấc ngủ, căng thẳng, uống đủ nước và những thói quen nhỏ giúp bạn khoẻ hơn mỗi ngày, kèm nguồn tham khảo.',
+      },
     ],
     text: {
       home: 'Trang chủ',
@@ -236,6 +250,20 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
         label: 'Apps & AI',
         description:
           'Calorie-counting apps, AI food recognition from photos, and how technology makes tracking nutrition easier.',
+      },
+      {
+        id: 'van-dong',
+        slug: 'fitness',
+        label: 'Exercise & movement',
+        description:
+          'Walking, strength training, cardio and everyday movement: how much is enough, what it burns and how to start safely.',
+      },
+      {
+        id: 'song-khoe',
+        slug: 'healthy-living',
+        label: 'Sleep, stress & habits',
+        description:
+          'Sleep, stress, hydration and the small daily habits that support your health, explained with sources.',
       },
     ],
     text: {

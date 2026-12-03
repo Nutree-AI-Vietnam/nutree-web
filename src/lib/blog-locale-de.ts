@@ -56,6 +56,20 @@ export const DE_BLOG_LOCALE: BlogLocaleConfig = {
       label: 'KI und Ernährungs-Apps',
       description: 'Wie KI Gerichte auf Fotos erkennt und wie du damit deine Mahlzeiten einfacher erfasst.',
     },
+    {
+      id: 'de-fitness',
+      slug: 'fitness',
+      label: 'Bewegung & Training',
+      description:
+        'Gehen, Krafttraining, Ausdauer und mehr Bewegung im Alltag: wie viel sinnvoll ist, was es verbraucht und wie der Einstieg gelingt.',
+    },
+    {
+      id: 'de-healthy-living',
+      slug: 'healthy-living',
+      label: 'Schlaf, Stress & Gewohnheiten',
+      description:
+        'Schlaf, Stress, Trinken und kleine Alltagsgewohnheiten, die die Gesundheit unterstützen, mit Quellen erklärt.',
+    },
   ],
   text: {
     home: 'Startseite',

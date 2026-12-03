@@ -22,7 +22,15 @@ const NEW_BLOGS = [
   { code: 'zh', htmlLang: 'zh-Hans', ogLocale: 'zh_CN', dateLocale: 'zh-CN', unit: 'characters' },
 ] as const;
 
-const CATEGORY_SLUGS = ['food-calories', 'weight-loss', 'nutrition-basics', 'meal-plans', 'ai-calorie-tracking'];
+const CATEGORY_SLUGS = [
+  'food-calories',
+  'weight-loss',
+  'nutrition-basics',
+  'meal-plans',
+  'ai-calorie-tracking',
+  'fitness',
+  'healthy-living',
+];
 
 // The browser-side list of blogs with posts is set by next.config.js; set it the same way here.
 process.env.NEXT_PUBLIC_BLOG_LIVE_LOCALES = liveBlogLocales().join(',');
@@ -130,7 +138,8 @@ for (const { code } of emptyBlogs) {
 }
 
 test('blogs that have posts stay indexable, and the browser list agrees with blogHasPosts', () => {
-  assert.deepEqual(liveBlogLocales(), BLOG_LOCALE_LIST.filter(blogHasPosts));
+  // The daily job adds posts, so which blogs are live changes; only the two lists must agree.
+  assert.deepEqual([...liveBlogLocales()].sort(), BLOG_LOCALE_LIST.filter(blogHasPosts).sort());
   for (const locale of ['vi', 'en', 'ja'] as const) {
     assert.equal(blogHasPosts(locale), true, locale);
     assert.equal(isBlogLive(locale), true, locale);

@@ -54,6 +54,20 @@ export const ZH_BLOG_LOCALE: BlogLocaleConfig = {
       label: 'AI 与饮食记录 App',
       description: '了解 AI 如何通过照片识别菜品，以及怎样更轻松地记录每一餐。',
     },
+    {
+      id: 'zh-fitness',
+      slug: 'fitness',
+      label: '运动与健身',
+      description:
+        '步行、力量训练、有氧运动和日常活动：需要多少、消耗多少，以及如何安全地开始。',
+    },
+    {
+      id: 'zh-healthy-living',
+      slug: 'healthy-living',
+      label: '睡眠、压力与生活习惯',
+      description:
+        '睡眠、压力、饮水和有助于健康的日常小习惯，均附参考来源。',
+    },
   ],
   text: {
     home: '首页',
