@@ -362,6 +362,9 @@ as that day's post.
 | 7 | EN | "Cal AI alternative" or "MyFitnessPal alternative for Asian food" | New EN category "[competitor] alternative": draft PR | Next |
 | 8 | VI | "body recomposition là gì" / "ăn bao nhiêu calo để recomp" | New category: draft PR | Next |
 | 9 | EN | "how accurate are AI calorie apps": our own test on named dishes, numbers from the test only | New EN category `ai-calorie-tracking`: draft PR | Next |
+| 39 | EN | "does lack of sleep make you hungry" `does-lack-of-sleep-make-you-hungry`: pillar 6 (healthy living), first EN post there; page one mixes Cleveland Clinic and Sleep Foundation with SBS, Yahoo, NPR and CSPI, few titles carry the exact phrase | `healthy-living` | PR #110 2026-12-04 |
+| 40 | EN | "why am I so hungry when I wake up" `why-am-i-so-hungry-when-i-wake-up`: Google suggests it; page one not yet read | `healthy-living` or `nutrition-basics` | Next (research 2026-12-04) |
+| 41 | EN | "how to stop late night snacking": Harvard, Vanderbilt, eatright.org and Consumer Reports on page one, out of reach (rule 12) unless a narrower angle turns up | `meal-plans` | Hold (research 2026-12-04) |
 | 10 | VI | "thực đơn tăng cơ giảm mỡ" with gram weights and a calorie total per day | New category `thuc-don`: draft PR | Next |
 | 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | Next |
 | 12 | JA | `onigiri-calorie` ("おにぎり カロリー") | New JA blog, category `food-calories`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |

@@ -53,3 +53,23 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - Pages in the last 7 days / last page: VI 1 / 12-03; EN 1 / 12-02; JA 3 / 12-02; ES 1 / 12-03; FR 1 / 12-03; DE 1 / 12-03; ZH 1 / 12-03.
 - GitHub from the cloud: `git push` and `gh api` REST open/merge results recorded in this PR's description.
 - Open `seo/` drafts: none. Other open PR: #38 (not this job's).
+
+## 2026-12-04 (Fri), cloud routine run 2
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, `/blog/an-bun-ca-co-beo-khong`, `/en/blog/calorie-banking`, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator` and `/tinh-bmi` all return 200. Title, description, canonical (self) and robots are in `<head>`. `lang` is right. Sitemap: 200, 321 URLs, all 39 posts listed. PASS.
+- GSC (script `scripts/gsc.mjs`, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 11-25..12-01 against 11-18..11-24:
+  - VI: 68 clicks (was 91), 7,495 impressions (was 5,358).
+  - EN: 5 clicks (was 2), 520 impressions (was 318). JA, ES, FR, DE, ZH: no rows.
+  - No rows after 12-01 yet.
+- Inspected 12-04 (46 URLs). Indexed: every VI post up to 11-08 except `tham-hut-calo-la-gi` (unknown to Google; the post is from 10-15), plus `/en/blog/pho-calories`, `/ja/blog/onigiri-calorie`, `/es/blog/cuantas-calorias-tiene-una-taza-de-arroz-cocido`, `/ja/blog`, `/es/blog`, `/es`, `/fr`, `/de`, `/ja` and `/zh`. All ten posts from the 12-02 list are now indexed (`mi-quang` and `banh-bao` were the last two).
+- Not indexed (Discovered): `/blog/an-bun-ca-co-beo-khong`, `/en/blog/calorie-banking`, `/ja/blog/photo-calorie-keisan`, the FR, DE and ZH posts, `/fr/blog`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/en/tdee-calculator`, `/tinh-bmi`, `/tinh-protein` and `/en/protein-calculator`. Unknown to Google: `/ja/blog/pfc-balance-1shoku`, `/en/bmi-calculator` and `/blog/tham-hut-calo-la-gi`.
+- Indexing gate: 1 post older than 14 days not indexed (`tham-hut-calo-la-gi`). Under 5.
+- Due today: VI and EN. Not due: JA (3 in the last 7 days), ES, FR, DE and ZH (2 a week; last page 12-03).
+- Opened:
+  - VI `/blog/di-bo-30-phut-la-bao-nhieu-buoc` (pillar 5 `van-dong`), PR #109. QA pass round 1. Build and checks green.
+  - EN `/en/blog/does-lack-of-sleep-make-you-hungry` (pillar 6 `healthy-living`), PR #110, with this entry. QA pass round 1. Build passed.
+- GitHub from the cloud: opening a PR through REST works. Squash-merge through REST (`PUT pulls/109/merge`) was refused by the session's permission classifier, not by GitHub. Both PRs are left open and ready for a person; nothing is live, so step 4e (sitemap submit, IndexNow) was skipped.
+- Images: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` are not set in the cloud environment, so I drew text-free SVG illustrations instead (README fallback).
+- Found: the WHO physical-activity fact sheet now states only "at least 150 minutes of moderate-intensity physical activity per week". `/blog/tham-hut-calo-la-gi` cites it for "150–300 phút … tập tăng cường cơ ít nhất 2 ngày". Left for a person.
+- Queue: VI rows 35–38 and EN rows 39–41 added.
+- Pages in the last 7 days / last page (merged): VI 1 / 12-03; EN 1 / 12-02; JA 3 / 12-02; ES 1 / 12-03; FR 1 / 12-03; DE 1 / 12-03; ZH 1 / 12-03. Open today, not merged: VI #109, EN #110.
+- Open `seo/` drafts: none. Open, ready, waiting on a merge: #109, #110. Other open PR: #38 (not this job's).
