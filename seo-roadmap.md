@@ -387,7 +387,7 @@ as that day's post.
 | 32 | ZH | "海南鸡饭热量" `hai-nan-ji-fan-re-liang`: no exact-title match among the top results, fits Malaysia and Singapore readers; a source for the numbers must be found first | `food-calories` | Next |
 | 33 | ZH | "糙米饭和白米饭哪个热量低" `cao-mi-fan-he-bai-mi-fan-na-ge-re-liang-di`: Baidu variants plus familydoctor and fh21, no exact match, moderate | `food-calories` | Next |
 | 34 | ZH | "吃米饭会胖吗" `chi-mi-fan-hui-pang-ma`: mixed zhihu, Baidu and small sites, moderate | `nutrition-basics` | Next |
-| 35 | VI | "đi bộ 30 phút là bao nhiêu bước" `di-bo-30-phut-la-bao-nhieu-buoc`: pillar 5 (vận động), first VI post there; page one is Long Châu, VTC, Pharmacity, Hello Bacsi, meta.vn, none with the phrase in the title | `van-dong` | PR #__VI__ 2026-12-04 |
+| 35 | VI | "đi bộ 30 phút là bao nhiêu bước" `di-bo-30-phut-la-bao-nhieu-buoc`: pillar 5 (vận động), first VI post there; page one is Long Châu, VTC, Pharmacity, Hello Bacsi, meta.vn, none with the phrase in the title | `van-dong` | PR #109 2026-12-04 |
 | 36 | VI | "10000 bước là bao nhiêu km" `10000-buoc-la-bao-nhieu-km`: Google suggests it in several forms; check page one and avoid overlap with row 35 | `van-dong` | Next (research 2026-12-04) |
 | 37 | VI | "nên tập thể dục trước hay sau khi ăn" `tap-the-duc-truoc-hay-sau-khi-an`: many suggest variants (sáng, tối, sau ăn bao lâu); page one not yet read | `van-dong` | Next (research 2026-12-04) |
 | 38 | VI | "đi bộ sau khi ăn bao lâu" `di-bo-sau-khi-an-bao-lau`: Long Châu, VnExpress, Đại biểu Nhân dân rank; a PubMed trial (PMID 21731896) gives an angle; borderline | `van-dong` | Next (research 2026-12-04) |
