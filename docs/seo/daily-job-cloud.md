@@ -30,7 +30,7 @@ You are running the daily SEO job for Nutree's marketing site, https://nutreeai.
 Checked on 2026-12-03 in this environment: `git push` of a new branch works; `gh` commands that use GraphQL do not (`gh pr create`, `gh pr merge`, `gh pr checks`, `gh pr list` all fail with 403); `gh api` REST reads work; deleting a branch is refused, so leave merged branches alone. Use REST, with `R=Nutree-AI-Vietnam/nutree-web`:
 - open: `gh api repos/$R/pulls -f title='…' -f head='<branch>' -f base=main -f body='…'` (add `-F draft=true` for a draft);
 - checks: `gh api repos/$R/commits/<head sha>/check-runs` and `gh api repos/$R/commits/<head sha>/status`;
-- merge: `gh api -X PUT repos/$R/pulls/<number>/merge -f merge_method=squash`;
+- merge: `gh api -X PUT repos/Nutree-AI-Vietnam/nutree-web/pulls/<number>/merge -f merge_method=squash` (write the repo path in full, never `$R`, and nothing before or after the command, so it matches the allow rule in `.claude/settings.json`; added 2026-12-04 after the cloud permission check refused the merge);
 - list: `gh api "repos/$R/pulls?state=open&per_page=50"`.
 Whether this environment may open and merge pull requests had not been tested when this was written. If opening is refused, leave the branch pushed and name it in the report. If merging is refused, leave the pull request open and ready (not a draft), do not retry and do not look for another way to merge; put "merge blocked from the cloud" on the first line of the report with the pull request links, so a person can merge them, and carry on with the next language. Record in the run log which of the two worked, so later runs know.
 
