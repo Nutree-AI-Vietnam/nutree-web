@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import { useInView } from '@/hooks/useInView';
 import { appStoreUrl, SITE_CONFIG, STORE_RATING } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
@@ -8,10 +9,13 @@ import { useLocale } from '@/lib/locale-context';
 
 function Laurel({ side }: { side: 'left' | 'right' }) {
   return (
-    <img
+    <Image
       alt=""
       aria-hidden="true"
       src={side === 'left' ? '/awards/laurel-left.svg' : '/awards/laurel-right.svg'}
+      width={50}
+      height={100}
+      unoptimized
       className="h-16 w-auto flex-none sm:h-20"
     />
   );
@@ -65,12 +69,20 @@ export function SocialProof() {
   const { language, t } = useLocale();
 
   return (
-    <section ref={ref} data-inview={isInView} className="relative z-10 py-2 md:py-4">
-      <div className="container mx-auto px-4">
-        <div className="reveal mx-auto flex max-w-[980px] flex-wrap items-end justify-center gap-x-5 gap-y-8 md:flex-nowrap md:gap-x-8">
+    <section ref={ref} data-inview={isInView} className="relative z-10 bg-[#FAF9F6] py-8 md:py-12">
+      <div className="container mx-auto max-w-[1380px] px-4">
+        <div className="reveal mx-auto flex max-w-[980px] flex-wrap items-end justify-center gap-x-5 gap-y-8 md:flex-nowrap md:gap-x-10">
           <Award href={appStoreUrl(language)} contentClassName="w-[9.75rem] sm:w-[11rem]">
             <span className="flex h-8 items-end justify-center">
-              <img alt="" aria-hidden="true" src="/awards/app-store.svg" className="h-7 w-7" />
+              <Image
+                alt=""
+                aria-hidden="true"
+                src="/awards/app-store.svg"
+                width={28}
+                height={28}
+                unoptimized
+                className="h-7 w-7"
+              />
             </span>
             <span className="mt-2 text-balance text-[13px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212] md:text-[15px]">
               {t.socialProof.essential}
@@ -97,7 +109,15 @@ export function SocialProof() {
 
           <Award href={SITE_CONFIG.stores.googlePlay} contentClassName="w-[9.75rem] sm:w-[11rem]">
             <span className="flex h-8 items-end justify-center">
-              <img alt="" aria-hidden="true" src="/awards/google-play.svg" className="h-7 w-7" />
+              <Image
+                alt=""
+                aria-hidden="true"
+                src="/awards/google-play.svg"
+                width={28}
+                height={28}
+                unoptimized
+                className="h-7 w-7"
+              />
             </span>
             <span className="mt-2 text-balance text-[13px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212] md:text-[15px]">
               {t.socialProof.essential}

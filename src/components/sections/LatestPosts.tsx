@@ -69,14 +69,13 @@ export function LatestPosts({ language }: { language: BlogLocale }) {
   const copy = COPY[language];
 
   return (
-    <section aria-labelledby="home-blog" className="section-padding relative">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+    <section aria-labelledby="home-blog" className="section-padding relative bg-[#F4F8F5]">
+      <div className="container mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-14">
         <div className="max-w-2xl">
-          <p className="section-eyebrow">{copy.eyebrow}</p>
           <h2 id="home-blog" className="section-title text-balance">
             {copy.title}
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted">{copy.subtitle}</p>
+          <p className="mt-4 text-lg leading-relaxed text-[#5C5652]">{copy.subtitle}</p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
@@ -86,7 +85,7 @@ export function LatestPosts({ language }: { language: BlogLocale }) {
         <p className="mt-10">
           <Link
             href={BLOG_LOCALES[language].path}
-            className="inline-flex items-center gap-2 rounded-full border border-primary-forest/25 bg-white px-6 py-3 text-sm font-semibold text-primary-forest transition-colors hover:border-primary-forest hover:bg-primary-forest/5"
+            className="inline-flex items-center gap-2 rounded-full border border-primary-forest/20 bg-white px-6 py-3 text-sm font-semibold text-primary-forest transition-all duration-200 hover:border-primary-forest hover:bg-primary-forest hover:text-white active:scale-[0.98]"
           >
             {copy.all}
             <span aria-hidden="true">→</span>

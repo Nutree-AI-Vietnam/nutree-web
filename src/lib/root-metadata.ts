@@ -32,7 +32,18 @@ const shared: Metadata = {
 export const vietnameseRootMetadata: Metadata = {
   ...shared,
   ...createPageMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION }),
-  keywords: ['trợ lý dinh dưỡng AI', 'theo dõi dinh dưỡng', 'gợi ý bữa ăn', 'track macro', 'đếm calo', 'ngân sách dinh dưỡng tuần', 'mục tiêu tự điều chỉnh', 'meal prep'],
+  keywords: [
+    'app đếm calo bằng hình ảnh',
+    'app scan calo',
+    'quét calo AI',
+    'trợ lý dinh dưỡng AI',
+    'đếm calo',
+    'track macro',
+    'scan mã vạch thực phẩm',
+    'đếm calo món Việt',
+    'ngân sách dinh dưỡng tuần',
+    'gợi ý bữa ăn',
+  ],
 };
 
 export const englishRootMetadata: Metadata = {
@@ -42,4 +53,14 @@ export const englishRootMetadata: Metadata = {
     description: SITE_DESCRIPTION_EN,
     ogLocale: 'en_US',
   }),
+  keywords: [
+    'AI calorie scanner app',
+    'food photo calorie scanner',
+    'calorie counter app',
+    'barcode calorie tracker',
+    'nutrition label scanner',
+    'macro tracker',
+    'adaptive weekly calorie budget',
+    'AI nutrition assistant',
+  ],
 };

@@ -190,7 +190,7 @@ test('shared page titles follow the saved language and keep their canonical path
   assert.equal(contactEn.canonical, 'https://nutreeai.com/contact');
   const englishHome = await titleFor('/en');
   assert.equal(englishHome.lang, 'en');
-  assert.match(englishHome.title ?? '', /AI nutrition assistant/);
+  assert.match(englishHome.title ?? '', /AI Calorie Scanner App/);
   assert.equal(englishHome.canonical, 'https://nutreeai.com/en');
   const englishHtml = await (await fetch(`${base}/en`, { headers: { 'Accept-Language': 'vi-VN' } })).text();
   assert.equal(alternatePath(englishHtml, 'en'), '/en');
@@ -203,7 +203,7 @@ test('shared page titles follow the saved language and keep their canonical path
   );
   const vietnameseHome = await titleFor('/', 'nutree-locale=vi');
   assert.equal(vietnameseHome.lang, 'vi');
-  assert.match(vietnameseHome.title ?? '', /Trợ lý dinh dưỡng AI/);
+  assert.match(vietnameseHome.title ?? '', /App Đếm Calo Bằng Hình Ảnh AI/);
   assert.equal(vietnameseHome.canonical, 'https://nutreeai.com');
 });
 

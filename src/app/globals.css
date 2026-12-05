@@ -19,6 +19,9 @@
 @layer components {
   .gradient-text {
     @apply bg-gradient-brand bg-clip-text text-transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   /* Phone Mockup Frame */
@@ -76,6 +79,15 @@
 
   .mesh-bg {
     @apply bg-gradient-mesh;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   @media (max-width: 768px) {
@@ -475,6 +487,9 @@
 /* On the dark forest band the forest end of the brand gradient disappears; teal to lime reads. */
 .on-dark .gradient-text {
   background-image: linear-gradient(135deg, #29b6a1 0%, #a3e635 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -557,6 +572,90 @@
 
 @media (prefers-reduced-motion: reduce) {
   .why-grow {
+    animation: none;
+  }
+}
+
+/* Dart-ported component animations: GPU compositor only (transform/opacity). */
+.dart-beaker-wave {
+  animation: dart-wave-slide 3.8s linear infinite;
+  will-change: transform;
+}
+
+.dart-beaker-wave-back {
+  animation: dart-wave-slide-reverse 5.4s linear infinite;
+  will-change: transform;
+}
+
+@keyframes dart-wave-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100px);
+  }
+}
+
+@keyframes dart-wave-slide-reverse {
+  from {
+    transform: translateX(-100px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.dart-puck-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dart-puck-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes dart-puck-pulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.22;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.36;
+  }
+}
+
+.dart-scan-sweep {
+  animation: dart-scan-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes dart-scan-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(380%);
+    opacity: 0;
+  }
+}
+
+/* Subtle architectural grid texture for frameless product canvases. */
+.dart-canvas-dots {
+  background-image: radial-gradient(rgba(26, 71, 57, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dart-beaker-wave,
+  .dart-beaker-wave-back,
+  .dart-puck-pulse,
+  .dart-scan-sweep {
     animation: none;
   }
 }

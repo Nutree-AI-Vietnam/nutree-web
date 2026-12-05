@@ -95,31 +95,31 @@ export const INTL_APP_STORE_COUNTRY: Record<IntlLanguage, string> = {
 
 export const INTL_HOME_METADATA: Record<IntlLanguage, { title: string; description: string; imageAlt: string }> = {
   es: {
-    title: 'Nutree | Asistente de nutrición con IA, contador de calorías y macros',
+    title: 'Nutree | Escáner de Calorías IA, Contador de Macros y Nutrición',
     description:
       'No es otro contador de calorías. Nutree es un asistente de nutrición con IA que adapta tus objetivos diarios, planifica tus comidas y registra cada macro automáticamente.',
     imageAlt: 'Nutree, asistente de nutrición con IA para iOS y Android',
   },
   fr: {
-    title: 'Nutree | Assistant nutrition IA, compteur de calories et macros',
+    title: 'Nutree | Scanner de Calories IA, Suivi Macros et Assistant Repas',
     description:
       'Pas un compteur de calories de plus. Nutree est un assistant nutrition IA qui adapte vos objectifs quotidiens, planifie vos repas et suit chaque macro automatiquement.',
     imageAlt: 'Nutree, assistant nutrition IA sur iOS et Android',
   },
   de: {
-    title: 'Nutree | KI-Ernährungsassistent, Kalorienzähler & Makro-Tracker',
+    title: 'Nutree | KI-Kalorienscanner App, Makro-Tracker & Ernährungsassistent',
     description:
       'Nicht noch ein Kalorienzähler. Nutree ist ein KI-Ernährungsassistent, der deine Tagesziele anpasst, Mahlzeiten plant und jedes Makro automatisch trackt.',
     imageAlt: 'Nutree, KI-Ernährungsassistent für iOS und Android',
   },
   ja: {
-    title: 'Nutree | AI栄養アシスタント・カロリー計算・PFC管理アプリ',
+    title: 'Nutree | AIカロリースキャナー・PFC管理・栄養アシスタント',
     description:
       'ただのカロリー計算アプリではありません。NutreeはAI栄養アシスタント。毎日の目標を自動で調整し、食事を提案し、PFCバランスを自動で記録します。',
     imageAlt: 'Nutree、iOSとAndroid対応のAI栄養アシスタント',
   },
   zh: {
-    title: 'Nutree | AI 营养助手：卡路里计算与宏量营养素追踪',
+    title: 'Nutree | AI 拍照算热量 App：卡路里扫描与宏量营养素追踪',
     description:
       '不只是又一款卡路里计算器。Nutree 是一款 AI 营养助手，自动调整每日目标、规划饮食，并追踪每一项宏量营养素。',
     imageAlt: 'Nutree，适用于 iOS 和 Android 的 AI 营养助手',

@@ -1,106 +1,93 @@
 'use client';
 
+import { CheckCircle, MinusCircle } from '@phosphor-icons/react';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
+import { COMPARE_LINK_LABEL } from '@/lib/compare/link-labels';
+import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
+import { isIntlLanguage } from '@/lib/intl-languages';
+import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { useLocale } from '@/lib/locale-context';
 import { localizedPublicHref } from '@/lib/privacy-path';
 import { renderTitle } from '@/lib/render-title';
 
-// Heroicons outline: minus-circle for the counter column, check-circle for Nutree.
-const COUNTER_ICON = 'M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z';
-const NUTREE_ICON = 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z';
-
-// Desktop columns: label 28%, counter 32%, Nutree 40%, with no gap, so the panel behind the
-// Nutree column can start at a plain 60%.
+// Desktop columns: label 28%, counter 32%, Nutree 40%, so the panel behind Nutree starts at 60%.
 const COLUMNS = 'md:grid-cols-[28%_32%_40%]';
 const HEAD_CELL = 'text-sm font-semibold md:px-6 md:pb-4 md:pt-7';
 const MOBILE_LABEL = 'mb-1.5 block text-xs font-semibold md:hidden';
 
-function CellIcon({ path, className }: { path: string; className: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={cn('mt-0.5 h-5 w-5 shrink-0', className)}
-      fill="none"
-      viewBox="0 0 24 24"
-      strokeWidth={2}
-      stroke="currentColor"
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d={path} />
-    </svg>
-  );
-}
-
 export function Comparison() {
-  const { locale, t } = useLocale();
+  const { locale, language, t } = useLocale();
   const { ref, isInView } = useInView({ threshold: 0.15 });
   const { columns, rows } = t.comparison;
+  const faqHref = isIntlLanguage(language)
+    ? pageFamilyPath('faq', language)
+    : localizedPublicHref('/faq', locale);
+  const showCompare = compareIndexAvailable(language);
 
   return (
-    <section ref={ref} id="compare" data-inview={isInView} className="section-padding relative overflow-hidden">
-      <div className="container relative mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+    <section
+      ref={ref}
+      id="compare"
+      data-inview={isInView}
+      className="section-padding relative overflow-hidden bg-[#F4F8F5]"
+    >
+      <div className="container relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-14">
         <div className="mb-10 max-w-2xl md:mb-14">
-          <p className="section-eyebrow">{t.comparison.eyebrow}</p>
           <h2 className="section-title">{renderTitle(t.comparison.title)}</h2>
           <p className="section-subtitle">{t.comparison.subtitle}</p>
         </div>
 
-        {/* Below md every row is a card. From md up the cards dissolve (display: contents) into
-            one grid, and a single dark panel behind the third column makes Nutree's answers read
-            as one continuous card that overhangs the table. */}
         <div className={cn('relative isolate md:grid', COLUMNS)}>
           <div
             aria-hidden="true"
-            className="reveal absolute -bottom-5 -top-5 left-[60%] right-0 -z-10 hidden rounded-[2rem] bg-primary-forest md:block"
+            className="absolute -bottom-5 -top-5 left-[60%] right-0 -z-10 hidden rounded-[2rem] bg-[linear-gradient(165deg,#1A4739_0%,#0F1F1A_100%)] shadow-[0_28px_60px_-24px_rgba(15,31,26,0.45)] ring-1 ring-white/10 md:block"
           />
 
           <div className="hidden md:contents">
             <span aria-hidden="true" />
-            <p className={cn(HEAD_CELL, 'text-muted')}>{columns.counter}</p>
+            <p className={cn(HEAD_CELL, 'text-[#6B655F]')}>{columns.counter}</p>
             <p className={cn(HEAD_CELL, 'text-energy-lime')}>{columns.nutree}</p>
           </div>
 
           <div className="flex flex-col gap-4 md:contents">
             {rows.map((row, index) => {
               const isLast = index === rows.length - 1;
-              const delay = { '--reveal-delay': `${index * 90}ms` } as React.CSSProperties;
               const rule = !isLast && 'md:border-b';
 
               return (
                 <article
                   key={row.label}
-                  className="rounded-2xl bg-white p-5 ring-1 ring-primary-forest/10 md:contents"
+                  className="rounded-[24px] border border-[#6B8F77]/15 bg-white p-5 shadow-sm md:contents"
                 >
                   <h3
                     className={cn(
-                      'reveal font-display text-lg font-bold text-foreground md:px-2 md:py-6 md:text-xl',
+                      'font-display text-lg font-bold tracking-[-0.015em] text-[#2D2926] md:px-2 md:py-6 md:text-xl',
                       rule,
-                      'md:border-border'
+                      'md:border-[#D8D3CE]'
                     )}
-                    style={delay}
                   >
                     {row.label}
                   </h3>
 
-                  <div className={cn('reveal mt-4 md:mt-0 md:px-6 md:py-6', rule, 'md:border-border')} style={delay}>
-                    <span className={cn(MOBILE_LABEL, 'text-muted')}>{columns.counter}</span>
-                    <p className="flex items-start gap-2.5 leading-relaxed text-muted">
-                      <CellIcon path={COUNTER_ICON} className="text-muted/50" />
+                  <div className={cn('mt-4 md:mt-0 md:px-6 md:py-6', rule, 'md:border-[#D8D3CE]')}>
+                    <span className={cn(MOBILE_LABEL, 'text-[#6B655F]')}>{columns.counter}</span>
+                    <p className="flex items-start gap-2.5 leading-relaxed text-[#5C5652]">
+                      <MinusCircle size={20} weight="regular" className="mt-0.5 shrink-0 text-[#6B655F]/55" aria-hidden="true" />
                       <span>{row.counter}</span>
                     </p>
                   </div>
 
                   <div
                     className={cn(
-                      'reveal mt-4 rounded-xl bg-primary-forest/[0.06] p-4 md:mt-0 md:rounded-none md:bg-transparent md:px-6 md:py-6',
+                      'mt-4 rounded-[16px] bg-primary-forest/[0.06] p-4 md:mt-0 md:rounded-none md:bg-transparent md:px-6 md:py-6',
                       rule,
                       'md:border-white/15'
                     )}
-                    style={delay}
                   >
                     <span className={cn(MOBILE_LABEL, 'text-primary-forest')}>{columns.nutree}</span>
-                    <p className="flex items-start gap-2.5 font-medium leading-relaxed text-foreground md:text-white">
-                      <CellIcon path={NUTREE_ICON} className="text-primary-teal md:text-energy-lime" />
+                    <p className="flex items-start gap-2.5 font-medium leading-relaxed text-[#2D2926] md:text-white">
+                      <CheckCircle size={20} weight="fill" className="mt-0.5 shrink-0 text-primary-teal md:text-energy-lime" aria-hidden="true" />
                       <span>{row.nutree}</span>
                     </p>
                   </div>
@@ -110,15 +97,25 @@ export function Comparison() {
           </div>
         </div>
 
-        <p className="mt-10 max-w-xl text-sm text-muted md:mt-14">
-          {t.comparison.footnote}{' '}
-          <a
-            href={localizedPublicHref('/faq', locale)}
-            className="font-semibold text-primary-forest underline decoration-primary-teal/50 underline-offset-4 transition hover:decoration-primary-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 motion-reduce:transition-none"
-          >
-            {t.comparison.footnoteLink}
-          </a>
-        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#5C5652] md:mt-14">
+          <p>
+            {t.comparison.footnote}{' '}
+            <a
+              href={faqHref}
+              className="font-semibold text-primary-forest underline decoration-primary-teal/50 underline-offset-4 transition hover:decoration-primary-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 motion-reduce:transition-none"
+            >
+              {t.comparison.footnoteLink}
+            </a>
+          </p>
+          {showCompare && (
+            <a
+              href={compareIndexPath(language)}
+              className="font-semibold text-primary-forest underline decoration-primary-teal/50 underline-offset-4 transition hover:decoration-primary-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 motion-reduce:transition-none"
+            >
+              {COMPARE_LINK_LABEL[language]} →
+            </a>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -1,133 +1,218 @@
 'use client';
 
+import { Barcode, Camera, FileText, ForkKnife, TrendUp } from '@phosphor-icons/react';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
+import { DART_UI_COPY } from '@/components/dart/dart-copy';
+import { DART_COLORS, formatDartDecimal } from '@/components/dart/dart-tokens';
+import { LiquidGlassBeaker } from '@/components/dart/LiquidGlassBeaker';
 import { useLocale } from '@/lib/locale-context';
 import { renderTitle } from '@/lib/render-title';
+import type { HomeLanguage } from '@/lib/intl-languages';
 
-interface StepConfig {
-  number: number;
-  gradient: string;
-  icon: React.ReactNode;
+function StepLogPreview({ language }: { language: HomeLanguage }) {
+  const copy = DART_UI_COPY[language];
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-[132px] flex-col justify-between rounded-[20px] border border-white/10 bg-[#142822] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+    >
+      {/* Mini ScanOverlayModeTiles (dark glass pill from Flutter scanner) */}
+      <div className="grid grid-cols-3 gap-1 rounded-full border border-white/10 bg-[#0F1F1A]/80 p-1">
+        <span className="inline-flex items-center justify-center gap-1 rounded-full bg-white py-1 text-[10.5px] font-bold text-[#0F1F1A]">
+          <ForkKnife size={11} weight="bold" />
+          <span className="truncate">{copy.scanModeFood}</span>
+        </span>
+        <span className="inline-flex items-center justify-center gap-1 rounded-full py-1 text-[10.5px] font-medium text-white/75">
+          <Barcode size={11} weight="bold" />
+          <span className="truncate">{copy.scanModeBarcode}</span>
+        </span>
+        <span className="inline-flex items-center justify-center gap-1 rounded-full py-1 text-[10.5px] font-medium text-white/75">
+          <FileText size={11} weight="bold" />
+          <span className="truncate">{copy.scanModeLabelShort}</span>
+        </span>
+      </div>
+
+      {/* Mini MealActivityCard row */}
+      <div className="flex items-center justify-between gap-2 rounded-[14px] border border-[#29B6A1]/20 bg-[#1C2B26] px-3 py-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#29B6A1]/15 text-[#29B6A1]">
+            <Camera size={14} weight="bold" />
+          </span>
+          <span className="truncate text-[12px] font-semibold text-[#F8F5F0]">
+            {copy.dishShort}
+          </span>
+        </div>
+        <div className="flex shrink-0 items-center gap-1 tabular-nums">
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10.5px] font-bold text-[#F8F5F0]">
+            595 kcal
+          </span>
+          <span
+            className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+            style={{ backgroundColor: 'rgba(255,107,53,0.2)', color: DART_COLORS.proteinInkDark }}
+          >
+            64g P
+          </span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-const STEP_CONFIG: StepConfig[] = [
-  {
-    number: 1,
-    gradient: 'from-primary-teal to-primary-emerald',
-    icon: (
-      <svg aria-hidden="true" className="w-8 h-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
-      </svg>
-    ),
-  },
-  {
-    number: 2,
-    gradient: 'from-primary-emerald to-energy-lime',
-    icon: (
-      <svg aria-hidden="true" className="w-8 h-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
-      </svg>
-    ),
-  },
-  {
-    number: 3,
-    gradient: 'from-energy-lime to-primary-teal',
-    icon: (
-      <svg aria-hidden="true" className="w-8 h-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.746 3.746 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.746 3.746 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
-      </svg>
-    ),
-  },
-];
+function StepAdaptPreview({ language }: { language: HomeLanguage }) {
+  const copy = DART_UI_COPY[language];
+  const bars = [
+    { h: 66, over: 0, later: false },
+    { h: 66, over: 0, later: false },
+    { h: 66, over: 24, later: false },
+    { h: 58, over: 0, later: true },
+    { h: 58, over: 0, later: true },
+    { h: 58, over: 0, later: true },
+    { h: 58, over: 0, later: true },
+  ];
 
-// One beat per step: the card rises, its badge lights, then the connector draws on to the next
-// badge, which lights as the line arrives.
-const riseDelay = (index: number) => 150 + index * 150;
-const glowDelay = (index: number) => 450 + index * 600;
-const lineDelay = (index: number) => 600 + index * 600;
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-[132px] flex-col justify-between rounded-[20px] border border-white/10 bg-[#142822] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+    >
+      <div className="flex items-center justify-between gap-2 text-[11px]">
+        <span className="inline-flex items-center gap-1 font-semibold text-[#8FD3B8]">
+          <TrendUp size={13} weight="bold" />
+          <span>{copy.weekBalance}</span>
+        </span>
+        <span className="shrink-0 whitespace-nowrap rounded-full bg-[#29B6A1]/15 px-2 py-0.5 font-bold text-[#4FD1BE] tabular-nums">
+          -85 kcal/{copy.perDayShort}
+        </span>
+      </div>
 
-const LINE_FILL =
-  'step-line block h-full w-full rounded-full bg-gradient-to-r from-primary-teal to-energy-lime shadow-[0_0_12px_rgba(163,230,53,0.55)]';
+      <div className="relative h-[68px]">
+        <div
+          className="absolute inset-x-0 border-t border-dashed border-white/25"
+          style={{ bottom: '66%' }}
+        />
+        <div className="absolute inset-0 grid grid-cols-7 items-end gap-1.5">
+          {bars.map((bar, idx) => (
+            <div key={idx} className="flex h-full flex-col justify-end">
+              {bar.over > 0 && (
+                <span
+                  className="w-full rounded-t-[4px]"
+                  style={{ height: `${bar.over}%`, backgroundColor: DART_COLORS.protein }}
+                />
+              )}
+              <span
+                className={cn(
+                  'w-full',
+                  bar.over > 0 ? 'rounded-b-[4px]' : 'rounded-[4px]',
+                  bar.later ? 'bg-[#29B6A1]/35' : 'bg-[#29B6A1]'
+                )}
+                style={{ height: `${bar.h}%` }}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StepAchievePreview({ language }: { language: HomeLanguage }) {
+  const copy = DART_UI_COPY[language];
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-[132px] items-center justify-between gap-3 rounded-[20px] border border-white/10 bg-[#142822] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+    >
+      <div className="min-w-0 flex-1">
+        <span className="text-[11px] font-semibold text-[#A3B0AB]">{copy.goalProgressTitle}</span>
+        <div className="mt-1 flex items-baseline gap-0.5">
+          <span className="font-display text-[24px] font-bold leading-none text-[#F8F5F0] tabular-nums">
+            {formatDartDecimal(78.4, language, 1)}
+          </span>
+          <span className="text-[13px] font-semibold text-[#7DD3C0] tabular-nums">%</span>
+        </div>
+
+        {/* Mini WaveRibbon + WavePuck */}
+        <svg viewBox="0 0 180 28" className="mt-2 h-6 w-full overflow-visible">
+          <path
+            d="M 4 14 C 38 24, 72 4, 108 14 C 136 22, 158 8, 176 14"
+            fill="none"
+            stroke="rgba(255,255,255,0.16)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 4 14 C 38 24, 72 4, 108 14 C 122 18, 134 16, 142 14"
+            fill="none"
+            stroke="#29B6A1"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <circle cx="142" cy="14" r="8" fill="#29B6A1" fillOpacity={0.25} className="dart-puck-pulse" />
+          <circle cx="142" cy="14" r="4.5" fill="#7DD3C0" />
+        </svg>
+      </div>
+
+      {/* Mini Dark-Forest Liquid Glass Beaker */}
+      <LiquidGlassBeaker
+        percent={0.78}
+        fillColor={DART_COLORS.carbs}
+        size={62}
+        theme="dark"
+        waveDelaySec={0.6}
+      />
+    </div>
+  );
+}
 
 export function HowItWorks() {
-  const { ref, isInView } = useInView({ threshold: 0.25 });
-  const { t } = useLocale();
+  const { ref, isInView } = useInView({ threshold: 0.2 });
+  const { language, t } = useLocale();
 
-  const steps = t.howItWorks.steps.map((step, i) => ({
-    ...STEP_CONFIG[i],
-    title: step.title,
-    description: step.description,
-  }));
+  const previews = [
+    <StepLogPreview key="log" language={language} />,
+    <StepAdaptPreview key="adapt" language={language} />,
+    <StepAchievePreview key="achieve" language={language} />,
+  ];
 
   return (
     <section
       ref={ref}
       id="how-it-works"
       data-inview={isInView}
-      className="on-dark section-padding relative overflow-hidden bg-primary-forest text-white"
+      className="on-dark section-padding relative overflow-hidden bg-[linear-gradient(180deg,#0F1F1A_0%,#153329_100%)] text-white"
     >
-      <div className="container relative mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-        <div className="mb-14 max-w-2xl md:mb-20">
-          <p className="section-eyebrow text-energy-lime">{t.howItWorks.eyebrow}</p>
+      {/* Subtle top botanical light */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-72 w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(41,182,161,0.16)_0%,transparent_70%)]"
+      />
+
+      <div className="container relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="mb-12 max-w-2xl md:mb-16">
           <h2 className="section-title text-white">{renderTitle(t.howItWorks.title)}</h2>
-          <p className="section-subtitle text-white/80">{t.howItWorks.subtitle}</p>
+          <p className="section-subtitle text-white/75">{t.howItWorks.subtitle}</p>
         </div>
 
-        <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {steps.map((step, index) => (
+        <ol className="grid gap-6 md:grid-cols-3 lg:gap-8">
+          {t.howItWorks.steps.map((step, index) => (
             <li
-              key={step.number}
-              className="relative flex gap-5 md:flex-col md:gap-0"
-              style={
-                {
-                  '--reveal-delay': `${riseDelay(index)}ms`,
-                  '--glow-delay': `${glowDelay(index)}ms`,
-                } as React.CSSProperties
-              }
+              key={step.title}
+              className="group relative flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm transition-colors duration-300 hover:border-[#29B6A1]/35 hover:bg-white/[0.05] sm:p-6"
             >
-              {/* Connector to the next badge: centre to centre, under both badges. Mobile runs down
-                  the badge column, desktop across the row (one column plus the gap). */}
-              {index < steps.length - 1 && (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-9 top-9 h-[calc(100%+2.5rem)] w-0.5 -translate-x-1/2 rounded-full bg-white/15 md:hidden"
-                  >
-                    <span
-                      className={cn(LINE_FILL, 'step-line-y bg-gradient-to-b')}
-                      style={{ transitionDelay: `${lineDelay(index)}ms` }}
-                    />
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-12 top-12 hidden h-0.5 w-[calc(100%+2rem)] -translate-y-1/2 rounded-full bg-white/15 md:block"
-                  >
-                    <span
-                      className={cn(LINE_FILL, 'step-line-x')}
-                      style={{ transitionDelay: `${lineDelay(index)}ms` }}
-                    />
-                  </span>
-                </>
-              )}
+              <div>
+                <div className="mb-5">{previews[index]}</div>
 
-              {/* Badge: a dark slot that fills with the step's gradient once the line reaches it. */}
-              <div className="relative z-10 flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-3xl bg-primary-forest ring-1 ring-white/15 md:mb-7 md:h-24 md:w-24">
-                <span aria-hidden="true" className="absolute inset-0 rounded-3xl bg-white/5" />
-                <span
-                  aria-hidden="true"
-                  className={cn('step-glow absolute inset-0 rounded-3xl bg-gradient-to-br shadow-glow-lg', step.gradient)}
-                />
-                <span className="relative text-white">{step.icon}</span>
-              </div>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-xs font-bold tracking-wider text-energy-lime tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-white">
+                    {step.title}
+                  </h3>
+                </div>
 
-              <div className="pt-1 md:pt-0">
-                <p className="text-sm font-semibold text-energy-lime">
-                  {String(step.number).padStart(2, '0')}
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-bold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/80 md:max-w-[20rem] md:text-base">
+                <p className="mt-2.5 text-sm leading-relaxed text-white/75 md:text-[15px]">
                   {step.description}
                 </p>
               </div>

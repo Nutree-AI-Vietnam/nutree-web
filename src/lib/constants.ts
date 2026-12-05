@@ -55,3 +55,12 @@ export const NAV_LINKS = [
   { href: '/mua-goi', label: 'Purchase' },
   { href: '/#download', label: 'Download' },
 ] as const;
+
+/**
+ * `/mua-goi` is the Vietnam VietQR checkout page and only exists in VI/EN.
+ * Showing it on non-Vietnamese locales sent visitors out of their chosen language,
+ * so non-VI nav bars omit it cleanly.
+ */
+export function getVisibleNavLinks(language: HomeLanguage) {
+  return language === 'vi' ? NAV_LINKS : NAV_LINKS.filter((link) => link.href !== '/mua-goi');
+}

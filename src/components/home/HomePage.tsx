@@ -7,6 +7,7 @@ import { Comparison } from '@/components/sections/Comparison';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { StartupPartners } from '@/components/sections/StartupPartners';
 import { FinalCTA } from '@/components/sections/FinalCTA';
+import { HomeFaq } from '@/components/sections/HomeFaq';
 import { LatestPosts } from '@/components/sections/LatestPosts';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
@@ -35,6 +36,7 @@ export function HomePage({ language }: { language: HomeLanguage }) {
         <Testimonials />
         {/* Only a language whose blog has posts shows its latest posts. */}
         {isBlogLocale(language) && blogHasPosts(language) && <LatestPosts language={language} />}
+        <HomeFaq language={language} />
         <FinalCTA />
       </AuroraBackground>
     </>

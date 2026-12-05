@@ -44,6 +44,7 @@ const ENGLISH_PATHS: Record<string, string> = {
   '/why': '/en/why',
   '/research': '/en/research',
   '/contact': '/en/contact',
+  '/app-scan-calo': '/en/ai-calorie-scanner',
 };
 
 /** Paths that must not gain an /en prefix. */

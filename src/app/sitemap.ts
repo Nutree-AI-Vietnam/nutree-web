@@ -20,6 +20,7 @@ import {
   toolsIndexFromPath,
   TOOLS_INDEX_PATHS,
 } from '@/lib/calculator-tools';
+import { CALORIE_SCANNER_ALTERNATES, CALORIE_SCANNER_PATH } from '@/lib/calorie-scanner-content';
 import {
   COMPARE_LANGUAGES,
   COMPETITOR_IDS,
@@ -55,6 +56,8 @@ const INTL_PAGE_ROUTES = PAGE_FAMILIES.flatMap((family) =>
 const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path: string }> = [
   { path: HOME_PATH.vi, changeFrequency: 'weekly', priority: 1 },
   { path: HOME_PATH.en, changeFrequency: 'weekly', priority: 1 },
+  { path: CALORIE_SCANNER_PATH.vi, changeFrequency: 'monthly', priority: 0.9 },
+  { path: CALORIE_SCANNER_PATH.en, changeFrequency: 'monthly', priority: 0.9 },
   ...INTL_LANGUAGES.map((language) => ({ path: INTL_HOME_PATH[language], changeFrequency: 'weekly' as const, priority: 0.9 })),
   ...CALCULATOR_TOOLS.flatMap((tool) =>
     Object.values(CALCULATOR_PATHS[tool]).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 }))
@@ -181,6 +184,9 @@ function languagesForSitemapPath(path: string) {
   if (compareIndexFromPath(path)) return absoluteAll(compareIndexAlternates());
   if (toolsIndexFromPath(path)) {
     return Object.fromEntries(Object.entries(toolsIndexAlternates()).map(([lang, href]) => [lang, absoluteUrl(href)]));
+  }
+  if (path === CALORIE_SCANNER_PATH.vi || path === CALORIE_SCANNER_PATH.en) {
+    return absoluteAll(CALORIE_SCANNER_ALTERNATES);
   }
   if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
   return undefined;

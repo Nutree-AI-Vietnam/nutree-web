@@ -1,116 +1,140 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Camera,
+  CaretRight,
+  ChartBar,
+  Flame,
+  SlidersHorizontal,
+  Sparkle,
+  Translate,
+} from '@phosphor-icons/react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
 import { AnimationPauseToggle } from '@/components/ui/AnimationPauseToggle';
-import { PhoneMockup } from '@/components/ui/PhoneMockup';
-import { SpotlightGroup } from '@/components/ui/SpotlightGroup';
-import Image from 'next/image';
+import { AdaptiveWeekDashboardStage } from '@/components/dart/AdaptiveWeekDashboardStage';
+import { AiScannerStage } from '@/components/dart/AiScannerStage';
+import { CoachNextMealCard } from '@/components/dart/CoachNextMealCard';
+import { LanguageThemeStage } from '@/components/dart/LanguageThemeStage';
+import { MealPortionEditorCard } from '@/components/dart/MealPortionEditorCard';
+import { TdeeDisplayCard } from '@/components/dart/TdeeDisplayCard';
 import { useLocale } from '@/lib/locale-context';
 import { renderTitle } from '@/lib/render-title';
-import { FEATURE_SCREENSHOTS } from '@/lib/screenshot-assets';
+import type { HomeLanguage } from '@/lib/intl-languages';
 
-type LocaleScreenshot = string | { en: string; vi: string };
-
-interface FeatureConfig {
-  id: string;
+interface FeatureMeta {
   icon: React.ReactNode;
-  screenshot?: LocaleScreenshot;
+  smallIcon: React.ReactNode;
+  stageGlow: string;
 }
 
-function resolveScreenshot(screenshot: LocaleScreenshot | undefined, locale: string): string | undefined {
-  if (!screenshot) return undefined;
-  if (typeof screenshot === 'string') return screenshot;
-  return screenshot[locale as keyof typeof screenshot] ?? screenshot.en;
-}
-
-const FEATURE_CONFIG: Record<string, Omit<FeatureConfig, 'id'>> = {
-  'tdee': {
-    screenshot: FEATURE_SCREENSHOTS.tdee,
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.047 8.287 8.287 0 009 9.601a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
-      </svg>
-    ),
+const FEATURE_META: Record<string, FeatureMeta> = {
+  tdee: {
+    icon: <Flame size={21} weight="duotone" />,
+    smallIcon: <Flame size={15} weight="duotone" />,
+    stageGlow: 'rgba(107, 143, 119, 0.24)',
   },
   'ai-scanning': {
-    screenshot: FEATURE_SCREENSHOTS.aiScanning,
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
-      </svg>
-    ),
+    icon: <Camera size={21} weight="duotone" />,
+    smallIcon: <Camera size={15} weight="duotone" />,
+    stageGlow: 'rgba(41, 182, 161, 0.24)',
   },
   'meal-suggestions': {
-    screenshot: FEATURE_SCREENSHOTS.mealSuggestions,
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-      </svg>
-    ),
+    icon: <Sparkle size={21} weight="duotone" />,
+    smallIcon: <Sparkle size={15} weight="duotone" />,
+    stageGlow: 'rgba(255, 107, 53, 0.16)',
   },
-  'dashboard': {
-    screenshot: FEATURE_SCREENSHOTS.dashboard,
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-      </svg>
-    ),
+  dashboard: {
+    icon: <ChartBar size={21} weight="duotone" />,
+    smallIcon: <ChartBar size={15} weight="duotone" />,
+    stageGlow: 'rgba(41, 182, 161, 0.22)',
   },
-  'edit': {
-    screenshot: FEATURE_SCREENSHOTS.edit,
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-      </svg>
-    ),
+  edit: {
+    icon: <SlidersHorizontal size={21} weight="duotone" />,
+    smallIcon: <SlidersHorizontal size={15} weight="duotone" />,
+    stageGlow: 'rgba(183, 110, 121, 0.18)',
   },
-  'languages': {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
-      </svg>
-    ),
+  languages: {
+    icon: <Translate size={21} weight="duotone" />,
+    smallIcon: <Translate size={15} weight="duotone" />,
+    stageGlow: 'rgba(26, 71, 57, 0.2)',
   },
 };
 
-// Swipes shorter than this, or more vertical than horizontal, are taps or scrolls.
+function renderDartStage(featureId: string, language: HomeLanguage): React.ReactNode {
+  switch (featureId) {
+    case 'tdee':
+      return <TdeeDisplayCard language={language} />;
+    case 'ai-scanning':
+      return <AiScannerStage language={language} />;
+    case 'meal-suggestions':
+      return <CoachNextMealCard language={language} />;
+    case 'dashboard':
+      return <AdaptiveWeekDashboardStage language={language} />;
+    case 'edit':
+      return <MealPortionEditorCard language={language} />;
+    case 'languages':
+      return <LanguageThemeStage initialLanguage={language} />;
+    default:
+      return <TdeeDisplayCard language={language} />;
+  }
+}
+
 const SWIPE_PX = 50;
 
+/**
+ * Interactive Feature Showcase powered by live React translations of Nutree's Dart/Flutter
+ * components, rendered directly on a frameless Sakara canvas instead of static phone mockups.
+ * Mobile uses horizontal quick-tabs directly above the canvas for instant feedback;
+ * desktop uses a 2-column sticky studio with the full editorial rail on the right.
+ */
 export function BentoFeatures() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
-  // Autoplay runs only while the showcase is near the middle of the screen.
   const { ref: showcaseRef, isInView: isOnScreen } = useInView({
     threshold: 0,
     rootMargin: '-20% 0px -20% 0px',
     triggerOnce: false,
   });
+  const reduceMotion = useReducedMotion();
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [lookingAtPhone, setLookingAtPhone] = useState(false);
+  const [interacting, setInteracting] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
-  const { t, locale } = useLocale();
+  const mobileTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const { t, language } = useLocale();
 
-  const features = t.features.items.map(item => {
-    const config = FEATURE_CONFIG[item.id] ?? { icon: null };
-    return {
-      ...item,
-      ...config,
-      screenshot: resolveScreenshot(config.screenshot, locale),
-    };
-  });
+  const features = t.features.items.map((item) => ({
+    ...item,
+    ...(FEATURE_META[item.id] ?? {
+      icon: <Sparkle size={21} weight="duotone" />,
+      smallIcon: <Sparkle size={15} weight="duotone" />,
+      stageGlow: 'rgba(41, 182, 161, 0.2)',
+    }),
+  }));
 
-  const playing = isOnScreen && !lookingAtPhone && !keyboardFocus && !userPaused;
+  const activeFeature = features[selectedIndex] ?? features[0];
+  const playing = isOnScreen && !interacting && !keyboardFocus && !userPaused && !reduceMotion;
 
-  const advance = () => setSelectedIndex(current => (current + 1) % features.length);
+  const advance = () => setSelectedIndex((current) => (current + 1) % features.length);
+
+  // Keep the active mobile quick-tab scrolled into view horizontally without scrolling the page.
+  useEffect(() => {
+    const activeTab = mobileTabRefs.current[selectedIndex];
+    const container = activeTab?.parentElement;
+    if (!activeTab || !container) return;
+    const targetLeft =
+      activeTab.offsetLeft - container.clientWidth / 2 + activeTab.clientWidth / 2;
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [selectedIndex]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    // Captured, so a drag released off the phone still ends here and never leaves a stale start.
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if ((event.target as HTMLElement).closest('button, a, input, [role="slider"]')) {
+      setUserPaused(true);
+      return;
+    }
     swipeStart.current = { x: event.clientX, y: event.clientY };
   };
 
@@ -120,12 +144,11 @@ export function BentoFeatures() {
     if (!start) return;
     const dx = event.clientX - start.x;
     if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(event.clientY - start.y)) return;
-    setSelectedIndex(current =>
+    setSelectedIndex((current) =>
       dx > 0 ? Math.max(current - 1, 0) : Math.min(current + 1, features.length - 1)
     );
   };
 
-  // Keyboard users hold the current feature while they tab through; mouse clicks don't count.
   const handleFocus = (event: React.FocusEvent<HTMLDivElement>) => {
     try {
       if (event.target.matches(':focus-visible')) setKeyboardFocus(true);
@@ -139,205 +162,245 @@ export function BentoFeatures() {
   };
 
   return (
-    <section ref={ref} id="features" data-inview={isInView} className="section-padding relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-        {/* Section Header */}
-        <div className="mb-10 max-w-2xl md:mb-14">
-          <p className="section-eyebrow">{t.features.eyebrow}</p>
+    <section
+      ref={ref}
+      id="features"
+      data-inview={isInView}
+      className="section-padding relative overflow-hidden bg-[#FAF9F6]"
+    >
+      <div className="container mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-14">
+        {/* Clean vertical section header */}
+        <div className="mb-8 max-w-2xl md:mb-14">
           <h2 className="section-title">{renderTitle(t.features.title)}</h2>
           <p className="section-subtitle">{t.features.subtitle}</p>
         </div>
 
-        {/* Side-by-side Layout: Preview (left) | Features (right) */}
+        {/* Mobile Quick-Tab Strip + Active Summary directly above the live Dart Canvas */}
+        <div className="mb-5 space-y-3 lg:hidden">
+          <div
+            role="tablist"
+            aria-label={t.features.title}
+            className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1"
+          >
+            {features.map((item, index) => {
+              const isSelected = index === selectedIndex;
+              return (
+                <button
+                  key={item.id}
+                  ref={(el) => {
+                    mobileTabRefs.current[index] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    setSelectedIndex(index);
+                    setUserPaused(true);
+                  }}
+                  className={cn(
+                    'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal',
+                    isSelected
+                      ? 'border-primary-forest bg-primary-forest text-white shadow-sm'
+                      : 'border-[#1A4739]/15 bg-white text-[#2D2926] hover:border-[#1A4739]/30'
+                  )}
+                >
+                  <span className="shrink-0">{item.smallIcon}</span>
+                  <span>{item.title}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative overflow-hidden rounded-[20px] border border-[#1A4739]/10 bg-white px-4 py-3.5 shadow-[0_8px_24px_-16px_rgba(26,71,57,0.2)]">
+            <h3 className="font-display text-[15.5px] font-bold text-primary-forest">
+              {activeFeature.title}
+            </h3>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-[#3F4A45]">
+              {activeFeature.description}
+            </p>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-primary-forest/10"
+            >
+              <span
+                key={`mobile-${activeFeature.id}-${selectedIndex}`}
+                className="feature-progress block h-full w-full bg-gradient-to-r from-primary-forest via-primary-teal to-energy-lime"
+                style={{ animationPlayState: playing ? 'running' : 'paused' }}
+                onAnimationEnd={advance}
+              />
+            </span>
+          </div>
+        </div>
+
+        {/* Asymmetric Product Studio: Frameless Live Dart Canvas (left) | Desktop Editorial Rail (right) */}
         <div
           ref={showcaseRef}
           onFocus={handleFocus}
           onBlur={handleBlur}
-          className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 items-start"
+          className="grid items-start gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 xl:gap-14"
         >
-          {/* Left: iPhone Preview with Swipe */}
-          <div
-            className="reveal lg:sticky lg:top-24 order-2 lg:order-1 flex flex-col items-center"
-            style={{ '--reveal-delay': '200ms' } as React.CSSProperties}
-          >
-            <div className="relative">
+          {/* Left: Sticky Frameless Interactive Dart Component Canvas */}
+          <div className="lg:sticky lg:top-24">
+            <div
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={() => {
+                swipeStart.current = null;
+              }}
+              onPointerEnter={(event) => event.pointerType === 'mouse' && setInteracting(true)}
+              onPointerLeave={(event) => event.pointerType === 'mouse' && setInteracting(false)}
+              className="relative isolate overflow-hidden rounded-[32px] border border-[#1A4739]/10 bg-[linear-gradient(145deg,#F3F7F4_0%,#FAF9F6_55%,#F2F6F3_100%)] p-5 shadow-[0_24px_64px_-28px_rgba(26,71,57,0.22)] touch-pan-y sm:p-7 md:p-8"
+            >
+              {/* Subtle dot texture + tinted ambient radial aura */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-16 -inset-y-8 bg-[radial-gradient(closest-side,rgba(41,182,161,0.28),transparent)]"
+                className="dart-canvas-dots pointer-events-none absolute inset-0 opacity-50"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full transition-colors duration-700"
+                style={{
+                  background: `radial-gradient(circle, ${activeFeature.stageGlow} 0%, transparent 70%)`,
+                }}
               />
 
-              {/* iPhone Mockup with swipe; a mouse resting on the screen holds autoplay. Vertical
-                  drags still scroll the page. */}
-              <div
-                onPointerDown={handlePointerDown}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={() => {
-                  swipeStart.current = null;
-                }}
-                onPointerEnter={event => event.pointerType === 'mouse' && setLookingAtPhone(true)}
-                onPointerLeave={event => event.pointerType === 'mouse' && setLookingAtPhone(false)}
-                className="relative cursor-grab touch-pan-y select-none active:cursor-grabbing"
-              >
-                <PhoneMockup className="w-[280px] md:w-[350px]">
-                  {/* Every screen is mounted and stacked, so switching is a pure opacity and
-                      transform transition: screens behind the current one wait to the left,
-                      screens ahead wait to the right. The lazy images load as the section nears. */}
-                  {features.map((feature, index) => {
-                    const isSelected = index === selectedIndex;
-                    return (
-                      <div
-                        key={feature.id}
-                        aria-hidden={!isSelected || undefined}
-                        className={cn(
-                          'absolute inset-0 flex items-center justify-center bg-gradient-to-br from-white to-primary-teal/5',
-                          'transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
-                          isSelected
-                            ? 'translate-x-0 scale-100 opacity-100'
-                            : cn('scale-[0.97] opacity-0', index < selectedIndex ? '-translate-x-14' : 'translate-x-14')
-                        )}
-                      >
-                        {feature.screenshot ? (
-                          <Image
-                            src={feature.screenshot}
-                            alt={t.common.featureScreenshotAlt(feature.title)}
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 768px) 280px, 350px"
-                            unoptimized
-                            draggable={false}
-                          />
-                        ) : (
-                          <div className="px-8 text-center">
-                            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-brand text-white shadow-glow [&_svg]:h-8 [&_svg]:w-8">
-                              {feature.icon}
-                            </div>
-                            <p className="font-display text-xl font-bold text-foreground">{feature.title}</p>
-                            <p className="mt-2 text-sm leading-relaxed text-muted">{feature.description}</p>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                  {/* Glass glare across the screen. */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0)_32%)]"
-                  />
-                </PhoneMockup>
+              {/* Live Dart Component Transition Area */}
+              <div className="relative z-10 min-h-[430px] sm:min-h-[450px]">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeFeature.id}
+                    initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, y: -10, scale: 0.985 }}
+                    transition={{ type: 'spring', stiffness: 280, damping: 28, mass: 0.8 }}
+                  >
+                    {renderDartStage(activeFeature.id, language)}
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
 
-            {/* Swipe indicator dots and the autoplay switch */}
-            <div className="mt-5 flex items-center gap-3">
+            {/* Pagination dots + autoplay toggle */}
+            <div className="mt-4 flex items-center justify-between px-1">
               <div className="flex items-center">
                 {features.map((feature, index) => (
                   <button
                     key={feature.id}
                     type="button"
                     onClick={() => setSelectedIndex(index)}
-                    className="group flex h-6 min-w-6 items-center justify-center rounded-full px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+                    className="group flex h-7 min-w-7 items-center justify-center rounded-full px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
                     aria-label={t.common.goToFeature(index + 1)}
                     aria-current={selectedIndex === index ? 'true' : undefined}
                   >
                     <span
                       className={cn(
                         'block h-2 rounded-full transition-all duration-300',
-                        selectedIndex === index ? 'w-6 bg-primary-teal' : 'w-2 bg-border group-hover:bg-primary-teal/50'
+                        selectedIndex === index
+                          ? 'w-7 bg-primary-forest'
+                          : 'w-2 bg-primary-forest/20 group-hover:bg-primary-teal/60'
                       )}
                     />
                   </button>
                 ))}
               </div>
-              <AnimationPauseToggle paused={userPaused} onToggle={() => setUserPaused(paused => !paused)} />
+              <div className="flex items-center gap-3">
+                <span className="hidden text-xs text-[#6B655F] sm:inline">
+                  {t.features.swipeHint}
+                </span>
+                <AnimationPauseToggle
+                  paused={userPaused}
+                  onToggle={() => setUserPaused((paused) => !paused)}
+                />
+              </div>
             </div>
-
-            {/* Swipe hint */}
-            <p className="text-xs text-muted mt-2">{t.features.swipeHint}</p>
           </div>
 
-          {/* Right: Feature List. Every item keeps its size, so autoplay never moves the layout. */}
-          <SpotlightGroup className="space-y-3 order-1 lg:order-2">
+          {/* Right (Desktop): Architectural Feature Selector List */}
+          <div className="hidden divide-y divide-[#D8D3CE]/65 border-y border-[#D8D3CE]/65 lg:block">
             {features.map((item, index) => {
               const isSelected = index === selectedIndex;
               return (
-                <div
+                <button
                   key={item.id}
-                  className="reveal"
-                  style={{ '--reveal-delay': `${200 + index * 60}ms` } as React.CSSProperties}
+                  type="button"
+                  onClick={() => setSelectedIndex(index)}
+                  aria-pressed={isSelected}
+                  className={cn(
+                    'group relative flex w-full items-start gap-4 overflow-hidden px-3 py-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-teal sm:px-4 sm:py-5',
+                    isSelected
+                      ? 'bg-white shadow-[0_10px_30px_-18px_rgba(26,71,57,0.22)]'
+                      : 'bg-transparent hover:bg-white/60'
+                  )}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedIndex(index)}
-                    aria-pressed={isSelected}
+                  {/* Active left bar */}
+                  <span
+                    aria-hidden="true"
                     className={cn(
-                      'spotlight-card relative flex w-full items-start gap-4 overflow-hidden rounded-2xl border p-4 text-left lg:p-5',
-                      'transition-[background-color,border-color,box-shadow] duration-300',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2',
+                      'absolute bottom-3 left-0 top-3 w-[3px] rounded-r-full transition-all duration-300',
+                      isSelected ? 'bg-primary-forest opacity-100' : 'bg-transparent opacity-0'
+                    )}
+                  />
+
+                  <span
+                    className={cn(
+                      'flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] transition-all duration-200',
                       isSelected
-                        ? 'border-primary-teal/50 bg-white shadow-glass-lg'
-                        : 'border-border bg-white/50 hover:border-primary-teal/40 hover:bg-white/80'
+                        ? 'bg-primary-forest text-white shadow-sm'
+                        : 'bg-[#1A4739]/[0.07] text-primary-forest group-hover:bg-[#1A4739]/15'
                     )}
                   >
-                    {/* Selected wash */}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-primary-teal/[0.08] via-transparent to-energy-lime/[0.08] transition-opacity duration-300',
-                        isSelected ? 'opacity-100' : 'opacity-0'
-                      )}
-                    />
+                    {item.icon}
+                  </span>
 
-                    {/* Icon */}
-                    <span
+                  <div className="min-w-0 flex-1">
+                    <h3
                       className={cn(
-                        'flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl transition-[background-color,color,box-shadow] duration-300',
-                        isSelected ? 'bg-gradient-brand text-white shadow-glow' : 'bg-primary-forest/10 text-primary-forest'
+                        'font-display text-[16px] font-bold tracking-[-0.015em] transition-colors sm:text-[17px]',
+                        isSelected ? 'text-primary-forest' : 'text-[#2D2926]'
                       )}
                     >
-                      {item.icon}
-                    </span>
-
-                    {/* Content */}
-                    <div className="flex-1 min-w-0">
-                      <h3
-                        className={cn(
-                          'font-display text-base font-semibold transition-colors duration-300 lg:text-lg',
-                          isSelected ? 'text-primary-forest' : 'text-foreground'
-                        )}
-                      >
-                        {item.title}
-                      </h3>
-                      <p className="text-muted mt-1 text-sm">{item.description}</p>
-                    </div>
-
-                    {/* Arrow toward the phone, which sits to the left on wide screens. */}
-                    <span
-                      aria-hidden="true"
+                      {item.title}
+                    </h3>
+                    <p
                       className={cn(
-                        'hidden h-7 w-7 flex-shrink-0 items-center justify-center rounded-full transition-colors duration-300 lg:flex',
-                        isSelected ? 'bg-primary-teal text-white' : 'text-muted'
+                        'mt-1 text-[13.5px] leading-relaxed sm:text-[14px]',
+                        isSelected ? 'text-[#3F4A45]' : 'text-[#6B655F]'
                       )}
                     >
-                      <svg className="h-4 w-4 rotate-180" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                      </svg>
-                    </span>
+                      {item.description}
+                    </p>
+                  </div>
 
-                    {/* Autoplay timer; when it fills, the next feature takes over. */}
-                    {isSelected && (
-                      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
-                        <span
-                          className="feature-progress block h-full w-full bg-gradient-energy"
-                          style={{ animationPlayState: playing ? 'running' : 'paused' }}
-                          onAnimationEnd={advance}
-                        />
-                      </span>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'mt-1 hidden h-6 w-6 shrink-0 items-center justify-center rounded-full transition-all duration-200 lg:flex',
+                      isSelected
+                        ? 'bg-primary-teal/15 text-primary-forest'
+                        : 'text-[#6B655F]/50 group-hover:text-primary-forest'
                     )}
-                  </button>
-                </div>
+                  >
+                    <CaretRight size={14} weight="bold" className="rotate-180" />
+                  </span>
+
+                  {/* Subtle autoplay progress bar along bottom edge of selected row */}
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-primary-forest/10"
+                    >
+                      <span
+                        key={`${item.id}-${selectedIndex}`}
+                        className="feature-progress block h-full w-full bg-gradient-to-r from-primary-forest via-primary-teal to-energy-lime"
+                        style={{ animationPlayState: playing ? 'running' : 'paused' }}
+                        onAnimationEnd={advance}
+                      />
+                    </span>
+                  )}
+                </button>
               );
             })}
-          </SpotlightGroup>
+          </div>
         </div>
       </div>
     </section>

@@ -45,7 +45,7 @@ test('raw HTML language for /, /en, /privacy, and /en/privacy', http, async () =
   const home = await load('/');
   assert.equal(home.response.status, 200);
   assert.match(home.html, /<html[^>]*lang="vi"/);
-  assert.match(home.html, /<title>Nutree \| Trợ lý dinh dưỡng AI, đếm calo &amp; track macro<\/title>/);
+  assert.match(home.html, /<title>Nutree \| App Đếm Calo Bằng Hình Ảnh AI, Track Macro &amp; Gợi Ý Bữa Ăn<\/title>/);
   assert.match(home.visible, /Tạo kế hoạch cho tôi/);
   assert.equal(home.visible.includes('Build my plan'), false);
   assert.equal(hasAlternate(home.html, 'en', '/en'), true);
@@ -56,9 +56,9 @@ test('raw HTML language for /, /en, /privacy, and /en/privacy', http, async () =
   const english = await load('/en', { 'Accept-Language': 'vi-VN' });
   assert.equal(english.response.status, 200);
   assert.match(english.html, /<html[^>]*lang="en"/);
-  assert.ok(english.html.includes('<title>Nutree | AI nutrition assistant, calorie counter &amp; macro tracker</title>'));
+  assert.ok(english.html.includes('<title>Nutree | AI Calorie Scanner App, Macro Tracker &amp; Meal Assistant</title>'));
   assert.ok(english.html.includes(`content="${SITE_DESCRIPTION_EN}"`));
-  assert.ok(english.html.includes('property="og:title" content="Nutree | AI nutrition assistant, calorie counter &amp; macro tracker"'));
+  assert.ok(english.html.includes('property="og:title" content="Nutree | AI Calorie Scanner App, Macro Tracker &amp; Meal Assistant"'));
   assert.ok(english.html.includes('property="og:description"'));
   assert.match(english.visible, /Build my plan/);
   assert.ok(hrefsFromHtml(english.html).some(isEnglishQuizEntry));
@@ -161,7 +161,7 @@ test('root negotiation, crawlers, cookies, and purchase HTML', http, async () =>
 });
 
 test('titles used above are the shipped constants', () => {
-  assert.equal(SITE_TITLE.includes('Trợ lý dinh dưỡng AI'), true);
+  assert.equal(SITE_TITLE.includes('App Đếm Calo Bằng Hình Ảnh AI'), true);
   assert.equal(SITE_DESCRIPTION_EN.startsWith('Not another calorie counter'), true);
   assert.equal(SITE_TITLE_EN.includes('95%'), false);
   assert.equal(isVietnameseQuizEntry(quizEntryUrl('vi')), true);

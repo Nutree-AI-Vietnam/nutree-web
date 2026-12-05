@@ -74,7 +74,7 @@ export function StartupPartners() {
   const { ref, isInView } = useInView({ triggerOnce: false });
 
   return (
-    <section aria-labelledby="startup-partners-title" className="relative pb-16 md:pb-24">
+    <section aria-labelledby="startup-partners-title" className="relative bg-[#FAF9F6] pb-16 pt-4 md:pb-24">
       <div className="container mx-auto px-4">
         <div className="mx-auto mb-6 flex max-w-3xl items-center gap-4 md:mb-8">
           <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />

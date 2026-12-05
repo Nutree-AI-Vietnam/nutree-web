@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { X } from '@phosphor-icons/react';
 import { Logo } from '@/components/ui/Logo';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { LanguageGrid } from './LanguagePicker';
-import { NAV_LINKS } from '@/lib/constants';
+import { getVisibleNavLinks } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 import { getNavHref, getNavLabel } from '@/lib/translations';
 
@@ -19,11 +20,10 @@ const STAGGER_MS = 70;
 const rowDelay = (index: number) => ({ animationDelay: `${index * STAGGER_MS}ms` });
 
 export function MobileMenu({ onClose }: MobileMenuProps) {
-  const { locale, intlHome, t } = useLocale();
+  const { locale, language, intlHome, t } = useLocale();
+  const navLinks = getVisibleNavLinks(language);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // While open the page behind holds still and Escape closes. Focus starts on the close button
-  // and goes back to whatever opened the menu.
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const { overflow } = document.body.style;
@@ -47,43 +47,30 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="menu-overlay-in fixed inset-0 z-50 bg-background/95 backdrop-blur-lg md:hidden"
+      className="menu-overlay-in fixed inset-0 z-50 bg-[#FAF9F6]/95 backdrop-blur-xl md:hidden"
     >
       <div className="flex h-full flex-col">
         {/* Header */}
-        <div className="flex h-16 items-center justify-between px-4">
+        <div className="flex h-16 items-center justify-between border-b border-primary-forest/10 px-4">
           <Logo size="sm" />
           <button
             ref={closeRef}
-            className="flex h-10 w-10 items-center justify-center"
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-primary-forest transition-colors hover:bg-primary-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
             onClick={onClose}
             aria-label="Close menu"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-              aria-hidden="true"
-              className="h-6 w-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <X size={22} weight="bold" aria-hidden="true" />
           </button>
         </div>
 
         {/* Navigation */}
-        <nav className="flex flex-1 flex-col items-center justify-center gap-8">
-          {NAV_LINKS.map((link, index) => (
+        <nav className="flex flex-1 flex-col items-center justify-center gap-6 px-4 py-8">
+          {navLinks.map((link, index) => (
             <div key={link.href} className="menu-item-in" style={rowDelay(index)}>
               <Link
                 href={getNavHref(link.href, locale, intlHome)}
-                className="font-display text-2xl font-semibold text-foreground transition-colors hover:text-primary-emerald"
+                className="font-display text-2xl font-bold tracking-[-0.02em] text-primary-forest transition-colors hover:text-primary-emerald"
                 onClick={onClose}
               >
                 {getNavLabel(link.href, t.nav)}
@@ -92,12 +79,12 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
           ))}
 
           {/* Language picker */}
-          <div className="menu-item-in w-full max-w-xs px-4" style={rowDelay(NAV_LINKS.length)}>
+          <div className="menu-item-in mt-2 w-full max-w-xs" style={rowDelay(navLinks.length)}>
             <LanguageGrid onChoose={onClose} />
           </div>
 
           {/* Store badges */}
-          <div className="menu-item-in w-full max-w-xs px-4" style={rowDelay(NAV_LINKS.length + 1)}>
+          <div className="menu-item-in mt-2 w-full max-w-xs" style={rowDelay(navLinks.length + 1)}>
             <StoreBadges onClick={onClose} className="justify-center" />
           </div>
         </nav>

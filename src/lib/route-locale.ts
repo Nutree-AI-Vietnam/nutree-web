@@ -5,6 +5,7 @@ import {
   toolsIndexFromPath,
   TOOLS_INDEX_PATHS,
 } from './calculator-tools';
+import { CALORIE_SCANNER_PATH } from './calorie-scanner-content';
 import { compareFromPath, compareIndexFromPath, compareSwitchTarget } from './compare/registry';
 import { HOME_PATH } from './home-language';
 import { BLOG_LOCALES } from './blog-locales';
@@ -25,12 +26,14 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   // The twelve page families that exist in all seven languages: /en/terms, /en/faq, /en/why, …
   if (pageFamilyFromPath(pathname)?.language === 'en') return 'en';
   if (pathname === '/en/blog' || pathname.startsWith('/en/blog/')) return 'en';
+  if (pathname === CALORIE_SCANNER_PATH.en) return 'en';
   if (calculatorFromPath(pathname)?.language === 'en') return 'en';
   if (toolsIndexFromPath(pathname) === 'en') return 'en';
   if (compareFromPath(pathname)?.language === 'en' || compareIndexFromPath(pathname) === 'en') return 'en';
   if (pathname === HOME_PATH.vi) return 'vi';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
   if (pathname === '/delete-account') return 'vi';
+  if (pathname === CALORIE_SCANNER_PATH.vi) return 'vi';
   if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
   if (toolsIndexFromPath(pathname) === 'vi') return 'vi';
   if (compareFromPath(pathname)?.language === 'vi' || compareIndexFromPath(pathname) === 'vi') return 'vi';
@@ -53,6 +56,7 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/why', '/en/why'],
   ['/research', '/en/research'],
   ['/contact', '/en/contact'],
+  [CALORIE_SCANNER_PATH.vi, CALORIE_SCANNER_PATH.en],
   [TOOLS_INDEX_PATHS.vi, TOOLS_INDEX_PATHS.en],
   ...CALCULATOR_TOOLS.map((tool) => [CALCULATOR_PATHS[tool].vi, CALCULATOR_PATHS[tool].en] as const),
 ];

@@ -57,7 +57,7 @@ const nextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: ['framer-motion'],
+    optimizePackageImports: ['framer-motion', '@phosphor-icons/react'],
   },
 };
 

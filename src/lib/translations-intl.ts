@@ -98,7 +98,7 @@ const es: HomeOverrides = {
       { label: 'Después de un día de excesos', counter: 'Empezar de cero mañana.', nutree: 'Las calorías extra se reparten en la semana. La proteína se mantiene; los carbohidratos y la grasa se ajustan.' },
     ],
     footnote: '¿Quieres las reglas exactas del presupuesto semanal y sus límites diarios?',
-    footnoteLink: 'Lee las preguntas frecuentes (en inglés)',
+    footnoteLink: 'Lee las preguntas frecuentes',
   },
   testimonials: {
     title: '¿Por qué elegir {Nutree}?',
@@ -229,7 +229,7 @@ const fr: HomeOverrides = {
       { label: 'Après un gros écart', counter: 'Repartir de zéro demain.', nutree: 'Les calories en trop sont réparties sur la semaine. Les protéines restent fixes ; glucides et lipides s’ajustent.' },
     ],
     footnote: 'Vous voulez les règles exactes du budget hebdomadaire et de ses limites quotidiennes ?',
-    footnoteLink: 'Lire la FAQ (en anglais)',
+    footnoteLink: 'Lire la FAQ',
   },
   testimonials: {
     title: 'Pourquoi choisir {Nutree} ?',
@@ -360,7 +360,7 @@ const de: HomeOverrides = {
       { label: 'Nach einem großen Tag', counter: 'Morgen von vorn anfangen.', nutree: 'Zusätzliche Kalorien verteilen sich über die Woche. Protein bleibt fest; Kohlenhydrate und Fett bewegen sich.' },
     ],
     footnote: 'Du willst die genauen Regeln des Wochenbudgets und seiner Tagesgrenzen kennen?',
-    footnoteLink: 'Zur FAQ (auf Englisch)',
+    footnoteLink: 'Zur FAQ',
   },
   testimonials: {
     title: 'Warum {Nutree}?',
@@ -488,7 +488,7 @@ const ja: HomeOverrides = {
       { label: '食べすぎた日のあと', counter: '明日また最初から。', nutree: '超えたカロリーは1週間に配分。たんぱく質は固定、炭水化物と脂質が動きます。' },
     ],
     footnote: '1週間の予算と1日の変動幅の正確なルールを知りたい方は',
-    footnoteLink: 'FAQを読む（英語）',
+    footnoteLink: 'FAQを読む',
   },
   testimonials: {
     title: '{Nutree}が選ばれる理由',
@@ -615,7 +615,7 @@ const zh: HomeOverrides = {
       { label: '吃多了的一天之后', counter: '明天从头再来。', nutree: '多出的卡路里分摊到整周。蛋白质保持不变，碳水和脂肪相应调整。' },
     ],
     footnote: '想了解每周预算及其每日浮动上限的具体规则？',
-    footnoteLink: '阅读常见问题（英文）',
+    footnoteLink: '阅读常见问题',
   },
   testimonials: {
     title: '为什么选择 {Nutree}？',

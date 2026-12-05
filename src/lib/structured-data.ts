@@ -1,5 +1,7 @@
 import { SITE_CONFIG, STORE_RATING } from './constants';
-import { htmlLang, INTL_HOME_METADATA, type HomeLanguage, type IntlLanguage } from './intl-languages';
+import { HOME_APP_FEATURE_LIST, HOME_FAQ_CONTENT } from './home-faq-content';
+import { htmlLang, INTL_HOME_METADATA, isIntlLanguage, type HomeLanguage, type IntlLanguage } from './intl-languages';
+import { pageFamilyPath } from './intl-page-paths';
 import { LEGAL_COMPANY } from './legal-company';
 import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN } from './seo';
 import { translations, type Locale, type TranslationStrings } from './translations';
@@ -7,6 +9,7 @@ import { translations, type Locale, type TranslationStrings } from './translatio
 export const ORGANIZATION_ID = `${SITE_CONFIG.url}/#organization`;
 export const WEBSITE_ID = `${SITE_CONFIG.url}/#website`;
 const LOGO_URL = `${SITE_CONFIG.url}/logo-512.png`;
+const ALL_APP_LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh-Hans'] as const;
 
 export const organization = {
   '@type': 'Organization',
@@ -36,51 +39,94 @@ export const website = {
   publisher: { '@id': ORGANIZATION_ID },
 };
 
-// Google shows app rich results (stars in search) only with a rating and an offer. The rating is
-// the store figure the home page shows (STORE_RATING); the count is the App Store's. The offer is
-// the store price of the download: the listing is free to install and sells plans inside the app.
-const mobileApplication = {
-  '@type': 'MobileApplication',
-  name: SITE_CONFIG.name,
-  alternateName: 'Nutree: Eat With Science',
-  description: SITE_DESCRIPTION,
-  url: SITE_CONFIG.url,
-  image: LOGO_URL,
-  screenshot: `${SITE_CONFIG.url}/images/vi/dashboard.webp`,
-  operatingSystem: 'iOS, Android',
-  applicationCategory: 'HealthApplication',
-  downloadUrl: [SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: STORE_RATING.value,
-    ratingCount: STORE_RATING.appStoreRatingCount,
-    bestRating: '5',
-  },
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
-  publisher: { '@id': ORGANIZATION_ID },
-};
+function faqUrlFor(language: HomeLanguage): string {
+  if (language === 'vi') return `${SITE_CONFIG.url}/faq`;
+  if (language === 'en') return `${SITE_CONFIG.url}/en/faq`;
+  return `${SITE_CONFIG.url}${isIntlLanguage(language) ? pageFamilyPath('faq', language) : '/en/faq'}`;
+}
 
-/** Home page graph: who publishes the site, the site itself, and the app it promotes. */
-export const HOME_STRUCTURED_DATA = {
-  '@context': 'https://schema.org',
-  '@graph': [organization, website, mobileApplication],
-};
+function buildMobileApplication(language: HomeLanguage) {
+  const url = language === 'vi' ? SITE_CONFIG.url : `${SITE_CONFIG.url}/${language}`;
+  const description =
+    language === 'vi'
+      ? SITE_DESCRIPTION
+      : language === 'en'
+        ? SITE_DESCRIPTION_EN
+        : INTL_HOME_METADATA[language].description;
+  const dashboardShot = `${SITE_CONFIG.url}/images/${language === 'vi' ? 'vi' : 'en'}/dashboard.webp`;
+
+  // Google shows app rich results (stars in search) only with a rating and an offer. The rating is
+  // the store figure the home page shows (STORE_RATING); the count is the App Store's. The offer is
+  // the store price of the download: the listing is free to install and sells plans inside the app.
+  return {
+    '@type': 'MobileApplication',
+    name: SITE_CONFIG.name,
+    alternateName: 'Nutree: Eat With Science',
+    description,
+    url,
+    image: LOGO_URL,
+    screenshot: [
+      `${SITE_CONFIG.url}/images/dart/scan-grilled-chicken-bowl.webp`,
+      `${SITE_CONFIG.url}/images/dart/suggest-salmon-avocado.webp`,
+      dashboardShot,
+    ],
+    operatingSystem: 'iOS, Android',
+    applicationCategory: 'HealthApplication',
+    applicationSubCategory: 'AI Calorie Scanner & Nutrition Assistant',
+    inLanguage: [...ALL_APP_LANGUAGES],
+    featureList: [...HOME_APP_FEATURE_LIST[language]],
+    softwareHelp: {
+      '@type': 'CreativeWork',
+      url: faqUrlFor(language),
+    },
+    downloadUrl: [SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: STORE_RATING.value,
+      ratingCount: STORE_RATING.appStoreRatingCount,
+      bestRating: '5',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: language === 'vi' ? 'VND' : 'USD',
+    },
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+function buildHomeFaqNode(language: HomeLanguage) {
+  const faq = HOME_FAQ_CONTENT[language];
+  return {
+    '@type': 'FAQPage',
+    inLanguage: htmlLang(language),
+    mainEntity: faq.items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+/** Home page graph: publisher, website, rich MobileApplication, and homepage FAQPage. */
+export const HOME_STRUCTURED_DATA = homeStructuredData('vi');
 
 export function homeStructuredData(language: HomeLanguage) {
-  if (language === 'vi') return HOME_STRUCTURED_DATA;
-  const url = `${SITE_CONFIG.url}/${language}`;
-  const description = language === 'en' ? SITE_DESCRIPTION_EN : INTL_HOME_METADATA[language].description;
+  const url = language === 'vi' ? SITE_CONFIG.url : `${SITE_CONFIG.url}/${language}`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
       organization,
       { ...website, inLanguage: htmlLang(language), url },
-      { ...mobileApplication, description, url },
+      buildMobileApplication(language),
+      buildHomeFaqNode(language),
     ],
   };
 }
 
-/** FAQPage data for /faq and /en/faq, built from the same questions and answers the page shows. */
 /** FAQPage JSON-LD. The five other languages pass their own FAQ text, since it is not in `translations`. */
 export function faqStructuredData(language: Locale): ReturnType<typeof buildFaqStructuredData>;
 export function faqStructuredData(language: IntlLanguage, faq: TranslationStrings['faq']): ReturnType<typeof buildFaqStructuredData>;

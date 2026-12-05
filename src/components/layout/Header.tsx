@@ -2,59 +2,69 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { List } from '@phosphor-icons/react';
 import { Logo } from '@/components/ui/Logo';
 import { AppleIcon } from '@/components/ui/AppleIcon';
 import { AndroidIcon } from '@/components/ui/AndroidIcon';
 import { LanguagePicker } from './LanguagePicker';
 import { MobileMenu } from './MobileMenu';
 import { cn } from '@/lib/cn';
-import { appStoreUrl, NAV_LINKS, SITE_CONFIG } from '@/lib/constants';
+import { appStoreUrl, getVisibleNavLinks, SITE_CONFIG } from '@/lib/constants';
 import { htmlLang } from '@/lib/intl-languages';
 import { useLocale } from '@/lib/locale-context';
 import { getNavHref, getNavLabel } from '@/lib/translations';
 
 const pillClass =
-  'inline-flex h-10 items-center gap-2 rounded-full border border-primary-forest/20 px-3 text-sm font-medium text-primary-forest transition-colors hover:border-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2';
+  'inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-primary-forest/15 bg-white/80 px-3.5 text-[13px] font-semibold text-primary-forest transition-all duration-200 hover:border-primary-forest/35 hover:bg-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { locale, language, intlHome, t } = useLocale();
+  const navLinks = getVisibleNavLinks(language);
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    // A reload or a /#section link can open the page already scrolled, before this listener
-    // exists; without this read the header stays transparent over the content until the next scroll.
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const sentinel = document.getElementById('top-scroll-sentinel');
+    if (sentinel && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => setIsScrolled(!entry.isIntersecting),
+        { threshold: 0 }
+      );
+      observer.observe(sentinel);
+      return () => observer.disconnect();
+    }
+    return undefined;
   }, []);
 
   return (
     <>
+      {/* Zero-height scroll sentinel: avoids scroll event listener jank */}
+      <div
+        id="top-scroll-sentinel"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 h-12 w-full"
+      />
       <header
         lang={htmlLang(language)}
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 border-b border-primary-forest/10 bg-[#f4faf7]/95 backdrop-blur-xl transition-shadow duration-300',
-          isScrolled && 'shadow-sm'
+          'fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300 backdrop-blur-xl',
+          isScrolled
+            ? 'border-primary-forest/15 bg-[#FAF9F6]/95 shadow-[0_8px_24px_-16px_rgba(26,71,57,0.2)]'
+            : 'border-primary-forest/10 bg-[#EEF4F0]/90'
         )}
       >
-        <div className="container mx-auto px-4">
-          <div className="flex h-16 items-center justify-between md:h-20">
-            {/* Logo */}
+        <div className="container mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="flex h-16 items-center justify-between md:h-[72px]">
             <Logo size="sm" />
 
-            {/* Desktop Navigation */}
-            <nav className="hidden items-center gap-8 lg:flex">
-              {NAV_LINKS.map((link) => (
+            {/* Desktop Navigation — strictly single-line */}
+            <nav className="hidden items-center gap-7 lg:flex">
+              {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={getNavHref(link.href, locale, intlHome)}
-                  className="font-body text-sm text-foreground/70 transition-colors hover:text-foreground"
+                  className="whitespace-nowrap font-body text-[14px] font-medium text-[#2D2926]/75 transition-colors duration-200 hover:text-primary-forest"
                 >
                   {getNavLabel(link.href, t.nav)}
                 </Link>
@@ -62,10 +72,9 @@ export function Header() {
             </nav>
 
             {/* Desktop: language picker + store links */}
-            <div className="hidden items-center gap-3 md:flex">
+            <div className="hidden items-center gap-2.5 md:flex">
               <LanguagePicker />
 
-              {/* Visible store names stay inside the accessible name (WCAG 2.5.3). */}
               <a
                 href={appStoreUrl(language)}
                 aria-label={t.common.appStoreDownloadLabel}
@@ -86,32 +95,18 @@ export function Header() {
 
             {/* Mobile Menu Button */}
             <button
-              className="flex h-10 w-10 items-center justify-center md:hidden"
+              type="button"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-primary-forest transition-colors hover:bg-primary-forest/5 md:hidden"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={isMobileMenuOpen}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-                aria-hidden="true"
-                className="h-6 w-6"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-                />
-              </svg>
+              <List size={24} weight="bold" aria-hidden="true" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && <MobileMenu onClose={closeMobileMenu} />}
     </>
   );
