@@ -231,9 +231,11 @@ export function Footer() {
             <p className="text-[#6B655F]">{address}</p>
           </div>
 
-          <div className="shrink-0">
-            <BoCongThuongBadge alt={t.footer.bctBadgeAlt} />
-          </div>
+          {language === 'vi' && (
+            <div className="shrink-0">
+              <BoCongThuongBadge alt={t.footer.bctBadgeAlt} />
+            </div>
+          )}
         </div>
 
         {/* Bottom Copyright + Quick Legal + 7-Language Switcher */}
