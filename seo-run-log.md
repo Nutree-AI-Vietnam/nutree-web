@@ -110,6 +110,6 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - ES, FR, DE and ZH blogs have one post each, so each new post has 1 inbound link, not 5 (rule 3 cannot be met yet).
 - Step 4e: sitemap resubmitted (pending, 0 errors, `lastDownloaded` 12-05 01:25 UTC); IndexNow accepted 15 URLs (5 posts, 5 blog indexes, 5 topic pages).
 - Queue: rows 45–46 ES, 47–50 ZH, 51–54 VI, 55–58 EN, 59–62 DE, 63–64 FR added; row 17 ES and row 24 FR marked.
-- Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 2 / 12-06; JA 3 / 12-02; ES 2 / 12-06; FR 1 / 12-03; DE 2 / 12-06; ZH 2 / 12-06.
+- Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 3 / 12-06; JA 3 / 12-02; ES 2 / 12-06; FR 1 / 12-03; DE 2 / 12-06; ZH 2 / 12-06.
 - Open `seo/` drafts: #118 (FR). Other open PR: #38 (not this job's).
 - GitHub from the cloud: REST open and squash-merge both worked again.
