@@ -37,6 +37,10 @@ export function MuaGoiPageClient({ serverLocale }: { serverLocale: Locale }) {
   const vietqrPlan = {
     ...copy.plan,
     cta: copy.vietqrCta,
+    assurances:
+      displayLocale === 'vi'
+        ? ['Thanh toán một lần cho 12 tháng', 'Chuyển khoản qua VietQR']
+        : ['One payment for 12 months', 'Bank transfer via VietQR'],
   };
 
   const legalLinks = [

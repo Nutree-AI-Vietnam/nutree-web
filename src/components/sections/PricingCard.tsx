@@ -56,9 +56,11 @@ export function PricingCard({ plan, onSelect }: PricingCardProps) {
             </span>
           </div>
 
-          <p className="mt-8 flex items-baseline gap-2">
-            <span className="font-display text-5xl font-extrabold tracking-tight md:text-6xl">{plan.amount}</span>
-            <span className="text-base font-medium text-white/90">{plan.period}</span>
+          <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="font-display text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">
+              {plan.amount}
+            </span>
+            <span className="whitespace-nowrap text-base font-medium text-white/90">{plan.period}</span>
           </p>
           <p className="mt-2 text-sm text-white/90">{plan.perMonth}</p>
 

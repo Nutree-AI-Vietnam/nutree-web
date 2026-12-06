@@ -435,11 +435,11 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
               </div>
             ) : (
               <>
-                <p className="flex items-baseline gap-2">
-                  <span className="font-display text-5xl font-extrabold tracking-tight tabular-nums md:text-[3.35rem]">
+                <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="font-display text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">
                     {displayedAmount}
                   </span>
-                  <span className="text-base font-medium text-white/90">{plan.period}</span>
+                  <span className="whitespace-nowrap text-base font-medium text-white/90">{plan.period}</span>
                 </p>
                 <p className="mt-1.5 text-sm text-white/85">{displayedPerMonth}</p>
               </>
