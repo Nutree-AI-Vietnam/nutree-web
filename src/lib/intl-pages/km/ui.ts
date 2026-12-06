@@ -1,19 +1,19 @@
 import type { IntlPagesUi } from '../types';
 
 export const ui: IntlPagesUi = {
-  effectiveDate: '発効日',
-  lastUpdated: '最終更新日',
-  version: 'バージョン',
-  legalPolicies: '法的ポリシー',
+  effectiveDate: 'កាលបរិច្ឆេទចូលជាធរមាន',
+  lastUpdated: 'ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ',
+  version: 'កំណែ',
+  legalPolicies: 'គោលការណ៍ផ្លូវច្បាប់',
   legalLinks: {
-    privacy: 'プライバシーポリシー',
-    terms: '利用規約',
-    usage: '利用ポリシー',
-    pricing: '価格ポリシー',
-    payment: '支払いポリシー',
-    cancellation: 'キャンセルと返金',
-    complaints: '苦情とサポート',
+    privacy: 'គោលការណ៍ឯកជនភាព',
+    terms: 'លក្ខខណ្ឌប្រើប្រាស់សេវាកម្ម',
+    usage: 'គោលការណ៍ប្រើប្រាស់',
+    pricing: 'គោលការណ៍តម្លៃ',
+    payment: 'គោលការណ៍ទូទាត់',
+    cancellation: 'ការបោះបង់ និងការសងប្រាក់វិញ',
+    complaints: 'បណ្តឹងតវ៉ា និងជំនួយ',
   },
-  translationNotice: 'このページは英語版の翻訳であり、お客様の便宜のために提供されています。',
-  englishVersion: '英語版を読む',
+  translationNotice: 'ទំព័រនេះជាការបកប្រែពីកំណែភាសាអង់គ្លេស ដែលផ្តល់ជូនដើម្បីភាពងាយស្រួលរបស់អ្នក។',
+  englishVersion: 'អានកំណែភាសាអង់គ្លេស',
 };

@@ -1,19 +1,19 @@
 import type { IntlPagesUi } from '../types';
 
 export const ui: IntlPagesUi = {
-  effectiveDate: '発効日',
-  lastUpdated: '最終更新日',
-  version: 'バージョン',
-  legalPolicies: '法的ポリシー',
+  effectiveDate: 'သက်ရောက်သည့်နေ့',
+  lastUpdated: 'နောက်ဆုံး ပြင်ဆင်သည့်နေ့',
+  version: 'ဗားရှင်း',
+  legalPolicies: 'ဥပဒေဆိုင်ရာ မူဝါဒများ',
   legalLinks: {
-    privacy: 'プライバシーポリシー',
-    terms: '利用規約',
-    usage: '利用ポリシー',
-    pricing: '価格ポリシー',
-    payment: '支払いポリシー',
-    cancellation: 'キャンセルと返金',
-    complaints: '苦情とサポート',
+    privacy: 'ကိုယ်ရေးအချက်အလက် မူဝါဒ',
+    terms: 'ဝန်ဆောင်မှု စည်းမျဉ်းများ',
+    usage: 'အသုံးပြုမှု မူဝါဒ',
+    pricing: 'စျေးနှုန်း မူဝါဒ',
+    payment: 'ငွေပေးချေမှု မူဝါဒ',
+    cancellation: 'ပယ်ဖျက်ခြင်းနဲ့ ငွေပြန်အမ်းခြင်း',
+    complaints: 'တိုင်ကြားချက်နဲ့ အကူအညီ',
   },
-  translationNotice: 'このページは英語版の翻訳であり、お客様の便宜のために提供されています。',
-  englishVersion: '英語版を読む',
+  translationNotice: 'ဤစာမျက်နှာသည် အင်္ဂလိပ်ဗားရှင်း၏ ဘာသာပြန်ဖြစ်ပြီး သင့်အဆင်ပြေစေရန် ပံ့ပိုးထားခြင်း ဖြစ်ပါသည်။',
+  englishVersion: 'အင်္ဂလိပ်ဗားရှင်းကို ဖတ်ရန်',
 };
