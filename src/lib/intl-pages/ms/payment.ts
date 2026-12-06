@@ -2,67 +2,67 @@ import type { LegalPageContent } from '../../legal-content';
 import { LEGAL_COMPANY } from '../../legal-company';
 
 export const payment: LegalPageContent = {
-  title: '支払いポリシー',
+  title: 'Dasar Pembayaran',
   description:
-    'Apple、Google Play、Paddle、および1回限りのVietQRにおけるNutreeのご購入の仕組みと、本ウェブサイトが復元しない内容について説明します。',
-  toc: '目次',
-  backHome: 'ホームに戻る',
-  home: 'ホーム',
-  copyright: 'Nutree. All rights reserved.',
-  links: { privacy: 'プライバシーポリシー', terms: '利用規約' },
+    'Cara pembelian Nutree berfungsi melalui Apple, Google Play, Paddle dan VietQR sekali bayar, serta perkara yang tidak dipulihkan oleh laman web ini.',
+  toc: 'Kandungan',
+  backHome: 'Kembali ke Laman Utama',
+  home: 'Laman Utama',
+  copyright: 'Nutree. Hak cipta terpelihara.',
+  links: { privacy: 'Dasar Privasi', terms: 'Terma Perkhidmatan' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
   updatedDate: '28/11/2026',
   version: '1.1',
   sections: [
     {
-      title: '適用範囲',
+      title: 'Skop',
       body: [
-        `Nutreeは、Appleのアプリ内課金、Google Playのアプリ内課金、Paddleのウェブ決済、および1回限りのVietQRによる銀行振込を通じて提供されます。提供者：${LEGAL_COMPANY.legalNameEn}。住所：${LEGAL_COMPANY.addressEn}。`,
+        `Nutree ditawarkan melalui pembelian dalam aplikasi Apple, pembelian dalam aplikasi Google Play, pembayaran web Paddle dan pemindahan bank VietQR sekali bayar. Pembekal: ${LEGAL_COMPANY.legalNameEn}. Alamat: ${LEGAL_COMPANY.addressEn}.`,
       ],
     },
     {
-      title: '支払方法',
+      title: 'Kaedah pembayaran',
       body: [
-        'Appleのアプリ内課金：Appleアカウントに登録された支払方法でお支払いいただきます。金額は、お客様が確認する前にAppleが表示します。',
-        'Google Playのアプリ内課金：Google Playアカウントに登録された支払方法でお支払いいただきます。金額は、お客様が確認する前にGoogle Playが表示します。',
-        'Paddleのウェブ決済：PaddleはMerchant of Recordであり、決済画面で金額を表示します。Nutreeは、この決済について独自の返金の約束を公表していません。[Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms)をご覧ください。これは、適用法令により放棄が認められない消費者の権利を放棄するものではありません。',
-        'VietQR：決済時に表示される1回限りの金額を振り込みます。自動更新されません。',
-        `${LEGAL_COMPANY.tradeName}は、本ウェブサイト上でカード番号の全桁を保存しません。`,
+        'Pembelian dalam aplikasi Apple: anda membayar dengan kaedah pembayaran pada akaun Apple. Apple menunjukkan jumlahnya sebelum anda mengesahkan.',
+        'Pembelian dalam aplikasi Google Play: anda membayar dengan kaedah pembayaran pada akaun Google Play. Google Play menunjukkan jumlahnya sebelum anda mengesahkan.',
+        'Pembayaran web Paddle: Paddle ialah merchant of record (peniaga rekod) dan menunjukkan jumlahnya dalam proses pembayarannya. Nutree tidak menerbitkan janji bayaran baliknya sendiri untuk pembayaran tersebut. Lihat [Terma Pembeli Paddle](https://www.paddle.com/legal/buyer-terms). Ini tidak mengetepikan hak pengguna yang tidak dibenarkan oleh undang-undang yang terpakai untuk diketepikan.',
+        'VietQR: anda memindahkan jumlah sekali bayar yang ditunjukkan semasa pembayaran. Ia tidak diperbaharui secara automatik.',
+        `${LEGAL_COMPANY.tradeName} tidak menyimpan nombor kad penuh di laman web ini.`,
       ],
     },
     {
-      title: '決済の流れ',
+      title: 'Aliran pembayaran',
       body: [
-        'ご利用になるチャネルを選択してください。Apple、Google Play、Paddle、およびVietQRの画面は、それぞれ、お客様が確認する前に金額を表示します。本ページでは、その金額は公表していません。',
-        'Appleでは、Face ID、Touch ID、またはパスワードを求められることがあります。そのチャネルで確認された金額が、その取引の金額です。',
-        'アクセスは、検証された取引が正常に完了した後に有効になります。',
+        'Pilih saluran yang anda gunakan. Apple, Google Play, Paddle dan skrin VietQR masing-masing menunjukkan jumlahnya sebelum anda mengesahkan. Halaman ini tidak menerbitkan jumlah tersebut.',
+        'Apple mungkin meminta Face ID, Touch ID atau kata laluan. Jumlah yang disahkan pada saluran tersebut ialah jumlah bagi transaksi itu.',
+        'Akses dibuka selepas transaksi berjaya yang disahkan.',
       ],
     },
     {
-      title: '有効化と復元',
+      title: 'Pengaktifan dan pemulihan',
       body: [
-        '完了した購入が、その取引に対する権利となります。本ページは、ウェブサイト上の復元操作について記載しておらず、Paddleのウェブ決済またはVietQRによる振込が自動的に復元されるとも記載していません。',
-        `アクセスが反映されていない場合は、ネットワークと、お支払いに使用したチャネルでのステータスをご確認のうえ、領収書を添えて、[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email} までご連絡ください。`,
+        'Pembelian yang selesai ialah hak kelayakan bagi transaksi tersebut. Halaman ini tidak menerangkan tindakan Pulihkan di laman web, dan ia tidak menyatakan bahawa pembayaran web Paddle atau pemindahan VietQR dipulihkan secara automatik.',
+        `Jika akses tiada, semak rangkaian dan status dalam saluran yang anda gunakan untuk membayar, kemudian hubungi [Facebook Messenger](https://m.me/1019820571221637) atau ${LEGAL_COMPANY.email} bersama resit anda.`,
       ],
     },
     {
-      title: '自動更新と解約',
+      title: 'Pembaharuan automatik dan pembatalan',
       body: [
-        'AppleおよびGoogle Playのプランは、そのストアで解約するまで更新されます。Paddleのウェブ決済は、Paddleを通じて解約するまで更新されます。VietQRは自動更新されません。',
-        'アプリまたはNutreeアカウントを削除しても、Apple、Google Play、またはPaddleのサブスクリプションは解約されません。',
+        'Pelan Apple dan Google Play diperbaharui sehingga dibatalkan di kedai tersebut. Pembayaran web Paddle diperbaharui sehingga dibatalkan melalui Paddle. VietQR tidak diperbaharui secara automatik.',
+        'Memadam aplikasi atau akaun Nutree tidak membatalkan langganan Apple, Google Play atau Paddle.',
       ],
     },
     {
-      title: '失敗した請求、重複した請求、または身に覚えのない請求',
+      title: 'Caj yang gagal, berganda atau tidak dikenali',
       body: [
-        '請求が失敗した場合は、ご利用のチャネル（Apple、Google Play、またはPaddle）の案内に従ってください。VietQRによる振込は1回限りです。完了しなかった場合、決済画面で再度金額が表示されることがあります。本ページでは、再試行の期限は定めていません。',
-        `重複した請求または身に覚えのない請求については、請求元のチャネルでの履歴をご確認ください。Appleでの購入については、Appleアカウントと、他の方が管理している場合はファミリー共有もご確認ください。そのうえで、領収書を添えて、[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email} までご連絡ください。カード番号の全桁は送信しないでください。`,
+        'Jika caj gagal, ikut panduan pada saluran yang anda gunakan: Apple, Google Play atau Paddle. Pemindahan VietQR ialah sekali bayar; jika ia tidak selesai, proses pembayaran boleh menunjukkan jumlahnya semula. Halaman ini tidak menambah tarikh akhir untuk mencuba semula.',
+        `Untuk caj berganda atau tidak dikenali, semak sejarah dalam saluran yang mengenakan caj kepada anda. Untuk pembelian Apple, semak juga akaun Apple dan Perkongsian Keluarga jika orang lain menguruskannya. Kemudian hubungi [Facebook Messenger](https://m.me/1019820571221637) atau ${LEGAL_COMPANY.email} bersama resit. Jangan hantar nombor kad penuh.`,
       ],
     },
     {
-      title: 'お問い合わせ',
+      title: 'Hubungi',
       body: [
-        `お支払いに関するサポート：[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email}。[キャンセルと返金ポリシー](/ms/cancellation)もご覧ください。`,
+        `Bantuan pembayaran: [Facebook Messenger](https://m.me/1019820571221637) atau ${LEGAL_COMPANY.email}. Lihat juga [Dasar Pembatalan & Bayaran Balik](/ms/cancellation).`,
       ],
     },
   ],

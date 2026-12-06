@@ -1,82 +1,82 @@
 import type { BodyFatCopy } from './types';
 
 export const BODY_FAT_MS: BodyFatCopy = {
-  metaTitle: '体脂肪率の計算：米海軍の周囲径法で推定 | Nutree',
+  metaTitle: 'Kalkulator lemak badan: kaedah Tentera Laut AS | Nutree',
   metaDescription:
-    '身長・首回り・ウエスト（女性は腰回りも）から、米海軍の周囲径法で体脂肪率を推定します。測り方と、あらかじめ知っておきたい誤差も説明します。',
-  h1: '体脂肪率の計算',
+    'Anggarkan lemak badan daripada tinggi, leher dan pinggang (serta pinggul bagi wanita) dengan kaedah Tentera Laut AS, cara mengukur dan ralat yang dijangka.',
+  h1: 'Kalkulator lemak badan',
   intro:
-    '身長、首回り、ウエスト（女性は腰回りも）を入力すると、米海軍の周囲径法で体脂肪率を推定します。結果は数ポイントの誤差を含む推定値であり、実測値ではありません。',
+    'Masukkan tinggi, leher dan pinggang anda (serta pinggul bagi wanita) untuk mendapatkan anggaran lemak badan dengan kaedah ukur lilit Tentera Laut AS. Ia ialah anggaran dengan ralat beberapa mata peratusan, bukan ukuran.',
   form: {
-    legend: 'あなたの測定値',
-    neck: '首回り',
-    waist: 'ウエスト',
-    hip: '腰回り',
-    optional: '任意',
-    measureTitle: '測り方',
+    legend: 'Ukuran anda',
+    neck: 'Leher',
+    waist: 'Pinggang',
+    hip: 'Pinggul',
+    optional: 'pilihan',
+    measureTitle: 'Cara mengukur',
     measure: {
-      height: '身長：靴を脱いで、まっすぐ立って測ります。',
-      neck: '首回り：喉頭（のどぼとけ）のすぐ下で、メジャーを皮膚に平らに当てて測ります。',
-      waist: 'ウエスト：胴の最も細い部分で、メジャーを水平にし、皮膚に平らに当てて測ります。',
-      waistMale: 'ウエスト：へその高さで、メジャーを水平にし、皮膚に平らに当てて測ります。',
-      hip: '腰回り：お尻の最も張り出した部分を一周し、メジャーを水平にして測ります。',
+      height: 'Tinggi: berdiri tegak tanpa kasut.',
+      neck: 'Leher: ukur betul-betul di bawah laring (halkum), dengan pita rata pada kulit.',
+      waist: 'Pinggang: ukur pada bahagian badan yang paling ramping, dengan pita mendatar dan rata pada kulit.',
+      waistMale: 'Pinggang: ukur separas pusat, dengan pita mendatar dan rata pada kulit.',
+      hip: 'Pinggul: ukur di sekeliling bahagian punggung yang paling lebar, dengan pita mendatar.',
     },
     outOfRange:
-      '測定値を確認してください。入力できるのは、身長120〜230 cm（47〜91 in）、首回り20〜70 cm（8〜28 in）、ウエスト40〜250 cm（16〜98 in）、腰回り50〜250 cm（20〜98 in）です。',
+      'Sila semak ukuran anda. Alat ini menerima tinggi 120–230 cm (47–91 in), leher 20–70 cm (8–28 in), pinggang 40–250 cm (16–98 in) dan pinggul 50–250 cm (20–98 in).',
     failures: {
-      'waist-not-above-neck': 'ウエスト（女性は腰回りとの合計）が首回りより大きくなる必要があります。測定値を確認してください。',
-      implausible: 'この測定値では、方法が表せる範囲を外れた値になります。測定値を確認してください。',
+      'waist-not-above-neck': 'Ukuran pinggang (tambah pinggul, bagi wanita) mesti lebih besar daripada leher. Sila semak ukuran ini.',
+      implausible: 'Ukuran ini memberikan nilai yang tidak dapat dinyatakan oleh kaedah ini. Sila semaknya.',
     },
   },
   result: {
-    title: 'あなたの結果',
-    bodyFat: '推定体脂肪率',
+    title: 'Keputusan anda',
+    bodyFat: 'Anggaran lemak badan',
     percent: '%',
-    fatMass: '推定脂肪量',
-    leanMass: '推定除脂肪量',
+    fatMass: 'Anggaran jisim lemak',
+    leanMass: 'Anggaran jisim tanpa lemak',
     estimateNote:
-      'これは推定値です。この方法の標準誤差は体脂肪率で3〜4ポイントとされており、実測値は数ポイント高くも低くもなり得ます。実測値が必要な場合は、DEXA検査などの測定を利用します。',
+      'Ini ialah anggaran. Ralat piawai kaedah ini dilaporkan sebanyak 3 hingga 4 mata peratusan lemak badan, jadi nilai yang diukur boleh lebih tinggi atau lebih rendah beberapa mata. Imbasan DEXA atau ukuran yang serupa memberikan nilai yang diukur.',
   },
   how: {
-    title: '計算のしくみ',
+    title: 'Cara ia dikira',
     paragraphs: [
-      '米海軍の方法は、周囲径と身長から体密度を推定し、シリ（Siri）の式で体脂肪率に換算します。体脂肪率（%）＝495÷体密度−450です。この式は、Hodgdon氏とBeckett氏（Naval Health Research Center、1984年）が水兵の標本をもとに作成しました。',
-      '長さをcm、対数を常用対数とすると、男性の体密度は 1.0324−0.19077×log10（ウエスト−首回り）＋0.15456×log10（身長）です。女性は 1.29579−0.35004×log10（ウエスト＋腰回り−首回り）＋0.22100×log10（身長）です。',
-      '例として、身長178 cm、首回り38 cm、ウエスト86 cmの男性では、ウエスト−首回りは48 cmです。体密度は 1.0324−0.19077×1.6812＋0.15456×2.2504＝1.0595 となり、体脂肪率は 495÷1.0595−450＝17.2% です。',
-      '体重も入力すると、推定した体脂肪率を体重に掛けて脂肪量を求め、残りを除脂肪量（脂肪以外のすべて。筋肉、骨、水分、内臓など）として表示します。',
-      'このツールは数値とこの方法の誤差を示すだけで、数値に区分名は付けません。',
+      'Kaedah Tentera Laut AS menganggarkan ketumpatan badan daripada ukur lilit dan tinggi, kemudian menukar ketumpatan kepada lemak badan dengan persamaan Siri: % lemak badan = 495 ÷ ketumpatan − 450. Persamaan ini dihasilkan oleh Hodgdon dan Beckett (Naval Health Research Center, 1984), yang membangunkannya menggunakan sampel kelasi.',
+      'Dengan panjang dalam sentimeter dan logaritma asas 10, ketumpatan bagi lelaki ialah 1.0324 − 0.19077 × log10(pinggang − leher) + 0.15456 × log10(tinggi). Bagi wanita ia ialah 1.29579 − 0.35004 × log10(pinggang + pinggul − leher) + 0.22100 × log10(tinggi).',
+      'Contohnya, seorang lelaki setinggi 178 cm dengan leher 38 cm dan pinggang 86 cm mempunyai pinggang − leher = 48 cm. Ketumpatannya ialah 1.0324 − 0.19077 × 1.6812 + 0.15456 × 2.2504 = 1.0595, jadi lemak badan ialah 495 ÷ 1.0595 − 450 = 17.2%.',
+      'Jika anda turut memasukkan berat anda, alat ini mendarabkannya dengan peratusan anggaran untuk mendapatkan jisim lemak dan menolaknya untuk mendapatkan jisim tanpa lemak, iaitu semua yang bukan lemak: otot, tulang, air dan organ.',
+      'Alat ini memberikan anda angka dan ralat kaedah, dan tidak meletakkan label kategori pada angka itu.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: 'すべての数値は推定値です。この方法の推定の標準誤差は、体脂肪率で3〜4ポイントとされています。米海兵隊員を対象にした研究では、体脂肪の少ない人では高め、体脂肪の多い人では低めに出る傾向があり、2023年の訓練兵の研究ではDXAより平均で約6ポイント低く出ました。つまり誤差は偶然のばらつきだけではありません。海兵隊の研究の著者らは、身体組成の定量的な測定が必要な場面にはこの方法は適さないと結論づけています。メジャーを当てる位置や当て方でも結果は変わります。このツールは成人向けです。結果は一般的な情報であり、医学的助言や診断ではなく、あなたの体がどうあるべきかを示すものでもありません。身体組成については医師などの専門家に相談してください。妊娠中の方、18歳未満の方、持病のある方、摂食障害の経験がある方は特にご相談ください。',
+    title: 'Had kalkulator ini',
+    text: 'Setiap angka ialah anggaran. Ralat piawai anggaran kaedah ini dilaporkan sebanyak 3 hingga 4 mata peratusan lemak badan. Dalam satu kajian terhadap anggota Marin AS, kaedah ini cenderung memberikan bacaan tinggi bagi orang yang kurus dan rendah bagi orang yang mempunyai lemak badan lebih tinggi, dan dalam kajian tahun 2023 terhadap pelatih tentera ia memberikan bacaan kira-kira 6 mata di bawah DXA secara purata, jadi ralatnya bukan rawak semata-mata. Penulis kajian Marin itu menyimpulkan bahawa kaedah ini tidak sesuai apabila ukuran kuantitatif komposisi badan diperlukan. Di mana dan bagaimana pita diletakkan juga mengubah keputusan. Alat ini untuk orang dewasa. Keputusan ini ialah maklumat umum, bukan nasihat perubatan atau diagnosis, dan ia tidak memberitahu anda bagaimana tubuh anda sepatutnya. Dapatkan nasihat doktor atau profesional kesihatan lain tentang komposisi badan, terutamanya jika anda hamil, berumur bawah 18 tahun, mempunyai masalah kesihatan atau sejarah gangguan pemakanan.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Soalan lazim',
   faq: [
     {
-      question: '米海軍の体脂肪率の方法はどのくらい正確ですか？',
+      question: 'Sejauh manakah ketepatan kaedah lemak badan Tentera Laut AS?',
       answer:
-        '推定の標準誤差は体脂肪率で3〜4ポイントとされ、訓練を受けた測定者どうしの再現性は約1ポイント以内とされています。DXAと比べると、集団によって高く出ることも低く出ることもあるため、結果はおおまかな推定値として受け取ってください。',
+        'Ralat piawai anggarannya dilaporkan sebanyak 3 hingga 4 mata peratusan lemak badan, dan pemerhati terlatih dapat mengulang ukuran dengan perbezaan kira-kira 1 mata. Berbanding DXA, ia pernah memberikan bacaan lebih tinggi dan lebih rendah daripada nilai yang diukur bergantung pada kumpulan, jadi anggap keputusan ini sebagai anggaran kasar.',
     },
     {
-      question: 'このツールは、数値が良いか悪いかを教えてくれますか？',
+      question: 'Adakah alat ini memberitahu sama ada angka saya baik atau buruk?',
       answer:
-        'いいえ。数値を示すだけで、評価はしません。数ポイントの誤差を含む1回の推定値から、一人ひとりについて言えることは多くなく、区分名を付けるとこの方法にない精度を示唆してしまうためです。身体組成や健康が気になる場合は、医師に相談してください。',
+        'Tidak. Ia memberikan angka, bukan keputusan penilaian. Satu anggaran dengan ralat beberapa mata tidak dapat menyatakan banyak tentang seseorang, dan label kategori akan membayangkan ketepatan yang lebih tinggi daripada yang dimiliki kaedah ini. Jika anda bimbang tentang komposisi badan atau kesihatan anda, dapatkan nasihat doktor.',
     },
     {
-      question: '首回り・ウエスト・腰回りはどう測りますか？',
+      question: 'Bagaimanakah saya mengukur leher, pinggang dan pinggul?',
       answer:
-        '皮膚に平らに当てた柔らかいメジャーを使います。首回りは喉頭のすぐ下で測ります。ウエストは、男性はへその高さ、女性は胴の最も細い部分で測ります。女性の腰回りは、お尻の最も張り出した部分を一周して測ります。身長は靴を脱いでまっすぐ立って測ります。',
+        'Gunakan pita fleksibel yang diletakkan rata pada kulit. Ukur leher betul-betul di bawah laring. Ukur pinggang separas pusat bagi lelaki dan pada bahagian badan yang paling ramping bagi wanita. Bagi wanita, ukur pinggul di sekeliling bahagian punggung yang paling lebar. Berdiri tegak dan ukur tinggi anda tanpa kasut.',
     },
     {
-      question: '男性ではなぜウエストが首回りより大きい必要があるのですか？',
+      question: 'Mengapa pinggang mesti lebih besar daripada leher bagi lelaki?',
       answer:
-        '式は「ウエスト−首回り」の対数を使い、この差が0より大きいときにしか対数は存在しません。結果が表示されないときは、2か所とも測り、同じ単位で入力しているかを確認してください。',
+        'Persamaan ini mengambil logaritma pinggang tolak leher, yang hanya wujud apabila perbezaan itu melebihi sifar. Jika alat ini tidak menunjukkan keputusan, pastikan anda mengukur kedua-dua bahagian dan memasukkannya dalam unit yang sama.',
     },
     {
-      question: 'BMIとはどう違いますか？',
+      question: 'Apakah bezanya dengan BMI?',
       answer:
-        'BMIは体重と身長だけを使います。この方法は身長と周囲径を使い、体重は任意です。体重は、脂肪量と除脂肪量に分けるためだけに使います。どちらも推定値であり、診断ではありません。',
+        'BMI hanya menggunakan berat dan tinggi. Kaedah ini menggunakan tinggi dan ukur lilit, dan berat adalah pilihan: ia hanya digunakan untuk membahagikan berat anda kepada jisim lemak dan jisim tanpa lemak. Kedua-duanya ialah anggaran dan tiada satu pun merupakan diagnosis.',
     },
   ],
 };

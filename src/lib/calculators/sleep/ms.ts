@@ -1,86 +1,86 @@
 import type { SleepCopy } from './types';
 
 export const SLEEP_MS: SleepCopy = {
-  metaTitle: '睡眠時間計算：年齢別の就寝時刻・起床時刻 | Nutree',
+  metaTitle: 'Kalkulator tidur: waktu tidur dan bangun ikut umur | Nutree',
   metaDescription:
-    '米国睡眠医学会（AASM）が年齢区分ごとに推奨する睡眠時間に合う就寝時刻や起床時刻を計算します。寝つくまでの時間や約90分周期の表示にも対応し、出典も掲載しています。',
-  h1: '睡眠時間計算',
+    'Cari waktu tidur atau bangun yang sesuai dengan tempoh tidur disyorkan AASM untuk kumpulan umur anda, dengan minit untuk terlelap dan kitaran 90 minit.',
+  h1: 'Kalkulator tidur',
   intro:
-    '年齢区分を選び、起きたい時刻または寝る予定の時刻と、寝つくまでにかかる時間を入力すると、推奨される睡眠時間に合う時刻が分かります。出典と限界も説明します。',
+    'Pilih kumpulan umur, masukkan waktu anda perlu bangun atau waktu anda merancang untuk tidur, dan tambah minit yang anda ambil untuk terlelap, untuk melihat waktu yang sesuai dengan jumlah tidur yang disyorkan, berserta sumber dan hadnya.',
   form: {
-    legend: 'あなたの情報',
-    ageGroup: '年齢区分',
+    legend: 'Butiran anda',
+    ageGroup: 'Kumpulan umur',
     ageGroups: {
-      child: { label: '子ども（6〜12歳）', hint: 'AASM：睡眠9〜12時間' },
-      teen: { label: '10代（13〜17歳）', hint: 'AASM：睡眠8〜10時間' },
-      adult: { label: '成人（18歳以上）', hint: 'AASMと睡眠研究学会：睡眠7時間以上' },
+      child: { label: 'Kanak-kanak, 6 hingga 12 tahun', hint: 'AASM: 9 hingga 12 jam tidur' },
+      teen: { label: 'Remaja, 13 hingga 17 tahun', hint: 'AASM: 8 hingga 10 jam tidur' },
+      adult: { label: 'Dewasa, 18 tahun ke atas', hint: 'AASM dan Sleep Research Society: 7 jam tidur atau lebih' },
     },
-    modeLegend: '分かっているのは',
-    modeWake: '起床時刻',
-    modeBed: '就寝時刻',
-    wakeTime: '起床時刻',
-    bedTime: '就寝時刻',
-    latency: '寝つくまでの時間（分）',
-    latencyHint: '初期値は15分です。平均ではないので、ご自身に合わせて変更してください。',
-    outOfRange: '時刻と、0〜120の整数で寝つくまでの時間（分）を入力してください。',
+    modeLegend: 'Saya tahu',
+    modeWake: 'Waktu bangun',
+    modeBed: 'Waktu tidur',
+    wakeTime: 'Waktu bangun',
+    bedTime: 'Waktu tidur',
+    latency: 'Minit untuk terlelap',
+    latencyHint: 'Nilai permulaan 15 untuk anda ubah; ia bukan purata.',
+    outOfRange: 'Masukkan waktu, dan nombor bulat minit untuk terlelap dari 0 hingga 120.',
   },
   result: {
-    title: '結果',
-    bedtimes: '就寝時刻',
-    wakeTimes: '起床時刻',
+    title: 'Keputusan anda',
+    bedtimes: 'Tidur pada',
+    wakeTimes: 'Bangun pada',
     recommended: {
-      child: 'AASMは、6〜12歳の子どもに、24時間あたり9〜12時間の睡眠を習慣的にとることを推奨しています。',
-      teen: 'AASMは、13〜18歳に、24時間あたり8〜10時間の睡眠を習慣的にとることを推奨しています。',
-      adult: 'AASMと睡眠研究学会は、成人に、1晩7時間以上の睡眠を習慣的にとることを推奨しています。',
+      child: 'AASM mengesyorkan 9 hingga 12 jam tidur setiap 24 jam untuk kanak-kanak berumur 6 hingga 12 tahun, secara tetap.',
+      teen: 'AASM mengesyorkan 8 hingga 10 jam tidur setiap 24 jam untuk remaja berumur 13 hingga 18 tahun, secara tetap.',
+      adult: 'AASM dan Sleep Research Society mengesyorkan 7 jam tidur atau lebih setiap malam untuk orang dewasa, secara tetap.',
     },
-    duration: (hours) => `睡眠${hours}時間`,
-    cyclesTitle: '約90分周期で見る',
+    duration: (hours) => `${hours} jam tidur`,
+    cyclesTitle: 'Sebagai kitaran 90 minit',
     cyclesNote:
-      '睡眠の周期は80〜100分ごとに繰り返されるため、90分は丸めた値で、周期は人によっても夜の間でも変わります。上の推奨時間が根拠のある部分で、周期は同じ時刻を別の見方で読むためのものにすぎません。',
-    cycle: (count, hours, minutes) => `${count}周期、${minutes === '0' ? `${hours}時間` : `${hours}時間${minutes}分`}`,
+      'Kitaran tidur bermula semula setiap 80 hingga 100 minit, jadi 90 minit ialah angka bulat, dan kitaran berbeza antara individu dan sepanjang malam. Tempoh yang disyorkan di atas ialah bahagian yang berasaskan bukti; kitaran hanyalah cara lain untuk membaca waktu yang sama.',
+    cycle: (count, hours, minutes) => `${count} kitaran, ${minutes === '0' ? `${hours} j` : `${hours} j ${minutes} min`}`,
     evidenceNote:
-      '入力した時間で寝ついて、そのまま眠り続けると仮定した時刻です。推奨される睡眠時間に合わせたもので、どう感じるかを約束するものではありません。',
+      'Waktu ini menganggap anda terlelap selepas minit yang anda masukkan dan kemudian tidur tanpa terjaga. Ia sesuai dengan tempoh yang disyorkan; ia tidak menjanjikan bagaimana perasaan anda.',
     hour12: false,
   },
   how: {
-    title: '計算方法',
+    title: 'Cara ia dikira',
     paragraphs: [
-      'このページは、1つの時刻から逆算または順算します。起床時刻を入力すると、睡眠時間と寝つくまでの時間を引いて就寝時刻を出します。就寝時刻を入力すると、寝つくまでの時間と睡眠時間を足して起床時刻を出します。時刻は午前0時をまたいで計算されます。たとえば、7:00起床で睡眠8時間、寝つくまで15分なら、前日の22:45です。',
-      '睡眠時間は、米国睡眠医学会（AASM）の2つのコンセンサス・ステートメントに基づいています。成人については、AASMと睡眠研究学会が1晩7時間以上を習慣的にとることを推奨し、9時間を超える睡眠は、若い成人、睡眠不足を取り戻している人、病気のある人には適切な場合があるとも述べています。6〜12歳の子どもについてAASMは24時間あたり9〜12時間、13〜18歳は8〜10時間を推奨しています。このページは、その範囲内の整数の時間を表示します（成人は7、8、9時間）。',
-      '成人については、90分の倍数としても時刻を表示します。NHLBIは、睡眠の周期は80〜100分ごとに繰り返され、通常は1晩に4〜6周期あると説明しているため、90分は丸めた値です。5周期は7時間30分、6周期は9時間です。睡眠段階の構成も夜の間に変わり、根拠があるのは推奨時間のほうなので、周期は同じ時刻を別の見方で読むためのものです。NHLBIは睡眠のパターンが成長とともに変わると述べているため、子どもと10代には周期を表示しません。',
-      '6歳未満の子どもについてのAASMのステートメントは、昼寝を含めた24時間で示されているため、夜だけの就寝時刻を導くことはできず、これらの年齢は対象に含めていません。',
+      'Halaman ini mengira ke belakang atau ke hadapan daripada satu waktu. Jika anda memasukkan waktu bangun, ia menolak tempoh tidur dan minit yang anda ambil untuk terlelap untuk memberikan waktu tidur. Jika anda memasukkan waktu tidur, ia menambah minit untuk terlelap dan tempoh tidur untuk memberikan waktu bangun. Waktu boleh melepasi tengah malam: bangun pada 07:00 dengan 8 jam tidur dan 15 minit untuk terlelap memberikan 22:45 pada malam sebelumnya.',
+      'Tempoh ini diambil daripada dua kenyataan konsensus American Academy of Sleep Medicine (AASM). Untuk orang dewasa, AASM dan Sleep Research Society mengesyorkan 7 jam atau lebih setiap malam secara tetap, dan menambah bahawa lebih daripada 9 jam mungkin sesuai untuk dewasa muda, orang yang sedang pulih daripada hutang tidur dan orang yang sakit. Untuk kanak-kanak berumur 6 hingga 12 tahun, AASM mengesyorkan 9 hingga 12 jam setiap 24 jam, dan untuk remaja berumur 13 hingga 18 tahun, 8 hingga 10 jam. Halaman ini menunjukkan jam bulat dalam julat tersebut; untuk orang dewasa, 7, 8 dan 9 jam.',
+      'Untuk orang dewasa, halaman ini turut menunjukkan waktu sebagai gandaan 90 minit. NHLBI menyatakan kitaran tidur bermula semula setiap 80 hingga 100 minit dan biasanya terdapat empat hingga enam kitaran semalam, jadi 90 minit ialah angka bulat; lima kitaran ialah 7 jam 30 minit dan enam ialah 9 jam. Campuran peringkat tidur juga berubah sepanjang malam, dan tempoh yang disyorkan ialah bahagian yang berasaskan bukti, jadi kitaran hanyalah cara lain untuk membaca waktu yang sama. Ia tidak ditunjukkan untuk kanak-kanak dan remaja, kerana NHLBI menyatakan corak tidur berubah apabila seseorang meningkat dewasa.',
+      'Kenyataan AASM untuk kanak-kanak bawah 6 tahun mengira tidur siang dalam tempoh 24 jam, jadi waktu tidur malam sahaja tidak dapat dikira daripadanya, dan umur tersebut tidak dimasukkan.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: '推奨される睡眠時間は、集団に対する睡眠量であり、どう感じるか、どれだけよく眠れるかを約束するものではありません。AASMのステートメントが述べるとおり、必要な睡眠量は遺伝、行動、医学、環境の要因によって人ごとに異なります。このツールは、入力した時間で寝ついてそのまま眠り続けると仮定していますが、実際の夜はそれほど規則的ではありません。表示する時刻は一般的な情報であり、医学的助言ではなく、睡眠の問題を診断したり治療したりするものでもありません。睡眠の悩みが続く場合は、医師に相談してください。妊娠中の方、18歳未満の方、病気のある方で、どれだけ眠るのがよいか分からない場合も、医師に相談してください。',
+    title: 'Had kalkulator ini',
+    text: 'Tempoh yang disyorkan ialah jumlah tidur untuk kumpulan orang, bukan janji tentang bagaimana perasaan anda atau sebaik mana anda akan tidur, dan keperluan tidur individu berbeza mengikut faktor genetik, tingkah laku, perubatan dan persekitaran, seperti yang dinyatakan dalam kenyataan AASM. Alat ini menganggap anda terlelap selepas minit yang anda masukkan dan tidur tanpa terjaga; malam sebenar kurang teratur. Waktu ini ialah maklumat umum, bukan nasihat perubatan, dan alat ini tidak mendiagnosis atau merawat sebarang masalah tidur. Jika anda mengalami masalah tidur yang berterusan, berbincanglah dengan doktor. Dapatkan juga nasihat doktor jika anda hamil, berumur bawah 18 tahun atau mempunyai masalah kesihatan dan tidak pasti berapa banyak tidur yang sesuai untuk anda.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Soalan lazim',
   faq: [
     {
-      question: '何時間眠る必要がありますか。',
+      question: 'Berapa jam tidur yang saya perlukan?',
       answer:
-        'AASMと睡眠研究学会は、成人に1晩7時間以上を習慣的にとることを推奨しています。AASMは、6〜12歳に9〜12時間、13〜18歳に8〜10時間を推奨しています。必要な睡眠量は人によって異なるため、これは集団に対する推奨であり、すべての人に合う数字ではありません。',
+        'AASM dan Sleep Research Society mengesyorkan 7 jam atau lebih setiap malam untuk orang dewasa secara tetap. AASM mengesyorkan 9 hingga 12 jam untuk kanak-kanak berumur 6 hingga 12 tahun dan 8 hingga 10 jam untuk remaja berumur 13 hingga 18 tahun. Keperluan individu berbeza, jadi ini ialah cadangan untuk kumpulan, bukan angka yang sesuai untuk setiap orang.',
     },
     {
-      question: '6:30に起きる場合、何時に寝ればよいですか。',
+      question: 'Pukul berapa saya patut tidur jika saya bangun pada 06:30?',
       answer:
-        '寝つくまでに15分かかる場合、睡眠7時間なら23:15、8時間なら22:15、9時間なら21:15にはベッドに入ることになります。上の欄にご自身の起床時刻と寝つくまでの時間を入力すると、ご自身の時刻が分かります。',
+        'Jika anda mengambil 15 minit untuk terlelap, 7 jam tidur bermakna berada di katil sebelum 23:15, 8 jam sebelum 22:15 dan 9 jam sebelum 21:15. Masukkan waktu bangun dan minit untuk terlelap anda sendiri di atas untuk melihat waktu anda.',
     },
     {
-      question: '睡眠の周期は本当に90分ですか。',
+      question: 'Adakah kitaran tidur benar-benar 90 minit?',
       answer:
-        'おおよそです。NHLBIは、周期は80〜100分ごとに繰り返され、通常は1晩に4〜6周期あり、深い睡眠は夜の前半に、レム睡眠は後半に多いと説明しています。そのため90分は丸めた値で、周期を数えることは推奨される睡眠時間の代わりにはなりません。',
+        'Lebih kurang. NHLBI menyatakan kitaran bermula semula setiap 80 hingga 100 minit, biasanya dengan empat hingga enam kitaran semalam, dan tidur nyenyak lebih kerap pada awal malam manakala tidur REM kemudiannya. Jadi 90 minit ialah angka bulat, dan mengira kitaran bukan pengganti tempoh yang disyorkan.',
     },
     {
-      question: '赤ちゃんや幼い子どもの時刻が出ないのはなぜですか。',
+      question: 'Mengapa tiada waktu untuk bayi dan kanak-kanak kecil?',
       answer:
-        '6歳未満の子どもに対するAASMの推奨は、昼寝を含めた24時間あたりで示されているため、夜の就寝時刻1つに換算できません。生後4か月未満の乳児については、正常な範囲が広く根拠も限られるとして、AASMは推奨を示していません。',
+        'Cadangan AASM untuk kanak-kanak bawah 6 tahun diberikan setiap 24 jam termasuk tidur siang, jadi ia tidak boleh ditukar kepada satu waktu tidur malam. Untuk bayi bawah 4 bulan, AASM tidak memberikan cadangan, dengan merujuk kepada variasi normal yang luas dan bukti yang terhad.',
     },
     {
-      question: 'このツールは不眠や睡眠の悩みに役立ちますか。',
+      question: 'Bolehkah alat ini membantu insomnia atau tidur yang kurang baik?',
       answer:
-        'いいえ。推奨される睡眠時間と入力した時刻で計算するだけで、何かを診断したり治療したりするものではありません。睡眠の悩みが続く場合は、医師に相談してください。',
+        'Tidak. Ia hanya membuat pengiraan aritmetik dengan tempoh yang disyorkan dan waktu yang anda masukkan, dan ia tidak mendiagnosis atau merawat apa-apa. Jika anda mengalami masalah tidur yang berterusan, berbincanglah dengan doktor.',
     },
   ],
 };

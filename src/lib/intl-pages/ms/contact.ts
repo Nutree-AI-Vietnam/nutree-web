@@ -1,31 +1,31 @@
 import type { IntlPagesContent } from '../types';
 
 export const contact: IntlPagesContent['contact'] = {
-  title: 'どのようなご用件ですか？ | Nutree',
+  title: 'Bagaimana kami boleh membantu? | Nutree',
   description:
-    'ご質問、ご意見、思いどおりに動かないことなど、お気軽にご連絡ください。あなたに合った連絡手段を選んで、Nutreeチームに直接お問い合わせいただけます。',
+    'Ada soalan, maklum balas atau sesuatu yang tidak berfungsi seperti dijangka? Pilih saluran yang paling sesuai dan hubungi pasukan Nutree secara terus.',
   copy: {
-    eyebrow: '担当者に直接ご相談ください',
-    title: 'どのようなご用件ですか？',
+    eyebrow: 'Bercakap dengan manusia sebenar',
+    title: 'Bagaimana kami boleh membantu?',
     description:
-      'ご質問、ご意見、思いどおりに動かないことなど、お気軽にご連絡ください。あなたに合った連絡手段を選んで、Nutreeチームに直接お問い合わせいただけます。',
-    responseNote: 'サポートのご依頼には、メールとMessengerがおすすめです。できるだけ早くお返事します。',
-    backHome: 'ホームに戻る',
-    languageLabel: '言語を切り替える',
+      'Ada soalan, maklum balas atau sesuatu yang tidak berfungsi seperti dijangka? Pilih saluran yang paling sesuai untuk anda dan hubungi pasukan Nutree secara terus.',
+    responseNote: 'E-mel dan Messenger paling sesuai untuk permintaan sokongan. Kami biasanya membalas secepat mungkin.',
+    backHome: 'Kembali ke laman utama',
+    languageLabel: 'Tukar bahasa',
     email: {
-      name: 'メール',
-      description: 'アカウントのご質問、詳しいご意見、技術的なサポートに最適です。',
-      action: 'メールを送る',
+      name: 'E-mel',
+      description: 'Paling sesuai untuk soalan akaun, maklum balas terperinci dan sokongan teknikal.',
+      action: 'Hantar e-mel',
     },
     messenger: {
       name: 'Messenger',
-      description: 'Facebookで気軽にメッセージを送って、Nutreeチームとチャットできます。',
-      action: 'Messengerを開く',
+      description: 'Hantar mesej ringkas kepada kami dan bersembang dengan pasukan Nutree di Facebook.',
+      action: 'Buka Messenger',
     },
     tiktok: {
       name: 'TikTok',
-      description: 'Nutreeをフォローすると、栄養のコツ、製品のアップデート、短いチュートリアルが見られます。',
-      action: 'TikTokを見る',
+      description: 'Ikuti Nutree untuk tip pemakanan, kemas kini produk dan tutorial ringkas.',
+      action: 'Lawati TikTok',
     },
   },
 };

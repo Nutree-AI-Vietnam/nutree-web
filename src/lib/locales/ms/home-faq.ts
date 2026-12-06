@@ -2,31 +2,31 @@ import type { HOME_FAQ_CONTENT } from '../../home-faq-content';
 
 // ms: translation of the English source. See docs/adding-a-language.md.
 export const homeFaq: (typeof HOME_FAQ_CONTENT)['ja'] = {
-    eyebrow: 'よくある質問',
-    title: 'AIカロリースキャナーの仕組みと使い方',
-    subtitle: '写真スキャン、バーコード読取、週間カロリー調整、ヘルスケア連携について解説します。',
-    allFaqLabel: 'よくある質問をすべて見る',
-    toolsHubLabel: 'TDEE・カロリー計算ツールを見る',
+    eyebrow: 'Soalan lazim',
+    title: 'Cara pengimbas kalori AI berfungsi dalam kehidupan harian',
+    subtitle: 'Jawapan terus tentang imbasan gambar makanan, carian kod bar, pengimbangan semula kalori mingguan dan penyegerakan peranti boleh pakai.',
+    allFaqLabel: 'Baca semua Soalan Lazim',
+    toolsHubLabel: 'Terokai kalkulator TDEE & kalori',
     items: [
       {
-        question: '写真からAIがどのようにカロリーとPFCを推定しますか？',
+        question: 'Bagaimanakah pengimbas kalori gambar AI Nutree menganggarkan sesuatu hidangan?',
         answer:
-          '食事を撮影すると、NutreeのAIが料理を食材ごとに分解し、カロリー・たんぱく質・炭水化物・脂質・微量栄養素を推定します。記録前に分量倍率や個別食材を手軽に微調整できます。',
+          'Ambil gambar pinggan anda dan Nutree akan memecahkan hidangan itu kepada bahan-bahan individu, lalu menganggarkan kalori, protein, karbohidrat, lemak dan mikronutrien utama. Anda boleh melaraskan gandaan saiz hidangan atau mengedit mana-mana bahan sebelum merekodnya.',
       },
       {
-        question: '写真以外にバーコードや栄養成分表示のスキャンにも対応していますか？',
+        question: 'Bolehkah saya mengimbas kod bar dan label pemakanan, atau merekod melalui suara dan teks?',
         answer:
-          'はい。料理写真のスキャンに加え、バーコード読み取り、栄養成分表示ラベルの撮影、音声・テキスト入力、食品データベース検索に対応しています。',
+          'Boleh. Selain imbasan gambar makanan, Nutree membaca kod bar pada makanan berbungkus, mentafsir label pemakanan bercetak, menerima penerangan suara atau teks biasa, dan menyediakan carian terus dalam pangkalan data makanan.',
       },
       {
-        question: '1日だけカロリー目標を超えてしまった場合はどうなりますか？',
+        question: 'Apa yang berlaku apabila satu makan malam melebihi sasaran kalori harian saya?',
         answer:
-          'Nutreeの週間カロリー予算が超過分を残りの曜日にゆるやかに配分します。たんぱく質目標は維持しつつ、炭水化物と脂質を自動で調整します。',
+          'Nutree menjejak bajet kalori mingguan dan bukannya menghukum satu-satu hari. Sasaran protein anda kekal tetap manakala karbohidrat dan lemak diimbangi semula secara beransur-ansur pada baki hari dalam minggu itu, dan semakan setiap Isnin melaraskan sasaran mengikut trend anda.',
       },
       {
-        question: 'Apple HealthやHealth Connectとの連携はできますか？',
+        question: 'Adakah Nutree menyokong masakan antarabangsa serta Apple Health atau Health Connect?',
         answer:
-          'はい。7言語と幅広い日常食に対応し、歩数やワークアウト消費カロリーをApple HealthおよびHealth Connectと同期できます。',
+          'Ya. Nutree mengenali masakan harian di rumah, hidangan Vietnam dan hidangan antarabangsa dalam 7 bahasa, serta menyegerakkan langkah dan aktiviti senaman dengan Apple Health dan Android Health Connect.',
       },
     ],
   };

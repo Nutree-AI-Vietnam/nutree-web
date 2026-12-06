@@ -1,29 +1,24 @@
 import type { IdealWeightCopy } from './types';
 
 export const IDEAL_WEIGHT_MS: IdealWeightCopy = {
-  metaTitle: '適正体重の範囲の計算：BMI 18.5〜24.9と標準体重式 | Nutree',
+  metaTitle: 'Kalkulator julat berat badan sihat dan berat ideal | Nutree',
   metaDescription:
-    '身長からBMI 18.5〜24.9に当たる体重の範囲を示し、昔から使われる4つの標準体重式を歴史的な推定値として並べます。出典つき。',
-  h1: '適正体重の範囲の計算',
+    'Lihat julat berat yang sepadan dengan BMI 18.5–24.9 pada ketinggian anda, bersama empat formula berat ideal klasik sebagai anggaran sejarah, dengan sumber.',
+  h1: 'Kalkulator julat berat badan sihat',
   intro:
-    '性別と身長を入力すると、その身長でBMI 18.5〜24.9に当たる体重の範囲が分かります。その下に、昔から使われる4つの「標準（理想）体重」の式を、歴史的な推定値として示します。唯一の理想の体重というものはありません。',
+    'Masukkan jantina dan tinggi anda untuk melihat julat berat yang sepadan dengan BMI 18.5–24.9 pada ketinggian anda. Di bawahnya, empat formula “berat ideal” klasik ditunjukkan sebagai anggaran sejarah. Tiada satu berat ideal yang tunggal.',
   form: {
-    legend: 'あなたの情報',
-    outOfRange: 'このツールは、身長120〜230 cm（47〜91 in）の成人向けです。',
+    legend: 'Butiran anda',
+    outOfRange: 'Alat ini untuk orang dewasa dengan tinggi 120–230 cm (47–91 in).',
   },
   result: {
-    title: 'あなたの結果',
-    rangeTitle: 'BMI 18.5〜24.9に当たる体重の範囲（WHO）',
-    rangeValue: (low, high, unit) => `${low}〜${high} ${unit}`,
-    rangeNote: 'WHOの成人向けBMI 18.5〜24.9を、あなたの身長に当てはめた範囲です。このページで健康の目安とするのはこの範囲です。',
-    asian: {
-      title: 'アジア人集団向けの参考値',
-      value: (kg, unit) => `BMI 23.0で ${kg} ${unit}`,
-      note: 'WHOは、BMI 25未満でもすでに2型糖尿病や心臓病のリスクが高いアジアの人が多いことから、BMI 23.0をアジア人集団向けの公衆衛生上の最初の行動目安としました。これは参考値であり、目標ではありません。',
-    },
-    classicTitle: '昔から使われる式（歴史的な推定値）',
+    title: 'Keputusan anda',
+    rangeTitle: 'Julat berat pada BMI 18.5–24.9 (WHO)',
+    rangeValue: (low, high, unit) => `${low}–${high} ${unit}`,
+    rangeNote: 'Ini ialah julat BMI dewasa WHO 18.5–24.9 yang digunakan pada ketinggian anda. Ia ialah rujukan kesihatan di halaman ini.',
+    classicTitle: 'Formula klasik (anggaran sejarah)',
     classicNote:
-      'これらの式は、身長と体重の表をもとに、また薬の投与量を決めるために作られたもので、健康の目標として作られたものではありません。身長を1つの数値にするだけで、年齢、体格、人種は考慮しません。参考として載せています。',
+      'Formula ini dibina daripada jadual tinggi-berat dan untuk penentuan dos ubat, bukan sebagai sasaran kesihatan. Ia menukar ketinggian kepada satu angka dan mengabaikan umur, bentuk badan dan etnik. Ia ditunjukkan sebagai rujukan sahaja.',
     formulas: {
       devine: { name: 'Devine', year: '1974' },
       robinson: { name: 'Robinson', year: '1983' },
@@ -32,48 +27,47 @@ export const IDEAL_WEIGHT_MS: IdealWeightCopy = {
     },
     formulaValue: (kg, unit) => `${kg} ${unit}`,
     belowFiveFeet:
-      '昔から使われる式は5フィート（152.4 cm）以上の身長を対象にしているため、この身長では表示しません。上のBMIの範囲は引き続き当てはまります。',
+      'Formula klasik ditulis untuk ketinggian 5 kaki (152.4 cm) ke atas, jadi ia tidak ditunjukkan pada ketinggian ini. Julat BMI di atas masih terpakai.',
   },
   how: {
-    title: '計算のしくみ',
+    title: 'Cara ia dikira',
     paragraphs: [
-      '範囲は、あなたの身長でBMI 18.5のときとBMI 24.9のときの体重で、BMI×身長（m）の2乗で求めます。BMI 18.5〜24.9は、WHOの成人の分類の「正常範囲」（18.50〜24.99）に含まれ、値は男女で同じです。たとえば身長1.70 mなら、18.5×2.89＝53.5 kgから24.9×2.89＝72.0 kgまでです。',
-      '日本語ページでは、BMI 23.0のときの体重も示します。これは、2004年のWHO専門家会議がアジア人集団向けに示した公衆衛生上の行動目安（23.0、27.5、32.5、37.5）のうち最初のものです。WHOの基準値そのものは、国際的な分類としてそのまま維持されています。',
-      '4つの式は、身長だけから体重を推定します。5フィートを超える1インチごとに一定量を足す形で、切片＋傾きで表されます。Devine（1974）：男性は50 kg＋1インチあたり2.3 kg、女性は45.5 kg＋1インチあたり2.3 kg。Robinson（1983）：男性52 kg＋1.9 kg、女性49 kg＋1.7 kg。Miller（1983）：男性56.2 kg＋1.41 kg、女性53.1 kg＋1.36 kg。Hamwi（1964）：男性106 lb＋6 lb、女性100 lb＋5 lbで、ここではkgに換算しています。',
-      'PaiとPaloucek（2000）は、これらの式のもとをたどると、身長と体重の表と薬の投与量の計算に行き着くと述べています。Devineの式は、そうした表から出た昔の経験則と合っており、その後に保険会社の表へ当てはめて作られた式も似た結果になりました。式どうしが近いのは、もとの表がおおむね一致しているからで、健康な体重を定義しているからではありません。',
-      'どの式も身長に対して1つの数値を出すだけなので、あなたにとっての健康な体重は分かりません。このページで健康の目安にするのはBMIの範囲ですが、それにも下に述べる限界があります。',
+      'Julat ini ialah berat pada BMI 18.5 dan BMI 24.9 bagi ketinggian anda, iaitu BMI × kuasa dua tinggi dalam meter. BMI 18.5–24.9 berada dalam “julat normal” klasifikasi dewasa WHO (18.50–24.99), dan nilainya sama bagi lelaki dan perempuan. Contohnya, pada 1.70 m julatnya ialah 18.5 × 2.89 = 53.5 kg hingga 24.9 × 2.89 = 72.0 kg.',
+      'Empat formula klasik menganggarkan berat daripada ketinggian sahaja, sebagai pintasan tambah cerun bagi setiap inci melebihi 5 kaki. Devine (1974): lelaki 50 kg + 2.3 kg setiap inci, wanita 45.5 kg + 2.3 kg setiap inci. Robinson (1983): lelaki 52 kg + 1.9 kg, wanita 49 kg + 1.7 kg. Miller (1983): lelaki 56.2 kg + 1.41 kg, wanita 53.1 kg + 1.36 kg. Hamwi (1964): lelaki 106 lb + 6 lb, wanita 100 lb + 5 lb, ditukar kepada kilogram di sini.',
+      'Pai dan Paloucek (2000) menjejak asal persamaan ini kepada jadual tinggi-berat dan penentuan dos ubat. Persamaan Devine sepadan dengan panduan umum lama daripada jadual sedemikian, dan persamaan kemudian yang dipadankan dengan jadual insurans menghasilkan nilai yang serupa dengannya. Ia bersetuju antara satu sama lain kerana jadual asalnya secara umum bersetuju, bukan kerana ia mentakrifkan berat badan yang sihat.',
+      'Oleh sebab setiap formula memberikan satu angka bagi satu ketinggian, tiada satu pun yang dapat memberitahu berat badan yang sihat untuk anda. Julat BMI ialah rujukan kesihatan yang digunakan di halaman ini, dan ia mempunyai hadnya sendiri, seperti yang diterangkan di bawah.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: '唯一の理想の体重というものはありません。BMIは身長と体重だけを使うため、筋肉と脂肪を区別できず、脂肪のつき方も分かりません。WHOの基準値は年齢や性別で変わりません。WHOは、同じBMIでも集団によって体脂肪の程度が同じとは限らないと述べています。昔から使われる式は薬の投与量のために作られたもので、今も使う臨床家は1つの数値より体重の範囲を好みます。このツールは成人向けです。結果は一般的な情報であり、医学的助言や診断ではなく、体重を増やすべき・減らすべきと言うものでもありません。体重については医師に相談してください。妊娠中の方、18歳未満の方、持病のある方、摂食障害の経験がある方は特にご相談ください。',
+    title: 'Had kalkulator ini',
+    text: 'Tiada satu berat ideal yang tunggal. BMI hanya menggunakan tinggi dan berat, jadi ia tidak dapat membezakan otot daripada lemak dan tidak menunjukkan di mana lemak disimpan, dan nilai WHO tidak berubah mengikut umur atau jantina. WHO menyatakan bahawa BMI yang sama mungkin tidak bermaksud tahap kegemukan yang sama dalam populasi yang berbeza. Formula klasik dibina untuk penentuan dos ubat, dan doktor yang masih menggunakannya lebih suka julat berat berbanding satu angka. Alat ini untuk orang dewasa. Keputusan ini ialah maklumat umum, bukan nasihat perubatan atau diagnosis, dan ia tidak menyatakan bahawa anda perlu menambah atau menurunkan berat badan. Dapatkan nasihat doktor tentang berat badan anda, terutamanya jika anda hamil, berumur bawah 18 tahun, mempunyai masalah kesihatan atau sejarah gangguan pemakanan.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Soalan lazim',
   faq: [
     {
-      question: '私の理想の体重はいくつですか？',
+      question: 'Berapakah berat ideal saya?',
       answer:
-        '唯一の理想の体重というものはありません。このページでは、身長でBMI 18.5〜24.9に当たる体重の範囲（WHOの成人向けの目安）と、昔から使われる4つの式を歴史的な推定値として示します。',
+        'Tiada satu berat ideal yang tunggal. Halaman ini menunjukkan julat berat yang sepadan dengan BMI 18.5–24.9 pada ketinggian anda, iaitu julat rujukan WHO untuk orang dewasa, dan empat formula klasik sebagai anggaran sejarah.',
     },
     {
-      question: '4つの式で数値が違うのはなぜですか？',
+      question: 'Mengapa empat formula memberikan angka yang berbeza?',
       answer:
-        'もとになった表や経験則が違うためです。DevineとHamwiは単純な経験則で、RobinsonとMillerはメトロポリタン生命保険の1959年と1983年の身長体重表に当てはめて作られました。身長170 cmでは4つの数値の差は2 kg未満で、BMIの範囲の幅に比べるとわずかです。',
+        'Ia berasal daripada jadual dan panduan umum yang berbeza. Devine dan Hamwi ialah peraturan mudah, manakala Robinson dan Miller dipadankan dengan jadual tinggi-berat Metropolitan Life tahun 1959 dan 1983. Pada 170 cm, empat angka itu berbeza kurang daripada 2 kg, iaitu kecil berbanding kelebaran julat BMI.',
     },
     {
-      question: 'これらの式は健康の目標ですか？',
+      question: 'Adakah formula ini sasaran kesihatan?',
       answer:
-        'いいえ。身長と体重の表をもとに、また薬の投与量のために作られ、そこでは除脂肪体重の代わりとして使われました。どの体重が最も健康的かを示すために作られたものではなく、ここで健康の目安とするのはBMIの範囲です。',
+        'Tidak. Ia dibina daripada jadual tinggi-berat dan untuk penentuan dos ubat, di mana ia digunakan sebagai pengganti berat badan tanpa lemak. Ia tidak direka untuk menyatakan berat yang paling sihat, dan julat BMI ialah rujukan kesihatan di sini.',
     },
     {
-      question: 'BMIの範囲がこんなに広いのはなぜですか？',
+      question: 'Mengapa julat BMI begitu luas?',
       answer:
-        '同じ身長でも体格は人によって違うので、1つの体重がすべての人に合うことはありません。身長1.70 mでは範囲は53.5 kgから72.0 kgまでで、幅は約18 kgです。範囲内ならどの体重でも、BMIは18.5〜24.9に収まります。',
+        'Orang yang sama tinggi berbeza dari segi bentuk badan, jadi satu berat tidak sesuai untuk semua orang. Pada 1.70 m, julatnya dari 53.5 kg hingga 72.0 kg, iaitu perbezaan kira-kira 18 kg. Berat di mana-mana dalam julat ini memberikan BMI dalam lingkungan 18.5–24.9.',
     },
     {
-      question: '私の身長で昔の式が表示されないのはなぜですか？',
+      question: 'Mengapa formula klasik tiada pada ketinggian saya?',
       answer:
-        '式は5フィート（152.4 cm）以上の身長を対象にしており、それを超える1インチごとに一定量を足す形だからです。152.4 cm未満では、BMIの範囲だけを表示します。',
+        'Ia ditulis untuk ketinggian 5 kaki (152.4 cm) ke atas, kerana ia menambah jumlah tetap bagi setiap inci melebihi ketinggian itu. Di bawah 152.4 cm, alat ini hanya menunjukkan julat BMI.',
     },
   ],
 };

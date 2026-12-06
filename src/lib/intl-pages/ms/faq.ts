@@ -1,177 +1,163 @@
 import type { TranslationStrings } from '../../translations';
 
 export const faq: TranslationStrings['faq'] = {
-  pageTitle: 'よくある質問',
+  pageTitle: 'Soalan Lazim',
   pageDescription:
-    'Nutreeに関するよくある質問への回答をご覧いただけます。食事の記録、サブスクリプション、アカウントの削除、対応言語、サポートへの連絡方法などを掲載しています。',
+    'Dapatkan jawapan kepada soalan lazim tentang Nutree: merekod hidangan, langganan, pemadaman akaun, bahasa dan cara menghubungi sokongan.',
   sections: [
     {
-      title: 'はじめに',
+      title: 'Bermula',
       items: [
         {
-          question: 'Nutree AIとは何ですか？',
+          question: 'Apakah itu Nutree AI?',
           answer:
-            'Nutreeは、マクロ栄養素を記録し、食事を計画し、1日の目標を自動で調整するAI栄養アシスタントです。単なるカロリーカウンターではなく、お客様の目標を理解し、週ごとの予算を調整することで、日常生活の中でも計画どおりに進められるようサポートします。',
+            'Nutree ialah pembantu pemakanan AI yang menjejak makro anda, merancang hidangan dan menyesuaikan sasaran harian anda secara automatik. Ia bukan sekadar pengira kalori — ia memahami matlamat anda dan melaraskan bajet mingguan anda supaya anda kekal di landasan dalam kehidupan sebenar.',
         },
         {
-          question: 'アカウントはどのように作成しますか？',
-          answer:
-            'Nutreeアプリをダウンロードし、GoogleアカウントまたはAppleアカウントでサインインしてください。メールアドレスやパスワードは必要ありません。',
+          question: 'Bagaimanakah saya membuat akaun?',
+          answer: 'Muat turun aplikasi Nutree, kemudian log masuk dengan akaun Google atau Apple anda. Tiada e-mel atau kata laluan diperlukan.',
         },
         {
-          question: 'Nutreeはどの言語に対応していますか？',
+          question: 'Apakah bahasa yang disokong oleh Nutree?',
           answer:
-            'Nutreeアプリは、英語、ベトナム語、スペイン語、フランス語、ドイツ語、日本語、簡体字中国語の7言語に対応しています。nutreeai.comの主なページも同じ7言語でご利用いただけます。ブログは英語、ベトナム語、日本語で読めます。',
+            'Aplikasi Nutree menyokong tujuh bahasa: bahasa Inggeris, Vietnam, Sepanyol, Perancis, Jerman, Jepun dan Cina Ringkas. Halaman utama nutreeai.com tersedia dalam tujuh bahasa yang sama; blog tersedia dalam bahasa Inggeris, Vietnam dan Jepun.',
         },
       ],
     },
     {
-      title: '食事の記録',
+      title: 'Merekod Hidangan',
       items: [
         {
-          question: '食事はどのように記録しますか？',
+          question: 'Bagaimanakah saya merekod hidangan?',
           answer:
-            '写真を撮影する、バーコードをスキャンする、または食事を普通の文章で説明することで、食事を記録できます。AIが食材を分解し、マクロ栄養素を自動で計算します。',
+            'Anda boleh merekod hidangan dengan mengambil gambar, mengimbas kod bar atau menerangkan hidangan anda dengan ayat biasa. AI memecahkan bahan-bahan dan mengira makro secara automatik.',
         },
         {
-          question: 'AIによる食事スキャンの精度はどのくらいですか？',
-          answer:
-            'AIは、高い精度を実現するために、食材を1つずつ個別に分析します。スキャン後は、いつでも結果を確認して編集できます。',
+          question: 'Sejauh manakah ketepatan imbasan hidangan AI?',
+          answer: 'AI menganalisis setiap bahan secara berasingan untuk ketepatan yang tinggi. Anda sentiasa boleh menyemak dan mengedit keputusan selepas mengimbas.',
         },
         {
-          question: 'スキャンした後に食事を編集できますか？',
-          answer:
-            'はい。記録された食事をタップすると、食材の編集、分量の調整、不足している項目の追加ができます。',
+          question: 'Bolehkah saya mengedit hidangan selepas mengimbas?',
+          answer: 'Boleh. Ketik mana-mana hidangan yang telah direkod untuk mengedit bahan, melaraskan saiz hidangan atau menambah item yang tertinggal.',
         },
         {
-          question: 'AIが食べ物を認識できない場合はどうすればよいですか？',
-          answer:
-            '手入力のテキストで食事を説明してください。AIは、アプリの7つの言語での、ほとんどの食事の説明に対応しています。',
+          question: 'Bagaimana jika AI tidak mengenali makanan saya?',
+          answer: 'Gunakan kemasukan teks manual untuk menerangkan hidangan anda. AI dapat mengendalikan kebanyakan penerangan makanan dalam tujuh bahasa aplikasi.',
         },
         {
-          question: '何回まで食事をスキャンできますか？',
-          answer:
-            'パーソナライズされたプランには、無制限のAIスキャン、食事の提案、およびすべての機能が含まれます。',
+          question: 'Berapa banyak hidangan yang boleh saya imbas?',
+          answer: 'Pelan yang diperibadikan untuk anda merangkumi imbasan AI tanpa had, cadangan hidangan dan ciri penuh.',
         },
       ],
     },
     {
-      title: '栄養と目標',
+      title: 'Pemakanan & Matlamat',
       items: [
         {
-          question: '1日の目標はどのように計算されますか？',
+          question: 'Bagaimanakah sasaran harian saya dikira?',
           answer:
-            '1日の目標は、お客様の身体指標、活動レベル、および目標に基づき、科学的根拠のある計算式を用いたTDEE（1日の総エネルギー消費量）によって算出されます。',
+            'Sasaran harian adalah berdasarkan ukuran badan, tahap aktiviti dan matlamat anda menggunakan TDEE (Jumlah Perbelanjaan Tenaga Harian) dengan formula berasaskan bukti.',
         },
         {
-          question: '週ごとの予算機能とは何ですか？',
+          question: 'Apakah ciri bajet mingguan?',
           answer:
-            'お客様には、7日間すべて同じではなく、1週間分のカロリー予算があります。早い時期に食べる量が少なければ、その後の1日の目標が上がることがあり、食べる量が多ければ、下がることがあります。翌日が、もともとの1日の計画にリセットされることはありません。たんぱく質は固定のままで、炭水化物と脂質は変動することがあります。これは、週ごとのエネルギーバランスの考え方を参考にしたNutree独自の製品ルールであり、臨床的なカーボサイクリングの手法ではありません。',
+            'Anda mempunyai bajet kalori mingguan, bukan tujuh hari yang sama. Makan kurang lebih awal boleh menaikkan sasaran harian kemudian; makan lebih boleh menurunkannya. Esok tidak kembali semula ke pelan harian asal anda. Protein kekal tetap; karbohidrat dan lemak boleh berubah. Ini ialah peraturan produk Nutree, berpandukan konteks imbangan tenaga mingguan, bukan protokol kitaran karbohidrat klinikal.',
         },
         {
-          question: '栄養に関する目標を調整できますか？',
-          answer:
-            'はい。「設定」→「マイプラン」で、いつでも目標（減量、増量、またはボディリコンポジション）と身体指標を更新できます。',
+          question: 'Bolehkah saya melaraskan matlamat pemakanan saya?',
+          answer: 'Boleh. Kemas kini matlamat anda (turun berat, naik berat atau rekomposisi) dan ukuran badan pada bila-bila masa di Tetapan → Pelan Saya.',
         },
         {
-          question: '1日の状況が変わったとき、Nutreeはどのように調整しますか？',
+          question: 'Bagaimanakah Nutree menyesuaikan diri apabila hari saya berubah?',
           answer:
-            '自動で調整します。使わなかったカロリーや超過したカロリーは、1日あたりの変動幅の上限を設けたうえで、今週の残りの日に分配されます。もともとの1日の計画は基準となるものであり、翌日にリセットされるものではありません。',
+            'Secara automatik. Kalori yang tidak digunakan atau berlebihan dibahagikan ke hari-hari yang masih tinggal dalam minggu ini, dengan had perubahan harian. Pelan harian asal ialah garis asas, bukan set semula pada hari berikutnya.',
         },
       ],
     },
     {
-      title: '食事の提案',
+      title: 'Cadangan Hidangan',
       items: [
         {
-          question: 'AIによる食事の提案はどのような仕組みですか？',
+          question: 'Bagaimanakah cadangan hidangan AI berfungsi?',
           answer:
-            '提案は、1日の残りのマクロ栄養素、ご希望の調理時間、および手元にある食材に基づいて生成されます。それぞれの提案には、分量と、手順ごとのレシピが含まれます。',
+            'Cadangan dijana berdasarkan baki makro harian anda, pilihan masa memasak dan bahan yang ada. Setiap cadangan merangkumi saiz hidangan dan resipi langkah demi langkah.',
         },
         {
-          question: 'ご自身の言語で提案を受け取れますか？',
-          answer:
-            'はい。食事の名前、説明、およびレシピは、選択したアプリの言語で生成されます。',
+          question: 'Bolehkah saya mendapatkan cadangan dalam bahasa saya?',
+          answer: 'Boleh. Nama hidangan, penerangan dan resipi dijana dalam bahasa aplikasi yang anda pilih.',
         },
         {
-          question: '調理時間や食材で絞り込めますか？',
-          answer:
-            'はい。提案を生成する前に、利用できる調理時間と、手元にある食材を設定してください。',
+          question: 'Bolehkah saya menapis mengikut masa memasak atau bahan?',
+          answer: 'Boleh. Tetapkan masa memasak yang anda ada dan senaraikan bahan yang tersedia sebelum menjana cadangan.',
         },
       ],
     },
     {
-      title: 'サブスクリプションと料金',
+      title: 'Langganan & Harga',
       items: [
         {
-          question: 'Nutreeに無料プランはありますか？',
-          answer:
-            'Nutreeは、パーソナライズされたプレミアムプランを通じてご利用いただけます。料金と請求条件は、ご登録の前に表示されます。',
+          question: 'Adakah Nutree mempunyai pelan percuma?',
+          answer: 'Nutree tersedia melalui pelan Premium yang diperibadikan. Harga dan terma pengebilan anda ditunjukkan sebelum anda melanggan.',
         },
         {
-          question: 'パーソナライズされたプランには何が含まれますか？',
-          answer:
-            'プランには、無制限のAIスキャン、食事の提案、およびお客様の目標に合わせたNutreeのすべての体験が含まれます。',
+          question: 'Apakah yang termasuk dalam pelan yang diperibadikan?',
+          answer: 'Pelan anda merangkumi imbasan AI tanpa had, cadangan hidangan dan pengalaman Nutree penuh yang disesuaikan dengan matlamat anda.',
         },
         {
-          question: 'サブスクリプションはどのように解約しますか？',
+          question: 'Bagaimanakah saya membatalkan langganan saya?',
           answer:
-            'iOS：「設定」→「Apple ID」→「サブスクリプション」→「Nutree」→「サブスクリプションをキャンセルする」。アプリを削除しても、請求は停止されません。Android：Google Play → プロフィール → お支払いと定期購入 → 定期購入 → Nutree → 解約。Paddleのウェブ決済：Paddleの取引メールにある「Manage subscription」リンクを使用するか、paddle.netにアクセスしてください。VietQRは1回限りの振込であり、解約すべき更新はありません。',
+            'iOS: Tetapan → Apple ID → Langganan → Nutree → Batal. Memadam aplikasi tidak membatalkan pengebilan. Android: Google Play → Profil → Pembayaran & langganan → Langganan → Nutree → Batal. Pembayaran web Paddle: gunakan pautan “Urus langganan” dalam e-mel transaksi Paddle atau lawati paddle.net. VietQR ialah pemindahan sekali sahaja dan tiada pembaharuan untuk dibatalkan.',
         },
         {
-          question: 'プレミアムの料金はいつ請求されますか？',
+          question: 'Bilakah saya akan dicaj untuk Premium?',
           answer:
-            'ご利用中のチャネルで購入を確認した後にのみ請求されます。Apple、Google Play、Paddle、およびVietQRの決済は、それぞれ、確認の前に金額を表示します。本ページでは、その価格は公表していません。VietQRは1回限りの振込であり、自動更新されません。',
+            'Hanya selepas anda mengesahkan pembelian pada saluran yang anda gunakan. Apple, Google Play, Paddle dan pembayaran VietQR masing-masing menunjukkan jumlahnya sebelum anda mengesahkan. Halaman ini tidak menerbitkan harga tersebut. VietQR ialah pemindahan sekali sahaja dan tidak diperbaharui secara automatik.',
         },
         {
-          question: '返金はどのようにリクエストしますか？',
+          question: 'Bagaimanakah saya meminta bayaran balik?',
           answer:
-            'App Storeの返金リクエストは、reportaproblem.apple.comでAppleが審査します。Google Playでの請求から48時間以内であれば、Google Playで返金をリクエストでき、判断はGoogleが行います。48時間を過ぎた場合は、Nutreeにご連絡ください。当社が各リクエストを審査します。Google Playのサブスクリプションを解約すると、今後の更新は停止されますが、すでに行われた請求は返金されません。Paddleのウェブ決済については、Nutreeは独自の返金の約束を公表していません。PaddleはMerchant of Recordであり、購入者向け規約は https://www.paddle.com/legal/buyer-terms に掲載されています。この参照は、法律上放棄が認められない消費者の権利を放棄するものではありません。VietQRは自動更新されず、本回答は、それについてNutree独自の返金の約束を追加するものではありません。サポート：https://m.me/1019820571221637 または support@nutreeai.com。公開されている手順：nutreeai.com/ms/cancellation。',
+            'Apple menyemak permintaan bayaran balik App Store di reportaproblem.apple.com. Dalam tempoh 48 jam selepas caj Google Play, minta bayaran balik dalam Google Play, dan Google yang membuat keputusan. Selepas 48 jam, hubungi Nutree, dan kami akan menyemak setiap permintaan. Membatalkan langganan Google Play menghentikan pembaharuan tetapi tidak membayar balik caj yang telah dibuat. Untuk pembayaran web Paddle, Nutree tidak menerbitkan janji bayaran baliknya sendiri. Paddle ialah merchant of record, dan terma pembeli terdapat di https://www.paddle.com/legal/buyer-terms. Rujukan itu tidak mengetepikan hak pengguna yang tidak dibenarkan oleh undang-undang untuk diketepikan. VietQR tidak diperbaharui secara automatik, dan jawapan ini tidak menambah janji bayaran balik Nutree untuknya. Bantuan: https://m.me/1019820571221637 atau support@nutreeai.com. Langkah yang diterbitkan: nutreeai.com/cancellation.',
         },
         {
-          question: '新しいデバイスで購入を復元するにはどうすればよいですか？',
+          question: 'Bagaimanakah saya memulihkan pembelian saya pada peranti baharu?',
           answer:
-            'AppleまたはGoogle Playのサブスクリプションは、同じストアのアカウントでサインインすることにより、Nutreeアプリ内で復元できます。本回答は、Paddleのウェブ決済またはVietQRによる振込が自動的に復元されるとは述べていません。アクセスが反映されていない場合は、https://m.me/1019820571221637 または support@nutreeai.com までご連絡ください。',
+            'Langganan Apple atau Google Play boleh dipulihkan dalam aplikasi Nutree dengan log masuk menggunakan akaun kedai yang sama. Jawapan ini tidak menyatakan bahawa pembayaran web Paddle atau pemindahan VietQR dipulihkan secara automatik. Jika akses tiada, hubungi https://m.me/1019820571221637 atau support@nutreeai.com.',
         },
       ],
     },
     {
-      title: 'プライバシーとデータ',
+      title: 'Privasi & Data',
       items: [
         {
-          question: '食事のデータは非公開ですか？',
-          answer:
-            'はい。お客様のデータは、当社のクラウドサーバーに安全に保存され、第三者と共有されることはありません。',
+          question: 'Adakah data makanan saya peribadi?',
+          answer: 'Ya. Data anda disimpan dengan selamat di pelayan awan kami dan tidak sekali-kali dikongsi dengan pihak ketiga.',
         },
         {
-          question: '食事の写真は保存されますか？',
+          question: 'Adakah anda menyimpan gambar hidangan saya?',
           answer:
-            '食事の写真は、食事履歴と再分析のために保存されます。アカウントが削除された際に、本ウェブサイトが行うことと行わないことについては、nutreeai.com/ms/delete-account で説明しています。',
+            'Gambar hidangan disimpan untuk sejarah hidangan anda dan analisis semula. Perkara yang dilakukan dan tidak dilakukan oleh laman web ini apabila akaun dipadam diterangkan di nutreeai.com/delete-account.',
         },
         {
-          question: 'アカウントはどのように削除しますか？',
+          question: 'Bagaimanakah saya memadam akaun saya?',
           answer:
-            'Nutreeアプリで、「設定」→「アカウント管理」→「アカウントを削除」を開いてください。アカウントを削除しても、App Store、Google Play、またはその他のストアのサブスクリプションは解約されません。本ウェブサイトは、お客様に代わってアカウントを削除することはなく、消去の日付も示しません。手順：nutreeai.com/ms/delete-account。',
+            'Dalam aplikasi Nutree, buka Tetapan → Pengurusan Akaun → Padam Akaun. Memadam akaun tidak membatalkan langganan App Store, Google Play atau kedai lain. Laman web ini tidak memadam akaun bagi pihak anda dan tidak memberikan tarikh penghapusan. Langkah: nutreeai.com/delete-account.',
         },
       ],
     },
     {
-      title: 'トラブルシューティング',
+      title: 'Penyelesaian Masalah',
       items: [
         {
-          question: '食事のスキャンが動作しません。どうすればよいですか？',
-          answer:
-            '明るい場所で、スマートフォンをしっかり固定し、お皿全体がフレームに収まるようにしてください。それでも失敗する場合は、手入力のテキストをお試しください。',
+          question: 'Imbasan hidangan tidak berfungsi — apa yang perlu saya lakukan?',
+          answer: 'Pastikan pencahayaan yang baik, pegang telefon anda dengan stabil dan pastikan seluruh pinggan berada dalam bingkai. Jika masih gagal, cuba kemasukan teks manual.',
         },
         {
-          question: '1日の目標が正しくないようです。',
-          answer:
-            '「設定」→「マイプラン」で、身体指標と目標をご確認ください。変更を行うと、目標は自動的に更新されます。',
+          question: 'Sasaran harian saya nampaknya salah.',
+          answer: 'Semak ukuran badan dan matlamat anda di Tetapan → Pelan Saya. Sasaran dikemas kini secara automatik apabila anda membuat perubahan.',
         },
         {
-          question: 'サポートへの連絡方法を教えてください。',
-          answer:
-            'support@nutreeai.com 宛てにメールをお送りいただくか、Facebook Messengerでメッセージをお送りいただくか、TikTokの @nutree.ai をフォローしてください。',
+          question: 'Bagaimanakah saya menghubungi sokongan?',
+          answer: 'E-mel kami di support@nutreeai.com, hantar mesej kepada kami di Facebook Messenger, atau ikuti kami di TikTok @nutree.ai.',
         },
       ],
     },

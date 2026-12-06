@@ -1,91 +1,91 @@
 import type { WaistToHeightCopy } from './types';
 
 export const WAIST_TO_HEIGHT_MS: WaistToHeightCopy = {
-  metaTitle: 'ウエスト身長比の計算：NICEの区分で確認 | Nutree',
+  metaTitle: 'Kalkulator nisbah pinggang-tinggi: jalur NICE | Nutree',
   metaDescription:
-    'ウエストを身長で割って比とNICEの区分を確認できます。ウエストの測り方と、ウエストを身長の半分未満に保つという目安も説明します。',
-  h1: 'ウエスト身長比の計算',
+    'Bahagikan ukuran pinggang dengan tinggi anda untuk melihat nisbah dan jalur NICE-nya, cara mengukur pinggang dan mesej untuk kekal di bawah separuh tinggi.',
+  h1: 'Kalkulator nisbah pinggang kepada tinggi',
   intro:
-    'ウエストと身長を同じ単位で入力すると、ウエスト身長比と、それが入るNICEの区分が分かります。NICEのシンプルなメッセージは「ウエストを身長の半分未満に保つ」ことです。',
+    'Masukkan ukuran pinggang dan tinggi anda dalam unit yang sama untuk mendapatkan nisbah pinggang kepada tinggi anda dan jalur NICE yang berkenaan. Mesej mudah NICE ialah pastikan pinggang anda kurang daripada separuh tinggi anda.',
   form: {
-    legend: 'あなたの測定値',
+    legend: 'Ukuran anda',
     unitMetric: 'cm',
     unitImperial: 'in',
-    waist: 'ウエスト',
-    height: '身長',
-    measureTitle: 'ウエストの測り方（NICE）',
+    waist: 'Pinggang',
+    height: 'Tinggi',
+    measureTitle: 'Cara mengukur pinggang anda (NICE)',
     measureSteps: [
-      '肋骨の一番下と、腰骨の上端を探します。',
-      'その2点の中間（おへそのすぐ上）にメジャーを巻きます。',
-      '自然に息を吐いてから測ります。',
-      'ウエストと身長は同じ単位で測ります（どちらもcm、またはどちらもインチ）。',
+      'Cari bahagian bawah tulang rusuk dan bahagian atas pinggul anda.',
+      'Lilitkan pita pengukur di sekeliling pinggang anda di tengah-tengah antara kedua-dua titik ini, iaitu betul-betul di atas pusat.',
+      'Hembus nafas secara biasa sebelum mengambil ukuran.',
+      'Ukur pinggang dan tinggi anda dalam unit yang sama, kedua-duanya dalam sentimeter atau kedua-duanya dalam inci.',
     ],
-    outOfRange: 'このツールは、ウエスト40〜250 cm（16〜98 in）、身長120〜230 cm（47〜91 in）の成人向けです。',
+    outOfRange: 'Alat ini untuk orang dewasa dengan ukuran pinggang 40–250 cm (16–98 in) dan tinggi 120–230 cm (47–91 in).',
   },
   result: {
-    title: 'あなたの結果',
-    ratio: 'ウエスト身長比',
-    band: 'NICEの区分',
+    title: 'Keputusan anda',
+    ratio: 'Nisbah pinggang kepada tinggi',
+    band: 'Jalur NICE',
     bands: {
-      below: { label: '0.4未満', text: 'NICEは、0.4未満の比には区分を設けていません。' },
+      below: { label: 'Bawah 0.4', text: 'NICE tidak memberikan jalur untuk nisbah di bawah 0.4.' },
       healthy: {
-        label: '中心性脂肪が健康的（0.4〜0.49）',
-        text: 'NICEは、この区分を健康上のリスクが高まっていないことを示すものと説明しています。',
+        label: 'Adipositi pusat sihat (0.4 hingga 0.49)',
+        text: 'NICE menggambarkan jalur ini sebagai menunjukkan tiada peningkatan risiko kesihatan.',
       },
       increased: {
-        label: '中心性脂肪が増加（0.5〜0.59）',
-        text: 'NICEは、この区分を健康上のリスクが高まっていることを示すものと説明しています。',
+        label: 'Adipositi pusat meningkat (0.5 hingga 0.59)',
+        text: 'NICE menggambarkan jalur ini sebagai menunjukkan peningkatan risiko kesihatan.',
       },
       high: {
-        label: '中心性脂肪が高い（0.6以上）',
-        text: 'NICEは、この区分を健康上のリスクがさらに高まっていることを示すものと説明しています。',
+        label: 'Adipositi pusat tinggi (0.6 atau lebih)',
+        text: 'NICE menggambarkan jalur ini sebagai menunjukkan risiko kesihatan yang lebih meningkat.',
       },
     },
-    message: 'NICEのメッセージ：ウエストを身長の半分未満（比で0.5未満）に保つようにしましょう。',
-    halfHeight: (value, unit) => `身長の半分は ${value} ${unit} です。`,
+    message: 'Mesej NICE: cuba pastikan pinggang anda kurang daripada separuh tinggi anda, iaitu nisbah di bawah 0.5.',
+    halfHeight: (value, unit) => `Separuh daripada tinggi anda ialah ${value} ${unit}.`,
     appliesTo:
-      'NICEは、これらの区分はBMIが35未満の人に、男女とも、あらゆる民族で使えると述べています。筋肉量の多い成人も含まれます。このツールは成人向けで、あなたのBMIは分かりません。',
+      'NICE menyatakan jalur ini boleh digunakan untuk orang yang mempunyai BMI di bawah 35, bagi kedua-dua jantina dan semua etnik, termasuk orang dewasa yang mempunyai jisim otot tinggi. Alat ini untuk orang dewasa dan tidak mengetahui BMI anda.',
   },
   how: {
-    title: '計算のしくみ',
+    title: 'Cara ia dikira',
     paragraphs: [
-      'ウエスト身長比は、ウエスト周囲径を身長で割った値で、単位は同じにします。たとえば 96.5 cm ÷ 170 cm ＝ 0.57、38 in ÷ 67 in ＝ 0.57 で、NICEはこの2つを例に挙げています。このツールも、それらの例と同じく小数第2位に丸めます。',
-      'NICEのガイドラインNG246（過体重と肥満の管理、2025年）は、この比で中心性脂肪を分類します。0.4〜0.49は健康的な中心性脂肪で、健康上のリスクが高まっていないことを示します。0.5〜0.59は中心性脂肪が増加した状態で、健康上のリスクが高まっていることを示します。0.6以上は中心性脂肪が高い状態で、リスクがさらに高まっていることを示します。0.4未満の区分はありません。挙げられているリスクには、2型糖尿病、高血圧、心血管疾患が含まれます。',
-      'NICEは、これらの区分はBMIが35未満の人に、男女とも、あらゆる民族で使え、筋肉量の多い成人も含まれると述べています。BMIが35未満の成人ではBMIに加えてこの比を使うよう勧めています。BMIが35を超える人は、ほぼ常に比が高くなるためです。',
-      'NICEのシンプルなメッセージは、ウエストを身長の半分未満、つまり比で0.5未満に保つようにすることです。また、BMIが35未満の成人が自分でこの比を測り、測定値が健康上のリスクの上昇を示す場合は医療専門職に相談するよう勧めています。',
-      'ウエストの測り方について、NICEは次のように述べています。肋骨の一番下と腰骨の上端を探し、その中間（おへそのすぐ上）にメジャーを巻き、自然に息を吐いてから測ります。',
+      'Nisbah pinggang kepada tinggi ialah ukur lilit pinggang anda dibahagi dengan tinggi anda, kedua-duanya dalam unit yang sama. Contohnya, 96.5 cm ÷ 170 cm = 0.57, dan 38 in ÷ 67 in = 0.57; NICE memberikan kedua-duanya sebagai contoh. Alat ini membundarkan nisbah kepada dua tempat perpuluhan, seperti contoh tersebut.',
+      'Garis panduan NICE NG246 (Overweight and obesity management, 2025) mengelaskan adipositi pusat mengikut nisbah ini. Nisbah 0.4 hingga 0.49 ialah adipositi pusat sihat, menunjukkan tiada peningkatan risiko kesihatan. 0.5 hingga 0.59 ialah adipositi pusat meningkat, menunjukkan peningkatan risiko kesihatan. 0.6 atau lebih ialah adipositi pusat tinggi, menunjukkan risiko kesihatan yang lebih meningkat. NICE tidak memberikan jalur di bawah 0.4. Risiko kesihatan yang dinamakannya termasuk diabetes jenis 2, hipertensi dan penyakit kardiovaskular.',
+      'NICE menyatakan jalur ini boleh digunakan untuk orang yang mempunyai BMI di bawah 35 bagi kedua-dua jantina dan semua etnik, termasuk orang dewasa yang mempunyai jisim otot tinggi. Ia menasihatkan penggunaan nisbah ini bersama BMI bagi orang dewasa dengan BMI di bawah 35, kerana orang dengan BMI melebihi 35 sentiasa berkemungkinan mempunyai nisbah yang tinggi.',
+      'Mesej mudah NICE ialah cuba pastikan pinggang anda kurang daripada separuh tinggi anda, iaitu nisbah di bawah 0.5. Ia juga menggalakkan orang dewasa dengan BMI di bawah 35 mengukur nisbah mereka sendiri, dan mendapatkan nasihat profesional penjagaan kesihatan jika ukuran menunjukkan peningkatan risiko kesihatan.',
+      'Untuk mengukur pinggang, NICE menyatakan supaya mencari bahagian bawah tulang rusuk dan bahagian atas pinggul, melilitkan pita pengukur di sekeliling pinggang di tengah-tengah antaranya (betul-betul di atas pusat) dan menghembus nafas secara biasa sebelum mengambil ukuran.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: 'この比は2つの測定値から求めたもので、身長に対してウエストがどの位置にあるかを表します。中心性脂肪の指標であり、体力や健康全般の指標ではなく、その数値以上のことは一人ひとりについて何も語りません。NICEの区分は成人向けです。このツールはあなたの年齢もBMIも知らないため、自分に当てはまるかどうかを確認してください。結果は一般的な情報であり、医学的助言や診断ではありません。測定値については医師などの専門家に相談してください。妊娠中の方、18歳未満の方、持病のある方、摂食障害の経験がある方は特にご相談ください。',
+    title: 'Had kalkulator ini',
+    text: 'Nisbah ini diperoleh daripada dua ukuran dan menggambarkan kedudukan pinggang berbanding tinggi. Ia ialah ukuran adipositi pusat, bukan kecergasan atau kesihatan keseluruhan, dan ia tidak menyatakan apa-apa tentang seseorang selain angka itu. Jalur NICE adalah untuk orang dewasa, dan alat ini tidak mengetahui umur atau BMI anda, jadi pastikan ia terpakai kepada anda. Keputusan ini ialah maklumat umum, bukan nasihat perubatan atau diagnosis. Dapatkan nasihat doktor atau profesional kesihatan lain tentang ukuran anda, terutamanya jika anda hamil, berumur bawah 18 tahun, mempunyai masalah kesihatan atau sejarah gangguan pemakanan.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Soalan lazim',
   faq: [
     {
-      question: '健康的なウエスト身長比はどのくらいですか？',
+      question: 'Berapakah nisbah pinggang kepada tinggi yang sihat?',
       answer:
-        'NICEは0.4〜0.49を、健康上のリスクが高まっていないことを示す「健康的な中心性脂肪」としています。シンプルなメッセージは、ウエストを身長の半分未満、つまり比で0.5未満に保つことです。',
+        'NICE menganggap nisbah 0.4 hingga 0.49 sebagai adipositi pusat sihat, menunjukkan tiada peningkatan risiko kesihatan. Mesej mudahnya ialah pastikan pinggang anda kurang daripada separuh tinggi anda, iaitu nisbah di bawah 0.5.',
     },
     {
-      question: '男女や民族が違っても同じ区分が使えますか？',
+      question: 'Adakah jalur yang sama terpakai kepada lelaki dan wanita, dan kepada setiap etnik?',
       answer:
-        'NICEは、これらの分類はBMIが35未満の人に、男女とも、あらゆる民族で使え、筋肉量の多い成人も含まれると述べています。委員会は、個々の研究の区切り値が、あらゆる民族と男女でおおむね0.5前後だったとしています。',
+        'NICE menyatakan klasifikasi ini boleh digunakan untuk orang yang mempunyai BMI di bawah 35 bagi kedua-dua jantina dan semua etnik, termasuk orang dewasa yang mempunyai jisim otot tinggi. Jawatankuasanya mendapati nilai potong daripada kajian individu secara umumnya sekitar 0.5 bagi semua etnik dan jantina.',
     },
     {
-      question: 'なぜBMIに加えてこの比を使うのですか？',
+      question: 'Mengapa nisbah ini digunakan bersama BMI?',
       answer:
-        'NICEの委員会は、BMIは中心性脂肪を直接測る指標ではなく、ウエスト周囲径を使うウエスト身長比のほうが、より実態に近い推定になると指摘しています。NICEは、BMIが35未満の成人では両方を使うよう勧めています。',
+        'Jawatankuasa NICE menyatakan bahawa BMI bukan ukuran langsung adipositi pusat dan nisbah pinggang kepada tinggi memberikan anggaran yang lebih tepat, kerana ia menggunakan ukur lilit pinggang. NICE menasihatkan penggunaan kedua-duanya bagi orang dewasa dengan BMI di bawah 35.',
     },
     {
-      question: '比が0.5以上だとどういう意味ですか？',
+      question: 'Apakah maksud nisbah 0.5 atau lebih?',
       answer:
-        'NICEは、0.5〜0.59を健康上のリスクが高まっていること、0.6以上をリスクがさらに高まっていることを示すものと説明し、BMIが35未満の人には、測定値がリスクの上昇を示す場合は医療専門職に相談するよう勧めています。このツールは、その比があなたにとって何を意味するかまでは言えません。それは医師に聞いてください。',
+        'NICE menggambarkan 0.5 hingga 0.59 sebagai menunjukkan peningkatan risiko kesihatan dan 0.6 atau lebih sebagai menunjukkan risiko kesihatan yang lebih meningkat, dan ia menggalakkan orang dengan BMI di bawah 35 mendapatkan nasihat profesional penjagaan kesihatan jika ukuran mereka menunjukkan peningkatan risiko. Alat ini tidak dapat menyatakan maksud sesuatu nisbah untuk anda; doktor boleh.',
     },
     {
-      question: 'ウエストは具体的にどこで測りますか？',
+      question: 'Di manakah sebenarnya saya perlu mengukur pinggang?',
       answer:
-        'NICEの方法です。肋骨の一番下と腰骨の上端を探し、その2点の中間（おへそのすぐ上）にメジャーを巻いて、自然に息を吐いてから目盛りを読みます。身長も同じ単位で測ってください。',
+        'Kaedah NICE: cari bahagian bawah tulang rusuk dan bahagian atas pinggul, lilitkan pita pengukur di sekeliling pinggang di tengah-tengah antara kedua-dua titik ini, iaitu betul-betul di atas pusat, dan hembus nafas secara biasa sebelum membaca pita. Ukur tinggi anda dalam unit yang sama.',
     },
   ],
 };

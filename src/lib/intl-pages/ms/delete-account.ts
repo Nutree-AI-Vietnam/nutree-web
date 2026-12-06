@@ -1,26 +1,26 @@
 import type { DeleteAccountCopy } from '../../delete-account-content';
 
 export const deleteAccount: DeleteAccountCopy = {
-  title: 'Nutreeアカウントの削除',
+  title: 'Padam akaun Nutree anda',
   description:
-    'アプリ内でNutreeアカウントを削除する方法、本ウェブサイトが行わないこと、およびアカウントを削除してもストアのサブスクリプションは解約されないことについて説明します。',
-  heading: 'Nutreeアカウントの削除',
+    'Cara memadam akaun Nutree dalam aplikasi, perkara yang tidak dilakukan oleh laman web ini, dan hakikat bahawa pemadaman tidak membatalkan langganan kedai aplikasi.',
+  heading: 'Padam akaun Nutree anda',
   limitation:
-    '本ページでは、既存のアプリ内の削除機能と、Nutreeへの連絡方法について説明します。本ページは、削除リクエストを送信せず、削除用のエンドポイントを呼び出さず、また、特定の日までにデータが消去されることを約束するものでもありません。案内のみでは、アカウントおよびデータの削除を実際にリクエストできるウェブページを求めるストアの規則を満たしません。',
-  stepsTitle: 'Nutreeアプリ内で',
+    'Halaman ini menerangkan kawalan pemadaman sedia ada dalam aplikasi dan cara menghubungi Nutree. Ia tidak menghantar permintaan pemadaman, ia tidak memanggil titik akhir pemadaman, dan ia tidak menjanjikan bahawa data akan dihapuskan menjelang tarikh tertentu. Panduan sahaja tidak memenuhi peraturan kedai aplikasi yang memerlukan halaman web di mana seseorang benar-benar boleh meminta pemadaman akaun dan data.',
+  stepsTitle: 'Dalam aplikasi Nutree',
   steps:
-    '「設定」を開き、「アカウント管理」、「アカウントを削除」の順に選択します。アプリ内のこの機能が、現在Nutreeが公開している削除の手段です。',
-  subscriptionTitle: 'サブスクリプション',
+    'Buka Tetapan, kemudian Pengurusan Akaun, kemudian Padam Akaun. Kawalan dalam aplikasi itu ialah laluan pemadaman yang diterbitkan oleh Nutree pada masa ini.',
+  subscriptionTitle: 'Langganan',
   subscription:
-    'Nutreeアカウントを削除しても、Apple App Store、Google Play、またはその他のストアで請求されたサブスクリプションは解約されません。そのサブスクリプションは、請求を行ったストアで解約してください。公開されている解約手順は、キャンセルのページに掲載されています。',
+    'Memadam akaun Nutree tidak membatalkan langganan yang dicaj oleh Apple App Store, Google Play atau kedai lain. Batalkan langganan itu dengan kedai yang mengenakan caj kepada anda. Langkah pembatalan yang diterbitkan terdapat di halaman pembatalan.',
   photos:
-    '食事の写真は、食事履歴のために保存されます。本ページは、それらの写真やその他のアカウントデータが消去される日付を示すものではありません。',
-  contactTitle: 'サポートのご依頼',
+    'Gambar hidangan disimpan untuk sejarah hidangan. Halaman ini tidak menyatakan tarikh gambar tersebut atau data akaun lain akan dihapuskan.',
+  contactTitle: 'Minta bantuan',
   contact:
-    '本ウェブサイトでは、お客様に代わってアカウントを削除することはできません。公開されているサポート用のメールアドレスにメールを送るか、公開されているFacebook Messengerのチャットにメッセージを送って、サポートをご依頼いただけます。返信があったことは、データが消去されたことを約束するものではありません。',
+    'Laman web ini tidak dapat memadam akaun bagi pihak anda. Anda boleh menghantar e-mel ke alamat sokongan yang diterbitkan atau menghantar mesej ke sembang Facebook Messenger yang diterbitkan untuk meminta bantuan. Balasan bukan janji bahawa data telah dihapuskan.',
   messengerLabel: 'Facebook Messenger',
-  cancellationLabel: 'キャンセル',
+  cancellationLabel: 'Pembatalan',
   cancellationHref: '/ms/cancellation',
-  faqLabel: 'よくある質問',
+  faqLabel: 'Soalan Lazim',
   faqHref: '/ms/faq',
 };

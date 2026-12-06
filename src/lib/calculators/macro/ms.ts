@@ -1,82 +1,82 @@
 import type { MacroCopy } from './types';
 
 export const MACRO_MS: MacroCopy = {
-  metaTitle: 'マクロ計算：タンパク質・炭水化物・脂質のグラム数 | Nutree',
+  metaTitle: 'Kalkulator makro: protein, karbohidrat dan lemak | Nutree',
   metaDescription:
-    '1日のカロリーを目的に合わせてタンパク質・炭水化物・脂質のグラム数に分け、成人向けの範囲と照らし合わせます。出典も掲載しています。',
-  h1: 'マクロ計算（PFCバランス）',
+    'Bahagikan kalori harian anda kepada gram protein, karbohidrat dan lemak mengikut matlamat anda, dan semak setiap satu dengan julat dewasa, berserta sumber.',
+  h1: 'Kalkulator makro',
   intro:
-    '1日のカロリーと体重を入力し、目的を選ぶと、タンパク質・炭水化物・脂質のグラム数と割合が分かります。成人向けに定められた範囲と照らし合わせて表示します。',
+    'Masukkan kalori harian dan berat badan anda serta pilih matlamat untuk melihat gram dan peratusan protein, karbohidrat dan lemak, disemak dengan julat yang ditetapkan untuk orang dewasa.',
   form: {
-    legend: 'あなたの情報',
-    calories: '1日のカロリー',
+    legend: 'Butiran anda',
+    calories: 'Kalori harian',
     caloriesUnit: 'kcal',
-    calorieHelp: { before: '1日のカロリーが分からない場合は、', between: 'や', after: 'をお試しください。' },
-    goal: '目的',
+    calorieHelp: { before: 'Tidak pasti kalori harian anda? Cuba ', between: ' atau ', after: '.' },
+    goal: 'Matlamat',
     goalOptions: {
-      maintain: { label: '維持', hint: 'タンパク質は体重1kgあたり0.83g。FAO/WHO/UNUの報告書が成人に示す安全な摂取量です。' },
-      lose: { label: '脂肪を減らす', hint: 'タンパク質は体重1kgあたり2.0g。ISSNが運動する人に示す1.4〜2.0g/kgの範囲の上限です。' },
-      build: { label: '筋肉をつける', hint: 'タンパク質は体重1kgあたり1.7g。同じ1.4〜2.0g/kgの範囲の中間です。' },
+      maintain: { label: 'Kekalkan', hint: 'Protein pada 0.83 g setiap kg berat badan, pengambilan selamat yang diberikan laporan FAO/WHO/UNU untuk orang dewasa.' },
+      lose: { label: 'Kurangkan lemak', hint: 'Protein pada 2.0 g setiap kg, hujung atas julat 1.4–2.0 g/kg yang diberikan ISSN untuk mereka yang bersenam.' },
+      build: { label: 'Bina otot', hint: 'Protein pada 1.7 g setiap kg, nilai tengah julat 1.4–2.0 g/kg yang sama.' },
     },
-    outOfRange: 'このツールは成人向けです。1日1,000〜6,000kcal、体重35〜250kgの範囲で計算します。',
+    outOfRange: 'Alat ini untuk orang dewasa: 1,000–6,000 kcal sehari dan berat badan 35–250 kg.',
   },
   result: {
-    title: '結果',
-    protein: 'タンパク質',
-    carbs: '炭水化物',
-    fat: '脂質',
-    gramsValue: (grams) => `${grams}g`,
-    percentValue: (percent) => `総カロリーの${percent}%`,
-    range: (low, high) => `成人の範囲 ${low}〜${high}%`,
-    status: { below: '下回る', within: '範囲内', above: '上回る' },
-    proteinBasis: (perKg) => `タンパク質は体重1kgあたり${perKg}gとし、1gあたり4kcalで計算しています。`,
+    title: 'Keputusan anda',
+    protein: 'Protein',
+    carbs: 'Karbohidrat',
+    fat: 'Lemak',
+    gramsValue: (grams) => `${grams} g`,
+    percentValue: (percent) => `${percent}% daripada kalori`,
+    range: (low, high) => `Julat dewasa ${low}–${high}%`,
+    status: { below: 'di bawah', within: 'dalam', above: 'di atas' },
+    proteinBasis: (perKg) => `Protein ditetapkan pada ${perKg} g setiap kg berat badan dan dikira pada 4 kcal setiap gram.`,
     fatBasis: (fatPercent) =>
-      `脂質は総カロリーの${fatPercent}%とし、1gあたり9kcalで計算しています。炭水化物は残りで、1gあたり4kcalです。`,
+      `Lemak ditetapkan pada ${fatPercent}% daripada kalori dan dikira pada 9 kcal setiap gram. Karbohidrat mengambil bakinya, pada 4 kcal setiap gram.`,
     outsideNote:
-      'この目的とカロリーでは、少なくとも1つの栄養素が米国ナショナル・アカデミーズの成人向けの範囲から外れています。ツールは数値を範囲に合わせて変えず、そのまま表示します。',
+      'Dengan matlamat dan tahap kalori ini, sekurang-kurangnya satu makro berada di luar julat dewasa daripada National Academies. Alat ini menunjukkan angka seadanya dan tidak mengubahnya supaya sesuai.',
     allCaloriesNote:
-      'この体重に対するタンパク質だけで総カロリーを使い切るため、脂質と炭水化物はほとんど、またはまったく残りません。入力したカロリーと体重を確認してください。',
+      'Protein bagi berat badan ini akan menggunakan semua kalori, jadi lemak dan karbohidrat mendapat sedikit atau tiada langsung. Semak kalori dan berat yang anda masukkan.',
   },
   how: {
-    title: '計算方法',
+    title: 'Cara ia dikira',
     paragraphs: [
-      'エネルギーはアトウォーターの一般係数で数えます。タンパク質は1gあたり4kcal、炭水化物は1gあたり4kcal、脂質は1gあたり9kcalです（FAO、2003年）。各栄養素のグラム数は、割り当てたカロリーをその係数で割った値です。',
-      'タンパク質は体重1kgあたりで決め、タンパク質計算と同じ数値を使います。「維持」はWHO技術報告書シリーズ935が成人に示す安全な摂取量の0.83g/kgです。「脂肪を減らす」と「筋肉をつける」は、国際スポーツ栄養学会（ISSN）が運動する人に示す1.4〜2.0g/kgの範囲から取っています。脂肪を減らす場合は範囲の上限の2.0g/kgです。ISSNは、エネルギー摂取を抑える人は低い値より多く必要になることがあるとしているためです。筋肉をつける場合は中間の1.7g/kgです。このページが独自のタンパク質の数値を加えることはありません。',
-      '脂質は総カロリーの25%とします。これは成人向けの20〜35%の範囲の中からこのツールが選んだ値で、炭水化物は残りです。25%はこのページのための選択であり、出典の推奨ではありません。',
-      '結果の読み方：19歳以上の成人について、「米国人のための食事ガイドライン2020–2025」は、ナショナル・アカデミーズの範囲を、タンパク質10〜35%、炭水化物45〜65%、脂質20〜35%（いずれも総カロリーに占める割合）と示しています。各行に、あなたの値が範囲を下回るか、範囲内か、上回るかを表示します。たとえば脂肪を減らす目的でカロリーが低いと、タンパク質が35%を超え、炭水化物が45%を下回ることがあります。ツールはそれを隠さず表示します。',
-      'グラム数は整数に、割合は整数のパーセントに丸めています。3つの割合の合計は100になります。',
+      'Alat ini mengira tenaga dengan faktor umum Atwater: 4 kcal setiap gram protein, 4 kcal setiap gram karbohidrat dan 9 kcal setiap gram lemak (FAO, 2003). Gram bagi setiap makro ialah kalori yang diperuntukkan kepadanya dibahagi dengan faktornya.',
+      'Protein ditetapkan bagi setiap kilogram berat badan, dengan angka yang sama seperti kalkulator protein. Untuk “Kekalkan” ia ialah 0.83 g/kg, tahap pengambilan selamat untuk orang dewasa dalam WHO Technical Report Series 935. Untuk “Kurangkan lemak” dan “Bina otot” ia diambil daripada julat 1.4–2.0 g/kg yang diberikan International Society of Sports Nutrition (ISSN) untuk mereka yang bersenam: hujung atas julat, 2.0 g/kg, untuk mengurangkan lemak, kerana ISSN menyatakan orang yang menyekat pengambilan tenaga mungkin memerlukan lebih daripada angka yang lebih rendah, dan nilai tengah, 1.7 g/kg, untuk membina otot. Halaman ini tidak menambah angka protein sendiri.',
+      'Lemak ditetapkan pada 25% daripada kalori, nilai yang dipilih oleh alat ini dalam julat dewasa 20–35%, dan karbohidrat mengambil bakinya. Nilai 25% ialah pilihan yang dibuat untuk halaman ini, bukan cadangan daripada sesuatu sumber.',
+      'Untuk membaca keputusan: bagi orang dewasa berumur 19 tahun ke atas, Dietary Guidelines for Americans 2020–2025 menyenaraikan julat National Academies sebagai 10–35% kalori daripada protein, 45–65% daripada karbohidrat dan 20–35% daripada lemak. Setiap baris menyatakan sama ada angka anda di bawah, dalam atau di atas julatnya. Dengan matlamat mengurangkan lemak dan angka kalori yang rendah, contohnya, protein boleh melebihi 35% dan karbohidrat jatuh di bawah 45%. Alat ini menyatakannya dan bukan menyembunyikannya.',
+      'Gram dibundarkan kepada gram bulat dan peratusan kepada peratus bulat; ketiga-tiga peratusan berjumlah 100.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: 'これらの数値は健康な成人向けの推定であり、食事プランではありません。体重1kgあたりのタンパク質は、成人一般と運動する人について公表された範囲から取っており、体重だけでは年齢、体組成、トレーニングの状況は分かりません。脂質25%はこのページのための選択です。範囲は成人向けで、子どもや10代には当てはまらず、妊娠中・授乳中の方は必要量が異なります。結果は一般的な情報であり、医学的助言や診断ではありません。食事を変える前に、医師または管理栄養士に相談してください。特に、妊娠中の方、18歳未満の方、病気のある方、摂食障害の経験がある方は必ず相談してください。',
+    title: 'Had kalkulator ini',
+    text: 'Angka ini ialah anggaran untuk orang dewasa yang sihat, bukan pelan hidangan. Protein setiap kilogram diambil daripada julat yang diterbitkan untuk orang dewasa umum dan untuk mereka yang bersenam, dan berat badan sahaja tidak mengambil kira umur, komposisi badan atau latihan. Bahagian lemak 25% ialah pilihan yang dibuat untuk halaman ini. Julat ini untuk orang dewasa; ia tidak terpakai kepada kanak-kanak dan remaja, dan wanita hamil atau menyusu mempunyai keperluan lain. Keputusan ini ialah maklumat umum, bukan nasihat perubatan atau diagnosis. Dapatkan nasihat doktor atau pakar dietetik berdaftar sebelum anda mengubah cara pemakanan anda, terutamanya jika anda hamil, berumur bawah 18 tahun, mempunyai masalah kesihatan atau sejarah gangguan pemakanan.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Soalan lazim',
   faq: [
     {
-      question: 'タンパク質・炭水化物・脂質1gは何kcalですか？',
+      question: 'Berapa banyak kalori dalam satu gram protein, karbohidrat dan lemak?',
       answer:
-        'このツールが使うアトウォーターの一般係数は、タンパク質と炭水化物が1gあたり4kcal、脂質が1gあたり9kcalです。FAO（2003年）は17kJ/g（4.0kcal/g）と37kJ/g（9.0kcal/g）と記載し、個々の食品向けのより詳しい係数も説明しています。',
+        'Faktor umum Atwater yang digunakan alat ini ialah 4 kcal setiap gram bagi protein dan karbohidrat dan 9 kcal setiap gram bagi lemak. FAO (2003) menyenaraikannya sebagai 17 kJ/g (4.0 kcal/g) dan 37 kJ/g (9.0 kcal/g), dan turut menerangkan faktor yang lebih terperinci untuk makanan tertentu.',
     },
     {
-      question: '成人のマクロ栄養素の範囲はどれくらいですか？',
+      question: 'Apakah julat makronutrien untuk orang dewasa?',
       answer:
-        '19歳以上の成人について、「米国人のための食事ガイドライン2020–2025」は、ナショナル・アカデミーズの範囲を、タンパク質10〜35%、炭水化物45〜65%、脂質20〜35%（総カロリーに占める割合）と示しています。ツールは結果をそれぞれ照らし合わせます。',
+        'Bagi orang dewasa berumur 19 tahun ke atas, Dietary Guidelines for Americans 2020–2025 menyenaraikan julat National Academies sebagai 10–35% kalori daripada protein, 45–65% daripada karbohidrat dan 20–35% daripada lemak. Alat ini membandingkan setiap keputusan dengannya.',
     },
     {
-      question: 'タンパク質の数値はどこから来ていますか？',
+      question: 'Dari mana datangnya angka protein?',
       answer:
-        'タンパク質計算と同じ出典です。成人は1kgあたり0.83g（WHO技術報告書シリーズ935）、運動する人は1kgあたり1.4〜2.0g（ISSNのポジションスタンド、2017年）です。ISSNは、エネルギー摂取を抑える人はこの範囲の下限より多く必要になることがあると付け加えています。ツールは2.0g/kgを超えません。',
+        'Daripada sumber yang sama seperti kalkulator protein: 0.83 g setiap kg untuk orang dewasa (WHO Technical Report Series 935) dan 1.4–2.0 g setiap kg untuk mereka yang bersenam (pendirian rasmi ISSN, 2017). ISSN menambah bahawa orang yang menyekat pengambilan tenaga mungkin memerlukan lebih daripada hujung bawah julat itu; alat ini tidak melebihi 2.0 g/kg.',
     },
     {
-      question: '結果に範囲から外れる栄養素が出るのはなぜですか？',
+      question: 'Mengapa keputusan saya menunjukkan makro di luar julat?',
       answer:
-        'タンパク質は割合ではなく体重から決めるためです。体重に対してカロリーが少ないと、そのタンパク質が大きな割合を占めて炭水化物が圧迫されます。カロリーが多いと、タンパク質の割合は小さくなることがあります。ツールは結果をそのまま表示し、印をつけます。',
+        'Kerana protein ditetapkan daripada berat badan anda, bukan daripada peratusan. Apabila kalori anda rendah bagi berat anda, protein itu menjadi bahagian yang besar dan karbohidrat terhimpit; apabila kalori tinggi, protein boleh menjadi bahagian yang kecil. Alat ini menunjukkan keputusan seadanya dan menandakannya.',
     },
     {
-      question: '1日のカロリーが分かりません。何を入力すればよいですか？',
+      question: 'Saya tidak tahu kalori harian saya. Apa yang patut saya masukkan?',
       answer:
-        '維持カロリーはTDEE計算で、選んだペースでの目標は減量カロリー計算で見積もれます。どちらもカロリー欄の下にリンクがあります。どちらの数値も推定なので、マクロのグラム数も推定です。',
+        'Anggarkannya dengan kalkulator TDEE untuk penyelenggaraan atau kalkulator defisit kalori untuk sasaran pada kadar yang dipilih; kedua-duanya dipautkan di bawah ruang kalori. Kedua-dua angka ialah anggaran, jadi anggap gram makro juga sebagai anggaran.',
     },
   ],
 };

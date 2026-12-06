@@ -2,97 +2,97 @@ import type { LegalPageContent } from '../../legal-content';
 import { LEGAL_COMPANY } from '../../legal-company';
 
 export const usage: LegalPageContent = {
-  title: '利用ポリシー',
+  title: 'Dasar Penggunaan',
   description:
-    'Nutreeのウェブサイトでの決済について、このページに記載している内容です。ウェブサイトが有効化メールまたはディープリンクを送信するとは記載していません。',
-  toc: '目次',
-  backHome: 'ホームに戻る',
-  home: 'ホーム',
-  copyright: 'Nutree. All rights reserved.',
-  links: { privacy: 'プライバシーポリシー', terms: '利用規約' },
+    'Apa yang dinyatakan halaman ini tentang pembayaran di laman web Nutree. Ia tidak menyatakan bahawa laman web menghantar e-mel pengaktifan atau pautan dalam (deeplink).',
+  toc: 'Kandungan',
+  backHome: 'Kembali ke Laman Utama',
+  home: 'Laman Utama',
+  copyright: 'Nutree. Hak cipta terpelihara.',
+  links: { privacy: 'Dasar Privasi', terms: 'Terma Perkhidmatan' },
   effectiveDate: '27/08/2026',
   updatedDate: '28/11/2026',
   version: '1.1',
   sections: [
     {
-      title: '適用範囲',
+      title: 'Skop',
       body: [
-        `本利用ポリシーは、Nutreeのウェブサイト（${LEGAL_COMPANY.websiteDisplay}）に関するものです。提供者：${LEGAL_COMPANY.legalNameEn}。公開している会社のメールアドレス：${LEGAL_COMPANY.email}。`,
-        'ベトナム語の購入ページでは、1回限りの年間プランのVietQR振込が表示される場合があります。英語の購入ページでは、そのVietQR決済は表示されません。Appleのアプリ内課金、Google Playのアプリ内課金、およびPaddleのウェブ決済については、[支払いポリシー](/ms/payment)に記載しています。本ページは、これら3つのチャネルがウェブサイトのディープリンクを使用するとは記載していません。',
-        '本ページは、ウェブサイトが有効化メールまたはディープリンクを送信するとは記載していません。',
+        `Dasar Penggunaan ini berkenaan laman web Nutree (${LEGAL_COMPANY.websiteDisplay}). Pembekal: ${LEGAL_COMPANY.legalNameEn}. E-mel syarikat yang diterbitkan: ${LEGAL_COMPANY.email}.`,
+        'Halaman pembelian dalam bahasa Vietnam boleh menunjukkan pemindahan VietQR tahunan sekali bayar. Halaman pembelian dalam bahasa Inggeris tidak menunjukkan pembayaran VietQR tersebut. Pembelian dalam aplikasi Apple, pembelian dalam aplikasi Google Play dan pembayaran web Paddle diterangkan dalam [Dasar Pembayaran](/ms/payment). Halaman ini tidak menyatakan bahawa ketiga-tiga saluran tersebut menggunakan pautan dalam laman web.',
+        'Halaman ini tidak menyatakan bahawa laman web menghantar e-mel pengaktifan atau pautan dalam.',
       ],
     },
     {
-      title: 'ステップ1 — ウェブサイトでプランを選ぶ',
+      title: 'Langkah 1 — Pilih pelan di laman web',
       body: [
-        'ベトナム語の購入ページでは、VietQRは1つのプラン、すなわち1回限りの年間振込について提供されます。本ページは、その決済で月額プランが提供されるとは記載していません。',
-        'ご利用中の画面に表示されている金額が、その画面における金額です。本ページでは、別の価格は公表していません。',
+        'Di halaman pembelian dalam bahasa Vietnam, VietQR ditawarkan untuk satu pelan: pemindahan tahunan sekali bayar. Halaman ini tidak menyatakan bahawa pembayaran tersebut menawarkan pelan bulanan.',
+        'Jumlah yang ditunjukkan pada skrin yang anda gunakan ialah jumlah bagi skrin tersebut. Halaman ini tidak menerbitkan harga kedua.',
       ],
       images: [
         {
           src: '/images/vi/dashboard.webp',
-          alt: 'Nutreeアプリのプレビュー',
-          caption: 'Nutreeアプリのイメージ図です。',
+          alt: 'Pratonton aplikasi Nutree',
+          caption: 'Ilustrasi aplikasi Nutree.',
         },
       ],
     },
     {
-      title: 'ステップ2 — お支払いを完了する',
+      title: 'Langkah 2 — Lengkapkan pembayaran',
       body: [
-        '画面に表示される決済の手順（たとえば、VietQRによる銀行振込と、表示された正確な金額）に従ってください。',
-        '正確な金額を振り込み、支払いの領収書または取引参照番号を保管してください。',
-        `決済で領収書の送付を求められた場合は、振込内容または注文参照番号を添えて、[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email} 宛てに送付してください。`,
+        'Ikut arahan pembayaran pada skrin (contohnya pemindahan bank dengan VietQR dan jumlah tepat yang ditunjukkan).',
+        'Pindahkan jumlah yang tepat dan simpan resit pembayaran / rujukan transaksi anda.',
+        `Jika proses pembayaran meminta anda menghantar resit, hantarkannya melalui [Facebook Messenger](https://m.me/1019820571221637) atau ke ${LEGAL_COMPANY.email} bersama kandungan pemindahan atau rujukan pesanan.`,
       ],
       images: [
         {
           src: '/pay/mbbank-vietqr.png',
-          alt: 'NutreeのVietQR銀行振込決済の例',
-          caption: '例：VietQRをスキャンするか、銀行口座情報をコピーして、正確な金額を振り込みます。',
+          alt: 'Contoh pembayaran pemindahan bank VietQR untuk Nutree',
+          caption: 'Contoh: imbas VietQR atau salin butiran bank, kemudian pindahkan jumlah yang tepat.',
         },
       ],
     },
     {
-      title: 'ステップ3 — メールとリンク',
+      title: 'Langkah 3 — E-mel dan pautan',
       body: [
-        '本ページは、ウェブサイトでの支払いの後に、有効化メールまたはディープリンクが送信されるとは記載していません。',
-        '購入に関するメッセージを受け取った場合は、リンクを開く前に送信者を確認してください。Nutreeが、メールやチャットで銀行のパスワードを尋ねることはありません。',
-        `サポートが必要な場合は、お支払いの証明と、ご利用のメールアドレスを添えて、[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email} までご連絡ください。`,
+        'Halaman ini tidak menyatakan bahawa pembayaran di laman web diikuti dengan e-mel pengaktifan atau pautan dalam.',
+        'Jika anda menerima mesej tentang pembelian, semak siapa pengirimnya sebelum anda membuka pautan. Nutree tidak meminta kata laluan perbankan melalui e-mel atau sembang.',
+        `Jika anda memerlukan bantuan, hubungi [Facebook Messenger](https://m.me/1019820571221637) atau ${LEGAL_COMPANY.email} bersama bukti pembayaran dan alamat e-mel yang anda gunakan.`,
       ],
     },
     {
-      title: 'ステップ4 — アプリを使う',
+      title: 'Langkah 4 — Menggunakan aplikasi',
       body: [
-        '本ページは、デバイスごとの有効化手順を示すものではありません。',
-        'Appleのアプリ内課金、Google Playのアプリ内課金、およびPaddleのウェブ決済は、[支払いポリシー](/ms/payment)に従います。これらは、ベトナム語のVietQR画面を使用しません。',
-        'Nutreeをまだお持ちでない場合は、お使いのデバイス向けのストアからインストールしてください。',
+        'Halaman ini tidak memberikan langkah pengaktifan khusus untuk peranti.',
+        'Pembelian dalam aplikasi Apple, pembelian dalam aplikasi Google Play dan pembayaran web Paddle mengikut [Dasar Pembayaran](/ms/payment). Ia tidak menggunakan skrin VietQR dalam bahasa Vietnam.',
+        'Pasang Nutree dari kedai aplikasi untuk peranti anda jika anda belum memilikinya.',
       ],
       images: [
         {
           src: '/images/vi/meal-scanning.webp',
-          alt: 'Nutreeの食事スキャン',
-          caption: 'Nutreeアプリでの食事スキャンのイメージ図です。',
+          alt: 'Imbasan hidangan Nutree',
+          caption: 'Ilustrasi imbasan hidangan dalam aplikasi Nutree.',
         },
       ],
     },
     {
-      title: 'アカウントの照合とセキュリティ',
+      title: 'Padanan akaun dan keselamatan',
       body: [
-        '画面でサインインを求められた場合は、その画面が求めるメールアドレスを使用してください。',
-        '購入に関するリンクを受け取った場合は、それを他の人と共有しないでください。本ページは、リンクの有効期間がどれくらいかは記載していません。',
-        'Nutreeが、メールやチャットで銀行のパスワードを尋ねることはありません。',
+        'Apabila sesuatu skrin meminta anda log masuk, gunakan e-mel yang diminta oleh skrin tersebut.',
+        'Jika anda menerima pautan tentang pembelian, jangan kongsikannya. Halaman ini tidak menyatakan berapa lama sesuatu pautan sah.',
+        'Nutree tidak meminta kata laluan perbankan anda melalui e-mel atau sembang.',
       ],
     },
     {
-      title: 'トラブルシューティング',
+      title: 'Penyelesaian masalah',
       body: [
-        `ウェブサイトからメールが届かない場合：本ページは、ウェブサイトがメールを送信するとは記載していません。サポートが必要な場合は、支払いの証明を添えて、[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email} までご連絡ください。`,
-        `有料のアクセスが反映されていない場合は、領収書を添えて、同じMessengerのリンクまたは ${LEGAL_COMPANY.email} までご連絡ください。`,
+        `Tiada e-mel daripada laman web: halaman ini tidak menyatakan bahawa laman web menghantarnya. Jika anda memerlukan bantuan, hubungi [Facebook Messenger](https://m.me/1019820571221637) atau ${LEGAL_COMPANY.email} bersama bukti pembayaran.`,
+        `Jika akses berbayar tiada, hubungi pautan Messenger yang sama atau ${LEGAL_COMPANY.email} bersama resit anda.`,
       ],
     },
     {
-      title: '関連ポリシー',
+      title: 'Dasar berkaitan',
       body: [
-        '関連ページ：[支払いポリシー](/ms/payment) · [価格ポリシー](/ms/pricing) · [キャンセルと返金](/ms/cancellation) · [苦情とサポート](/ms/complaints) · [利用規約](/ms/terms)。',
+        'Lihat juga: [Dasar Pembayaran](/ms/payment) · [Dasar Harga](/ms/pricing) · [Pembatalan & Bayaran Balik](/ms/cancellation) · [Aduan & Sokongan](/ms/complaints) · [Terma Perkhidmatan](/ms/terms).',
       ],
     },
   ],
