@@ -2,8 +2,8 @@ import type { INTL_HOME_METADATA } from '../../intl-languages';
 
 // zh-tw: translation of the English source. See docs/adding-a-language.md.
 export const homeMetadata: (typeof INTL_HOME_METADATA)['zh'] = {
-    title: 'Nutree | AI 拍照算热量 App：卡路里扫描与宏量营养素追踪',
+    title: 'Nutree | AI 拍照算熱量 App、巨量營養素追蹤與飲食助理',
     description:
-      '不只是又一款卡路里计算器。Nutree 是一款 AI 营养助手，自动调整每日目标、规划饮食，并追踪每一项宏量营养素。',
-    imageAlt: 'Nutree，适用于 iOS 和 Android 的 AI 营养助手',
+      '不只是另一款卡路里計算 App。Nutree 是 AI 營養助理，會調整你的每日目標、規劃餐點，並自動追蹤每一項巨量營養素。',
+    imageAlt: 'Nutree，iOS 與 Android 上的 AI 營養助理',
   };

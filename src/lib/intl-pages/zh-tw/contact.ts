@@ -1,29 +1,29 @@
 import type { IntlPagesContent } from '../types';
 
 export const contact: IntlPagesContent['contact'] = {
-  title: '有什么可以帮你？ | Nutree',
-  description: '有问题、反馈，或遇到了不如预期的情况？选择最适合你的渠道，直接联系 Nutree 团队。',
+  title: '有什麼可以幫你？ | Nutree',
+  description: '有問題、意見，或有地方不如預期？選擇最適合你的管道，直接聯絡 Nutree 團隊。',
   copy: {
-    eyebrow: '与真人对话',
-    title: '有什么可以帮你？',
-    description: '有问题、反馈，或遇到了不如预期的情况？选择最适合你的渠道，直接联系 Nutree 团队。',
-    responseNote: '求助请优先选择邮件和 Messenger。我们通常会尽快回复。',
-    backHome: '返回首页',
-    languageLabel: '切换语言',
+    eyebrow: '與真人對話',
+    title: '有什麼可以幫你？',
+    description: '有問題、意見，或有地方不如預期？選擇最適合你的管道，直接聯絡 Nutree 團隊。',
+    responseNote: '需要協助時，Email 和 Messenger 是最好的管道。我們通常會盡快回覆。',
+    backHome: '返回首頁',
+    languageLabel: '切換語言',
     email: {
-      name: '邮件',
-      description: '最适合账号问题、详细反馈和技术支持。',
-      action: '发送邮件',
+      name: 'Email',
+      description: '最適合帳號問題、詳細意見回饋和技術支援。',
+      action: '寄送 Email',
     },
     messenger: {
       name: 'Messenger',
-      description: '发来一条简短消息，在 Facebook 上与 Nutree 团队聊聊。',
-      action: '打开 Messenger',
+      description: '傳個簡短訊息，在 Facebook 上和 Nutree 團隊聊聊。',
+      action: '開啟 Messenger',
     },
     tiktok: {
       name: 'TikTok',
-      description: '关注 Nutree，获取营养小贴士、产品更新和简短教程。',
-      action: '访问 TikTok',
+      description: '追蹤 Nutree，取得營養小技巧、產品更新和簡短教學。',
+      action: '前往 TikTok',
     },
   },
 };

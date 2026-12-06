@@ -2,31 +2,31 @@ import type { HOME_FAQ_CONTENT } from '../../home-faq-content';
 
 // zh-tw: translation of the English source. See docs/adding-a-language.md.
 export const homeFaq: (typeof HOME_FAQ_CONTENT)['zh'] = {
-    eyebrow: '常见问题',
-    title: '关于 AI 拍照识别热量与营养追踪',
-    subtitle: '了解拍照识餐、条形码扫描、每周热量动态平衡及运动健康数据同步。',
-    allFaqLabel: '查看完整常见问题',
-    toolsHubLabel: '浏览 TDEE 与热量计算工具',
+    eyebrow: '常見問題',
+    title: 'AI 拍照算熱量在日常生活中怎麼運作',
+    subtitle: '拍照辨識食物、條碼查詢、每週熱量重新分配與穿戴裝置同步，一次說清楚。',
+    allFaqLabel: '查看完整常見問題',
+    toolsHubLabel: '探索 TDEE 與熱量計算工具',
     items: [
       {
-        question: 'Nutree 的 AI 拍照算热量是如何识别一顿饭的？',
+        question: 'Nutree 的 AI 拍照算熱量如何估算一餐？',
         answer:
-          '拍下餐盘照片后，Nutree AI 会拆解其中的食材，估算总热量、蛋白质、碳水、脂肪及关键微量营养素。保存前可按份量倍率或单项食材快速微调。',
+          '拍下你的餐盤，Nutree 會把這餐拆解成各項食材，估算熱量、蛋白質、碳水、脂肪及主要微量營養素。記錄前，你可以微調份量倍數或編輯任一食材。',
       },
       {
-        question: '除了拍照识餐，还支持条形码、营养标签或语音记录吗？',
+        question: '可以掃描條碼、營養標示，或用語音和文字記錄嗎？',
         answer:
-          '支持。除拍照扫描外，Nutree 还支持扫描包装条形码、识别营养成分表标签、语音与文字描述记餐以及食物数据库直接搜索。',
+          '可以。除了拍照辨識食物，Nutree 也能讀取包裝條碼、解析印刷的營養標示、接受自然的語音或文字描述，並提供食物資料庫直接搜尋。',
       },
       {
-        question: '如果某一餐热量超标了怎么办？',
+        question: '某一頓晚餐超過每日熱量目標時會怎樣？',
         answer:
-          'Nutree 采用每周热量预算机制，将超出的热量平缓分摊到本周剩余几天。蛋白质目标保持稳定，仅微调碳水与脂肪额度。',
+          'Nutree 追蹤的是每週熱量預算，不會因為單一天而懲罰你。你的蛋白質目標保持不變，碳水和脂肪則會溫和地分攤到本週剩下的幾天，每週一的回顧也會依你的趨勢調整目標。',
       },
       {
-        question: '是否支持多国日常饮食，并同步 Apple Health 或 Health Connect？',
+        question: 'Nutree 支援各國料理，以及 Apple Health 或 Health Connect 嗎？',
         answer:
-          '支持。Nutree 支持 7 种语言及多样化日常家常菜与国际餐食，并可与 Apple Health 和 Health Connect 同步步数与运动消耗。',
+          '支援。Nutree 以 7 種語言辨識日常家常菜、越南料理和各國餐點，並與 Apple Health 和 Android Health Connect 同步步數與運動活動。',
       },
     ],
   };

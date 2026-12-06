@@ -1,160 +1,160 @@
 import type { TranslationStrings } from '../../translations';
 
 export const faq: TranslationStrings['faq'] = {
-  pageTitle: '常见问题',
-  pageDescription: '查找有关 Nutree 的常见问题解答：餐食记录、订阅、删除账户、支持的语言，以及如何联系客服。',
+  pageTitle: '常見問題',
+  pageDescription: '查看關於 Nutree 的常見問題解答：記錄餐點、訂閱、刪除帳號、支援的語言，以及如何聯絡客服。',
   sections: [
     {
-      title: '入门',
+      title: '開始使用',
       items: [
         {
-          question: 'Nutree AI 是什么？',
+          question: 'Nutree AI 是什麼？',
           answer:
-            'Nutree 是一款 AI 营养助手，可以跟踪你的宏量营养素、规划餐食，并自动调整你的每日目标。它不只是一个热量计数器，而是能理解你的目标，并调整你的每周预算，让你在真实的生活中也能保持在正轨上。',
+            'Nutree 是 AI 營養助理，會追蹤你的巨量營養素、規劃餐點，並自動調整你的每日目標。它不只是卡路里計算工具，而是會理解你的目標並調整你的每週預算，讓你在真實生活中也能保持在軌道上。',
         },
         {
-          question: '如何创建账户？',
-          answer: '下载 Nutree 应用，然后使用你的 Google 或 Apple 账户登录。无需电子邮箱或密码。',
+          question: '如何建立帳號？',
+          answer: '下載 Nutree App，然後用你的 Google 或 Apple 帳號登入。不需要 Email 或密碼。',
         },
         {
-          question: 'Nutree 支持哪些语言？',
+          question: 'Nutree 支援哪些語言？',
           answer:
-            'Nutree 应用支持七种语言：英语、越南语、西班牙语、法语、德语、日语和简体中文。nutreeai.com 的主要页面同样提供这七种语言；博客提供英语、越南语和日语版本。',
+            'Nutree App 支援七種語言：英文、越南文、西班牙文、法文、德文、日文和簡體中文。nutreeai.com 的主要頁面也提供同樣七種語言；部落格則有英文、越南文和日文版本。',
         },
       ],
     },
     {
-      title: '餐食记录',
+      title: '餐點記錄',
       items: [
         {
-          question: '如何记录一餐？',
-          answer: '你可以拍照、扫描条形码，或用文字描述你的这一餐来记录。AI 会自动拆分食材并计算宏量营养素。',
+          question: '如何記錄一餐？',
+          answer: '你可以拍照、掃描條碼，或用文字描述你的餐點來記錄。AI 會自動拆解食材並計算巨量營養素。',
         },
         {
-          question: 'AI 餐食扫描的准确度如何？',
-          answer: 'AI 会分别分析每一种食材，以获得较高的准确度。扫描之后，你随时可以查看并编辑结果。',
+          question: 'AI 餐點掃描有多準確？',
+          answer: 'AI 會分別分析每一項食材，以達到較高的準確度。掃描後你隨時都可以檢查並編輯結果。',
         },
         {
-          question: '扫描后可以编辑餐食吗？',
-          answer: '可以。点按任何已记录的餐食，即可编辑食材、调整份量或添加遗漏的项目。',
+          question: '掃描後可以編輯餐點嗎？',
+          answer: '可以。點選任何已記錄的餐點，即可編輯食材、調整份量或新增遺漏的項目。',
         },
         {
-          question: '如果 AI 识别不了我的食物怎么办？',
-          answer: '请使用手动文字输入来描述你的这一餐。对于应用支持的七种语言中的大多数食物描述，AI 都能处理。',
+          question: '如果 AI 認不出我的食物怎麼辦？',
+          answer: '請用手動文字輸入描述你的餐點。對於 App 支援的七種語言，大多數食物描述 AI 都能處理。',
         },
         {
-          question: '我可以扫描多少餐？',
-          answer: '你的个性化计划包含无限次 AI 扫描、餐食建议和全部功能。',
+          question: '我可以掃描幾餐？',
+          answer: '你的個人化方案包含無限次 AI 掃描、餐點建議和完整功能。',
         },
       ],
     },
     {
-      title: '营养与目标',
+      title: '營養與目標',
       items: [
         {
-          question: '我的每日目标是如何计算的？',
-          answer: '每日目标基于你的身体指标、活动水平和目标，使用 TDEE（每日总能量消耗）及有循证依据的公式计算得出。',
+          question: '我的每日目標是怎麼計算的？',
+          answer: '每日目標是依你的身體數據、活動量和目標，以 TDEE（每日總熱量消耗）搭配有實證依據的公式計算而成。',
         },
         {
-          question: '每周预算功能是什么？',
+          question: '每週預算功能是什麼？',
           answer:
-            '你拥有的是一周的热量预算，而不是七天完全相同的目标。前面吃得少，之后的每日目标可能会提高；吃得多，则可能会降低。明天不会重置为你最初的每日计划。蛋白质保持不变；碳水化合物和脂肪可以浮动。这是 Nutree 的产品规则，参考了每周能量平衡的背景，并不是临床上的碳水循环方案。',
+            '你擁有的是一週的熱量預算，而不是七天完全相同的目標。前幾天吃得少，之後的每日目標可能會提高；吃得多則可能降低。明天不會重設回你原本的每日計畫。蛋白質保持不變，碳水化合物和脂肪可以調整。這是 Nutree 的產品規則，參考了每週能量平衡的概念，並不是臨床的碳水循環方案。',
         },
         {
-          question: '我可以调整营养目标吗？',
-          answer: '可以。你随时可以在“设置 → 我的计划”中更新你的目标（减脂、增肌或身体重塑）和身体指标。',
+          question: '我可以調整營養目標嗎？',
+          answer: '可以。你隨時可以在「設定 → 我的計畫」中更新目標（減脂、增肌或體態重組）和身體數據。',
         },
         {
-          question: '当我的一天发生变化时，Nutree 如何调整？',
+          question: '當我的一天有變化時，Nutree 會怎麼調整？',
           answer:
-            '自动调整。未用完或多出的热量会分摊到本周剩余的日子里，并设有每日浮动上限。最初的每日计划是基准，而不是第二天的重置。',
+            '自動調整。沒吃完或多吃的熱量會分攤到本週剩下的幾天，並設有每日浮動上限。原本的每日計畫是基準，而不是隔天的重設值。',
         },
       ],
     },
     {
-      title: '餐食建议',
+      title: '餐點建議',
       items: [
         {
-          question: 'AI 餐食建议是如何运作的？',
+          question: 'AI 餐點建議怎麼運作？',
           answer:
-            '建议是根据你当天剩余的宏量营养素、烹饪时间偏好和手头的食材生成的。每条建议都包含份量和分步食谱。',
+            '建議是依你當天剩下的巨量營養素、烹調時間偏好和手邊的食材產生的。每個建議都附有份量和逐步食譜。',
         },
         {
-          question: '我可以获得用我的语言提供的建议吗？',
-          answer: '可以。餐食名称、描述和食谱都会以你所选的应用语言生成。',
+          question: '可以用我的語言取得建議嗎？',
+          answer: '可以。餐點名稱、描述和食譜都會以你選擇的 App 語言產生。',
         },
         {
-          question: '我可以按烹饪时间或食材筛选吗？',
-          answer: '可以。在生成建议之前，请设置你可用的烹饪时间，并列出你手头的食材。',
+          question: '可以依烹調時間或食材篩選嗎？',
+          answer: '可以。產生建議前，先設定你可用的烹調時間，並列出你手邊有的食材。',
         },
       ],
     },
     {
-      title: '订阅与价格',
+      title: '訂閱與價格',
       items: [
         {
-          question: 'Nutree 有免费方案吗？',
-          answer: 'Nutree 通过个性化的 Premium 方案提供。你的价格和计费条款会在你订阅之前显示。',
+          question: 'Nutree 有免費方案嗎？',
+          answer: 'Nutree 以個人化 Premium 方案提供。你的價格和計費條款會在你訂閱前顯示。',
         },
         {
-          question: '个性化方案包含什么？',
-          answer: '你的方案包含无限次 AI 扫描、餐食建议，以及根据你的目标量身定制的完整 Nutree 体验。',
+          question: '個人化方案包含什麼？',
+          answer: '你的方案包含無限次 AI 掃描、餐點建議，以及依你的目標量身打造的完整 Nutree 體驗。',
         },
         {
-          question: '如何取消订阅？',
+          question: '如何取消訂閱？',
           answer:
-            'iOS：设置 → Apple ID → 订阅 → Nutree → 取消。删除应用并不会取消扣费。Android：Google Play → 个人资料 → 付款和订阅 → 订阅 → Nutree → 取消。Paddle 网页结账：使用 Paddle 交易邮件中的“管理订阅”链接，或访问 paddle.net 。VietQR 是一次性转账，没有需要取消的续订。',
+            'iOS：設定 → Apple ID → 訂閱項目 → Nutree → 取消。刪除 App 並不會停止扣款。Android：Google Play → 個人資料 → 付款和訂閱 → 訂閱 → Nutree → 取消。Paddle 網頁結帳：使用 Paddle 交易 Email 中的「管理訂閱」連結，或前往 paddle.net。VietQR 是單次轉帳，沒有需要取消的續訂。',
         },
         {
-          question: 'Premium 什么时候扣费？',
+          question: 'Premium 什麼時候會扣款？',
           answer:
-            '只有在你于所使用的渠道上确认购买之后才会扣费。Apple、Google Play、Paddle 和 VietQR 结账都会在你确认之前显示金额。本页面不公布该价格。VietQR 是一次性转账，不会自动续订。',
+            '只有在你於所使用的管道確認購買後才會扣款。Apple、Google Play、Paddle 和 VietQR 結帳都會在你確認前顯示金額。本頁不公布該價格。VietQR 是單次轉帳，不會自動續訂。',
         },
         {
-          question: '如何申请退款？',
+          question: '如何申請退款？',
           answer:
-            'Apple 在 reportaproblem.apple.com 审核 App Store 的退款申请。在 Google Play 扣款后的 48 小时内，请在 Google Play 中申请退款，由 Google 决定。超过 48 小时后，请联系 Nutree，我们会审核每一项申请。取消 Google Play 订阅会停止续订，但不会退还已经发生的扣款。对于 Paddle 网页结账，Nutree 不另行作出退款承诺。Paddle 是商户记录方，买家条款见 https://www.paddle.com/legal/buyer-terms 。该引用并不放弃法律不允许放弃的消费者权利。VietQR 不会自动续订，本回答也不为其增加 Nutree 的退款承诺。帮助：https://m.me/1019820571221637 或 support@nutreeai.com 。已公布的步骤：nutreeai.com/zh-tw/cancellation 。',
+            'App Store 的退款申請由 Apple 在 reportaproblem.apple.com 審核。Google Play 扣款後 48 小時內，請在 Google Play 申請退款，由 Google 決定。超過 48 小時後，請聯絡 Nutree，我們會逐一審核每項申請。取消 Google Play 訂閱會停止續訂，但不會退還已經發生的扣款。對於 Paddle 網頁結帳，Nutree 不另外公布自己的退款承諾。Paddle 是記錄商家（merchant of record），買方條款請見 https://www.paddle.com/legal/buyer-terms 。此引用並不放棄法律不允許放棄的消費者權利。VietQR 不會自動續訂，本回答也不為其增加 Nutree 的退款承諾。協助：https://m.me/1019820571221637 或 support@nutreeai.com 。已公布的步驟：nutreeai.com/zh-tw/cancellation 。',
         },
         {
-          question: '在新设备上如何恢复我的购买？',
+          question: '如何在新裝置上恢復購買？',
           answer:
-            'Apple 或 Google Play 的订阅，可以在 Nutree 应用中使用同一个应用商店账户登录来恢复。本回答并未表示 Paddle 网页结账或 VietQR 转账会自动恢复。如果未能获得权限，请联系 https://m.me/1019820571221637 或 support@nutreeai.com 。',
+            'Apple 或 Google Play 的訂閱，可以在 Nutree App 中用同一個商店帳號登入來恢復。本回答並未表示 Paddle 網頁結帳或 VietQR 轉帳會自動恢復。如果沒有取得使用權限，請聯絡 https://m.me/1019820571221637 或 support@nutreeai.com 。',
         },
       ],
     },
     {
-      title: '隐私与数据',
+      title: '隱私與資料',
       items: [
         {
-          question: '我的饮食数据是私密的吗？',
-          answer: '是的。你的数据安全地存储在我们的云服务器上，绝不会与第三方共享。',
+          question: '我的飲食資料是私密的嗎？',
+          answer: '是的。你的資料安全地儲存在我們的雲端伺服器上，絕不會與第三方分享。',
         },
         {
-          question: '你们会存储我的餐食照片吗？',
+          question: '你們會儲存我的餐點照片嗎？',
           answer:
-            '餐食照片会被存储，用于你的餐食历史记录和重新分析。删除账户时本网站会做什么、不会做什么，请参阅 nutreeai.com/zh-tw/delete-account 。',
+            '餐點照片會被儲存，用於你的餐點紀錄和重新分析。刪除帳號時本網站會做什麼、不會做什麼，請見 nutreeai.com/zh-tw/delete-account 。',
         },
         {
-          question: '如何删除我的账户？',
+          question: '如何刪除我的帳號？',
           answer:
-            '在 Nutree 应用中，打开“设置 → 账户管理 → 删除账户”。删除账户并不会取消 App Store、Google Play 或其他应用商店的订阅。本网站不会为你删除账户，也不提供删除日期。步骤见：nutreeai.com/zh-tw/delete-account 。',
+            '在 Nutree App 中，開啟「設定 → 帳號管理 → 刪除帳號」。刪除帳號並不會取消 App Store、Google Play 或其他商店的訂閱。本網站不會替你刪除帳號，也不提供清除日期。步驟：nutreeai.com/zh-tw/delete-account 。',
         },
       ],
     },
     {
-      title: '故障排除',
+      title: '疑難排解',
       items: [
         {
-          question: '餐食扫描不工作，我该怎么办？',
-          answer: '请确保光线充足，拿稳手机，并让整个餐盘都在取景框内。如果仍然失败，请尝试手动文字输入。',
+          question: '餐點掃描沒有反應，該怎麼辦？',
+          answer: '請確保光線充足、拿穩手機，並讓整個餐盤都在畫面內。如果還是失敗，請改用手動文字輸入。',
         },
         {
-          question: '我的每日目标似乎不对。',
-          answer: '请在“设置 → 我的计划”中检查你的身体指标和目标。你做出更改后，目标会自动更新。',
+          question: '我的每日目標好像不對。',
+          answer: '請在「設定 → 我的計畫」中檢查你的身體數據和目標。你修改後，目標會自動更新。',
         },
         {
-          question: '如何联系客服？',
-          answer: '请发送邮件至 support@nutreeai.com ，通过 Facebook Messenger 给我们发消息，或在 TikTok 上关注 @nutree.ai。',
+          question: '如何聯絡客服？',
+          answer: '請寄 Email 至 support@nutreeai.com、透過 Facebook Messenger 傳訊息給我們，或在 TikTok 追蹤 @nutree.ai。',
         },
       ],
     },
