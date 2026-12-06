@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/cn';
 import type { HomeLanguage } from '@/lib/intl-languages';
-import { htmlLang } from '@/lib/intl-languages';
+import { htmlLang, WEEKDAY_NAMES } from '@/lib/intl-languages';
 import { DART_COLORS, DART_SHADOWS } from '@/components/dart/dart-tokens';
 import { heroWeek as zhTwHeroWeek } from '@/lib/locales/zh-tw/hero-week';
 import { heroWeek as koHeroWeek } from '@/lib/locales/ko/hero-week';
@@ -71,7 +71,8 @@ export const HERO_WEEK_COPY: Record<HomeLanguage, { title: string; caption: stri
 };
 
 function weekdayLabels(language: HomeLanguage): string[] {
-  if (language === 'vi') return ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+  const fixed = WEEKDAY_NAMES[language];
+  if (fixed) return fixed.narrow;
   const format = new Intl.DateTimeFormat(htmlLang(language), {
     weekday: 'narrow',
     timeZone: 'UTC',

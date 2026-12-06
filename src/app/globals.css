@@ -73,6 +73,19 @@
   }
 }
 
+/* The Noto fonts for Thai, Khmer and Burmese (RootDocument.tsx) sit in the font stack only on a
+   page in that language. Elsewhere the language picker's native names use the system font, so
+   the other pages don't download them. */
+html[lang='th'] {
+  --font-script: var(--font-noto-thai);
+}
+html[lang='km'] {
+  --font-script: var(--font-noto-khmer);
+}
+html[lang='my'] {
+  --font-script: var(--font-noto-myanmar);
+}
+
 /* Thai, Khmer and Burmese stack marks above and below the line. The tight leading the display
    headings use would clip them, so these scripts get room whatever the heading's utility says. */
 :lang(th) :is(h1, h2, h3, h4),

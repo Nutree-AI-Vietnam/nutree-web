@@ -172,6 +172,22 @@ export function numberLocale(language: HomeLanguage): string {
   return language === 'my' ? 'my-u-nu-latn' : htmlLang(language);
 }
 
+/**
+ * Weekday names, Monday first, for the languages some browsers have no date data for (they would
+ * print English). Taken from CLDR, as full ICU gives them.
+ */
+export const WEEKDAY_NAMES: Partial<Record<HomeLanguage, { short: string[]; narrow: string[] }>> = {
+  vi: { short: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], narrow: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] },
+  km: {
+    short: ['ចន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហ', 'សុក្រ', 'សៅរ៍', 'អាទិត្យ'],
+    narrow: ['ច', 'អ', 'ព', 'ព', 'ស', 'ស', 'អ'],
+  },
+  my: {
+    short: ['တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ', 'တနင်္ဂနွေ'],
+    narrow: ['တ', 'အ', 'ဗ', 'က', 'သ', 'စ', 'တ'],
+  },
+};
+
 /** Every home page, in the order the footer lists them. */
 export const HOME_LANGUAGE_LINKS: Array<{ code: HomeLanguage; href: string; name: string }> = [
   { code: 'vi', href: '/', name: HOME_LANGUAGE_NAMES.vi },
