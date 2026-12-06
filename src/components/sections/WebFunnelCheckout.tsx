@@ -402,7 +402,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
               {plan.name} · {displayedAmount}
             </span>
           </div>
-          <div ref={checkoutTargetRef} className="min-h-[540px] w-full overflow-hidden rounded-2xl" />
+          <div ref={checkoutTargetRef} className="relative h-[680px] w-full overflow-hidden rounded-2xl" />
         </section>
       )}
 
