@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/cn';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { htmlLang, WEEKDAY_NAMES, type HomeLanguage } from '@/lib/intl-languages';
 import { DART_SHADOWS, type DartSurfaceTheme } from './dart-tokens';
 
 export interface WeekDayOption {
@@ -22,14 +22,17 @@ export interface WeekCalendarPillProps {
 }
 
 function getWeekdayShorts(language: HomeLanguage): string[] {
-  if (language === 'vi') return ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+  const fixed = WEEKDAY_NAMES[language];
+  if (fixed) return fixed.short;
   const formatter = new Intl.DateTimeFormat(htmlLang(language), {
     weekday: 'short',
     timeZone: 'UTC',
   });
+  // Cutting to three letters suits alphabets; it would split a Thai syllable, so Thai stays whole.
+  const cut = language !== 'th';
   return Array.from({ length: 7 }, (_, i) => {
-    const raw = formatter.format(new Date(Date.UTC(2026, 10, 30 + i)));
-    return raw.replace(/\.$/, '').slice(0, 3);
+    const raw = formatter.format(new Date(Date.UTC(2026, 10, 30 + i))).replace(/\.$/, '');
+    return cut ? raw.slice(0, 3) : raw;
   });
 }
 

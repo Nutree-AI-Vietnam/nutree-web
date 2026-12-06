@@ -66,9 +66,17 @@ export function competitorsIn(language: CompareLanguage): CompetitorId[] {
   return COMPETITOR_IDS.filter((id) => hasComparePage(id, language));
 }
 
-/** A language has an index only when at least one competitor has a page in it. */
-export function compareIndexAvailable(language: CompareLanguage): boolean {
-  return competitorsIn(language).length > 0;
+/** Whether a site language is one the comparison pages can be written in. */
+export function isCompareLanguage(language: string | null | undefined): language is CompareLanguage {
+  return (COMPARE_LANGUAGES as readonly (string | null | undefined)[]).includes(language);
+}
+
+/**
+ * A language has an index only when at least one competitor has a page in it. Takes any site
+ * language: one the comparison pages are not written in has no index.
+ */
+export function compareIndexAvailable(language: string): language is CompareLanguage {
+  return isCompareLanguage(language) && competitorsIn(language).length > 0;
 }
 
 export function compareIndexPath(language: CompareLanguage): string {
@@ -125,8 +133,9 @@ export function compareIndexFromPath(pathname: string | null | undefined): Compa
  * comparison if it exists there, else that language's index, else undefined (the caller falls back
  * to the home page).
  */
-export function compareSwitchTarget(pathname: string | null | undefined, target: CompareLanguage): string | undefined {
+export function compareSwitchTarget(pathname: string | null | undefined, target: string): string | undefined {
   const page = compareFromPath(pathname);
+  if (!isCompareLanguage(target)) return undefined;
   if (page) {
     if (hasComparePage(page.id, target)) return comparePath(page.id, target);
     return compareIndexAvailable(target) ? compareIndexPath(target) : undefined;
@@ -145,7 +154,8 @@ export function compareParams(languages: readonly string[]): Array<{ lang: strin
 }
 
 /** Competitor id for a slug in a language, if that page exists. */
-export function competitorForSlug(slug: string, language: CompareLanguage): CompetitorId | undefined {
+export function competitorForSlug(slug: string, language: string): CompetitorId | undefined {
+  if (!isCompareLanguage(language)) return undefined;
   return COMPETITOR_IDS.find((id) => ENTRIES[id].slug === slug && hasComparePage(id, language));
 }
 
@@ -156,8 +166,6 @@ export function competitorForSlug(slug: string, language: CompareLanguage): Comp
 export function isIntlComparePath(segments: readonly string[]): boolean {
   const [language, segment, slug, ...rest] = segments;
   if (segment !== INTL_COMPARE_SEGMENT || rest.length > 0) return false;
-  if (!(COMPARE_LANGUAGES as readonly string[]).includes(language)) return false;
-  const lang = language as CompareLanguage;
-  if (slug === undefined) return compareIndexAvailable(lang);
-  return competitorForSlug(slug, lang) !== undefined;
+  if (slug === undefined) return compareIndexAvailable(language);
+  return competitorForSlug(slug, language) !== undefined;
 }

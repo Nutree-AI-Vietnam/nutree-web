@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const BODY_FAT_CARD: CalculatorCard = {
   vi: {
@@ -29,4 +37,12 @@ export const BODY_FAT_CARD: CalculatorCard = {
     name: '体脂率计算器',
     summary: '根据颈围、腰围和身高，用美国海军围度法估算体脂率。',
   },
+  'zh-tw': zhTwCards['body-fat'],
+  ko: koCards['body-fat'],
+  th: thCards['body-fat'],
+  id: idCards['body-fat'],
+  ms: msCards['body-fat'],
+  ru: ruCards['body-fat'],
+  km: kmCards['body-fat'],
+  my: myCards['body-fat'],
 };

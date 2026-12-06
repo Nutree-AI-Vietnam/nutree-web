@@ -18,7 +18,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Quelles langues Nutree prend-elle en charge ?',
-          answer: 'L’application Nutree prend en charge sept langues : l’anglais, le vietnamien, l’espagnol, le français, l’allemand, le japonais et le chinois simplifié. Les pages principales de nutreeai.com sont disponibles dans ces sept langues ; le blog est en anglais, en vietnamien et en japonais.',
+          answer: 'L’application Nutree prend en charge 15 langues : l’anglais, le vietnamien, l’espagnol, le français, l’allemand, le japonais, le chinois simplifié, le chinois traditionnel, le coréen, le thaï, l’indonésien, le malais, le russe, le khmer et le birman. Les pages principales de nutreeai.com sont disponibles dans ces 15 langues ; le blog est en anglais, en vietnamien et en japonais.',
         },
       ],
     },
@@ -39,7 +39,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Que faire si l’IA ne reconnaît pas mon aliment ?',
-          answer: 'Utilisez la saisie manuelle de texte pour décrire votre repas. L’IA comprend la plupart des descriptions d’aliments dans les sept langues de l’application.',
+          answer: 'Utilisez la saisie manuelle de texte pour décrire votre repas. L’IA comprend la plupart des descriptions d’aliments dans les 15 langues de l’application.',
         },
         {
           question: 'Combien de repas puis-je scanner ?',

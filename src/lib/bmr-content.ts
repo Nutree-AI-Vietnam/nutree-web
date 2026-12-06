@@ -9,6 +9,14 @@ import { BMR_ZH } from './calculators/bmr/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { BMR_ZH_TW } from './calculators/bmr/zh-tw';
+import { BMR_KO } from './calculators/bmr/ko';
+import { BMR_TH } from './calculators/bmr/th';
+import { BMR_ID } from './calculators/bmr/id';
+import { BMR_MS } from './calculators/bmr/ms';
+import { BMR_RU } from './calculators/bmr/ru';
+import { BMR_KM } from './calculators/bmr/km';
+import { BMR_MY } from './calculators/bmr/my';
 
 export const BMR_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.bmr;
 
@@ -23,6 +31,14 @@ export const BMR_COPY: Record<HomeLanguage, BmrCopy> = {
   de: BMR_DE,
   ja: BMR_JA,
   zh: BMR_ZH,
+  'zh-tw': BMR_ZH_TW,
+  ko: BMR_KO,
+  th: BMR_TH,
+  id: BMR_ID,
+  ms: BMR_MS,
+  ru: BMR_RU,
+  km: BMR_KM,
+  my: BMR_MY,
 };
 
 /**

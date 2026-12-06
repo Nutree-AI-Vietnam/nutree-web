@@ -1,0 +1,131 @@
+import type { HomeOverrides } from '../../translations-intl';
+
+// ms: translation of the English source. See docs/adding-a-language.md.
+export const home: HomeOverrides = {
+  common: {
+    backHome: 'Kembali ke Laman Utama',
+    home: 'Laman Utama',
+    appStoreDownloadLabel: 'Muat turun Nutree di App Store',
+    googlePlayDownloadLabel: 'Dapatkan Nutree di Google Play',
+    startupPartners: 'Rakan kongsi startup',
+    partnerWebsiteLabel: (name) => `Laman web rakan kongsi ${name}`,
+    goToFeature: (index) => `Pergi ke ciri ${index}`,
+    dashboardScreenshotAlt: 'Tangkapan skrin papan pemuka harian Nutree',
+    featureScreenshotAlt: (title) => `Tangkapan skrin ${title}`,
+    ctaScreenshotAlt: 'Tangkapan skrin persediaan awal aplikasi Nutree',
+    pauseAnimation: 'Jeda animasi',
+    playAnimation: 'Main animasi',
+  },
+  nav: { howItWorks: 'Cara ia berfungsi', features: 'Ciri-ciri', blog: 'Blog', purchase: 'Beli', download: 'Muat turun' },
+  hero: {
+    badge: 'Pengira kalori & pembantu pemakanan AI',
+    headlines: ['IDEA.', 'REKOD.', 'BERJAYA.'],
+    subheadline:
+      'Bukan sekadar pengira kalori biasa. Nutree menyesuaikan sasaran harian anda, merancang hidangan anda dan merekod setiap makro — secara automatik.',
+    primaryCta: 'Bina pelan saya',
+    primaryCtaHint: 'Jawab beberapa soalan dan dapatkan pelan yang dibina mengikut tubuh dan matlamat anda.',
+    orDownload: 'atau dapatkan aplikasi',
+    trustBadges: { personalizedPlan: 'Pelan Premium yang diperibadikan', languages: '15 Bahasa' },
+  },
+  socialProof: {
+    appStore: 'App Store',
+    playStore: 'Google Play',
+    essential: 'Essential Health & Fitness Apps',
+    ratingLabel: 'Aplikasi pengira kalori AI',
+    ratingDetail: 'Penilaian App Store & Google Play',
+  },
+  howItWorks: {
+    eyebrow: 'Tiga langkah sehari',
+    title: 'Cara {Nutree} berfungsi',
+    subtitle: 'Anda rekod apa yang anda makan. Nutree membuat pengiraan dan menyesuaikan sasaran anda, jadi yang tinggal hanyalah makan dan bersenam.',
+    steps: [
+      { title: 'Rekod', description: 'Ambil gambar, imbas kod bar atau terangkan hidangan anda dengan ayat biasa' },
+      { title: 'Sesuaikan', description: 'AI memecahkan makro dan mengimbangi semula bajet mingguan anda secara automatik' },
+      { title: 'Capai', description: 'Turun berat, naik berat atau recomp — capai matlamat anda dengan sasaran harian yang menyesuaikan diri' },
+    ],
+  },
+  features: {
+    eyebrow: 'Semuanya dalam satu aplikasi',
+    title: 'Apa yang ada dalam {Nutree}?',
+    subtitle: 'Daripada pengiraan TDEE pertama anda hingga cadangan makan malam anda malam ini.',
+    swipeHint: 'Leret untuk melihat ciri-ciri',
+    items: [
+      {
+        id: 'tdee',
+        title: 'Sains TDEE untuk Membina Tubuh',
+        description:
+          'Kami mengira Jumlah Perbelanjaan Tenaga Harian (TDEE) anda menggunakan formula yang disokong sains, kemudian menetapkan sasaran kalori yang tepat untuk membantu anda membina otot tanpa lemak dan membakar lemak pada masa yang sama — titik ideal recomp.',
+      },
+      { id: 'ai-scanning', title: 'Rekod Makanan Tanpa Susah Payah', description: 'Ambil gambar, imbas kod bar atau taip apa yang anda makan. AI uruskan selebihnya.' },
+      { id: 'meal-suggestions', title: 'Panduan Hidangan Harian', description: 'Hidangan yang diperibadikan dengan sukatan tepat dan resipi langkah demi langkah mengikut matlamat anda.' },
+      {
+        id: 'dashboard',
+        title: 'Sasaran Harian yang Menyesuaikan Diri',
+        description: 'Nutree menggunakan bajet kalori mingguan. Kalori yang berbaki atau berlebihan dikongsi ke hari-hari yang tinggal — esok tidak kembali semula ke pelan harian asal anda.',
+      },
+      { id: 'edit', title: 'Matlamat Berasaskan Sains', description: 'Turun berat, naik berat atau recomp — makro berdasarkan berat badan (g/kg) dengan TDEE yang diperibadikan untuk tubuh anda.' },
+      {
+        id: 'languages',
+        title: '15 Bahasa',
+        description: 'Gunakan Nutree dalam bahasa Inggeris, Vietnam, Sepanyol, Perancis, Jerman, Jepun, Cina Ringkas, Cina Tradisional, Korea, Thai, Indonesia, Melayu, Rusia, Khmer atau Myanmar — dengan tema gelap/cerah dan sokongan unit metrik/imperial.',
+      },
+    ],
+  },
+  comparison: {
+    eyebrow: 'Bukan sekadar pengira kalori biasa',
+    title: 'Pengira kalori lwn. {Nutree}',
+    subtitle: 'Mengira itu bahagian yang mudah. Nutree dibina untuk apa yang berlaku selepas makan tengah hari yang terlepas, makan malam yang besar atau minggu yang panjang.',
+    columns: { counter: 'Pengira kalori', nutree: 'Nutree' },
+    rows: [
+      { label: 'Sasaran harian', counter: 'Nombor yang sama setiap hari.', nutree: 'Bajet mingguan yang mengimbangi semula hari-hari yang tinggal.' },
+      { label: 'Merekod hidangan', counter: 'Timbang, cari, pilih saiz hidangan.', nutree: 'Satu gambar, satu kod bar atau satu ayat. AI memecahkan setiap bahan.' },
+      { label: 'Apa nak makan seterusnya', counter: 'Anda fikir sendiri.', nutree: 'Cadangan dengan sukatan tepat dan resipi yang sesuai dengan baki hari ini.' },
+      { label: 'Selepas hari makan besar', counter: 'Mula semula esok.', nutree: 'Kalori berlebihan diagihkan sepanjang minggu. Protein kekal tetap; karbohidrat dan lemak berubah.' },
+    ],
+    footnote: 'Mahu tahu peraturan tepat di sebalik bajet mingguan dan had perubahan hariannya?',
+    footnoteLink: 'Baca Soalan Lazim',
+  },
+  testimonials: {
+    title: 'Mengapa pilih {Nutree}?',
+    disclaimer:
+      'Keputusan berbeza bagi setiap orang. Perubahan berat badan dalam nota ini ialah laporan individu. Angka kalori dan makro Nutree ialah anggaran AI, bukan nasihat perubatan. Nota ini tidak mengesahkan keputusan di atas.',
+    items: [
+      { id: '1', quote: 'Nutree benar-benar mengubah cara saya merekod makanan. AI-nya sangat tepat dan menjimatkan banyak masa saya setiap hari. Akhirnya saya dapat capai sasaran protein dengan konsisten!', author: 'Sarah M.', role: 'Peminat Kecergasan', achievement: 'Turun 7 kg dalam 3 bulan' },
+      { id: '2', quote: 'Sebagai profesional yang sibuk, saya tak pernah ada masa untuk merekod hidangan secara manual. Sekarang saya cuma ambil gambar dan siap. Ciri perancangan hidangan benar-benar mengubah persediaan makanan mingguan saya.', author: 'David K.', role: 'Jurutera Perisian', achievement: 'Naik 5 kg otot' },
+      { id: '3', quote: 'Saya dah cuba semua aplikasi pemakanan yang ada. Nutree jauh paling tepat dan paling mudah digunakan.', author: 'Linh T.', role: 'Ibu Bekerjaya', achievement: 'Aplikasi paling mudah digunakan' },
+      { id: '4', quote: 'Cadangan hidangan AI-nya sangat tepat. Ia cepat belajar citarasa saya dan kini mencadangkan hidangan yang betul-betul saya mahu makan. Dah turun 9 kg dan masih berterusan!', author: 'Marcus J.', role: 'Jurulatih Peribadi', achievement: 'Mengesyorkannya kepada klien' },
+    ],
+  },
+  finalCta: {
+    badge: 'Mulakan Transformasi Anda',
+    headline: 'Hidup memang sibuk. Nutree memastikan sasaran pemakanan anda kekal di landasan.',
+    subtext: 'Jawab beberapa soalan, dapatkan pelan anda dan biarkan Nutree menyesuaikannya dengan kehidupan sebenar — supaya anda tidak perlu mula semula.',
+    primaryCta: 'Bina pelan saya',
+    orDownload: 'atau dapatkan aplikasi',
+    trustMessage: 'Dibina mengikut matlamat anda',
+  },
+  footer: {
+    description: 'Bukan sekadar pengira kalori biasa. Nutree ialah Pembantu Pemakanan AI yang menyesuaikan sasaran harian anda, merancang hidangan dan merekod setiap makro secara automatik.',
+    quickLinks: 'Pautan Pantas',
+    getInTouch: 'Hubungi Kami',
+    contactPrompt: 'Ada soalan atau maklum balas? Kami ingin mendengar daripada anda.',
+    contactSupport: 'Hubungi Sokongan',
+    copyright: 'Nutree. Hak cipta terpelihara.',
+    privacyPolicy: 'Dasar Privasi',
+    termsOfService: 'Terma Perkhidmatan',
+    research: 'Sains & Rujukan',
+    faq: 'Soalan Lazim',
+    why: 'Mengapa Nutree',
+    blog: 'Blog Pemakanan',
+    contact: 'Hubungi Kami',
+    cookieChoices: 'Pilihan kuki',
+    deleteAccount: 'Padam akaun',
+  },
+  cookies: {
+    title: 'Kuki',
+    body: 'Kami menggunakan kuki daripada TikTok, PostHog dan Google untuk mengukur lawatan dan menambah baik iklan kami. Kuki ini kekal dimatikan melainkan anda membenarkannya.',
+    privacy: 'Dasar Privasi',
+    reject: 'Tolak',
+    accept: 'Benarkan kuki',
+  },
+};

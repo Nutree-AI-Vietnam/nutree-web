@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from 'react';
 import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import {
   calculateTdee,
   inchesToCm,
@@ -23,7 +23,7 @@ const GOALS: Goal[] = ['cut', 'recomp', 'bulk'];
  */
 export function TdeeCalculator({ language }: { language: HomeLanguage }) {
   const copy = TDEE_COPY[language];
-  const numberFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language)), [language]);
+  const numberFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language)), [language]);
   const ids = { age: useId(), height: useId(), weight: useId(), activity: useId() };
 
   const [imperial, setImperial] = useState(false);

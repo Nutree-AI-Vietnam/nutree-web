@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useBodyFields } from '@/components/tools/use-body-fields';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { CLASSIC_FORMULAS, calculateIdealWeight, type Sex } from '@/lib/ideal-weight';
 import { IDEAL_WEIGHT_COPY } from '@/lib/ideal-weight-content';
 import { TDEE_COPY } from '@/lib/tdee-content';
@@ -19,10 +19,10 @@ export function IdealWeightCalculator({ language }: { language: HomeLanguage }) 
   const copy = IDEAL_WEIGHT_COPY[language];
   const shared = TDEE_COPY[language].form;
   const tenth = useMemo(
-    () => new Intl.NumberFormat(htmlLang(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    () => new Intl.NumberFormat(numberLocale(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     [language]
   );
-  const whole = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 0 }), [language]);
+  const whole = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 0 }), [language]);
   const ids = { height: useId() };
 
   const fields = useBodyFields({ height: { value: '170', kind: 'length' } });

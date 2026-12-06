@@ -28,10 +28,10 @@ test('each tool has the documented URL in every language', () => {
   assert.equal(calculatorPath('calorie-deficit', 'ja'), '/ja/calorie-deficit-calculator');
 });
 
-test('hreflang has seven languages and x-default on English', () => {
+test('hreflang has every site language and x-default on English', () => {
   for (const tool of CALCULATOR_TOOLS) {
     const alternates = calculatorAlternates(tool);
-    assert.equal(Object.keys(alternates).length, 8);
+    assert.equal(Object.keys(alternates).length, CALCULATOR_LANGUAGES.length + 1);
     assert.equal(alternates['x-default'], alternates.en);
     for (const language of CALCULATOR_LANGUAGES) assert.equal(alternates[language], calculatorPath(tool, language));
   }
@@ -81,9 +81,9 @@ test('the tools index has the documented URL in every language', () => {
   for (const language of ['es', 'fr', 'de', 'ja', 'zh'] as const) assert.equal(toolsIndexPath(language), `/${language}/tools`);
 });
 
-test('the tools index has seven hreflang entries and x-default on English', () => {
+test('the tools index has an hreflang entry per site language and x-default on English', () => {
   const alternates = toolsIndexAlternates();
-  assert.equal(Object.keys(alternates).length, 8);
+  assert.equal(Object.keys(alternates).length, CALCULATOR_LANGUAGES.length + 1);
   assert.equal(alternates['x-default'], '/en/tools');
   for (const language of CALCULATOR_LANGUAGES) assert.equal(alternates[language], TOOLS_INDEX_PATHS[language]);
 });

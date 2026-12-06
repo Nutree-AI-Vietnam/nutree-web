@@ -8,7 +8,7 @@ import { calculateBmr } from '@/lib/bmr';
 import { BMR_COPY } from '@/lib/bmr-content';
 import { calculatorName } from '@/lib/calculator-content';
 import { calculatorPath } from '@/lib/calculator-tools';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import type { Sex } from '@/lib/tdee';
 import { TDEE_COPY } from '@/lib/tdee-content';
 
@@ -22,7 +22,7 @@ import { TDEE_COPY } from '@/lib/tdee-content';
 export function BmrCalculator({ language }: { language: HomeLanguage }) {
   const copy = BMR_COPY[language];
   const shared = TDEE_COPY[language].form;
-  const kcalFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language)), [language]);
+  const kcalFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language)), [language]);
   const ids = { age: useId(), height: useId(), weight: useId(), bodyFat: useId() };
 
   const measurements = useMeasurements({ heightCm: '165', weightKg: '60' });

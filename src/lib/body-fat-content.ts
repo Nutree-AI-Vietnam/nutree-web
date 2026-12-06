@@ -9,6 +9,14 @@ import { BODY_FAT_ZH } from './calculators/body-fat/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { BODY_FAT_ZH_TW } from './calculators/body-fat/zh-tw';
+import { BODY_FAT_KO } from './calculators/body-fat/ko';
+import { BODY_FAT_TH } from './calculators/body-fat/th';
+import { BODY_FAT_ID } from './calculators/body-fat/id';
+import { BODY_FAT_MS } from './calculators/body-fat/ms';
+import { BODY_FAT_RU } from './calculators/body-fat/ru';
+import { BODY_FAT_KM } from './calculators/body-fat/km';
+import { BODY_FAT_MY } from './calculators/body-fat/my';
 
 export const BODY_FAT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['body-fat'];
 
@@ -23,6 +31,14 @@ export const BODY_FAT_COPY: Record<HomeLanguage, BodyFatCopy> = {
   de: BODY_FAT_DE,
   ja: BODY_FAT_JA,
   zh: BODY_FAT_ZH,
+  'zh-tw': BODY_FAT_ZH_TW,
+  ko: BODY_FAT_KO,
+  th: BODY_FAT_TH,
+  id: BODY_FAT_ID,
+  ms: BODY_FAT_MS,
+  ru: BODY_FAT_RU,
+  km: BODY_FAT_KM,
+  my: BODY_FAT_MY,
 };
 
 /**

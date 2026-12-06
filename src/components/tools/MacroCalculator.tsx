@@ -6,7 +6,7 @@ import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useMeasurements } from '@/components/tools/use-measurements';
 import { calculatorName } from '@/lib/calculator-content';
 import { calculatorPath } from '@/lib/calculator-tools';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { AMDR, calculateMacros, FAT_SHARE, type MacroGoal, type MacroName, type MacroShare } from '@/lib/macro';
 import { MACRO_COPY } from '@/lib/macro-content';
 import { TDEE_COPY } from '@/lib/tdee-content';
@@ -25,7 +25,7 @@ const linkClass = 'font-semibold underline decoration-primary-teal/60 underline-
 export function MacroCalculator({ language }: { language: HomeLanguage }) {
   const copy = MACRO_COPY[language];
   const shared = TDEE_COPY[language].form;
-  const number = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 2 }), [language]);
+  const number = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 2 }), [language]);
   const ids = { calories: useId(), weight: useId() };
 
   const measurements = useMeasurements({ heightCm: '170', weightKg: '70' });

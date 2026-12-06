@@ -29,8 +29,8 @@ const config: Config = {
         border: '#D4E5DE',
       },
       fontFamily: {
-        display: ['var(--font-be-vietnam)', 'system-ui', 'sans-serif'],
-        body: ['var(--font-be-vietnam)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-be-vietnam)', 'var(--font-script, system-ui)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-be-vietnam)', 'var(--font-script, system-ui)', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-brand': 'linear-gradient(135deg, #1A4739 0%, #29B6A1 100%)',

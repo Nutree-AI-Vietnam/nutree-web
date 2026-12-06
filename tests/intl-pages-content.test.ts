@@ -15,7 +15,7 @@ import { WHY_DESCRIPTION } from '../src/lib/why-description';
 import { usagePolicyContent } from '../src/lib/usage-policy-content';
 
 /**
- * The five translated languages must carry the same structure as the English source: nothing
+ * The translated languages must carry the same structure as the English source: nothing
  * dropped, merged or added. This cannot judge wording, only that every piece is there and that
  * the things a translator must not touch (links, emails, dates, images) came through intact.
  */
@@ -33,8 +33,9 @@ const TRANSLATED_PATHS = [...INTL_LEGAL_SLUGS, 'faq', 'delete-account'];
 
 /** `/es/privacy` and `/en/privacy` both name the page `/privacy`; other hrefs are left as written. */
 function pageOf(href: string): string {
-  const match = href.match(/^\/(?:en|es|fr|de|ja|zh)\/([a-z-]+)$/);
-  return match && TRANSLATED_PATHS.includes(match[1]) ? `/${match[1]}` : href;
+  const match = href.match(/^\/([a-z]{2}(?:-[a-z]{2})?)\/([a-z-]+)$/);
+  if (match && match[1] !== 'en' && !(INTL_LANGUAGES as readonly string[]).includes(match[1])) return href;
+  return match && TRANSLATED_PATHS.includes(match[2]) ? `/${match[2]}` : href;
 }
 
 const sorted = (values: string[]) => [...values].sort();

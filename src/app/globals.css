@@ -66,6 +66,32 @@
   :lang(ja) :is(h1, h2, h3) {
     word-break: auto-phrase;
   }
+
+  /* Korean breaks between words, as it is written, not inside one. */
+  :lang(ko) :is(h1, h2, h3) {
+    word-break: keep-all;
+  }
+}
+
+/* The Noto fonts for Thai, Khmer and Burmese (RootDocument.tsx) sit in the font stack only on a
+   page in that language. Elsewhere the language picker's native names use the system font, so
+   the other pages don't download them. */
+html[lang='th'] {
+  --font-script: var(--font-noto-thai);
+}
+html[lang='km'] {
+  --font-script: var(--font-noto-khmer);
+}
+html[lang='my'] {
+  --font-script: var(--font-noto-myanmar);
+}
+
+/* Thai, Khmer and Burmese stack marks above and below the line. The tight leading the display
+   headings use would clip them, so these scripts get room whatever the heading's utility says. */
+:lang(th) :is(h1, h2, h3, h4),
+:lang(km) :is(h1, h2, h3, h4),
+:lang(my) :is(h1, h2, h3, h4) {
+  line-height: 1.45 !important;
 }
 
 @layer utilities {

@@ -9,7 +9,7 @@ import { AndroidIcon } from '@/components/ui/AndroidIcon';
 import { LanguagePicker } from './LanguagePicker';
 import { MobileMenu } from './MobileMenu';
 import { cn } from '@/lib/cn';
-import { appStoreUrl, getVisibleNavLinks, SITE_CONFIG } from '@/lib/constants';
+import { getVisibleNavLinks, SITE_CONFIG } from '@/lib/constants';
 import { htmlLang } from '@/lib/intl-languages';
 import { useLocale } from '@/lib/locale-context';
 import { getNavHref, getNavLabel } from '@/lib/translations';
@@ -76,7 +76,7 @@ export function Header() {
               <LanguagePicker />
 
               <a
-                href={appStoreUrl(language)}
+                href={SITE_CONFIG.stores.appStore}
                 aria-label={t.common.appStoreDownloadLabel}
                 className={pillClass}
               >

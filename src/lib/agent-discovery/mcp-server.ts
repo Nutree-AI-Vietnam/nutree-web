@@ -339,13 +339,13 @@ export const MCP_RESOURCES: readonly McpResourceDescriptor[] = [
   {
     uri: 'nutree://tools',
     name: 'Nutree Calculators Directory',
-    description: 'JSON directory of all 13 Nutree nutrition and health calculators across 7 languages.',
+    description: 'JSON directory of all 13 Nutree nutrition and health calculators across 15 languages.',
     mimeType: 'application/json',
   },
   {
     uri: 'nutree://about',
     name: 'Nutree Verified Product Facts',
-    description: 'Authoritative facts, supported platforms, 7 languages, and accuracy disclaimers for Nutree.',
+    description: 'Authoritative facts, supported platforms, 15 languages, and accuracy disclaimers for Nutree.',
     mimeType: 'text/markdown',
   },
 ];

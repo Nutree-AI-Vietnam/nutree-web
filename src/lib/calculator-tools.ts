@@ -7,7 +7,7 @@
  * Vietnamese keeps its own slug (`/tinh-bmi`); English is `/en/<slug>` and the other five are
  * `/<lang>/<slug>`, all with the same English slug.
  */
-export const CALCULATOR_LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] as const;
+export const CALCULATOR_LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my'] as const;
 export type CalculatorLanguage = (typeof CALCULATOR_LANGUAGES)[number];
 
 /** Headings on the tools index: energy and weight; body measurements; activity, sleep and hydration. */

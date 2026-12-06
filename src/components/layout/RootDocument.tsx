@@ -22,6 +22,41 @@ const beVietnamPro = localFont({
   display: 'swap',
 });
 
+/*
+ * Burmese, Khmer and Thai, which Be Vietnam Pro does not cover. Each is a variable font (weights
+ * 400–800) cut to its script's block, with `unicode-range` set, so a browser downloads one only on
+ * a page that has that script, and Latin text keeps Be Vietnam Pro. Not preloaded for the same
+ * reason. See src/app/fonts/README.md.
+ */
+const notoSansMyanmar = localFont({
+  src: '../../app/fonts/NotoSansMyanmar.woff2',
+  weight: '400 800',
+  variable: '--font-noto-myanmar',
+  display: 'swap',
+  preload: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+1000-104F, U+200C-200D, U+25CC' }],
+});
+
+const notoSansKhmer = localFont({
+  src: '../../app/fonts/NotoSansKhmer.woff2',
+  weight: '400 800',
+  variable: '--font-noto-khmer',
+  display: 'swap',
+  preload: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC' }],
+});
+
+const notoSansThai = localFont({
+  src: '../../app/fonts/NotoSansThai.woff2',
+  weight: '400 800',
+  variable: '--font-noto-thai',
+  display: 'swap',
+  preload: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0E01-0E5B, U+200C-200D, U+25CC' }],
+});
+
+const FONT_VARIABLES = [beVietnamPro, notoSansMyanmar, notoSansKhmer, notoSansThai].map((font) => font.variable).join(' ');
+
 export function RootDocument({
   lang,
   initialLocale,
@@ -35,7 +70,7 @@ export function RootDocument({
   return (
     <html
       lang={lang}
-      className={`${beVietnamPro.variable} scroll-pt-16 md:scroll-pt-20 motion-safe:scroll-smooth`}
+      className={`${FONT_VARIABLES} scroll-pt-16 md:scroll-pt-20 motion-safe:scroll-smooth`}
     >
       {/* App Router root layout: next/head is Pages-Router only; Next merges Metadata into <head>. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}

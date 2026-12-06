@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const WAIST_TO_HEIGHT_CARD: CalculatorCard = {
   vi: {
@@ -29,4 +37,12 @@ export const WAIST_TO_HEIGHT_CARD: CalculatorCard = {
     name: '腰高比计算器',
     summary: '用腰围除以身高，查看比值及其对应的 NICE 分档，并给出把腰围保持在身高一半以下的提示。',
   },
+  'zh-tw': zhTwCards['waist-to-height'],
+  ko: koCards['waist-to-height'],
+  th: thCards['waist-to-height'],
+  id: idCards['waist-to-height'],
+  ms: msCards['waist-to-height'],
+  ru: ruCards['waist-to-height'],
+  km: kmCards['waist-to-height'],
+  my: myCards['waist-to-height'],
 };

@@ -9,7 +9,7 @@ import {
   toolsIndexPath,
   type CalculatorTool,
 } from '@/lib/calculator-tools';
-import { compareIndexPath, comparePath, competitorsIn, hasComparePage, COMPARE_REGISTRY, type CompareLanguage } from '@/lib/compare/registry';
+import { compareIndexPath, comparePath, competitorsIn, hasComparePage, COMPARE_LANGUAGES, COMPARE_REGISTRY, type CompareLanguage } from '@/lib/compare/registry';
 import { SITE_CONFIG } from '@/lib/constants';
 import { deleteAccountContent } from '@/lib/delete-account-content';
 import { INTL_HOME_METADATA, INTL_LANGUAGES, isIntlLanguage, type HomeLanguage } from '@/lib/intl-languages';
@@ -129,7 +129,7 @@ function renderHomeMarkdown(language: HomeLanguage): RenderedMarkdownPage {
     '- **Meal logging:** Photo, barcode, voice, text description, or food database search.',
     '- **Tracking:** Calories, macros, micronutrients (vitamins and minerals), workouts, steps, water, Apple Health, Health Connect, and smartwatch sync.',
     '- **Adaptive targets:** Adjusts daily calorie targets from a 7-day weekly calorie budget, with meal suggestions and an AI assistant chat.',
-    '- **Languages:** Vietnamese, English, Spanish, French, German, Japanese, and Simplified Chinese.',
+    '- **Languages:** Vietnamese, English, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, and Burmese.',
     '',
     '## Key Pages',
     '',
@@ -139,7 +139,7 @@ function renderHomeMarkdown(language: HomeLanguage): RenderedMarkdownPage {
     `- [FAQ](${WEB_ORIGIN}${faqPath})`,
     `- [Blog](${WEB_ORIGIN}${blogPath})`,
     `- [Contact](${WEB_ORIGIN}${contactPath}) (${SITE_CONFIG.supportEmail})`,
-    `- [App Store](${SITE_CONFIG.stores.appStoreGlobal}) | [Google Play](${SITE_CONFIG.stores.googlePlay})`,
+    `- [App Store](${SITE_CONFIG.stores.appStore}) | [Google Play](${SITE_CONFIG.stores.googlePlay})`,
     '',
     '## Agent Discovery & Tools',
     '',
@@ -362,7 +362,7 @@ function renderPolicySummaryMarkdown(pathname: string, language: HomeLanguage): 
 
 function renderCompareMarkdown(pathname: string): RenderedMarkdownPage | null {
   const clean = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
-  const languages: CompareLanguage[] = ['vi', 'en', ...INTL_LANGUAGES];
+  const languages: readonly CompareLanguage[] = COMPARE_LANGUAGES;
 
   for (const lang of languages) {
     if (clean === compareIndexPath(lang)) {
@@ -400,7 +400,7 @@ export async function renderPageAsMarkdown(rawPathname: string): Promise<Rendere
   const normalized = rawPathname.split('?')[0].split('#')[0];
   const pathname = normalized.length > 1 ? normalized.replace(/\/$/, '') : normalized || '/';
 
-  // 1. Homepages in all 7 languages
+  // 1. Homepages in every language
   if (pathname === '/') return renderHomeMarkdown('vi');
   if (pathname === '/en') return renderHomeMarkdown('en');
   const singleSegment = pathname.slice(1);
@@ -408,7 +408,7 @@ export async function renderPageAsMarkdown(rawPathname: string): Promise<Rendere
     return renderHomeMarkdown(singleSegment);
   }
 
-  // 2. Tools index & individual calculators in all 7 languages
+  // 2. Tools index & individual calculators in every language
   const toolsLang = toolsIndexFromPath(pathname);
   if (toolsLang) return renderToolsIndexMarkdown(toolsLang);
 

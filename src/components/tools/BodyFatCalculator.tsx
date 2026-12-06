@@ -5,7 +5,7 @@ import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useBodyFields } from '@/components/tools/use-body-fields';
 import { calculateBodyFat, type Sex } from '@/lib/body-fat';
 import { BODY_FAT_COPY } from '@/lib/body-fat-content';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY } from '@/lib/tdee-content';
 import { KG_PER_POUND } from '@/lib/units';
 
@@ -19,10 +19,10 @@ export function BodyFatCalculator({ language }: { language: HomeLanguage }) {
   const copy = BODY_FAT_COPY[language];
   const shared = TDEE_COPY[language].form;
   const tenth = useMemo(
-    () => new Intl.NumberFormat(htmlLang(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    () => new Intl.NumberFormat(numberLocale(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     [language]
   );
-  const whole = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 0 }), [language]);
+  const whole = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 0 }), [language]);
   const ids = { height: useId(), neck: useId(), waist: useId(), hip: useId(), weight: useId() };
 
   const fields = useBodyFields({

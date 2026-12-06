@@ -8,6 +8,14 @@ import { PROTEIN_ZH } from './calculators/protein/zh';
 import type { CalculatorContent, CalculatorSource, ProteinCopy } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { PROTEIN_ZH_TW } from './calculators/protein/zh-tw';
+import { PROTEIN_KO } from './calculators/protein/ko';
+import { PROTEIN_TH } from './calculators/protein/th';
+import { PROTEIN_ID } from './calculators/protein/id';
+import { PROTEIN_MS } from './calculators/protein/ms';
+import { PROTEIN_RU } from './calculators/protein/ru';
+import { PROTEIN_KM } from './calculators/protein/km';
+import { PROTEIN_MY } from './calculators/protein/my';
 
 export const PROTEIN_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.protein;
 
@@ -22,6 +30,14 @@ export const PROTEIN_COPY: Record<HomeLanguage, ProteinCopy> = {
   de: PROTEIN_DE,
   ja: PROTEIN_JA,
   zh: PROTEIN_ZH,
+  'zh-tw': PROTEIN_ZH_TW,
+  ko: PROTEIN_KO,
+  th: PROTEIN_TH,
+  id: PROTEIN_ID,
+  ms: PROTEIN_MS,
+  ru: PROTEIN_RU,
+  km: PROTEIN_KM,
+  my: PROTEIN_MY,
 };
 
 /**

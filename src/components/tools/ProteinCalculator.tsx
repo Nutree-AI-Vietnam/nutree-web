@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useMeasurements } from '@/components/tools/use-measurements';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { calculateProtein, type ProteinProfile } from '@/lib/protein';
 import { PROTEIN_COPY } from '@/lib/protein-content';
 import { TDEE_COPY } from '@/lib/tdee-content';
@@ -18,7 +18,7 @@ const PROFILES: ProteinProfile[] = ['general', 'older', 'active'];
 export function ProteinCalculator({ language }: { language: HomeLanguage }) {
   const copy = PROTEIN_COPY[language];
   const shared = TDEE_COPY[language].form;
-  const numberFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 2 }), [language]);
+  const numberFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 2 }), [language]);
   const ids = { weight: useId(), profile: useId() };
 
   const measurements = useMeasurements({ heightCm: '165', weightKg: '70' });

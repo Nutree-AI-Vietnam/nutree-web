@@ -1,6 +1,14 @@
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
 import type { ActivityLevel, Goal } from './tdee';
+import { tdee as zhTwTdee } from './locales/zh-tw/tdee';
+import { tdee as koTdee } from './locales/ko/tdee';
+import { tdee as thTdee } from './locales/th/tdee';
+import { tdee as idTdee } from './locales/id/tdee';
+import { tdee as msTdee } from './locales/ms/tdee';
+import { tdee as ruTdee } from './locales/ru/tdee';
+import { tdee as kmTdee } from './locales/km/tdee';
+import { tdee as myTdee } from './locales/my/tdee';
 
 /** The calculator's URL in each language. */
 export const TDEE_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.tdee;
@@ -497,6 +505,14 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
       button: '生成我的计划',
     },
   },
+  'zh-tw': zhTwTdee,
+  ko: koTdee,
+  th: thTdee,
+  id: idTdee,
+  ms: msTdee,
+  ru: ruTdee,
+  km: kmTdee,
+  my: myTdee,
 };
 
 /** The same four sources in every language; titles stay in their original English. */

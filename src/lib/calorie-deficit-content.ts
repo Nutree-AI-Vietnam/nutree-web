@@ -8,6 +8,14 @@ import { CALORIE_DEFICIT_ZH } from './calculators/calorie-deficit/zh';
 import type { CalculatorContent, CalculatorSource, CalorieDeficitCopy } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { CALORIE_DEFICIT_ZH_TW } from './calculators/calorie-deficit/zh-tw';
+import { CALORIE_DEFICIT_KO } from './calculators/calorie-deficit/ko';
+import { CALORIE_DEFICIT_TH } from './calculators/calorie-deficit/th';
+import { CALORIE_DEFICIT_ID } from './calculators/calorie-deficit/id';
+import { CALORIE_DEFICIT_MS } from './calculators/calorie-deficit/ms';
+import { CALORIE_DEFICIT_RU } from './calculators/calorie-deficit/ru';
+import { CALORIE_DEFICIT_KM } from './calculators/calorie-deficit/km';
+import { CALORIE_DEFICIT_MY } from './calculators/calorie-deficit/my';
 
 export const CALORIE_DEFICIT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['calorie-deficit'];
 
@@ -22,6 +30,14 @@ export const CALORIE_DEFICIT_COPY: Record<HomeLanguage, CalorieDeficitCopy> = {
   de: CALORIE_DEFICIT_DE,
   ja: CALORIE_DEFICIT_JA,
   zh: CALORIE_DEFICIT_ZH,
+  'zh-tw': CALORIE_DEFICIT_ZH_TW,
+  ko: CALORIE_DEFICIT_KO,
+  th: CALORIE_DEFICIT_TH,
+  id: CALORIE_DEFICIT_ID,
+  ms: CALORIE_DEFICIT_MS,
+  ru: CALORIE_DEFICIT_RU,
+  km: CALORIE_DEFICIT_KM,
+  my: CALORIE_DEFICIT_MY,
 };
 
 /**

@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from 'react';
 import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import {
   AGE_GROUPS,
   calculateSleepTimes,
@@ -23,7 +23,7 @@ import { SLEEP_COPY } from '@/lib/sleep-content';
  */
 export function SleepCalculator({ language }: { language: HomeLanguage }) {
   const copy = SLEEP_COPY[language];
-  const numberFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language)), [language]);
+  const numberFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language)), [language]);
   const ids = { ageGroup: useId(), clock: useId(), latency: useId() };
 
   const [ageGroup, setAgeGroup] = useState<AgeGroup>('adult');
