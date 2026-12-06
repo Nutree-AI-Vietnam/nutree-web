@@ -2,12 +2,14 @@ import type { MealTrackAdminEnvironment } from '@/types/meal-catalog';
 import type { CrmCounts, CrmListParams, CrmListResponse, CrmSegment, CrmStatus, CrmUser } from '@/types/crm-admin';
 
 /*
- * The CRM page reads `public.crm_users` straight from the Neon Data API (a
- * PostgREST-compatible endpoint), with no MealTrack backend call. The request
+ * The CRM page reads `crm.crm_users` straight from the Neon Data API (a
+ * PostgREST-compatible endpoint), with no MealTrack backend call. Meals logged
+ * in the last 30 days come from `crm.crm_user_activity`, asked only for the
+ * rows on screen: counting them for every user made the page take seconds. The request
  * carries the admin's Firebase ID token; the Data API checks it against
  * Firebase's JWKS (audience = project id) and runs the query as the role in
  * the token's `role` claim. Only accounts given role=crm_admin by
- * `scripts/set_crm_admin_claim.py` in mealtrack_backend can read the view.
+ * `scripts/set_crm_admin_claim.py` in mealtrack_backend can read the views.
  */
 
 const DATA_API_URLS: Record<MealTrackAdminEnvironment, string | undefined> = {
@@ -16,6 +18,9 @@ const DATA_API_URLS: Record<MealTrackAdminEnvironment, string | undefined> = {
 };
 
 const VIEW = 'crm_users';
+const ACTIVITY_VIEW = 'crm_user_activity';
+/** Ids per activity request, so the URL stays well under proxy limits. */
+const ACTIVITY_BATCH = 150;
 
 export class CrmDataApiError extends Error {
   constructor(
@@ -67,7 +72,8 @@ async function request(
   environment: MealTrackAdminEnvironment,
   token: string,
   query: URLSearchParams,
-  countExact = false
+  countExact = false,
+  view = VIEW
 ): Promise<Response> {
   const base = crmDataApiUrl(environment);
   if (!base) {
@@ -80,7 +86,7 @@ async function request(
     Authorization: `Bearer ${token}`,
   };
   if (countExact) headers.Prefer = 'count=exact';
-  const response = await fetch(`${base}/${VIEW}?${query.toString()}`, { headers, cache: 'no-store' });
+  const response = await fetch(`${base}/${view}?${query.toString()}`, { headers, cache: 'no-store' });
   if (!response.ok) {
     throw new CrmDataApiError(await readError(response), response.status);
   }
@@ -109,8 +115,32 @@ export async function fetchCrmUsers(
   environment: MealTrackAdminEnvironment
 ): Promise<CrmListResponse> {
   const response = await request(environment, token, buildCrmQuery(params), true);
-  const items = (await response.json()) as CrmUser[];
+  const rows = (await response.json()) as Omit<CrmUser, 'meals_30d'>[];
+  const items = await withActivity(rows, token, environment);
   return { items, total: totalFromContentRange(response.headers.get('content-range'), items.length) };
+}
+
+/** The query for the meal counts of these users. Exported for tests. */
+export function buildActivityQuery(userIds: string[]): URLSearchParams {
+  const ids = userIds.map((id) => `"${id.replaceAll('"', '')}"`).join(',');
+  return new URLSearchParams({ select: 'user_id,meals_30d', user_id: `in.(${ids})` });
+}
+
+/** Adds meals_30d to each row from `crm_user_activity`, a batch of ids at a time. */
+async function withActivity(
+  rows: Omit<CrmUser, 'meals_30d'>[],
+  token: string,
+  environment: MealTrackAdminEnvironment
+): Promise<CrmUser[]> {
+  const meals = new Map<string, number>();
+  for (let start = 0; start < rows.length; start += ACTIVITY_BATCH) {
+    const ids = rows.slice(start, start + ACTIVITY_BATCH).map((row) => row.user_id);
+    const response = await request(environment, token, buildActivityQuery(ids), false, ACTIVITY_VIEW);
+    for (const row of (await response.json()) as { user_id: string; meals_30d: number }[]) {
+      meals.set(row.user_id, Number(row.meals_30d) || 0);
+    }
+  }
+  return rows.map((row) => ({ ...row, meals_30d: meals.get(row.user_id) ?? null }));
 }
 
 /** Counts per status and per segment for the whole view, in one grouped query. */

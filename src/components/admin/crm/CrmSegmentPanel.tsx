@@ -18,7 +18,7 @@ export function CrmSegmentPanel({ counts, isExporting, onShow, onExport }: Props
       <CardHeader
         icon="inbox"
         title="Nên gửi email cho ai"
-        description="Xếp theo mức gấp. Luật cố định trong view crm_users: trạng thái gói, ngày hết hạn, ngày đăng ký và lần mở app gần nhất."
+        description="Xếp theo mức gấp. Luật cố định trong view crm.crm_users: trạng thái gói, ngày hết hạn, ngày đăng ký và lần mở app gần nhất."
       />
       <ol className="divide-y divide-[#EDE8DE]">
         {SEGMENT_ORDER.map((segment, index) => {

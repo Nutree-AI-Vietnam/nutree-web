@@ -1,4 +1,4 @@
-/** One row of `public.crm_users`, read through the Neon Data API. */
+/** One row of `crm.crm_users`, read through the Neon Data API. */
 export type CrmStatus = 'free' | 'lifetime' | 'active' | 'billing_issue' | 'cancelling' | 'expired' | 'refunded';
 
 export type CrmSegment =
@@ -34,10 +34,11 @@ export interface CrmUser {
   crm_status: CrmStatus;
   segment: CrmSegment;
   priority: number;
-  meals_30d: number;
+  /** From `crm.crm_user_activity`; null when that view had no row for the user. */
+  meals_30d: number | null;
 }
 
-export type CrmSortField = 'priority' | 'created_at' | 'last_accessed' | 'purchased_at' | 'expires_at' | 'meals_30d';
+export type CrmSortField = 'priority' | 'created_at' | 'last_accessed' | 'purchased_at' | 'expires_at';
 
 export interface CrmListParams {
   q: string;

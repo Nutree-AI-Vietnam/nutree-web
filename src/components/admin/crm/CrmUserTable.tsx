@@ -92,7 +92,7 @@ export function CrmUserTable({ items, isLoading }: { items: CrmUser[] | null; is
                         <span className="block text-xs text-[#5C6B62]">{relativeDays(user.expires_at)}</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-right tabular-nums">{user.meals_30d}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">{user.meals_30d ?? '—'}</td>
                     <td className="px-4 py-3">
                       {segment ? <Badge tone={segment.tone}>{segment.label}</Badge> : <span className="text-[#5C6B62]">—</span>}
                     </td>

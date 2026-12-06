@@ -43,22 +43,53 @@ test('no filter means no filter parameter', async () => {
   assert.equal(query.get('order'), 'priority.asc.nullslast,last_accessed.desc.nullslast,user_id.asc');
 });
 
-test('the page sends the Firebase token and reads the total from Content-Range', async () => {
+test('the page sends the Firebase token, reads the total and merges meals from the activity view', async () => {
   const { fetchCrmUsers } = await import('../src/lib/crm-data-api');
   const realFetch = globalThis.fetch;
-  let seen: { url: string; headers: Record<string, string> } | null = null;
+  const calls: { url: string; headers: Record<string, string> }[] = [];
   globalThis.fetch = (async (url: string, init: RequestInit = {}) => {
-    seen = { url, headers: init.headers as Record<string, string> };
-    return new Response('[]', { status: 200, headers: { 'Content-Range': '*/1234' } });
+    calls.push({ url, headers: init.headers as Record<string, string> });
+    if (url.includes('/crm_user_activity?')) {
+      return new Response(JSON.stringify([{ user_id: 'u1', meals_30d: 7 }]), { status: 200 });
+    }
+    return new Response(JSON.stringify([{ user_id: 'u1' }, { user_id: 'u2' }]), {
+      status: 200,
+      headers: { 'Content-Range': '0-1/1234' },
+    });
   }) as typeof fetch;
   try {
     const result = await fetchCrmUsers(BASE, 'firebase-id-token', 'prod');
     assert.equal(result.total, 1234);
-    assert.ok(seen);
-    const call = seen as { url: string; headers: Record<string, string> };
-    assert.ok(call.url.startsWith('https://ep-x.apirest.example.neon.tech/neondb/rest/v1/crm_users?'));
-    assert.equal(call.headers.Authorization, 'Bearer firebase-id-token');
-    assert.equal(call.headers.Prefer, 'count=exact');
+    assert.deepEqual(
+      result.items.map((item) => [item.user_id, item.meals_30d]),
+      [
+        ['u1', 7],
+        ['u2', null],
+      ]
+    );
+    assert.equal(calls.length, 2);
+    assert.ok(calls[0].url.startsWith('https://ep-x.apirest.example.neon.tech/neondb/rest/v1/crm_users?'));
+    assert.equal(calls[0].headers.Authorization, 'Bearer firebase-id-token');
+    assert.equal(calls[0].headers.Prefer, 'count=exact');
+    assert.equal(calls[1].headers.Authorization, 'Bearer firebase-id-token');
+    assert.equal(new URL(calls[1].url).searchParams.get('user_id'), 'in.("u1","u2")');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('an empty page asks nothing of the activity view', async () => {
+  const { fetchCrmUsers } = await import('../src/lib/crm-data-api');
+  const realFetch = globalThis.fetch;
+  let count = 0;
+  globalThis.fetch = (async () => {
+    count += 1;
+    return new Response('[]', { status: 200, headers: { 'Content-Range': '*/0' } });
+  }) as typeof fetch;
+  try {
+    const result = await fetchCrmUsers(BASE, 't', 'prod');
+    assert.equal(result.total, 0);
+    assert.equal(count, 1);
   } finally {
     globalThis.fetch = realFetch;
   }

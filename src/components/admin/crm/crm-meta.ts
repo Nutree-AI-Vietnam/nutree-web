@@ -76,5 +76,4 @@ export const SORT_OPTIONS: { value: CrmSortField; label: string }[] = [
   { value: 'last_accessed', label: 'Mở app gần nhất' },
   { value: 'purchased_at', label: 'Ngày mua' },
   { value: 'expires_at', label: 'Ngày hết hạn' },
-  { value: 'meals_30d', label: 'Bữa ăn 30 ngày' },
 ];
