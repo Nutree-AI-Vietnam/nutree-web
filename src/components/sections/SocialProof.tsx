@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { useInView } from '@/hooks/useInView';
-import { appStoreUrl, SITE_CONFIG, STORE_RATING } from '@/lib/constants';
+import { SITE_CONFIG, STORE_RATING } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 
 
@@ -66,13 +66,13 @@ function Award({
 
 export function SocialProof() {
   const { ref, isInView } = useInView({ threshold: 0.3 });
-  const { language, t } = useLocale();
+  const { t } = useLocale();
 
   return (
     <section ref={ref} data-inview={isInView} className="relative z-10 bg-[#FAF9F6] py-8 md:py-12">
       <div className="container mx-auto max-w-[1380px] px-4">
         <div className="reveal mx-auto flex max-w-[980px] flex-wrap items-end justify-center gap-x-5 gap-y-8 md:flex-nowrap md:gap-x-10">
-          <Award href={appStoreUrl(language)} contentClassName="w-[9.75rem] sm:w-[11rem]">
+          <Award href={SITE_CONFIG.stores.appStore} contentClassName="w-[9.75rem] sm:w-[11rem]">
             <span className="flex h-8 items-end justify-center">
               <Image
                 alt=""

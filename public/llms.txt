@@ -49,7 +49,7 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 - [Contact, English](https://nutreeai.com/en/contact)
 - Contact in other languages: [Español](https://nutreeai.com/es/contact), [Français](https://nutreeai.com/fr/contact), [Deutsch](https://nutreeai.com/de/contact), [日本語](https://nutreeai.com/ja/contact), [简体中文](https://nutreeai.com/zh/contact)
 - support@nutreeai.com
-- [App Store](https://apps.apple.com/vn/app/nutree-eat-with-science/id6751159552)
+- [App Store](https://apps.apple.com/app/id6751159552)
 - [Google Play](https://play.google.com/store/apps/details?id=com.nutreeai.mobile)
 
 ## Agent Discovery & APIs

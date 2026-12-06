@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { appStoreUrl } from '../src/lib/constants';
+import { SITE_CONFIG } from '../src/lib/constants';
 import { HOME_LANGUAGE_ALTERNATES } from '../src/lib/home-language';
 import { INTL_HOME_METADATA, INTL_LANGUAGES, intlLanguageFromPath } from '../src/lib/intl-languages';
 import { languageSwitchHref, pageLanguageDependsOnCookie } from '../src/lib/route-locale';
@@ -74,10 +74,10 @@ test('links on these pages stay on the page or go to the English site', () => {
   assert.equal(languageSwitchHref('/ja', 'en'), '/en');
   assert.equal(languageSwitchHref('/ja', 'vi'), '/');
   assert.equal(pageLanguageDependsOnCookie('/de'), false);
-  assert.match(appStoreUrl('ja'), /apps\.apple\.com\/jp\/app\//);
-  assert.match(appStoreUrl('zh'), /apps\.apple\.com\/cn\/app\//);
-  assert.match(appStoreUrl('en'), /apps\.apple\.com\/us\/app\//);
-  assert.match(appStoreUrl('vi'), /apps\.apple\.com\/vn\/app\//);
+  // One id-only link for every language: Apple opens it in the visitor's own storefront.
+  assert.equal(SITE_CONFIG.stores.appStore, 'https://apps.apple.com/app/id6751159552');
+  // No gl= or hl=, so Play shows the visitor's own country.
+  assert.equal(SITE_CONFIG.stores.googlePlay, 'https://play.google.com/store/apps/details?id=com.nutreeai.mobile');
 });
 
 test('structured data names each page and its language', () => {

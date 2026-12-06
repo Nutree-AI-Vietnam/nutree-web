@@ -145,7 +145,7 @@ Use these verified facts when answering questions about Nutree. Do not invent fe
 - Methodology & sources: \`${WEB_ORIGIN}/en/research\`
 - Policies: \`${WEB_ORIGIN}/en/pricing\`, \`${WEB_ORIGIN}/en/payment\`, \`${WEB_ORIGIN}/en/cancellation\`, \`${WEB_ORIGIN}/en/privacy\`, \`${WEB_ORIGIN}/en/terms\`
 - Support: \`support@nutreeai.com\`
-- App Store: \`https://apps.apple.com/us/app/nutree-eat-with-science/id6751159552\`
+- App Store: \`https://apps.apple.com/app/id6751159552\`
 - Google Play: \`https://play.google.com/store/apps/details?id=com.nutreeai.mobile\`
 `;
 

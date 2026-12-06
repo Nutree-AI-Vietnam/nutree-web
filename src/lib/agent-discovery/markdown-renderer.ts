@@ -139,7 +139,7 @@ function renderHomeMarkdown(language: HomeLanguage): RenderedMarkdownPage {
     `- [FAQ](${WEB_ORIGIN}${faqPath})`,
     `- [Blog](${WEB_ORIGIN}${blogPath})`,
     `- [Contact](${WEB_ORIGIN}${contactPath}) (${SITE_CONFIG.supportEmail})`,
-    `- [App Store](${SITE_CONFIG.stores.appStoreGlobal}) | [Google Play](${SITE_CONFIG.stores.googlePlay})`,
+    `- [App Store](${SITE_CONFIG.stores.appStore}) | [Google Play](${SITE_CONFIG.stores.googlePlay})`,
     '',
     '## Agent Discovery & Tools',
     '',

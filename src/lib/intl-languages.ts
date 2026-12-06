@@ -81,18 +81,6 @@ export const INTL_OG_LOCALE: Record<IntlLanguage, string> = {
   zh: 'zh_CN',
 };
 
-/**
- * App Store storefront for each language. The app is listed in all of them (checked with
- * itunes.apple.com/lookup on 2026-12-02); a visitor from another country is sent on by Apple.
- */
-export const INTL_APP_STORE_COUNTRY: Record<IntlLanguage, string> = {
-  es: 'es',
-  fr: 'fr',
-  de: 'de',
-  ja: 'jp',
-  zh: 'cn',
-};
-
 export const INTL_HOME_METADATA: Record<IntlLanguage, { title: string; description: string; imageAlt: string }> = {
   es: {
     title: 'Nutree | Escáner de Calorías IA, Contador de Macros y Nutrición',
