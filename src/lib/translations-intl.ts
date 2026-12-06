@@ -1,5 +1,13 @@
 import type { IntlLanguage } from './intl-languages';
 import { translations, type TranslationStrings } from './translations';
+import { home as zhTwHome } from './locales/zh-tw/home';
+import { home as koHome } from './locales/ko/home';
+import { home as thHome } from './locales/th/home';
+import { home as idHome } from './locales/id/home';
+import { home as msHome } from './locales/ms/home';
+import { home as ruHome } from './locales/ru/home';
+import { home as kmHome } from './locales/km/home';
+import { home as myHome } from './locales/my/home';
 
 /**
  * Home page text for /es, /fr, /de, /ja and /zh. Each language overrides the sections the home
@@ -9,7 +17,7 @@ import { translations, type TranslationStrings } from './translations';
  * Translated from the English strings in `translations.ts`. Keep the same claims and no more:
  * no price, no "free", no medical promise. The testimonials are the same four as in English.
  */
-type HomeOverrides = Pick<
+export type HomeOverrides = Pick<
   TranslationStrings,
   'common' | 'nav' | 'hero' | 'socialProof' | 'howItWorks' | 'features' | 'comparison' | 'testimonials' | 'finalCta' | 'cookies'
 > & { footer: Partial<TranslationStrings['footer']> };
@@ -672,4 +680,12 @@ export const intlTranslations: Record<IntlLanguage, TranslationStrings> = {
   de: withEnglishFallback(de),
   ja: withEnglishFallback(ja),
   zh: withEnglishFallback(zh),
+  'zh-tw': withEnglishFallback(zhTwHome),
+  ko: withEnglishFallback(koHome),
+  th: withEnglishFallback(thHome),
+  id: withEnglishFallback(idHome),
+  ms: withEnglishFallback(msHome),
+  ru: withEnglishFallback(ruHome),
+  km: withEnglishFallback(kmHome),
+  my: withEnglishFallback(myHome),
 };

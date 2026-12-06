@@ -1,5 +1,5 @@
 /**
- * Pages in the app's other five languages: /es, /fr, /de, /ja, /zh.
+ * Pages in the app's other languages: /es, /fr, /de, /ja, /zh, /zh-tw, /ko, /th, /id, /ms, /ru, /km, /my.
  *
  * Besides the home page they have every calculator in the registry, the tools index, the comparison pages that exist in their language, the seven policies, the FAQ, the
  * account-deletion page, Why Nutree, Science & Sources and Contact. Everything else they link to (blog, quiz) is the English version, so the
@@ -10,8 +10,16 @@ import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from './blog-locales'
 import { INTL_CALCULATOR_SLUGS, INTL_TOOLS_INDEX_SLUG } from './calculator-tools';
 import { isIntlComparePath } from './compare/registry';
 import { INTL_SUBPAGE_SLUGS } from './intl-pages/types';
+import { homeMetadata as zhTwHomeMetadata } from './locales/zh-tw/home-metadata';
+import { homeMetadata as koHomeMetadata } from './locales/ko/home-metadata';
+import { homeMetadata as thHomeMetadata } from './locales/th/home-metadata';
+import { homeMetadata as idHomeMetadata } from './locales/id/home-metadata';
+import { homeMetadata as msHomeMetadata } from './locales/ms/home-metadata';
+import { homeMetadata as ruHomeMetadata } from './locales/ru/home-metadata';
+import { homeMetadata as kmHomeMetadata } from './locales/km/home-metadata';
+import { homeMetadata as myHomeMetadata } from './locales/my/home-metadata';
 
-export const INTL_LANGUAGES = ['es', 'fr', 'de', 'ja', 'zh'] as const;
+export const INTL_LANGUAGES = ['es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my'] as const;
 export type IntlLanguage = (typeof INTL_LANGUAGES)[number];
 
 /** Every language the home page is published in. */
@@ -21,10 +29,10 @@ export function isIntlLanguage(value: string | null | undefined): value is IntlL
   return INTL_LANGUAGES.some((language) => language === value);
 }
 
-/** Pages that exist under each of the five languages, besides the home page. Not blog or the quiz. */
+/** Pages that exist under each of these languages, besides the home page. Not blog or the quiz. */
 const INTL_SUBPAGES: readonly string[] = [...INTL_CALCULATOR_SLUGS, INTL_TOOLS_INDEX_SLUG, ...INTL_SUBPAGE_SLUGS];
 
-/** The languages among the five that have a blog (all five). Their blog lives at /<code>/blog. */
+/** The languages among these that have a blog (es, fr, de, ja, zh). Their blog lives at /<code>/blog. */
 export type IntlBlogLanguage = BlogLocale & IntlLanguage;
 export const INTL_BLOG_LANGUAGES: readonly IntlBlogLanguage[] = INTL_LANGUAGES.filter(
   (language): language is IntlBlogLanguage =>
@@ -59,6 +67,14 @@ export const INTL_HOME_PATH: Record<IntlLanguage, string> = {
   de: '/de',
   ja: '/ja',
   zh: '/zh',
+  'zh-tw': '/zh-tw',
+  ko: '/ko',
+  th: '/th',
+  id: '/id',
+  ms: '/ms',
+  ru: '/ru',
+  km: '/km',
+  my: '/my',
 };
 
 /** Name of each language in that language, for the language links in the footer. */
@@ -70,6 +86,14 @@ export const HOME_LANGUAGE_NAMES: Record<HomeLanguage, string> = {
   de: 'Deutsch',
   ja: '日本語',
   zh: '简体中文',
+  'zh-tw': '繁體中文',
+  ko: '한국어',
+  th: 'ภาษาไทย',
+  id: 'Bahasa Indonesia',
+  ms: 'Bahasa Melayu',
+  ru: 'Русский',
+  km: 'ខ្មែរ',
+  my: 'မြန်မာ',
 };
 
 /** Open Graph locale for each language's home page. */
@@ -79,6 +103,14 @@ export const INTL_OG_LOCALE: Record<IntlLanguage, string> = {
   de: 'de_DE',
   ja: 'ja_JP',
   zh: 'zh_CN',
+  'zh-tw': 'zh_TW',
+  ko: 'ko_KR',
+  th: 'th_TH',
+  id: 'id_ID',
+  ms: 'ms_MY',
+  ru: 'ru_RU',
+  km: 'km_KH',
+  my: 'my_MM',
 };
 
 export const INTL_HOME_METADATA: Record<IntlLanguage, { title: string; description: string; imageAlt: string }> = {
@@ -112,11 +144,24 @@ export const INTL_HOME_METADATA: Record<IntlLanguage, { title: string; descripti
       '不只是又一款卡路里计算器。Nutree 是一款 AI 营养助手，自动调整每日目标、规划饮食，并追踪每一项宏量营养素。',
     imageAlt: 'Nutree，适用于 iOS 和 Android 的 AI 营养助手',
   },
+  'zh-tw': zhTwHomeMetadata,
+  ko: koHomeMetadata,
+  th: thHomeMetadata,
+  id: idHomeMetadata,
+  ms: msHomeMetadata,
+  ru: ruHomeMetadata,
+  km: kmHomeMetadata,
+  my: myHomeMetadata,
 };
 
-/** Value for the `lang` attribute. Chinese names its script so browsers pick Simplified glyphs. */
+/**
+ * Value for the `lang` attribute. Chinese names its script so browsers pick Simplified or
+ * Traditional glyphs; the Traditional pages are written for Taiwan.
+ */
 export function htmlLang(language: HomeLanguage): string {
-  return language === 'zh' ? 'zh-Hans' : language;
+  if (language === 'zh') return 'zh-Hans';
+  if (language === 'zh-tw') return 'zh-Hant-TW';
+  return language;
 }
 
 /** Every home page, in the order the footer lists them. */

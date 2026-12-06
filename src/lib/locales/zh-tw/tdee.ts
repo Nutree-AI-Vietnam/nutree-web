@@ -1,0 +1,65 @@
+import type { TDEE_COPY } from '../../tdee-content';
+
+// zh-tw: translation of the English source. See docs/adding-a-language.md.
+export const tdee: (typeof TDEE_COPY)['zh'] = {
+    metaTitle: 'TDEE 计算器：每日热量与每周预算 | Nutree',
+    metaDescription: '用 Mifflin-St Jeor 公式计算 TDEE 和基础代谢。输入年龄、身高、体重和活动量，即可得到每日目标热量、每周热量预算和蛋白质范围。',
+    h1: 'TDEE 计算器',
+    intro: '输入几项数据，估算你的 TDEE（身体每天消耗的能量）、符合目标的每日热量，以及一周的热量预算。',
+    form: {
+      legend: '你的数据',
+      units: '单位',
+      metric: '公斤、厘米',
+      imperial: '磅、英寸',
+      sex: '性别',
+      male: '男',
+      female: '女',
+      age: '年龄',
+      years: '岁',
+      height: '身高',
+      weight: '体重',
+      activity: '活动量',
+      activityOptions: {
+        light: { label: '久坐或轻度活动', hint: '办公室工作，很少运动' },
+        moderate: { label: '中度活动', hint: '建筑工作，或每天跑步约一小时' },
+        vigorous: { label: '重度活动', hint: '非机械化农活，或每天游泳约两小时' },
+      },
+      goal: '目标',
+      goalOptions: { cut: '减脂', recomp: '维持或身体重组', bulk: '增肌' },
+      outOfRange: '本计算器适用于 18–80 岁、身高 130–220 厘米、体重 35–250 公斤。',
+    },
+    result: {
+      title: '估算结果',
+      target: '符合目标的每日热量',
+      perDay: '千卡/天',
+      weekly: '一周热量预算',
+      perWeek: '千卡/周',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `该活动等级约为 ${low}–${high} 千卡`,
+      bmr: '基础代谢（BMR）',
+      protein: '每日蛋白质',
+      proteinValue: (low, high) => `${low}–${high} 克`,
+      floorNote: '减少 300 千卡会低于基础代谢或最低值，因此目标保持在该水平。',
+      estimateNote: '以上均为估算值，四舍五入到 10 千卡。请记录几周体重后再调整。',
+    },
+    how: {
+      title: '计算方法',
+      paragraphs: [
+        '基础代谢用 Mifflin-St Jeor 公式估算：10 × 体重（公斤）+ 6.25 × 身高（厘米）− 5 × 年龄，男性加 5，女性减 161。',
+        'TDEE 等于基础代谢乘以身体活动水平（PAL）。FAO/WHO/UNU 的报告把成年人分为三档：1.40–1.69、1.70–1.99 和 2.00–2.40。计算器取所选档位的中间值，并显示两端的结果。',
+        '热量目标遵循 Nutree 的规则：减脂减少 300 千卡，增肌增加 300 千卡，身体重组不变。目标不会低于基础代谢，也不会低于女性 1,200 千卡、男性 1,500 千卡。',
+        '蛋白质范围采用国际运动营养学会（ISSN）为训练人群建议的每天每公斤体重 1.4–2.0 克。',
+        '每周预算等于每日目标乘以七。体重取决于多天的平均能量平衡，因此某天吃多了，可以在剩下的几天里补回来。Nutree 会替你完成这种重新分配。',
+      ],
+    },
+    limits: {
+      title: '这个计算器不能告诉你的事',
+      text: '结果仅供参考，不构成医疗建议。公式对个人可能存在偏差。如果你正在怀孕、患有疾病、有进食障碍史，或正在服用影响体重的药物，请咨询医生。',
+    },
+    sourcesTitle: '来源',
+    cta: {
+      title: '让 Nutree 替你追踪这些数字',
+      text: 'Nutree 根据你的身体设定目标，通过照片记录饮食，并在某天偏离计划时重新平衡你的每周预算。',
+      button: '生成我的计划',
+    },
+  };

@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const CALORIE_DEFICIT_CARD: CalculatorCard = {
   vi: {
@@ -29,4 +37,12 @@ export const CALORIE_DEFICIT_CARD: CalculatorCard = {
     name: '热量缺口计算器',
     summary: '选择减重速度，查看维持热量、每日热量缺口和由此得到的每日目标热量。',
   },
+  'zh-tw': zhTwCards['calorie-deficit'],
+  ko: koCards['calorie-deficit'],
+  th: thCards['calorie-deficit'],
+  id: idCards['calorie-deficit'],
+  ms: msCards['calorie-deficit'],
+  ru: ruCards['calorie-deficit'],
+  km: kmCards['calorie-deficit'],
+  my: myCards['calorie-deficit'],
 };

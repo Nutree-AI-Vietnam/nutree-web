@@ -4,6 +4,14 @@ import { cn } from '@/lib/cn';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { htmlLang } from '@/lib/intl-languages';
 import { DART_COLORS, DART_SHADOWS } from '@/components/dart/dart-tokens';
+import { heroWeek as zhTwHeroWeek } from '@/lib/locales/zh-tw/hero-week';
+import { heroWeek as koHeroWeek } from '@/lib/locales/ko/hero-week';
+import { heroWeek as thHeroWeek } from '@/lib/locales/th/hero-week';
+import { heroWeek as idHeroWeek } from '@/lib/locales/id/hero-week';
+import { heroWeek as msHeroWeek } from '@/lib/locales/ms/hero-week';
+import { heroWeek as ruHeroWeek } from '@/lib/locales/ru/hero-week';
+import { heroWeek as kmHeroWeek } from '@/lib/locales/km/hero-week';
+import { heroWeek as myHeroWeek } from '@/lib/locales/my/hero-week';
 
 /**
  * The idea Nutree is built on, shown as one week: a big Wednesday dinner goes over that day's
@@ -16,7 +24,7 @@ const LATER = PLAN - OVER / 4;
 const MAX = PLAN + OVER;
 const BIG_DAY = 2;
 
-const COPY: Record<HomeLanguage, { title: string; caption: string; overTag: string }> = {
+export const HERO_WEEK_COPY: Record<HomeLanguage, { title: string; caption: string; overTag: string }> = {
   vi: {
     title: 'Ngân sách calo tuần',
     caption: 'Bữa tối thứ Tư vượt mức? Phần dư được chia đều cho các ngày còn lại.',
@@ -52,6 +60,14 @@ const COPY: Record<HomeLanguage, { title: string; caption: string; overTag: stri
     caption: '周三吃多了？超出的部分会分摊到剩下的几天。',
     overTag: '+340 kcal',
   },
+  'zh-tw': zhTwHeroWeek,
+  ko: koHeroWeek,
+  th: thHeroWeek,
+  id: idHeroWeek,
+  ms: msHeroWeek,
+  ru: ruHeroWeek,
+  km: kmHeroWeek,
+  my: myHeroWeek,
 };
 
 function weekdayLabels(language: HomeLanguage): string[] {
@@ -78,7 +94,7 @@ export function HeroWeekBudget({
   onSelectDay?: (index: number) => void;
   className?: string;
 }) {
-  const copy = COPY[language];
+  const copy = HERO_WEEK_COPY[language];
   const days = weekdayLabels(language);
 
   return (

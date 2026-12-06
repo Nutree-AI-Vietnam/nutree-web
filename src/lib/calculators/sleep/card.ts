@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const SLEEP_CARD: CalculatorCard = {
   vi: {
@@ -34,4 +42,12 @@ export const SLEEP_CARD: CalculatorCard = {
     name: '睡眠时间计算器',
     summary: '选择年龄段并输入起床时间或入睡时间，即可看到符合推荐睡眠时长的时间点，成年人还可选择按约 90 分钟周期查看。',
   },
+  'zh-tw': zhTwCards['sleep'],
+  ko: koCards['sleep'],
+  th: thCards['sleep'],
+  id: idCards['sleep'],
+  ms: msCards['sleep'],
+  ru: ruCards['sleep'],
+  km: kmCards['sleep'],
+  my: myCards['sleep'],
 };

@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const PROTEIN_CARD: CalculatorCard = {
   vi: {
@@ -36,4 +44,12 @@ export const PROTEIN_CARD: CalculatorCard = {
     summary:
       "根据体重和人群类别，用有出处的每公斤克数参考值，查看每日蛋白质范围。",
   },
+  'zh-tw': zhTwCards['protein'],
+  ko: koCards['protein'],
+  th: thCards['protein'],
+  id: idCards['protein'],
+  ms: msCards['protein'],
+  ru: ruCards['protein'],
+  km: kmCards['protein'],
+  my: myCards['protein'],
 };

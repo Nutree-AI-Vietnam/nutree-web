@@ -20,13 +20,16 @@ import {
   competitorLanguages,
   competitorsIn,
 } from '../src/lib/compare/registry';
+
+/** The languages beyond vi and en that comparison pages are written in. */
+const INTL_COMPARE_LANGUAGES = COMPARE_LANGUAGES.filter((language) => language !== 'vi' && language !== 'en');
 import { intlLanguageFromPath, INTL_LANGUAGES } from '../src/lib/intl-languages';
 import { getRouteLocale, languageSwitchHref } from '../src/lib/route-locale';
 
 test('the documented URLs: /so-sanh for Vietnamese, /en/compare for English, /<lang>/compare for the rest', () => {
   assert.equal(compareIndexPath('vi'), '/so-sanh');
   assert.equal(compareIndexPath('en'), '/en/compare');
-  for (const language of INTL_LANGUAGES) assert.equal(compareIndexPath(language), `/${language}/compare`);
+  for (const language of INTL_COMPARE_LANGUAGES) assert.equal(compareIndexPath(language), `/${language}/compare`);
   assert.equal(comparePath('myfitnesspal', 'vi'), '/so-sanh/myfitnesspal-alternative');
   assert.equal(comparePath('myfitnesspal', 'en'), '/en/compare/myfitnesspal-alternative');
   assert.equal(comparePath('myfitnesspal', 'ja'), '/ja/compare/myfitnesspal-alternative');
@@ -79,7 +82,9 @@ test('the five other languages own their compare pages, and Vietnamese and Engli
       if (language === 'vi' || language === 'en') assert.equal(getRouteLocale(path), language);
     }
   }
-  for (const language of INTL_LANGUAGES) assert.equal(intlLanguageFromPath(compareIndexPath(language)), language);
+  for (const language of INTL_COMPARE_LANGUAGES) assert.equal(intlLanguageFromPath(compareIndexPath(language)), language);
+  // The other site languages have no comparison pages yet.
+  assert.equal(intlLanguageFromPath('/ko/compare'), undefined);
   assert.equal(intlLanguageFromPath('/es/compare/no-such-app-alternative'), undefined);
   assert.equal(intlLanguageFromPath('/es/compare/myfitnesspal-alternative/extra'), undefined);
   assert.equal(getRouteLocale('/so-sanh'), 'vi');

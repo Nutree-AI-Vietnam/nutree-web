@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const BMR_CARD: CalculatorCard = {
   vi: {
@@ -29,4 +37,12 @@ export const BMR_CARD: CalculatorCard = {
     name: '基础代谢率计算器',
     summary: '用三种公式并排查看身体静息时消耗的能量：Mifflin-St Jeor、修订版 Harris-Benedict 和 Katch-McArdle。',
   },
+  'zh-tw': zhTwCards['bmr'],
+  ko: koCards['bmr'],
+  th: thCards['bmr'],
+  id: idCards['bmr'],
+  ms: msCards['bmr'],
+  ru: ruCards['bmr'],
+  km: kmCards['bmr'],
+  my: myCards['bmr'],
 };

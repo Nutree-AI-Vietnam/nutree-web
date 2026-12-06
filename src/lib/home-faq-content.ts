@@ -1,4 +1,20 @@
 import type { HomeLanguage } from './intl-languages';
+import { homeFaq as zhTwHomeFaq } from './locales/zh-tw/home-faq';
+import { homeFaq as koHomeFaq } from './locales/ko/home-faq';
+import { homeFaq as thHomeFaq } from './locales/th/home-faq';
+import { homeFaq as idHomeFaq } from './locales/id/home-faq';
+import { homeFaq as msHomeFaq } from './locales/ms/home-faq';
+import { homeFaq as ruHomeFaq } from './locales/ru/home-faq';
+import { homeFaq as kmHomeFaq } from './locales/km/home-faq';
+import { homeFaq as myHomeFaq } from './locales/my/home-faq';
+import { homeFeatures as zhTwHomeFeatures } from './locales/zh-tw/home-features';
+import { homeFeatures as koHomeFeatures } from './locales/ko/home-features';
+import { homeFeatures as thHomeFeatures } from './locales/th/home-features';
+import { homeFeatures as idHomeFeatures } from './locales/id/home-features';
+import { homeFeatures as msHomeFeatures } from './locales/ms/home-features';
+import { homeFeatures as ruHomeFeatures } from './locales/ru/home-features';
+import { homeFeatures as kmHomeFeatures } from './locales/km/home-features';
+import { homeFeatures as myHomeFeatures } from './locales/my/home-features';
 
 export interface HomeFaqItem {
   question: string;
@@ -222,6 +238,14 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       },
     ],
   },
+  'zh-tw': zhTwHomeFaq,
+  ko: koHomeFaq,
+  th: thHomeFaq,
+  id: idHomeFaq,
+  ms: msHomeFaq,
+  ru: ruHomeFaq,
+  km: kmHomeFaq,
+  my: myHomeFaq,
 };
 
 export const HOME_APP_FEATURE_LIST: Record<HomeLanguage, readonly string[]> = {
@@ -281,4 +305,12 @@ export const HOME_APP_FEATURE_LIST: Record<HomeLanguage, readonly string[]> = {
     '按剩余营养额度定制下一餐推荐与食谱',
     'Apple Health 与 Health Connect 运动步数同步',
   ],
+  'zh-tw': zhTwHomeFeatures,
+  ko: koHomeFeatures,
+  th: thHomeFeatures,
+  id: idHomeFeatures,
+  ms: msHomeFeatures,
+  ru: ruHomeFeatures,
+  km: kmHomeFeatures,
+  my: myHomeFeatures,
 };

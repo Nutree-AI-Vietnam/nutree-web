@@ -9,6 +9,14 @@ import { MACRO_ZH } from './calculators/macro/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { MACRO_ZH_TW } from './calculators/macro/zh-tw';
+import { MACRO_KO } from './calculators/macro/ko';
+import { MACRO_TH } from './calculators/macro/th';
+import { MACRO_ID } from './calculators/macro/id';
+import { MACRO_MS } from './calculators/macro/ms';
+import { MACRO_RU } from './calculators/macro/ru';
+import { MACRO_KM } from './calculators/macro/km';
+import { MACRO_MY } from './calculators/macro/my';
 
 export const MACRO_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.macro;
 
@@ -23,6 +31,14 @@ export const MACRO_COPY: Record<HomeLanguage, MacroCopy> = {
   de: MACRO_DE,
   ja: MACRO_JA,
   zh: MACRO_ZH,
+  'zh-tw': MACRO_ZH_TW,
+  ko: MACRO_KO,
+  th: MACRO_TH,
+  id: MACRO_ID,
+  ms: MACRO_MS,
+  ru: MACRO_RU,
+  km: MACRO_KM,
+  my: MACRO_MY,
 };
 
 /**

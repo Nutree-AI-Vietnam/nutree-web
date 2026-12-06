@@ -9,7 +9,7 @@ import {
   toolsIndexPath,
   type CalculatorTool,
 } from '@/lib/calculator-tools';
-import { compareIndexPath, comparePath, competitorsIn, hasComparePage, COMPARE_REGISTRY, type CompareLanguage } from '@/lib/compare/registry';
+import { compareIndexPath, comparePath, competitorsIn, hasComparePage, COMPARE_LANGUAGES, COMPARE_REGISTRY, type CompareLanguage } from '@/lib/compare/registry';
 import { SITE_CONFIG } from '@/lib/constants';
 import { deleteAccountContent } from '@/lib/delete-account-content';
 import { INTL_HOME_METADATA, INTL_LANGUAGES, isIntlLanguage, type HomeLanguage } from '@/lib/intl-languages';
@@ -362,7 +362,7 @@ function renderPolicySummaryMarkdown(pathname: string, language: HomeLanguage): 
 
 function renderCompareMarkdown(pathname: string): RenderedMarkdownPage | null {
   const clean = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
-  const languages: CompareLanguage[] = ['vi', 'en', ...INTL_LANGUAGES];
+  const languages: readonly CompareLanguage[] = COMPARE_LANGUAGES;
 
   for (const lang of languages) {
     if (clean === compareIndexPath(lang)) {

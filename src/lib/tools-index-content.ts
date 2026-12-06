@@ -1,5 +1,13 @@
 import { toolsIndexAlternates, TOOLS_INDEX_PATHS, type CalculatorGroup } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { toolsIndex as zhTwToolsIndex } from './locales/zh-tw/tools-index';
+import { toolsIndex as koToolsIndex } from './locales/ko/tools-index';
+import { toolsIndex as thToolsIndex } from './locales/th/tools-index';
+import { toolsIndex as idToolsIndex } from './locales/id/tools-index';
+import { toolsIndex as msToolsIndex } from './locales/ms/tools-index';
+import { toolsIndex as ruToolsIndex } from './locales/ru/tools-index';
+import { toolsIndex as kmToolsIndex } from './locales/km/tools-index';
+import { toolsIndex as myToolsIndex } from './locales/my/tools-index';
 
 /** The tools index in each language. The cards come from the registry; only this page copy is here. */
 export interface ToolsIndexCopy {
@@ -106,4 +114,12 @@ export const TOOLS_INDEX_COPY: Record<HomeLanguage, ToolsIndexCopy> = {
     },
     note: '结果只是一般性的估算，不是医疗建议。如果你正在怀孕、未满 18 岁、患有疾病或曾有进食障碍，请咨询医生或注册营养师。',
   },
+  'zh-tw': zhTwToolsIndex,
+  ko: koToolsIndex,
+  th: thToolsIndex,
+  id: idToolsIndex,
+  ms: msToolsIndex,
+  ru: ruToolsIndex,
+  km: kmToolsIndex,
+  my: myToolsIndex,
 };

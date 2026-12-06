@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const HEART_RATE_ZONES_CARD: CalculatorCard = {
   vi: {
@@ -34,4 +42,12 @@ export const HEART_RATE_ZONES_CARD: CalculatorCard = {
     name: '心率区间计算器',
     summary: '输入年龄，查看估算最大心率以及中等强度和高强度的目标范围；如果知道静息心率，还会给出心率储备法的结果。',
   },
+  'zh-tw': zhTwCards['heart-rate-zones'],
+  ko: koCards['heart-rate-zones'],
+  th: thCards['heart-rate-zones'],
+  id: idCards['heart-rate-zones'],
+  ms: msCards['heart-rate-zones'],
+  ru: ruCards['heart-rate-zones'],
+  km: kmCards['heart-rate-zones'],
+  my: myCards['heart-rate-zones'],
 };

@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const BMI_CARD: CalculatorCard = {
   vi: {
@@ -36,4 +44,12 @@ export const BMI_CARD: CalculatorCard = {
     summary:
       "根据身高和体重计算体质指数（BMI），并查看世卫组织的成人分类。",
   },
+  'zh-tw': zhTwCards['bmi'],
+  ko: koCards['bmi'],
+  th: thCards['bmi'],
+  id: idCards['bmi'],
+  ms: msCards['bmi'],
+  ru: ruCards['bmi'],
+  km: kmCards['bmi'],
+  my: myCards['bmi'],
 };

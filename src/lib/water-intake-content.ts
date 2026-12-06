@@ -9,6 +9,14 @@ import { WATER_INTAKE_ZH } from './calculators/water-intake/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { WATER_INTAKE_ZH_TW } from './calculators/water-intake/zh-tw';
+import { WATER_INTAKE_KO } from './calculators/water-intake/ko';
+import { WATER_INTAKE_TH } from './calculators/water-intake/th';
+import { WATER_INTAKE_ID } from './calculators/water-intake/id';
+import { WATER_INTAKE_MS } from './calculators/water-intake/ms';
+import { WATER_INTAKE_RU } from './calculators/water-intake/ru';
+import { WATER_INTAKE_KM } from './calculators/water-intake/km';
+import { WATER_INTAKE_MY } from './calculators/water-intake/my';
 
 export const WATER_INTAKE_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['water-intake'];
 
@@ -23,6 +31,14 @@ export const WATER_INTAKE_COPY: Record<HomeLanguage, WaterIntakeCopy> = {
   de: WATER_INTAKE_DE,
   ja: WATER_INTAKE_JA,
   zh: WATER_INTAKE_ZH,
+  'zh-tw': WATER_INTAKE_ZH_TW,
+  ko: WATER_INTAKE_KO,
+  th: WATER_INTAKE_TH,
+  id: WATER_INTAKE_ID,
+  ms: WATER_INTAKE_MS,
+  ru: WATER_INTAKE_RU,
+  km: WATER_INTAKE_KM,
+  my: WATER_INTAKE_MY,
 };
 
 /**

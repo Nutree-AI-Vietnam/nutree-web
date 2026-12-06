@@ -9,6 +9,14 @@ import { SLEEP_ZH } from './calculators/sleep/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { SLEEP_ZH_TW } from './calculators/sleep/zh-tw';
+import { SLEEP_KO } from './calculators/sleep/ko';
+import { SLEEP_TH } from './calculators/sleep/th';
+import { SLEEP_ID } from './calculators/sleep/id';
+import { SLEEP_MS } from './calculators/sleep/ms';
+import { SLEEP_RU } from './calculators/sleep/ru';
+import { SLEEP_KM } from './calculators/sleep/km';
+import { SLEEP_MY } from './calculators/sleep/my';
 
 export const SLEEP_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.sleep;
 
@@ -23,6 +31,14 @@ export const SLEEP_COPY: Record<HomeLanguage, SleepCopy> = {
   de: SLEEP_DE,
   ja: SLEEP_JA,
   zh: SLEEP_ZH,
+  'zh-tw': SLEEP_ZH_TW,
+  ko: SLEEP_KO,
+  th: SLEEP_TH,
+  id: SLEEP_ID,
+  ms: SLEEP_MS,
+  ru: SLEEP_RU,
+  km: SLEEP_KM,
+  my: SLEEP_MY,
 };
 
 /**

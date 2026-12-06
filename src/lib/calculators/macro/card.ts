@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const MACRO_CARD: CalculatorCard = {
   vi: {
@@ -29,4 +37,12 @@ export const MACRO_CARD: CalculatorCard = {
     name: '宏量营养素计算器',
     summary: '按目标把每日热量分成蛋白质、碳水化合物和脂肪的克数，并与成年人的参考范围对照。',
   },
+  'zh-tw': zhTwCards['macro'],
+  ko: koCards['macro'],
+  th: thCards['macro'],
+  id: idCards['macro'],
+  ms: msCards['macro'],
+  ru: ruCards['macro'],
+  km: kmCards['macro'],
+  my: myCards['macro'],
 };

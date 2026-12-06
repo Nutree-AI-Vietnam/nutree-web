@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 export const WATER_INTAKE_CARD: CalculatorCard = {
   vi: {
@@ -29,4 +37,12 @@ export const WATER_INTAKE_CARD: CalculatorCard = {
     name: '饮水量计算器',
     summary: '并排查看欧洲食品安全局和美国国家科学院给出的每日总水分适宜摄入量，并换算成升和杯数。',
   },
+  'zh-tw': zhTwCards['water-intake'],
+  ko: koCards['water-intake'],
+  th: thCards['water-intake'],
+  id: idCards['water-intake'],
+  ms: msCards['water-intake'],
+  ru: ruCards['water-intake'],
+  km: kmCards['water-intake'],
+  my: myCards['water-intake'],
 };
