@@ -399,6 +399,10 @@ as that day's post.
 | 42 | VI | "uống cà phê buổi chiều có sao không" `uong-ca-phe-buoi-chieu-co-sao-khong`: pillar 6 (sống khỏe), first VI post there; page one is Long Châu, Pharmacity, VnExpress, Znews, CafeF and a vnreview forum thread; angle: last-cup time by bedtime from Gardiner 2023 | `song-khoe` | PR #112 2026-12-05 |
 | 43 | VI | "ngủ trưa bao nhiêu phút là tốt" `ngu-trua-bao-nhieu-phut-la-tot`: many suggest variants; page one is Long Châu, VnExpress, CafeF, VTC, VOH plus tinhte and careerlink; lost on 12-05 only because its "bao nhiêu" pattern followed row 35 | `song-khoe` | Next (research 2026-12-05) |
 | 44 | VI | "ngủ muộn có béo không" (also "ngủ dậy muộn có béo không"): Long Châu, VnExpress, Vinmec, Hello Bacsi, Tâm Anh on page one, mostly hospitals; borderline (rule 12), and close to EN row 39 | `song-khoe` | Hold (research 2026-12-05) |
+| 51 | VI | "ăn bao nhiêu chất xơ một ngày" `an-bao-nhieu-chat-xo-mot-ngay`: pillar 2 (dinh-duong), first VI post there since 10-13; page one is Vinmec, Long Châu, Tâm Anh (borderline, rule 12); angle: Vietnamese foods with USDA fibre per 100 g and a worked 25 g day | `dinh-duong` | PR #116 2026-12-06 |
+| 52 | VI | "một ngày cần bao nhiêu gam đường" `mot-ngay-can-bao-nhieu-gam-duong`: many Google suggestion variants (người lớn, phụ nữ); WHO free-sugar limit is the source; page one not yet read | `dinh-duong` | Next (research 2026-12-06) |
+| 53 | VI | "ăn bao nhiêu carb một ngày" `an-bao-nhieu-carb-mot-ngay`: Google suggests giảm cân and gym variants; overlaps macro-la-gi, check rule 1 first | `dinh-duong` | Next (research 2026-12-06) |
+| 54 | VI | "thực phẩm giàu chất xơ ít calo" `thuc-pham-giau-chat-xo-it-calo`: follow-up to the fibre post; research notes for row 4 below already hold USDA values | `thuc-don` | Next (research 2026-12-06) |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
