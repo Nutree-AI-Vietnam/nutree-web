@@ -90,3 +90,26 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - Pages in the last 7 days / last page (merged): VI 2 / 12-04 (3 with today's); EN 2 / 12-04; JA 3 / 12-02; ES 1 / 12-03; FR 1 / 12-03; DE 1 / 12-03; ZH 1 / 12-03.
 - Open `seo/` drafts: none. Other open PR: #38 (not this job's).
 - Update, same run: PR #112 squash-merged by the job through REST (`PUT pulls/112/merge`) at about 01:25 UTC (366f3af), after CodeQL, GitGuardian and Vercel were green. Merging from the cloud works now (the allow rule from #110). Production deploy for 366f3af: success. Live check through Cloudflare: `/blog/uong-ca-phe-buoi-chieu-co-sao-khong` 200, title and self canonical right, in the sitemap; `/blog/chu-de/song-khoe` 200 and in the sitemap. Sitemap resubmitted (pending, 0 errors, `lastDownloaded` still 12-04 01:45 UTC); IndexNow accepted 3 URLs (post, `/blog`, `/blog/chu-de/song-khoe`).
+
+## 2026-12-06 (Sun), cloud routine run 4
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, `/blog/uong-ca-phe-buoi-chieu-co-sao-khong`, `/en/blog/does-lack-of-sleep-make-you-hungry`, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator`, `/tinh-bmi` all 200. Title, description, canonical (self), robots (index) in `<head>`; hreflang on indexes; `lang` right (`zh-Hans`). Sitemap 200, 329 URLs, all 42 posts listed. PASS.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 11-27..12-03 against 11-20..11-26:
+  - VI: 75 clicks (was 66), 9,408 impressions (was 5,778). EN: 9 clicks (was 2), 830 impressions (was 317).
+  - JA: 1 click, 182 impressions (was 0). ZH 33, ES 24, DE 4, FR 1 impressions, 0 clicks (all were 0).
+- Inspected 12-06 (24 URLs). Indexed (new): `/fr/tdee-calculator`, `/de/tdee-calculator`, `/zh/tdee-calculator`. Discovered, not indexed: `/blog/tham-hut-calo-la-gi`, `/blog/an-bun-ca-co-beo-khong`, `/blog/uong-ca-phe-buoi-chieu-co-sao-khong`, `/en/blog/calorie-banking`, `/en/blog/does-lack-of-sleep-make-you-hungry`, `/ja/blog/pfc-balance-1shoku`, `/ja/blog/photo-calorie-keisan`, the DE, FR and ZH posts of 12-03, `/fr/blog`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/en/tdee-calculator`, `/tinh-bmi`, `/en/protein-calculator`, `/es/tdee-calculator`. Unknown to Google: `/blog/di-bo-30-phut-la-bao-nhieu-buoc`, `/tinh-protein`, `/ja/tdee-calculator`.
+- Indexing gate: 1 post older than 14 days not indexed (`tham-hut-calo-la-gi`). Under 5.
+- Due today: VI, EN, ES, FR, DE, ZH. Not due: JA (3 posts on 12-02, still inside the last 7 days).
+- Keyword research per language (Google suggest + page one read with web search); runners-up and page one are in each PR description. Pillars: VI 2 (`dinh-duong`, longest gap), EN 4 (`meal-plans`, no EN post yet), ES 2, FR 3, DE 5, ZH 2 (each the first post in that pillar).
+- Published (squash-merged by the job after QA, type-check, lint, build and green checks; live check through Cloudflare 200, title and self canonical right, in the sitemap):
+  - ES `/es/blog/cuanto-aceite-absorben-las-papas-fritas`, PR #114 (85ba389), QA pass round 2.
+  - VI `/blog/an-bao-nhieu-chat-xo-mot-ngay`, PR #116 (50f6126), QA pass round 2. Links in from macro-la-gi, xoi, an-bao-nhieu-protein-de-giam-mo, mon-an-sang-giau-protein, com-chien.
+  - EN `/en/blog/how-long-does-meal-prep-last-in-the-fridge`, PR #117 (733f7fd), QA pass round 1. Links in from all 4 other EN posts.
+  - ZH `/zh/blog/tan-shui-hua-he-wu-shi-tang-ma`, PR #115 (b93cd4e), QA pass round 3.
+  - DE `/de/blog/wie-lange-spazieren-fuer-10000-schritte`, PR #119 (1e589e8), QA pass round 2.
+- Not published: FR `/fr/blog/calories-du-soir-grossir`, draft PR #118. QA failed three rounds (how four studies were described); the round-3 finding is fixed in the branch but not re-checked. Waits for a person.
+- ES, FR, DE and ZH blogs have one post each, so each new post has 1 inbound link, not 5 (rule 3 cannot be met yet).
+- Step 4e: sitemap resubmitted (pending, 0 errors, `lastDownloaded` 12-05 01:25 UTC); IndexNow accepted 15 URLs (5 posts, 5 blog indexes, 5 topic pages).
+- Queue: rows 45–46 ES, 47–50 ZH, 51–54 VI, 55–58 EN, 59–62 DE, 63–64 FR added; row 17 ES and row 24 FR marked.
+- Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 3 / 12-06; JA 3 / 12-02; ES 2 / 12-06; FR 1 / 12-03; DE 2 / 12-06; ZH 2 / 12-06.
+- Open `seo/` drafts: #118 (FR). Other open PR: #38 (not this job's).
+- GitHub from the cloud: REST open and squash-merge both worked again.
