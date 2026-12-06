@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { appStoreUrl } from '../src/lib/constants';
+import { SITE_CONFIG } from '../src/lib/constants';
 import { HOME_LANGUAGE_ALTERNATES } from '../src/lib/home-language';
 import { INTL_HOME_METADATA, INTL_LANGUAGES, intlLanguageFromPath } from '../src/lib/intl-languages';
 import { languageSwitchHref, pageLanguageDependsOnCookie } from '../src/lib/route-locale';
@@ -11,8 +11,8 @@ import { intlTranslations } from '../src/lib/translations-intl';
 const base = process.env.BASE_URL?.replace(/\/$/, '');
 const http = { skip: base ? false : 'set BASE_URL to check rendered HTML' } as const;
 
-test('only the five listed paths are home pages in another language', () => {
-  assert.deepEqual([...INTL_LANGUAGES], ['es', 'fr', 'de', 'ja', 'zh']);
+test('only the listed paths are home pages in another language', () => {
+  assert.deepEqual([...INTL_LANGUAGES], ['es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my']);
   assert.equal(intlLanguageFromPath('/es'), 'es');
   assert.equal(intlLanguageFromPath('/zh/'), 'zh');
   for (const path of ['/', '/en', '/blog', '/es/unknown', '/faq', '/it', null]) {
@@ -20,7 +20,7 @@ test('only the five listed paths are home pages in another language', () => {
   }
 });
 
-test('every home page names all seven languages and the English default', () => {
+test('every home page names every language and the English default', () => {
   assert.deepEqual(HOME_LANGUAGE_ALTERNATES, {
     vi: '/',
     en: '/en',
@@ -29,6 +29,14 @@ test('every home page names all seven languages and the English default', () => 
     de: '/de',
     ja: '/ja',
     zh: '/zh',
+    'zh-tw': '/zh-tw',
+    ko: '/ko',
+    th: '/th',
+    id: '/id',
+    ms: '/ms',
+    ru: '/ru',
+    km: '/km',
+    my: '/my',
     'x-default': '/en',
   });
 });
@@ -63,7 +71,7 @@ test('the translations make no claim English does not', () => {
     for (const banned of ['#1', '95%', '5000+', '10K', 'K+', '100%', '$', '€', '¥', '￥']) {
       assert.equal(blob.includes(banned), false, `${language} contains ${banned}`);
     }
-    assert.doesNotMatch(blob, /gratis|gratuit|kostenlos|無料|免费/i, `${language} calls something free`);
+    assert.doesNotMatch(blob, /gratis|gratuit|kostenlos|無料|免费|免費|무료|ฟรี|percuma|бесплатн|ឥតគិតថ្លៃ|အခမဲ့/i, `${language} calls something free`);
   }
 });
 
@@ -74,10 +82,10 @@ test('links on these pages stay on the page or go to the English site', () => {
   assert.equal(languageSwitchHref('/ja', 'en'), '/en');
   assert.equal(languageSwitchHref('/ja', 'vi'), '/');
   assert.equal(pageLanguageDependsOnCookie('/de'), false);
-  assert.match(appStoreUrl('ja'), /apps\.apple\.com\/jp\/app\//);
-  assert.match(appStoreUrl('zh'), /apps\.apple\.com\/cn\/app\//);
-  assert.match(appStoreUrl('en'), /apps\.apple\.com\/us\/app\//);
-  assert.match(appStoreUrl('vi'), /apps\.apple\.com\/vn\/app\//);
+  // One id-only link for every language: Apple opens it in the visitor's own storefront.
+  assert.equal(SITE_CONFIG.stores.appStore, 'https://apps.apple.com/app/id6751159552');
+  // No gl= or hl=, so Play shows the visitor's own country.
+  assert.equal(SITE_CONFIG.stores.googlePlay, 'https://play.google.com/store/apps/details?id=com.nutreeai.mobile');
 });
 
 test('structured data names each page and its language', () => {

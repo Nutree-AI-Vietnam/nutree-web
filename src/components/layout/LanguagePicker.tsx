@@ -11,6 +11,14 @@ import { HOME_LANGUAGE_LINKS, htmlLang, type HomeLanguage } from '@/lib/intl-lan
 import { pageFamilyFromPath, pageFamilyPath } from '@/lib/intl-page-paths';
 import { useLocale } from '@/lib/locale-context';
 import { languageSwitchHref } from '@/lib/route-locale';
+import { languageWord as zhTwLanguageWord } from '@/lib/locales/zh-tw/language-word';
+import { languageWord as koLanguageWord } from '@/lib/locales/ko/language-word';
+import { languageWord as thLanguageWord } from '@/lib/locales/th/language-word';
+import { languageWord as idLanguageWord } from '@/lib/locales/id/language-word';
+import { languageWord as msLanguageWord } from '@/lib/locales/ms/language-word';
+import { languageWord as ruLanguageWord } from '@/lib/locales/ru/language-word';
+import { languageWord as kmLanguageWord } from '@/lib/locales/km/language-word';
+import { languageWord as myLanguageWord } from '@/lib/locales/my/language-word';
 
 function GlobeIcon({ className }: { className?: string }) {
   return (
@@ -101,7 +109,7 @@ function OptionList({ onChoose, large = false }: { onChoose?: () => void; large?
 }
 
 /** "Language" in the page's own language, for the picker's accessible name. */
-const LANGUAGE_WORD: Record<HomeLanguage, string> = {
+export const LANGUAGE_WORD: Record<HomeLanguage, string> = {
   vi: 'Ngôn ngữ',
   en: 'Language',
   es: 'Idioma',
@@ -109,6 +117,14 @@ const LANGUAGE_WORD: Record<HomeLanguage, string> = {
   de: 'Sprache',
   ja: '言語',
   zh: '语言',
+  'zh-tw': zhTwLanguageWord,
+  ko: koLanguageWord,
+  th: thLanguageWord,
+  id: idLanguageWord,
+  ms: msLanguageWord,
+  ru: ruLanguageWord,
+  km: kmLanguageWord,
+  my: myLanguageWord,
 };
 
 function languageLabel(language: HomeLanguage) {
@@ -162,7 +178,7 @@ export function LanguagePicker() {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute right-0 top-full z-50 mt-2 w-52 rounded-2xl border border-border bg-white p-1.5 shadow-glass-lg"
+        className="absolute right-0 top-full z-50 mt-2 max-h-[min(70vh,34rem)] w-52 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-white p-1.5 shadow-glass-lg"
       >
         <OptionList onChoose={() => setOpen(false)} />
       </div>
@@ -170,7 +186,7 @@ export function LanguagePicker() {
   );
 }
 
-/** Mobile menu: all seven languages as a two-column grid. */
+/** Mobile menu: every language as a two-column grid. */
 export function LanguageGrid({ onChoose }: { onChoose?: () => void }) {
   return <OptionList onChoose={onChoose} large />;
 }

@@ -67,6 +67,12 @@ cites this list.
   are noindex, out of the sitemap and not linked until the first post is published, then switch on by themselves.
   Write those posts natively for searchers in that language (national food-composition sources, links as
   `/<code>/blog/<slug>`); see `content/blog/README.md`.
+- **Eight more site languages (from 2026-12-06, Alex's request):** `/zh-tw` (Traditional Chinese, Taiwan),
+  `/ko`, `/th`, `/id`, `/ms`, `/ru`, `/km` and `/my` bring the site to every language of the mobile app.
+  Each has the home page, every calculator, the tools index, the policies, FAQ, Why Nutree, Science &
+  Sources, Contact and delete-account, translated from English by a machine with no native review (same
+  claims, no more). They have no blog and no comparison pages: their blog links go to the English blog.
+  How a language is wired: `docs/adding-a-language.md`.
 - **English blog focus (from 2026-11-08):** international English searchers — global foods, nutrition
   basics, weight loss, meal plans and calorie-tracking apps. Do not add new English posts about
   Vietnamese dishes; those stay on the Vietnamese blog. Existing `/en/blog/pho-calories` and

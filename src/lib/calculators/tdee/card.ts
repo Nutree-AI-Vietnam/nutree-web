@@ -1,4 +1,12 @@
 import type { CalculatorCard } from '../types';
+import { cards as zhTwCards } from '../../locales/zh-tw/cards';
+import { cards as koCards } from '../../locales/ko/cards';
+import { cards as thCards } from '../../locales/th/cards';
+import { cards as idCards } from '../../locales/id/cards';
+import { cards as msCards } from '../../locales/ms/cards';
+import { cards as ruCards } from '../../locales/ru/cards';
+import { cards as kmCards } from '../../locales/km/cards';
+import { cards as myCards } from '../../locales/my/cards';
 
 /**
  * The TDEE page keeps its older copy shape in `tdee-content.ts`. What the shared pages need on top
@@ -33,4 +41,12 @@ export const TDEE_CARD: CalculatorCard = {
     name: 'TDEE 计算器',
     summary: '用 Mifflin-St Jeor 公式估算每日消耗的热量和目标热量。',
   },
+  'zh-tw': zhTwCards['tdee'],
+  ko: koCards['tdee'],
+  th: thCards['tdee'],
+  id: idCards['tdee'],
+  ms: msCards['tdee'],
+  ru: ruCards['tdee'],
+  km: kmCards['tdee'],
+  my: myCards['tdee'],
 };

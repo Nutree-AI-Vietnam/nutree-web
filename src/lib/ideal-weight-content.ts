@@ -9,6 +9,14 @@ import { IDEAL_WEIGHT_ZH } from './calculators/ideal-weight/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { IDEAL_WEIGHT_ZH_TW } from './calculators/ideal-weight/zh-tw';
+import { IDEAL_WEIGHT_KO } from './calculators/ideal-weight/ko';
+import { IDEAL_WEIGHT_TH } from './calculators/ideal-weight/th';
+import { IDEAL_WEIGHT_ID } from './calculators/ideal-weight/id';
+import { IDEAL_WEIGHT_MS } from './calculators/ideal-weight/ms';
+import { IDEAL_WEIGHT_RU } from './calculators/ideal-weight/ru';
+import { IDEAL_WEIGHT_KM } from './calculators/ideal-weight/km';
+import { IDEAL_WEIGHT_MY } from './calculators/ideal-weight/my';
 
 export const IDEAL_WEIGHT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['ideal-weight'];
 
@@ -23,6 +31,14 @@ export const IDEAL_WEIGHT_COPY: Record<HomeLanguage, IdealWeightCopy> = {
   de: IDEAL_WEIGHT_DE,
   ja: IDEAL_WEIGHT_JA,
   zh: IDEAL_WEIGHT_ZH,
+  'zh-tw': IDEAL_WEIGHT_ZH_TW,
+  ko: IDEAL_WEIGHT_KO,
+  th: IDEAL_WEIGHT_TH,
+  id: IDEAL_WEIGHT_ID,
+  ms: IDEAL_WEIGHT_MS,
+  ru: IDEAL_WEIGHT_RU,
+  km: IDEAL_WEIGHT_KM,
+  my: IDEAL_WEIGHT_MY,
 };
 
 /**

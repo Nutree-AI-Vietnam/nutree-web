@@ -130,13 +130,20 @@ export function buildWaveStripPath(
   return parts.join(' ');
 }
 
+/** Number locale for a site language: Simplified glyphs for zh, digits 0–9 for Burmese. */
+function dartNumberLocale(lang: string): string {
+  if (lang === 'zh') return 'zh-Hans';
+  if (lang === 'my') return 'my-u-nu-latn';
+  return lang;
+}
+
 export function formatDartNumber(value: number, lang: string): string {
-  const locale = lang === 'zh' ? 'zh-Hans' : lang;
+  const locale = dartNumberLocale(lang);
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(Math.round(value));
 }
 
 export function formatDartDecimal(value: number, lang: string, digits = 1): string {
-  const locale = lang === 'zh' ? 'zh-Hans' : lang;
+  const locale = dartNumberLocale(lang);
   return new Intl.NumberFormat(locale, {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,

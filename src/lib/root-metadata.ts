@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { SEARCH_FOR_AGENTS_META } from './agent-discovery/constants';
 import { SITE_CONFIG } from './constants';
 import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_TITLE, SITE_TITLE_EN, createPageMetadata } from './seo';
 
@@ -12,6 +13,9 @@ const shared: Metadata = {
   authors: [{ name: 'Nutree Team' }],
   other: {
     'facebook-domain-verification': 'f0wc0i12b96y1yc0susyi4y57rdc6v',
+    'agent:instructions': SEARCH_FOR_AGENTS_META.instructions,
+    'agent:endpoint': SEARCH_FOR_AGENTS_META.endpoint,
+    'agent:method': SEARCH_FOR_AGENTS_META.method,
   },
   icons: {
     icon: [

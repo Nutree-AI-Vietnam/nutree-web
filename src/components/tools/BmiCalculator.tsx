@@ -5,7 +5,7 @@ import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useMeasurements } from '@/components/tools/use-measurements';
 import { calculateBmi } from '@/lib/bmi';
 import { BMI_ASIAN_POINTS_DEFAULT, BMI_COPY } from '@/lib/bmi-content';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY } from '@/lib/tdee-content';
 import { KG_PER_POUND } from '@/lib/units';
 
@@ -19,10 +19,10 @@ export function BmiCalculator({ language }: { language: HomeLanguage }) {
   const copy = BMI_COPY[language];
   const shared = TDEE_COPY[language].form;
   const numberFormat = useMemo(
-    () => new Intl.NumberFormat(htmlLang(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    () => new Intl.NumberFormat(numberLocale(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     [language]
   );
-  const wholeFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 0 }), [language]);
+  const wholeFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 0 }), [language]);
   const ids = { age: useId(), height: useId(), weight: useId(), asian: useId() };
 
   const measurements = useMeasurements({ heightCm: '165', weightKg: '60' });
@@ -44,6 +44,8 @@ export function BmiCalculator({ language }: { language: HomeLanguage }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-8">
       <form
         className="rounded-3xl bg-white p-5 ring-1 ring-primary-forest/10 sm:p-8"
+        toolname="nutree_bmi_calculator"
+        tooldescription="Calculate adult Body Mass Index (BMI) with WHO global categories, WHO Asian action points, Japan JASSO, China WS/T 428-2013, and healthy weight range."
         onSubmit={(event) => event.preventDefault()}
       >
         <h2 className="font-display text-xl font-bold text-foreground">{copy.form.legend}</h2>
@@ -66,10 +68,12 @@ export function BmiCalculator({ language }: { language: HomeLanguage }) {
               </label>
               <input
                 id={ids.age}
+                name="age"
                 type="number"
                 inputMode="numeric"
                 min={18}
                 max={100}
+                toolparamdescription="Adult age in years (18 to 100)."
                 value={age}
                 onChange={(event) => setAge(event.target.value)}
                 className={fieldClass}
@@ -81,8 +85,10 @@ export function BmiCalculator({ language }: { language: HomeLanguage }) {
               </label>
               <input
                 id={ids.height}
+                name="height"
                 type="number"
                 inputMode="decimal"
+                toolparamdescription="Height in centimetres (metric) or inches (imperial)."
                 value={measurements.height}
                 onChange={(event) => measurements.setHeight(event.target.value)}
                 className={fieldClass}
@@ -94,8 +100,10 @@ export function BmiCalculator({ language }: { language: HomeLanguage }) {
               </label>
               <input
                 id={ids.weight}
+                name="weight"
                 type="number"
                 inputMode="decimal"
+                toolparamdescription="Body weight in kilograms (metric) or pounds (imperial)."
                 value={measurements.weight}
                 onChange={(event) => measurements.setWeight(event.target.value)}
                 className={fieldClass}
@@ -107,7 +115,9 @@ export function BmiCalculator({ language }: { language: HomeLanguage }) {
             <label htmlFor={ids.asian} className="flex min-h-11 cursor-pointer items-start gap-3 text-sm font-semibold text-foreground">
               <input
                 id={ids.asian}
+                name="showAsianActionPoints"
                 type="checkbox"
+                toolparamdescription="Include WHO public-health action points for Asian populations (23.0, 27.5, 32.5, 37.5 kg/m2)."
                 checked={showAsian}
                 onChange={(event) => setShowAsian(event.target.checked)}
                 aria-describedby={`${ids.asian}-hint`}

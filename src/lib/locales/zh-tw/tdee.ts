@@ -1,0 +1,65 @@
+import type { TDEE_COPY } from '../../tdee-content';
+
+// zh-tw: translation of the English source. See docs/adding-a-language.md.
+export const tdee: (typeof TDEE_COPY)['zh'] = {
+    metaTitle: 'TDEE 計算機：每日熱量與每週熱量預算 | Nutree',
+    metaDescription: '用 Mifflin-St Jeor 公式計算 TDEE 與基礎代謝率。輸入年齡、身高、體重和活動量，即可取得每日熱量、每週預算與蛋白質攝取量。',
+    h1: 'TDEE 計算機',
+    intro: '輸入幾項資料，估算你的 TDEE（身體一天消耗的能量）、符合目標的熱量，以及一週的熱量預算。',
+    form: {
+      legend: '你的資料',
+      units: '單位',
+      metric: '公斤、公分',
+      imperial: '磅、英寸',
+      sex: '性別',
+      male: '男性',
+      female: '女性',
+      age: '年齡',
+      years: '歲',
+      height: '身高',
+      weight: '體重',
+      activity: '活動量',
+      activityOptions: {
+        light: { label: '久坐或輕度活動', hint: '辦公室工作，很少運動' },
+        moderate: { label: '中度活動', hint: '營建工作，或每天跑步約一小時' },
+        vigorous: { label: '高度活動', hint: '不使用機械的農務，或每天游泳約兩小時' },
+      },
+      goal: '目標',
+      goalOptions: { cut: '減脂', recomp: '維持或體態重組', bulk: '增肌' },
+      outOfRange: '本計算機適用於 18 至 80 歲、身高 130–220 公分、體重 35–250 公斤。',
+    },
+    result: {
+      title: '你的估算結果',
+      target: '符合目標的每日熱量',
+      perDay: '大卡/天',
+      weekly: '一週熱量預算',
+      perWeek: '大卡/週',
+      tdee: 'TDEE',
+      tdeeRange: (low, high) => `此活動等級約為 ${low}–${high} 大卡`,
+      bmr: '基礎代謝率（靜止時的能量消耗）',
+      protein: '每日蛋白質',
+      proteinValue: (low, high) => `${low}–${high} 公克`,
+      floorNote: '減少 300 大卡會低於你的基礎代謝率或最低值，因此目標維持在該數值。',
+      estimateNote: '以上皆為估算值，四捨五入至 10 大卡。請記錄幾週體重後再調整。',
+    },
+    how: {
+      title: '計算方式',
+      paragraphs: [
+        '基礎代謝率以 Mifflin-St Jeor 公式估算：10 × 體重（公斤）+ 6.25 × 身高（公分）− 5 × 年齡，男性加 5，女性減 161。',
+        'TDEE 等於基礎代謝率乘以身體活動量（PAL）。FAO/WHO/UNU 的報告將成人分為三個等級：1.40–1.69、1.70–1.99 和 2.00–2.40。計算機採用你所選等級的中間值，並顯示兩端的結果。',
+        '熱量目標依循 Nutree 自己的規則：減脂少 300 大卡，增肌多 300 大卡，體態重組不變。目標絕不會低於你的基礎代謝率，也不會低於女性 1,200 大卡、男性 1,500 大卡。',
+        '蛋白質範圍採用國際運動營養學會（ISSN）為有訓練習慣者建議的每天每公斤體重 1.4–2.0 公克。',
+        '每週預算等於每日目標乘以七。體重取決於多天的平均能量平衡，所以某天吃得比較多，可以在剩下的幾天補回來。Nutree 會幫你完成這樣的重新分配。',
+      ],
+    },
+    limits: {
+      title: '這個計算機無法告訴你的事',
+      text: '結果僅供衛教參考，並非醫療建議。公式對任何個人都可能有誤差。如果你正在懷孕、患有疾病、曾有飲食失調，或正在服用會影響體重的藥物，請諮詢醫師。',
+    },
+    sourcesTitle: '資料來源',
+    cta: {
+      title: '讓 Nutree 幫你追蹤這些數字',
+      text: 'Nutree 依你的身體設定目標，用照片記錄餐點，並在某天偏離計畫時重新分配你的每週預算。',
+      button: '建立我的計畫',
+    },
+  };

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isMarkdownNegotiablePath, prefersMarkdown } from '@/lib/agent-discovery/markdown-negotiation';
 import {
   ENGLISH_ENTRY_PRIVATE_CACHE,
   explicitEnglishEntrySetsPreference,
@@ -25,6 +26,9 @@ function nextWithPath(request: NextRequest) {
   if (pageLanguageDependsOnCookie(request.nextUrl.pathname)) {
     response.headers.append('Vary', 'Cookie');
   }
+  if (isMarkdownNegotiablePath(request.nextUrl.pathname)) {
+    response.headers.append('Vary', 'Accept');
+  }
   return response;
 }
 
@@ -36,12 +40,25 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Markdown for Agents: serve text/markdown when explicitly requested via Accept: text/markdown,
+  // keeping HTML as the default for browsers and general clients.
+  if (
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    isMarkdownNegotiablePath(pathname) &&
+    prefersMarkdown(request.headers.get('accept'))
+  ) {
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = '/api/agent-markdown';
+    rewriteUrl.search = `?path=${encodeURIComponent(pathname)}`;
+    return NextResponse.rewrite(rewriteUrl);
+  }
+
   if (explicitEnglishEntrySetsPreference(pathname, request.headers.get('user-agent'), request.headers)) {
     if (readLocaleCookie(request.headers.get('cookie')) !== 'en') {
       const response = nextWithPath(request);
       response.headers.append('Set-Cookie', localePreferenceCookie('en', request.nextUrl.protocol === 'https:'));
       response.headers.set('Cache-Control', ENGLISH_ENTRY_PRIVATE_CACHE['cache-control']);
-      response.headers.set('Vary', ENGLISH_ENTRY_PRIVATE_CACHE.vary);
+      response.headers.set('Vary', `${ENGLISH_ENTRY_PRIVATE_CACHE.vary}, Accept`);
       return response;
     }
   }
@@ -64,7 +81,7 @@ export function middleware(request: NextRequest) {
   destination.pathname = HOME_PATH.en;
   const response = NextResponse.redirect(destination, 302);
   response.headers.set('Cache-Control', 'private, no-store');
-  response.headers.set('Vary', 'Cookie, Accept-Language, CF-IPCountry');
+  response.headers.set('Vary', 'Accept, Cookie, Accept-Language, CF-IPCountry');
   return response;
 }
 

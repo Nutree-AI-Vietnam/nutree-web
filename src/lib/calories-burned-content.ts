@@ -9,6 +9,14 @@ import { CALORIES_BURNED_ZH } from './calculators/calories-burned/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { CALORIES_BURNED_ZH_TW } from './calculators/calories-burned/zh-tw';
+import { CALORIES_BURNED_KO } from './calculators/calories-burned/ko';
+import { CALORIES_BURNED_TH } from './calculators/calories-burned/th';
+import { CALORIES_BURNED_ID } from './calculators/calories-burned/id';
+import { CALORIES_BURNED_MS } from './calculators/calories-burned/ms';
+import { CALORIES_BURNED_RU } from './calculators/calories-burned/ru';
+import { CALORIES_BURNED_KM } from './calculators/calories-burned/km';
+import { CALORIES_BURNED_MY } from './calculators/calories-burned/my';
 
 export const CALORIES_BURNED_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['calories-burned'];
 
@@ -23,6 +31,14 @@ export const CALORIES_BURNED_COPY: Record<HomeLanguage, CaloriesBurnedCopy> = {
   de: CALORIES_BURNED_DE,
   ja: CALORIES_BURNED_JA,
   zh: CALORIES_BURNED_ZH,
+  'zh-tw': CALORIES_BURNED_ZH_TW,
+  ko: CALORIES_BURNED_KO,
+  th: CALORIES_BURNED_TH,
+  id: CALORIES_BURNED_ID,
+  ms: CALORIES_BURNED_MS,
+  ru: CALORIES_BURNED_RU,
+  km: CALORIES_BURNED_KM,
+  my: CALORIES_BURNED_MY,
 };
 
 /**

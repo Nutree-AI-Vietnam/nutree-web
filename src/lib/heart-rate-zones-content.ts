@@ -9,6 +9,14 @@ import { HEART_RATE_ZONES_ZH } from './calculators/heart-rate-zones/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { HEART_RATE_ZONES_ZH_TW } from './calculators/heart-rate-zones/zh-tw';
+import { HEART_RATE_ZONES_KO } from './calculators/heart-rate-zones/ko';
+import { HEART_RATE_ZONES_TH } from './calculators/heart-rate-zones/th';
+import { HEART_RATE_ZONES_ID } from './calculators/heart-rate-zones/id';
+import { HEART_RATE_ZONES_MS } from './calculators/heart-rate-zones/ms';
+import { HEART_RATE_ZONES_RU } from './calculators/heart-rate-zones/ru';
+import { HEART_RATE_ZONES_KM } from './calculators/heart-rate-zones/km';
+import { HEART_RATE_ZONES_MY } from './calculators/heart-rate-zones/my';
 
 export const HEART_RATE_ZONES_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['heart-rate-zones'];
 
@@ -23,6 +31,14 @@ export const HEART_RATE_ZONES_COPY: Record<HomeLanguage, HeartRateZonesCopy> = {
   de: HEART_RATE_ZONES_DE,
   ja: HEART_RATE_ZONES_JA,
   zh: HEART_RATE_ZONES_ZH,
+  'zh-tw': HEART_RATE_ZONES_ZH_TW,
+  ko: HEART_RATE_ZONES_KO,
+  th: HEART_RATE_ZONES_TH,
+  id: HEART_RATE_ZONES_ID,
+  ms: HEART_RATE_ZONES_MS,
+  ru: HEART_RATE_ZONES_RU,
+  km: HEART_RATE_ZONES_KM,
+  my: HEART_RATE_ZONES_MY,
 };
 
 /**

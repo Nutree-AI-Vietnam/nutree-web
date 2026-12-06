@@ -8,6 +8,14 @@ import { BMI_ZH } from './calculators/bmi/zh';
 import type { BmiCopy, CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { BMI_ZH_TW } from './calculators/bmi/zh-tw';
+import { BMI_KO } from './calculators/bmi/ko';
+import { BMI_TH } from './calculators/bmi/th';
+import { BMI_ID } from './calculators/bmi/id';
+import { BMI_MS } from './calculators/bmi/ms';
+import { BMI_RU } from './calculators/bmi/ru';
+import { BMI_KM } from './calculators/bmi/km';
+import { BMI_MY } from './calculators/bmi/my';
 
 export const BMI_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.bmi;
 
@@ -22,10 +30,29 @@ export const BMI_COPY: Record<HomeLanguage, BmiCopy> = {
   de: BMI_DE,
   ja: BMI_JA,
   zh: BMI_ZH,
+  'zh-tw': BMI_ZH_TW,
+  ko: BMI_KO,
+  th: BMI_TH,
+  id: BMI_ID,
+  ms: BMI_MS,
+  ru: BMI_RU,
+  km: BMI_KM,
+  my: BMI_MY,
 };
 
 /** Pages in these languages start with the WHO action points for Asian populations switched on. */
-export const BMI_ASIAN_POINTS_DEFAULT: ReadonlySet<HomeLanguage> = new Set<HomeLanguage>(['vi', 'ja', 'zh']);
+export const BMI_ASIAN_POINTS_DEFAULT: ReadonlySet<HomeLanguage> = new Set<HomeLanguage>([
+  'vi',
+  'ja',
+  'zh',
+  'zh-tw',
+  'ko',
+  'th',
+  'id',
+  'ms',
+  'km',
+  'my',
+]);
 
 const WHO_SOURCES: CalculatorSource[] = [
   {

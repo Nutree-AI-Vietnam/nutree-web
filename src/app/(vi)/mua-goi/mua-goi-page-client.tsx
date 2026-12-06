@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { BankTransferCheckout } from '@/components/sections/BankTransferCheckout';
 import { PricingCard } from '@/components/sections/PricingCard';
 import { WebFunnelCheckout } from '@/components/sections/WebFunnelCheckout';
-import { appStoreUrl, quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
+import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 import { payPageContent } from '@/lib/pay-page-content';
 import { translations, type Locale } from '@/lib/translations';
@@ -99,7 +99,7 @@ export function MuaGoiPageClient({ serverLocale }: { serverLocale: Locale }) {
               <p className="text-base text-muted">{translations[displayLocale].hero.orDownload}</p>
               <a
                 className="font-semibold text-primary-forest underline-offset-4 hover:underline"
-                href={appStoreUrl('en')}
+                href={SITE_CONFIG.stores.appStore}
               >
                 {translations[displayLocale].common.appStoreDownloadLabel}
               </a>

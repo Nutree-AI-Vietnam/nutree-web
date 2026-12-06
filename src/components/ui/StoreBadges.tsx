@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { cn } from '@/lib/cn';
-import { appStoreUrl, SITE_CONFIG } from '@/lib/constants';
+import { SITE_CONFIG } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 
 // Official badge artwork at a shared height; widths follow each file's aspect ratio.
@@ -21,12 +21,12 @@ interface StoreBadgesProps {
 }
 
 export function StoreBadges({ className, size = 'md', onClick }: StoreBadgesProps) {
-  const { locale, language, t } = useLocale();
+  const { locale, t } = useLocale();
   const dims = BADGE_SIZES[size];
 
   return (
     <div className={cn('flex flex-wrap items-center gap-3', className)}>
-      <a href={appStoreUrl(language)} onClick={onClick} className={badgeLinkClass}>
+      <a href={SITE_CONFIG.stores.appStore} onClick={onClick} className={badgeLinkClass}>
         <Image
           src={`/badges/app-store-${locale}.svg`}
           alt={t.common.appStoreDownloadLabel}

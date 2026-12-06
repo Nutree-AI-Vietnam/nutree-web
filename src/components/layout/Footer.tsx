@@ -22,10 +22,18 @@ import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry'
 import { openCookieConsent } from '@/lib/cookie-consent-store';
 import { privacyAwareHref, privacyPath } from '@/lib/privacy-path';
 import { getNavHref } from '@/lib/translations';
+import { footerGroupTitles as zhTwFooterGroupTitles } from '@/lib/locales/zh-tw/footer-titles';
+import { footerGroupTitles as koFooterGroupTitles } from '@/lib/locales/ko/footer-titles';
+import { footerGroupTitles as thFooterGroupTitles } from '@/lib/locales/th/footer-titles';
+import { footerGroupTitles as idFooterGroupTitles } from '@/lib/locales/id/footer-titles';
+import { footerGroupTitles as msFooterGroupTitles } from '@/lib/locales/ms/footer-titles';
+import { footerGroupTitles as ruFooterGroupTitles } from '@/lib/locales/ru/footer-titles';
+import { footerGroupTitles as kmFooterGroupTitles } from '@/lib/locales/km/footer-titles';
+import { footerGroupTitles as myFooterGroupTitles } from '@/lib/locales/my/footer-titles';
 
 const FOOTER_TOOLS: readonly CalculatorTool[] = ['tdee', 'calorie-deficit', 'bmi', 'protein'];
 
-const FOOTER_GROUP_TITLES: Record<HomeLanguage, { product: string; tools: string; policies: string }> = {
+export const FOOTER_GROUP_TITLES: Record<HomeLanguage, { product: string; tools: string; policies: string }> = {
   vi: { product: 'Khám phá', tools: 'Công cụ sức khỏe', policies: 'Chính sách' },
   en: { product: 'Explore', tools: 'Health calculators', policies: 'Policies' },
   es: { product: 'Explorar', tools: 'Calculadoras', policies: 'Políticas' },
@@ -33,6 +41,14 @@ const FOOTER_GROUP_TITLES: Record<HomeLanguage, { product: string; tools: string
   de: { product: 'Entdecken', tools: 'Gesundheitsrechner', policies: 'Richtlinien' },
   ja: { product: '製品情報', tools: '健康計算ツール', policies: '規約とポリシー' },
   zh: { product: '探索', tools: '健康计算工具', policies: '政策与条款' },
+  'zh-tw': zhTwFooterGroupTitles,
+  ko: koFooterGroupTitles,
+  th: thFooterGroupTitles,
+  id: idFooterGroupTitles,
+  ms: msFooterGroupTitles,
+  ru: ruFooterGroupTitles,
+  km: kmFooterGroupTitles,
+  my: myFooterGroupTitles,
 };
 
 const linkClass =

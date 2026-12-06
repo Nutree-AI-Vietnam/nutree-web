@@ -21,7 +21,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: '¿Qué idiomas admite Nutree?',
           answer:
-            'La app de Nutree admite siete idiomas: inglés, vietnamita, español, francés, alemán, japonés y chino simplificado. Las páginas principales de nutreeai.com están disponibles en esos mismos siete idiomas; el blog está en inglés, vietnamita y japonés.',
+            'La app de Nutree admite 15 idiomas: inglés, vietnamita, español, francés, alemán, japonés, chino simplificado, chino tradicional, coreano, tailandés, indonesio, malayo, ruso, jemer y birmano. Las páginas principales de nutreeai.com están disponibles en esos mismos 15 idiomas; el blog está en inglés, vietnamita y japonés.',
         },
       ],
     },
@@ -46,7 +46,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: '¿Qué pasa si la IA no reconoce mi comida?',
           answer:
-            'Usa la entrada manual de texto para describir tu comida. La IA entiende la mayoría de las descripciones de alimentos en los siete idiomas de la app.',
+            'Usa la entrada manual de texto para describir tu comida. La IA entiende la mayoría de las descripciones de alimentos en los 15 idiomas de la app.',
         },
         {
           question: '¿Cuántas comidas puedo escanear?',

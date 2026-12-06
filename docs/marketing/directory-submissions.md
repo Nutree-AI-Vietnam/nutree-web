@@ -280,8 +280,7 @@ Developer / company name: **Nutree AI Vietnam**. App name: **Nutree: Eat With Sc
 - **URLs:** English `https://nutreeai.com/en/tdee-calculator?ref=<directory>`; Vietnamese `https://nutreeai.com/tinh-tdee?ref=<directory>`; es/fr/de/ja/zh `https://nutreeai.com/<lang>/tdee-calculator?ref=<directory>`.
 
 Listing forms that need a store link should get the store URL, not the website: App Store
-`https://apps.apple.com/vn/app/nutree-eat-with-science/id6751159552` (use `/us/`, `/jp/`, `/de/`, `/fr/`,
-`/es/` for that country's directory) and Google Play
+`https://apps.apple.com/app/id6751159552` (id only: Apple opens it in each visitor's own country) and Google Play
 `https://play.google.com/store/apps/details?id=com.nutreeai.mobile`. Store links cannot carry our `ref`
 parameter; track them from the directory's own stats.
 

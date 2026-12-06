@@ -4,7 +4,7 @@ import { useId, useMemo, useState } from 'react';
 import { fieldClass, labelClass } from '@/components/tools/fields';
 import { calculateHeartRateZones, type IntensityRanges } from '@/lib/heart-rate-zones';
 import { HEART_RATE_ZONES_COPY } from '@/lib/heart-rate-zones-content';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 
 /**
  * The heart rate zone calculator. It starts from an example so the page shows a worked result before
@@ -13,7 +13,7 @@ import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
  */
 export function HeartRateZonesCalculator({ language }: { language: HomeLanguage }) {
   const copy = HEART_RATE_ZONES_COPY[language];
-  const numberFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language)), [language]);
+  const numberFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language)), [language]);
   const ids = { age: useId(), resting: useId(), restingHint: useId() };
 
   const [age, setAge] = useState('35');

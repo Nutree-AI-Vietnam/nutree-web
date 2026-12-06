@@ -9,6 +9,14 @@ import { WAIST_TO_HEIGHT_ZH } from './calculators/waist-to-height/zh';
 import type { CalculatorContent, CalculatorSource } from './calculators/types';
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { HomeLanguage } from './intl-languages';
+import { WAIST_TO_HEIGHT_ZH_TW } from './calculators/waist-to-height/zh-tw';
+import { WAIST_TO_HEIGHT_KO } from './calculators/waist-to-height/ko';
+import { WAIST_TO_HEIGHT_TH } from './calculators/waist-to-height/th';
+import { WAIST_TO_HEIGHT_ID } from './calculators/waist-to-height/id';
+import { WAIST_TO_HEIGHT_MS } from './calculators/waist-to-height/ms';
+import { WAIST_TO_HEIGHT_RU } from './calculators/waist-to-height/ru';
+import { WAIST_TO_HEIGHT_KM } from './calculators/waist-to-height/km';
+import { WAIST_TO_HEIGHT_MY } from './calculators/waist-to-height/my';
 
 export const WAIST_TO_HEIGHT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['waist-to-height'];
 
@@ -23,6 +31,14 @@ export const WAIST_TO_HEIGHT_COPY: Record<HomeLanguage, WaistToHeightCopy> = {
   de: WAIST_TO_HEIGHT_DE,
   ja: WAIST_TO_HEIGHT_JA,
   zh: WAIST_TO_HEIGHT_ZH,
+  'zh-tw': WAIST_TO_HEIGHT_ZH_TW,
+  ko: WAIST_TO_HEIGHT_KO,
+  th: WAIST_TO_HEIGHT_TH,
+  id: WAIST_TO_HEIGHT_ID,
+  ms: WAIST_TO_HEIGHT_MS,
+  ru: WAIST_TO_HEIGHT_RU,
+  km: WAIST_TO_HEIGHT_KM,
+  my: WAIST_TO_HEIGHT_MY,
 };
 
 /**

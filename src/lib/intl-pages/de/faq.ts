@@ -18,7 +18,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Welche Sprachen unterstützt Nutree?',
-          answer: 'Die Nutree-App unterstützt sieben Sprachen: Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch und vereinfachtes Chinesisch. Die wichtigsten Seiten von nutreeai.com gibt es in denselben sieben Sprachen; der Blog ist auf Englisch, Vietnamesisch und Japanisch verfügbar.',
+          answer: 'Die Nutree-App unterstützt 15 Sprachen: Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch, vereinfachtes Chinesisch, traditionelles Chinesisch, Koreanisch, Thai, Indonesisch, Malaiisch, Russisch, Khmer und Birmanisch. Die wichtigsten Seiten von nutreeai.com gibt es in denselben 15 Sprachen; der Blog ist auf Englisch, Vietnamesisch und Japanisch verfügbar.',
         },
       ],
     },
@@ -39,7 +39,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Was, wenn die KI mein Essen nicht erkennt?',
-          answer: 'Nutze die manuelle Texteingabe, um deine Mahlzeit zu beschreiben. Die KI versteht die meisten Beschreibungen von Gerichten in den sieben Sprachen der App.',
+          answer: 'Nutze die manuelle Texteingabe, um deine Mahlzeit zu beschreiben. Die KI versteht die meisten Beschreibungen von Gerichten in den 15 Sprachen der App.',
         },
         {
           question: 'Wie viele Mahlzeiten kann ich scannen?',

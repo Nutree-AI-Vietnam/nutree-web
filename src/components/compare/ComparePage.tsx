@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { calculatorName } from '@/lib/calculator-content';
 import { calculatorPath, type CalculatorTool } from '@/lib/calculator-tools';
-import { appStoreUrl, quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
+import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
 import { COMPARE_CONTENT, competitorName } from '@/lib/compare/content';
 import { COMPARE_LABELS, formatCheckedDate, type CompareLabels } from '@/lib/compare/labels';
 import { compareIndexPath, comparePath, competitorsIn, type CompareLanguage, type CompetitorId } from '@/lib/compare/registry';
@@ -152,7 +152,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
               <p>{labels.pricePointer(name)}</p>
               <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                 <span className="font-semibold text-foreground">{labels.nutreeStoresLabel}:</span>
-                <a href={appStoreUrl(language)} rel="noopener noreferrer" target="_blank" className={LINK_CLASS}>
+                <a href={SITE_CONFIG.stores.appStore} rel="noopener noreferrer" target="_blank" className={LINK_CLASS}>
                   App Store
                 </a>
                 <a href={SITE_CONFIG.stores.googlePlay} rel="noopener noreferrer" target="_blank" className={LINK_CLASS}>

@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useMeasurements } from '@/components/tools/use-measurements';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { calculateProtein, type ProteinProfile } from '@/lib/protein';
 import { PROTEIN_COPY } from '@/lib/protein-content';
 import { TDEE_COPY } from '@/lib/tdee-content';
@@ -18,7 +18,7 @@ const PROFILES: ProteinProfile[] = ['general', 'older', 'active'];
 export function ProteinCalculator({ language }: { language: HomeLanguage }) {
   const copy = PROTEIN_COPY[language];
   const shared = TDEE_COPY[language].form;
-  const numberFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 2 }), [language]);
+  const numberFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 2 }), [language]);
   const ids = { weight: useId(), profile: useId() };
 
   const measurements = useMeasurements({ heightCm: '165', weightKg: '70' });
@@ -32,6 +32,8 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-8">
       <form
         className="rounded-3xl bg-white p-5 ring-1 ring-primary-forest/10 sm:p-8"
+        toolname="nutree_protein_calculator"
+        tooldescription="Calculate adult daily protein target in grams using FAO/WHO/UNU, PROT-AGE (65+), and ISSN references."
         onSubmit={(event) => event.preventDefault()}
       >
         <h2 className="font-display text-xl font-bold text-foreground">{copy.form.legend}</h2>
@@ -53,8 +55,10 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
             </label>
             <input
               id={ids.weight}
+              name="weight"
               type="number"
               inputMode="decimal"
+              toolparamdescription="Body weight in kilograms (metric) or pounds (imperial)."
               value={measurements.weight}
               onChange={(event) => measurements.setWeight(event.target.value)}
               className={fieldClass}
@@ -67,6 +71,8 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
             </label>
             <select
               id={ids.profile}
+              name="profile"
+              toolparamdescription="Reference group: general adults, adults over 65 (older), or people who train (active)."
               value={profile}
               onChange={(event) => setProfile(event.target.value as ProteinProfile)}
               className={fieldClass}

@@ -21,7 +21,27 @@ const nextConfig = {
     '*': ['content/blog/images/**'],
   },
   async headers() {
+    const agentDiscoveryLinkHeader = [
+      '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+      '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+      '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
+      '</llms.txt>; rel="service-doc"; type="text/plain"',
+      '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+    ].join(', ');
+
     return [
+      {
+        source: '/',
+        headers: [{ key: 'Link', value: agentDiscoveryLinkHeader }],
+      },
+      {
+        source: '/en',
+        headers: [{ key: 'Link', value: agentDiscoveryLinkHeader }],
+      },
+      {
+        source: '/:lang(es|fr|de|ja|zh)',
+        headers: [{ key: 'Link', value: agentDiscoveryLinkHeader }],
+      },
       {
         source: '/en/privacy',
         headers: [{ key: 'Content-Language', value: 'en' }],

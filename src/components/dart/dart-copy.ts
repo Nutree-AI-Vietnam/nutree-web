@@ -1,4 +1,12 @@
 import type { HomeLanguage } from '@/lib/intl-languages';
+import { dartUi as zhTwDartUi } from '@/lib/locales/zh-tw/dart';
+import { dartUi as koDartUi } from '@/lib/locales/ko/dart';
+import { dartUi as thDartUi } from '@/lib/locales/th/dart';
+import { dartUi as idDartUi } from '@/lib/locales/id/dart';
+import { dartUi as msDartUi } from '@/lib/locales/ms/dart';
+import { dartUi as ruDartUi } from '@/lib/locales/ru/dart';
+import { dartUi as kmDartUi } from '@/lib/locales/km/dart';
+import { dartUi as myDartUi } from '@/lib/locales/my/dart';
 
 export interface DartUiCopy {
   macrosTitle: string;
@@ -557,4 +565,12 @@ export const DART_UI_COPY: Record<HomeLanguage, DartUiCopy> = {
     sampleBadge: '交互预览',
     waveScrubHint: '拖动曲线预览目标进度',
   },
+  'zh-tw': zhTwDartUi,
+  ko: koDartUi,
+  th: thDartUi,
+  id: idDartUi,
+  ms: msDartUi,
+  ru: ruDartUi,
+  km: kmDartUi,
+  my: myDartUi,
 };

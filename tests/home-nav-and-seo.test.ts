@@ -14,7 +14,7 @@ import { homeStructuredData } from '../src/lib/structured-data';
 
 const ALL_HOME_LANGUAGES: readonly HomeLanguage[] = ['vi', 'en', ...INTL_LANGUAGES];
 const BANNED_SUBSTRINGS = ['#1', '95%', '5000+', '10K', 'K+', '100%', '$', '€', '¥', '￥', '—'];
-const FREE_PATTERN = /\b(free|miễn phí|gratis|gratuit|kostenlos)\b|無料|免费/i;
+const FREE_PATTERN = /\b(free|miễn phí|gratis|gratuit|kostenlos|percuma)\b|無料|免费|免費|무료|ฟรี|бесплатн|ឥតគិតថ្លៃ|အခမဲ့/i;
 
 test('Purchase (/mua-goi) appears in nav only for Vietnamese', () => {
   const viHrefs = getVisibleNavLinks('vi').map((item) => item.href);
@@ -27,7 +27,7 @@ test('Purchase (/mua-goi) appears in nav only for Vietnamese', () => {
   }
 });
 
-test('Homepage FAQ content and feature lists stay compliant across all 7 languages', () => {
+test('Homepage FAQ content and feature lists stay compliant across every language', () => {
   for (const lang of ALL_HOME_LANGUAGES) {
     const faq = HOME_FAQ_CONTENT[lang];
     assert.ok(faq.items.length >= 4, `${lang} should expose at least 4 FAQ items`);

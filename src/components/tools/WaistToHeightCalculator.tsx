@@ -3,7 +3,7 @@
 import { useId, useMemo } from 'react';
 import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useBodyFields } from '@/components/tools/use-body-fields';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY } from '@/lib/tdee-content';
 import { CM_PER_INCH } from '@/lib/units';
 import { calculateWaistToHeight } from '@/lib/waist-to-height';
@@ -17,10 +17,10 @@ import { WAIST_TO_HEIGHT_COPY } from '@/lib/waist-to-height-content';
 export function WaistToHeightCalculator({ language }: { language: HomeLanguage }) {
   const copy = WAIST_TO_HEIGHT_COPY[language];
   const ratioFormat = useMemo(
-    () => new Intl.NumberFormat(htmlLang(language), { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+    () => new Intl.NumberFormat(numberLocale(language), { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
     [language]
   );
-  const tenth = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 1 }), [language]);
+  const tenth = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 1 }), [language]);
   const ids = { waist: useId(), height: useId() };
 
   const fields = useBodyFields({
