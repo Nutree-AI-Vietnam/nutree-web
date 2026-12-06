@@ -2,15 +2,15 @@ import type { TOOLS_INDEX_COPY } from '../../tools-index-content';
 
 // ko: translation of the English source. See docs/adding-a-language.md.
 export const toolsIndex: (typeof TOOLS_INDEX_COPY)['ja'] = {
-    metaTitle: '健康・栄養の計算ツール一覧 | Nutree',
+    metaTitle: '건강·영양 계산기 모음 | Nutree',
     metaDescription:
-      'エネルギーと体重、体の計測、活動・睡眠・水分に関する計算ツールの一覧です。各ツールで計算方法、限界、出典を説明しています。',
-    h1: '健康・栄養の計算ツール',
-    intro: 'ツールを選んで始めましょう。どのツールもブラウザ上で動作し、計算方法、限界、出典を説明しています。',
+      '에너지와 체중, 신체 측정, 활동·수면·수분 섭취 계산기 모음입니다. 각 계산기마다 계산 방법, 한계, 출처를 설명합니다.',
+    h1: '건강·영양 계산기',
+    intro: '계산기를 골라 시작해 보세요. 모든 계산기는 브라우저에서 바로 작동하며 계산 방법, 한계, 출처를 설명합니다.',
     groups: {
-      energy: 'エネルギーと体重',
-      body: '体の計測',
-      lifestyle: '活動・睡眠・水分',
+      energy: '에너지와 체중',
+      body: '신체 측정',
+      lifestyle: '활동·수면·수분',
     },
-    note: '結果は一般的な目安であり、医学的助言ではありません。妊娠中の方、18歳未満の方、病気のある方、摂食障害の経験がある方は、医師または管理栄養士に相談してください。',
+    note: '결과는 일반적인 추정치이며 의학적 조언이 아닙니다. 임신 중이거나 18세 미만이거나 질환이 있거나 섭식 장애를 겪은 적이 있다면 의사나 임상영양사와 상담하세요.',
   };

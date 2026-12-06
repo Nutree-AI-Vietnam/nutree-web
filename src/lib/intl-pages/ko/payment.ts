@@ -2,67 +2,67 @@ import type { LegalPageContent } from '../../legal-content';
 import { LEGAL_COMPANY } from '../../legal-company';
 
 export const payment: LegalPageContent = {
-  title: '支払いポリシー',
+  title: '결제 정책',
   description:
-    'Apple、Google Play、Paddle、および1回限りのVietQRにおけるNutreeのご購入の仕組みと、本ウェブサイトが復元しない内容について説明します。',
-  toc: '目次',
-  backHome: 'ホームに戻る',
-  home: 'ホーム',
+    'Apple, Google Play, Paddle, 1회성 VietQR에서 Nutree 구매가 어떻게 이루어지는지, 그리고 이 웹사이트가 복원하지 않는 것을 안내합니다.',
+  toc: '목차',
+  backHome: '홈으로 돌아가기',
+  home: '홈',
   copyright: 'Nutree. All rights reserved.',
-  links: { privacy: 'プライバシーポリシー', terms: '利用規約' },
+  links: { privacy: '개인정보 처리방침', terms: '서비스 이용약관' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
   updatedDate: '28/11/2026',
   version: '1.1',
   sections: [
     {
-      title: '適用範囲',
+      title: '적용 범위',
       body: [
-        `Nutreeは、Appleのアプリ内課金、Google Playのアプリ内課金、Paddleのウェブ決済、および1回限りのVietQRによる銀行振込を通じて提供されます。提供者：${LEGAL_COMPANY.legalNameEn}。住所：${LEGAL_COMPANY.addressEn}。`,
+        `Nutree는 Apple 인앱 결제, Google Play 인앱 결제, Paddle 웹 결제, 1회성 VietQR 계좌 이체를 통해 제공됩니다. 제공자: ${LEGAL_COMPANY.legalNameEn}. 주소: ${LEGAL_COMPANY.addressEn}.`,
       ],
     },
     {
-      title: '支払方法',
+      title: '결제 수단',
       body: [
-        'Appleのアプリ内課金：Appleアカウントに登録された支払方法でお支払いいただきます。金額は、お客様が確認する前にAppleが表示します。',
-        'Google Playのアプリ内課金：Google Playアカウントに登録された支払方法でお支払いいただきます。金額は、お客様が確認する前にGoogle Playが表示します。',
-        'Paddleのウェブ決済：PaddleはMerchant of Recordであり、決済画面で金額を表示します。Nutreeは、この決済について独自の返金の約束を公表していません。[Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms)をご覧ください。これは、適用法令により放棄が認められない消費者の権利を放棄するものではありません。',
-        'VietQR：決済時に表示される1回限りの金額を振り込みます。自動更新されません。',
-        `${LEGAL_COMPANY.tradeName}は、本ウェブサイト上でカード番号の全桁を保存しません。`,
+        'Apple 인앱 결제: Apple 계정에 등록된 결제 수단으로 결제합니다. Apple은 확인하기 전에 금액을 표시합니다.',
+        'Google Play 인앱 결제: Google Play 계정에 등록된 결제 수단으로 결제합니다. Google Play는 확인하기 전에 금액을 표시합니다.',
+        'Paddle 웹 결제: Paddle이 판매 대행사(Merchant of Record)이며 결제 화면에 금액을 표시합니다. Nutree는 해당 결제에 대해 자체 환불 약속을 게시하지 않습니다. [Paddle 구매자 약관](https://www.paddle.com/legal/buyer-terms)을 참고하세요. 이는 관련 법률이 포기를 허용하지 않는 소비자 권리를 포기하게 하지 않습니다.',
+        'VietQR: 결제 화면에 표시된 1회성 금액을 송금합니다. 자동으로 갱신되지 않습니다.',
+        `${LEGAL_COMPANY.tradeName}는 이 웹사이트에 전체 카드 번호를 저장하지 않습니다.`,
       ],
     },
     {
-      title: '決済の流れ',
+      title: '결제 절차',
       body: [
-        'ご利用になるチャネルを選択してください。Apple、Google Play、Paddle、およびVietQRの画面は、それぞれ、お客様が確認する前に金額を表示します。本ページでは、その金額は公表していません。',
-        'Appleでは、Face ID、Touch ID、またはパスワードを求められることがあります。そのチャネルで確認された金額が、その取引の金額です。',
-        'アクセスは、検証された取引が正常に完了した後に有効になります。',
+        '이용 중인 채널을 선택하세요. Apple, Google Play, Paddle, VietQR 화면은 각각 확인하기 전에 금액을 표시합니다. 본 페이지는 그 금액을 게시하지 않습니다.',
+        'Apple은 Face ID, Touch ID 또는 비밀번호를 요청할 수 있습니다. 해당 채널에서 확인한 금액이 그 거래의 금액입니다.',
+        '거래가 성공적으로 확인되면 이용 권한이 활성화됩니다.',
       ],
     },
     {
-      title: '有効化と復元',
+      title: '활성화와 복원',
       body: [
-        '完了した購入が、その取引に対する権利となります。本ページは、ウェブサイト上の復元操作について記載しておらず、Paddleのウェブ決済またはVietQRによる振込が自動的に復元されるとも記載していません。',
-        `アクセスが反映されていない場合は、ネットワークと、お支払いに使用したチャネルでのステータスをご確認のうえ、領収書を添えて、[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email} までご連絡ください。`,
+        '완료된 구매가 해당 거래의 이용 권한입니다. 본 페이지는 웹사이트의 복원 기능을 설명하지 않으며, Paddle 웹 결제나 VietQR 송금이 자동으로 복원된다고 하지 않습니다.',
+        `이용 권한이 반영되지 않았다면 네트워크와 결제한 채널의 상태를 확인한 뒤, 영수증과 함께 [Facebook Messenger](https://m.me/1019820571221637) 또는 ${LEGAL_COMPANY.email}로 연락하세요.`,
       ],
     },
     {
-      title: '自動更新と解約',
+      title: '자동 갱신과 해지',
       body: [
-        'AppleおよびGoogle Playのプランは、そのストアで解約するまで更新されます。Paddleのウェブ決済は、Paddleを通じて解約するまで更新されます。VietQRは自動更新されません。',
-        'アプリまたはNutreeアカウントを削除しても、Apple、Google Play、またはPaddleのサブスクリプションは解約されません。',
+        'Apple과 Google Play 플랜은 해당 스토어에서 해지할 때까지 갱신됩니다. Paddle 웹 결제는 Paddle을 통해 해지할 때까지 갱신됩니다. VietQR은 자동으로 갱신되지 않습니다.',
+        '앱이나 Nutree 계정을 삭제해도 Apple, Google Play, Paddle 구독은 해지되지 않습니다.',
       ],
     },
     {
-      title: '失敗した請求、重複した請求、または身に覚えのない請求',
+      title: '실패, 중복 또는 알 수 없는 청구',
       body: [
-        '請求が失敗した場合は、ご利用のチャネル（Apple、Google Play、またはPaddle）の案内に従ってください。VietQRによる振込は1回限りです。完了しなかった場合、決済画面で再度金額が表示されることがあります。本ページでは、再試行の期限は定めていません。',
-        `重複した請求または身に覚えのない請求については、請求元のチャネルでの履歴をご確認ください。Appleでの購入については、Appleアカウントと、他の方が管理している場合はファミリー共有もご確認ください。そのうえで、領収書を添えて、[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email} までご連絡ください。カード番号の全桁は送信しないでください。`,
+        '결제가 실패하면 이용한 채널(Apple, Google Play 또는 Paddle)의 안내를 따르세요. VietQR 송금은 1회성이며, 완료되지 않으면 결제 화면에 금액이 다시 표시될 수 있습니다. 본 페이지는 재시도 기한을 추가하지 않습니다.',
+        `중복되거나 알 수 없는 청구는 요금을 청구한 채널의 내역을 확인하세요. Apple 구매라면 다른 사람이 관리하는 경우 Apple 계정과 가족 공유도 확인하세요. 그런 다음 영수증과 함께 [Facebook Messenger](https://m.me/1019820571221637) 또는 ${LEGAL_COMPANY.email}로 연락하세요. 전체 카드 번호는 보내지 마세요.`,
       ],
     },
     {
-      title: 'お問い合わせ',
+      title: '연락처',
       body: [
-        `お支払いに関するサポート：[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email}。[キャンセルと返金ポリシー](/ko/cancellation)もご覧ください。`,
+        `결제 관련 도움: [Facebook Messenger](https://m.me/1019820571221637) 또는 ${LEGAL_COMPANY.email}. [해지 및 환불 정책](/ko/cancellation)도 참고하세요.`,
       ],
     },
   ],
