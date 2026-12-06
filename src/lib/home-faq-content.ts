@@ -118,7 +118,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: '¿Reconoce platos locales y se sincroniza con Apple Health o Health Connect?',
         answer:
-          'Sí. Nutree trabaja en 7 idiomas con cocina cotidiana e internacional, y sincroniza actividad y pasos con Apple Health y Health Connect.',
+          'Sí. Nutree trabaja en 15 idiomas con cocina cotidiana e internacional, y sincroniza actividad y pasos con Apple Health y Health Connect.',
       },
     ],
   },
@@ -147,7 +147,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Nutree reconnaît-il les plats du quotidien et se synchronise-t-il avec Apple Health ?',
         answer:
-          'Oui. Nutree prend en charge 7 langues et des cuisines variées, tout en synchronisant vos pas et séances avec Apple Health et Health Connect.',
+          'Oui. Nutree prend en charge 15 langues et des cuisines variées, tout en synchronisant vos pas et séances avec Apple Health et Health Connect.',
       },
     ],
   },
@@ -176,7 +176,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Synchronisiert Nutree mit Apple Health und Health Connect?',
         answer:
-          'Ja. Nutree unterstützt 7 Sprachen inklusive internationaler Gerichte und synchronisiert Schritte sowie Trainings mit Apple Health und Health Connect.',
+          'Ja. Nutree unterstützt 15 Sprachen inklusive internationaler Gerichte und synchronisiert Schritte sowie Trainings mit Apple Health und Health Connect.',
       },
     ],
   },
@@ -205,7 +205,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Apple HealthやHealth Connectとの連携はできますか？',
         answer:
-          'はい。7言語と幅広い日常食に対応し、歩数やワークアウト消費カロリーをApple HealthおよびHealth Connectと同期できます。',
+          'はい。15言語と幅広い日常食に対応し、歩数やワークアウト消費カロリーをApple HealthおよびHealth Connectと同期できます。',
       },
     ],
   },
@@ -234,7 +234,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: '是否支持多国日常饮食，并同步 Apple Health 或 Health Connect？',
         answer:
-          '支持。Nutree 支持 7 种语言及多样化日常家常菜与国际餐食，并可与 Apple Health 和 Health Connect 同步步数与运动消耗。',
+          '支持。Nutree 支持 15 种语言及多样化日常家常菜与国际餐食，并可与 Apple Health 和 Health Connect 同步步数与运动消耗。',
       },
     ],
   },

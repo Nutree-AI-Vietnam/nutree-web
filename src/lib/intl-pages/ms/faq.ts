@@ -20,7 +20,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'Apakah bahasa yang disokong oleh Nutree?',
           answer:
-            'Aplikasi Nutree menyokong tujuh bahasa: bahasa Inggeris, Vietnam, Sepanyol, Perancis, Jerman, Jepun dan Cina Ringkas. Halaman utama nutreeai.com tersedia dalam tujuh bahasa yang sama; blog tersedia dalam bahasa Inggeris, Vietnam dan Jepun.',
+            'Aplikasi Nutree menyokong 15 bahasa: bahasa Inggeris, Vietnam, Sepanyol, Perancis, Jerman, Jepun, Cina Ringkas, Cina Tradisional, Korea, Thai, Indonesia, Melayu, Rusia, Khmer dan Myanmar. Halaman utama nutreeai.com tersedia dalam 15 bahasa yang sama; blog tersedia dalam bahasa Inggeris, Vietnam dan Jepun.',
         },
       ],
     },
@@ -42,7 +42,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Bagaimana jika AI tidak mengenali makanan saya?',
-          answer: 'Gunakan kemasukan teks manual untuk menerangkan hidangan anda. AI dapat mengendalikan kebanyakan penerangan makanan dalam tujuh bahasa aplikasi.',
+          answer: 'Gunakan kemasukan teks manual untuk menerangkan hidangan anda. AI dapat mengendalikan kebanyakan penerangan makanan dalam 15 bahasa aplikasi.',
         },
         {
           question: 'Berapa banyak hidangan yang boleh saya imbas?',

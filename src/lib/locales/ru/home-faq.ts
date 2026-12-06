@@ -26,7 +26,7 @@ export const homeFaq: (typeof HOME_FAQ_CONTENT)['ja'] = {
       {
         question: 'Поддерживает ли Nutree разные кухни мира, Apple Health и Health Connect?',
         answer:
-          'Да. Nutree распознаёт повседневную домашнюю еду, вьетнамские блюда и блюда разных кухонь мира на 7 языках, а также синхронизирует шаги и тренировки с Apple Health и Android Health Connect.',
+          'Да. Nutree распознаёт повседневную домашнюю еду, вьетнамские блюда и блюда разных кухонь мира на 15 языках, а также синхронизирует шаги и тренировки с Apple Health и Android Health Connect.',
       },
     ],
   };

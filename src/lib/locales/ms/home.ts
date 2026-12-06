@@ -25,7 +25,7 @@ export const home: HomeOverrides = {
     primaryCta: 'Bina pelan saya',
     primaryCtaHint: 'Jawab beberapa soalan dan dapatkan pelan yang dibina mengikut tubuh dan matlamat anda.',
     orDownload: 'atau dapatkan aplikasi',
-    trustBadges: { personalizedPlan: 'Pelan Premium yang diperibadikan', languages: '7 Bahasa' },
+    trustBadges: { personalizedPlan: 'Pelan Premium yang diperibadikan', languages: '15 Bahasa' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -66,8 +66,8 @@ export const home: HomeOverrides = {
       { id: 'edit', title: 'Matlamat Berasaskan Sains', description: 'Turun berat, naik berat atau recomp — makro berdasarkan berat badan (g/kg) dengan TDEE yang diperibadikan untuk tubuh anda.' },
       {
         id: 'languages',
-        title: '7 Bahasa',
-        description: 'Gunakan Nutree dalam bahasa Inggeris, Vietnam, Sepanyol, Perancis, Jerman, Jepun atau Cina Ringkas — dengan tema gelap/cerah dan sokongan unit metrik/imperial.',
+        title: '15 Bahasa',
+        description: 'Gunakan Nutree dalam bahasa Inggeris, Vietnam, Sepanyol, Perancis, Jerman, Jepun, Cina Ringkas, Cina Tradisional, Korea, Thai, Indonesia, Melayu, Rusia, Khmer atau Myanmar — dengan tema gelap/cerah dan sokongan unit metrik/imperial.',
       },
     ],
   },

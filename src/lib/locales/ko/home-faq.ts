@@ -26,7 +26,7 @@ export const homeFaq: (typeof HOME_FAQ_CONTENT)['ja'] = {
       {
         question: 'Nutree는 다양한 나라의 요리와 Apple Health, Health Connect를 지원하나요?',
         answer:
-          '네. Nutree는 7개 언어로 일상 집밥, 베트남 요리, 세계 각국의 요리를 인식하고, 걸음 수와 운동 활동을 Apple Health 및 Android Health Connect와 동기화해요.',
+          '네. Nutree는 15개 언어로 일상 집밥, 베트남 요리, 세계 각국의 요리를 인식하고, 걸음 수와 운동 활동을 Apple Health 및 Android Health Connect와 동기화해요.',
       },
     ],
   };

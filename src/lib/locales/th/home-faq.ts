@@ -26,7 +26,7 @@ export const homeFaq: (typeof HOME_FAQ_CONTENT)['ja'] = {
       {
         question: 'Nutree รองรับอาหารนานาชาติ และ Apple Health หรือ Health Connect ไหม?',
         answer:
-          'รองรับ Nutree จดจำอาหารทำเองในบ้าน อาหารเวียดนาม และอาหารนานาชาติใน 7 ภาษา และซิงค์จำนวนก้าวและกิจกรรมการออกกำลังกายกับ Apple Health และ Android Health Connect',
+          'รองรับ Nutree จดจำอาหารทำเองในบ้าน อาหารเวียดนาม และอาหารนานาชาติใน 15 ภาษา และซิงค์จำนวนก้าวและกิจกรรมการออกกำลังกายกับ Apple Health และ Android Health Connect',
       },
     ],
   };

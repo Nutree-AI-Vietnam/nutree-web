@@ -24,7 +24,7 @@ export const home: HomeOverrides = {
     primaryCta: 'Buat rencana saya',
     primaryCtaHint: 'Jawab beberapa pertanyaan dan dapatkan rencana yang disusun sesuai tubuh dan tujuan Anda.',
     orDownload: 'atau unduh aplikasinya',
-    trustBadges: { personalizedPlan: 'Paket Premium yang dipersonalisasi', languages: '7 Bahasa' },
+    trustBadges: { personalizedPlan: 'Paket Premium yang dipersonalisasi', languages: '15 Bahasa' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -65,8 +65,8 @@ export const home: HomeOverrides = {
       { id: 'edit', title: 'Target Berbasis Ilmiah', description: 'Cutting, bulking, atau recomp — makro berdasarkan berat badan (g/kg) dengan TDEE yang disesuaikan dengan tubuh Anda.' },
       {
         id: 'languages',
-        title: '7 Bahasa',
-        description: 'Gunakan Nutree dalam bahasa Inggris, Vietnam, Spanyol, Prancis, Jerman, Jepang, atau Mandarin Sederhana — dengan tema gelap/terang serta dukungan satuan metrik/imperial.',
+        title: '15 Bahasa',
+        description: 'Gunakan Nutree dalam bahasa Inggris, Vietnam, Spanyol, Prancis, Jerman, Jepang, Mandarin Sederhana, Mandarin Tradisional, Korea, Thai, Indonesia, Melayu, Rusia, Khmer, atau Myanmar — dengan tema gelap/terang serta dukungan satuan metrik/imperial.',
       },
     ],
   },

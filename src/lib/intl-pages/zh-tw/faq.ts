@@ -19,7 +19,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'Nutree 支援哪些語言？',
           answer:
-            'Nutree App 支援七種語言：英文、越南文、西班牙文、法文、德文、日文和簡體中文。nutreeai.com 的主要頁面也提供同樣七種語言；部落格則有英文、越南文和日文版本。',
+            'Nutree App 支援 15 種語言：英文、越南文、西班牙文、法文、德文、日文、簡體中文、繁體中文、韓文、泰文、印尼文、馬來文、俄文、高棉文和緬甸文。nutreeai.com 的主要頁面也提供同樣 15 種語言；部落格則有英文、越南文和日文版本。',
         },
       ],
     },
@@ -40,7 +40,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: '如果 AI 認不出我的食物怎麼辦？',
-          answer: '請用手動文字輸入描述你的餐點。對於 App 支援的七種語言，大多數食物描述 AI 都能處理。',
+          answer: '請用手動文字輸入描述你的餐點。對於 App 支援的 15 種語言，大多數食物描述 AI 都能處理。',
         },
         {
           question: '我可以掃描幾餐？',

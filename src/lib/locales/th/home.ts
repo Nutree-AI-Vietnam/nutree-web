@@ -24,7 +24,7 @@ export const home: HomeOverrides = {
     primaryCta: 'สร้างแผนของฉัน',
     primaryCtaHint: 'ตอบคำถามไม่กี่ข้อ แล้วรับแผนที่ออกแบบตามร่างกายและเป้าหมายของคุณ',
     orDownload: 'หรือดาวน์โหลดแอป',
-    trustBadges: { personalizedPlan: 'แผน Premium เฉพาะบุคคล', languages: '7 ภาษา' },
+    trustBadges: { personalizedPlan: 'แผน Premium เฉพาะบุคคล', languages: '15 ภาษา' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -65,8 +65,8 @@ export const home: HomeOverrides = {
       { id: 'edit', title: 'เป้าหมายตามหลักวิทยาศาสตร์', description: 'ลดไขมัน เพิ่มกล้าม หรือรีคอมป์ ด้วยมาโครตามน้ำหนักตัว (g/kg) และ TDEE ที่ปรับให้เหมาะกับร่างกายของคุณ' },
       {
         id: 'languages',
-        title: '7 ภาษา',
-        description: 'ใช้ Nutree ได้ในภาษาอังกฤษ เวียดนาม สเปน ฝรั่งเศส เยอรมัน ญี่ปุ่น หรือจีนตัวย่อ พร้อมธีมมืด/สว่าง และรองรับทั้งหน่วยเมตริกและอิมพีเรียล',
+        title: '15 ภาษา',
+        description: 'ใช้ Nutree ได้ในภาษาอังกฤษ เวียดนาม สเปน ฝรั่งเศส เยอรมัน ญี่ปุ่น จีนตัวย่อ จีนตัวเต็ม เกาหลี ไทย อินโดนีเซีย มลายู รัสเซีย เขมร หรือเมียนมา พร้อมธีมมืด/สว่าง และรองรับทั้งหน่วยเมตริกและอิมพีเรียล',
       },
     ],
   },

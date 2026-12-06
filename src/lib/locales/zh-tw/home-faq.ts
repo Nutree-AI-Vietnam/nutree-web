@@ -26,7 +26,7 @@ export const homeFaq: (typeof HOME_FAQ_CONTENT)['zh'] = {
       {
         question: 'Nutree 支援各國料理，以及 Apple Health 或 Health Connect 嗎？',
         answer:
-          '支援。Nutree 以 7 種語言辨識日常家常菜、越南料理和各國餐點，並與 Apple Health 和 Android Health Connect 同步步數與運動活動。',
+          '支援。Nutree 以 15 種語言辨識日常家常菜、越南料理和各國餐點，並與 Apple Health 和 Android Health Connect 同步步數與運動活動。',
       },
     ],
   };

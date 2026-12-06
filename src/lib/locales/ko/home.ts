@@ -24,7 +24,7 @@ export const home: HomeOverrides = {
     primaryCta: '내 플랜 만들기',
     primaryCtaHint: '몇 가지 질문에 답하면 내 몸과 목표에 맞춘 플랜을 받을 수 있어요.',
     orDownload: '또는 앱 받기',
-    trustBadges: { personalizedPlan: '나만을 위한 Premium 플랜', languages: '7개 언어' },
+    trustBadges: { personalizedPlan: '나만을 위한 Premium 플랜', languages: '15개 언어' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -65,8 +65,8 @@ export const home: HomeOverrides = {
       { id: 'edit', title: '과학에 근거한 목표', description: '감량, 증량, 리컴프까지. 체중 기준 탄단지(g/kg)와 내 몸에 맞춘 TDEE로 설정해요.' },
       {
         id: 'languages',
-        title: '7개 언어',
-        description: '영어, 베트남어, 스페인어, 프랑스어, 독일어, 일본어, 중국어 간체로 Nutree를 이용할 수 있어요. 다크/라이트 테마와 미터법/야드파운드법도 지원해요.',
+        title: '15개 언어',
+        description: '영어, 베트남어, 스페인어, 프랑스어, 독일어, 일본어, 중국어 간체, 중국어 번체, 한국어, 태국어, 인도네시아어, 말레이어, 러시아어, 크메르어, 미얀마어로 Nutree를 이용할 수 있어요. 다크/라이트 테마와 미터법/야드파운드법도 지원해요.',
       },
     ],
   },

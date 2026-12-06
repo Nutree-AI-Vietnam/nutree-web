@@ -26,7 +26,7 @@ export const homeFaq: (typeof HOME_FAQ_CONTENT)['ja'] = {
       {
         question: 'Adakah Nutree menyokong masakan antarabangsa serta Apple Health atau Health Connect?',
         answer:
-          'Ya. Nutree mengenali masakan harian di rumah, hidangan Vietnam dan hidangan antarabangsa dalam 7 bahasa, serta menyegerakkan langkah dan aktiviti senaman dengan Apple Health dan Android Health Connect.',
+          'Ya. Nutree mengenali masakan harian di rumah, hidangan Vietnam dan hidangan antarabangsa dalam 15 bahasa, serta menyegerakkan langkah dan aktiviti senaman dengan Apple Health dan Android Health Connect.',
       },
     ],
   };

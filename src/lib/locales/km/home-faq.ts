@@ -26,7 +26,7 @@ export const homeFaq: (typeof HOME_FAQ_CONTENT)['ja'] = {
       {
         question: 'តើ Nutree គាំទ្រម្ហូបអន្តរជាតិ និង Apple Health ឬ Health Connect ដែរឬទេ?',
         answer:
-          'បាទ/ចាស។ Nutree ស្គាល់ម្ហូបធ្វើនៅផ្ទះប្រចាំថ្ងៃ ម្ហូបវៀតណាម និងអាហារអន្តរជាតិ ក្នុង 7 ភាសា ហើយធ្វើសមកាលកម្មចំនួនជំហាន និងសកម្មភាពហាត់ប្រាណជាមួយ Apple Health និង Android Health Connect។',
+          'បាទ/ចាស។ Nutree ស្គាល់ម្ហូបធ្វើនៅផ្ទះប្រចាំថ្ងៃ ម្ហូបវៀតណាម និងអាហារអន្តរជាតិ ក្នុង 15 ភាសា ហើយធ្វើសមកាលកម្មចំនួនជំហាន និងសកម្មភាពហាត់ប្រាណជាមួយ Apple Health និង Android Health Connect។',
       },
     ],
   };
