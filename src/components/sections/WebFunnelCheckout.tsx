@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
   Check,
@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Sparkle,
 } from '@phosphor-icons/react';
+import type { Package, Purchases } from '@revenuecat/purchases-js';
 import { QRCodeSVG } from 'qrcode.react';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { SITE_CONFIG } from '@/lib/constants';
@@ -26,6 +27,11 @@ interface ActivationResult {
   correlationWarning: boolean;
 }
 
+interface LivePricing {
+  amount: string;
+  perMonth: string;
+}
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function createWebCustomerId(): string {
@@ -35,12 +41,106 @@ function createWebCustomerId(): string {
   return `web_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
 }
 
+function formatMonthlyBreakdown(amountMicros: number, currency: string): string {
+  const monthly = amountMicros / 1_000_000 / 12;
+  if (currency.toUpperCase() === 'VND') {
+    return `${Math.round(monthly).toLocaleString('vi-VN')}đ`;
+  }
+  try {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 2,
+    }).format(monthly);
+  } catch {
+    return `${monthly.toFixed(2)} ${currency}`;
+  }
+}
+
+function selectPackage(
+  offerings: Awaited<ReturnType<Purchases['getOfferings']>>,
+  offeringId: string,
+  packageId: string
+): Package | undefined {
+  const offering = (offeringId ? offerings.all[offeringId] : undefined) ?? offerings.current;
+  if (!offering) return undefined;
+  if (packageId) {
+    const matched = offering.availablePackages.find(
+      (pkg) =>
+        pkg.identifier === packageId ||
+        pkg.webBillingProduct?.identifier === packageId ||
+        pkg.rcBillingProduct?.identifier === packageId
+    );
+    if (matched) return matched;
+  }
+  return offering.annual ?? offering.availablePackages[0];
+}
+
 export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ActivationResult | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const rcApiKey = (process.env.NEXT_PUBLIC_REVENUECAT_WEB_API_KEY ?? '').trim();
+  const offeringId = (process.env.NEXT_PUBLIC_REVENUECAT_WEB_OFFERING_ID ?? '').trim();
+  const packageId = (process.env.NEXT_PUBLIC_REVENUECAT_WEB_PACKAGE_ID ?? '').trim();
+
+  const [pricingLoading, setPricingLoading] = useState(Boolean(rcApiKey));
+  const [livePricing, setLivePricing] = useState<LivePricing | null>(null);
+
+  const appUserIdRef = useRef<string | null>(null);
+  const purchasesRef = useRef<Purchases | null>(null);
+  const packageRef = useRef<Package | null>(null);
+
+  useEffect(() => {
+    if (!rcApiKey) {
+      setPricingLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    async function loadOfferingPrice() {
+      try {
+        const { Purchases } = await import('@revenuecat/purchases-js');
+        const appUserId = appUserIdRef.current ?? createWebCustomerId();
+        appUserIdRef.current = appUserId;
+
+        const purchases = Purchases.configure({
+          apiKey: rcApiKey,
+          appUserId,
+        });
+        purchasesRef.current = purchases;
+
+        const offerings = await purchases.getOfferings();
+        const pkg = selectPackage(offerings, offeringId, packageId);
+        if (!pkg || cancelled) return;
+
+        packageRef.current = pkg;
+        const price = pkg.webBillingProduct?.currentPrice ?? pkg.rcBillingProduct?.currentPrice;
+        if (price?.formattedPrice) {
+          const perMonthFormatted =
+            typeof price.amountMicros === 'number' && price.currency
+              ? activation.perMonthTemplate(formatMonthlyBreakdown(price.amountMicros, price.currency))
+              : plan.perMonth;
+          setLivePricing({
+            amount: price.formattedPrice,
+            perMonth: perMonthFormatted,
+          });
+        }
+      } catch {
+        // Keep fallback copy if RevenueCat offerings cannot be fetched on mount.
+      } finally {
+        if (!cancelled) setPricingLoading(false);
+      }
+    }
+
+    void loadOfferingPrice();
+    return () => {
+      cancelled = true;
+    };
+  }, [rcApiKey, offeringId, packageId, activation, plan.perMonth]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,7 +150,6 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
       return;
     }
 
-    const rcApiKey = (process.env.NEXT_PUBLIC_REVENUECAT_WEB_API_KEY ?? '').trim();
     if (!rcApiKey) {
       setError(activation.configMissingError);
       return;
@@ -78,26 +177,25 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
         maskedEmail?: string;
       };
 
-      // 2. Open RevenueCat Web Billing checkout for the 899k yearly package.
+      // 2. Open RevenueCat Web Billing checkout for the configured offering/package.
       const { Purchases, ErrorCode } = await import('@revenuecat/purchases-js');
-      const appUserId = createWebCustomerId();
-      const purchases = Purchases.configure({
-        apiKey: rcApiKey,
-        appUserId,
-      });
+      const appUserId = appUserIdRef.current ?? createWebCustomerId();
+      appUserIdRef.current = appUserId;
 
-      const offerings = await purchases.getOfferings();
-      const offeringId = (process.env.NEXT_PUBLIC_REVENUECAT_WEB_OFFERING_ID ?? '').trim();
-      const packageId = (process.env.NEXT_PUBLIC_REVENUECAT_WEB_PACKAGE_ID ?? '').trim();
+      const purchases =
+        purchasesRef.current ??
+        Purchases.configure({
+          apiKey: rcApiKey,
+          appUserId,
+        });
+      purchasesRef.current = purchases;
 
-      const offering =
-        (offeringId ? offerings.all[offeringId] : undefined) ?? offerings.current;
-      const rcPackage =
-        (packageId
-          ? offering?.availablePackages.find((pkg) => pkg.identifier === packageId)
-          : undefined) ??
-        offering?.annual ??
-        offering?.availablePackages[0];
+      let rcPackage = packageRef.current;
+      if (!rcPackage) {
+        const offerings = await purchases.getOfferings();
+        rcPackage = selectPackage(offerings, offeringId, packageId) ?? null;
+        packageRef.current = rcPackage;
+      }
 
       if (!rcPackage) {
         setError(activation.configMissingError);
@@ -172,6 +270,9 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
     window.setTimeout(() => setCopied(false), 1800);
   }
 
+  const displayedAmount = livePricing?.amount ?? plan.amount;
+  const displayedPerMonth = livePricing?.perMonth ?? plan.perMonth;
+
   if (result) {
     return (
       <section className="mx-auto max-w-2xl rounded-3xl border border-[#1A4739]/15 bg-white p-7 shadow-glass-lg sm:p-10">
@@ -241,7 +342,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
             {activation.onboardingNote}
           </p>
 
-          <div className="mt-6 flex flex-col items-center gap-2.5 border-t border-[#EDE8E3] pt-6 w-full">
+          <div className="mt-6 flex w-full flex-col items-center gap-2.5 border-t border-[#EDE8E3] pt-6">
             <p className="text-xs font-medium text-[#6B655F]">{activation.installHint}</p>
             <StoreBadges size="sm" />
             <p className="mt-2 text-xs text-[#6B655F]">
@@ -261,7 +362,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
 
   return (
     <article className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-border bg-white shadow-glass-lg md:grid-cols-[1.08fr_0.92fr]">
-      {/* Left: 899k Yearly Plan + Email Checkout Form */}
+      {/* Left: Dynamic RevenueCat Yearly Plan + Email Checkout Form */}
       <div className="relative overflow-hidden bg-primary-forest px-7 py-9 text-white md:px-10 md:py-11">
         <div
           aria-hidden="true"
@@ -280,13 +381,24 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
             </span>
           </div>
 
-          <p className="mt-7 flex items-baseline gap-2">
-            <span className="font-display text-5xl font-extrabold tracking-tight tabular-nums md:text-[3.35rem]">
-              {plan.amount}
-            </span>
-            <span className="text-base font-medium text-white/90">{plan.period}</span>
-          </p>
-          <p className="mt-1.5 text-sm text-white/85">{plan.perMonth}</p>
+          <div className="mt-7 min-h-[4.5rem]">
+            {pricingLoading ? (
+              <div className="space-y-2.5" aria-busy="true" aria-label="Loading price">
+                <div className="h-12 w-52 animate-pulse rounded-xl bg-white/15" />
+                <div className="h-4 w-36 animate-pulse rounded-lg bg-white/10" />
+              </div>
+            ) : (
+              <>
+                <p className="flex items-baseline gap-2">
+                  <span className="font-display text-5xl font-extrabold tracking-tight tabular-nums md:text-[3.35rem]">
+                    {displayedAmount}
+                  </span>
+                  <span className="text-base font-medium text-white/90">{plan.period}</span>
+                </p>
+                <p className="mt-1.5 text-sm text-white/85">{displayedPerMonth}</p>
+              </>
+            )}
+          </div>
 
           <form onSubmit={(event) => void handleSubmit(event)} noValidate className="mt-7 space-y-3">
             <div>
@@ -333,7 +445,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || pricingLoading}
               className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-base font-semibold text-primary-forest transition hover:bg-energy-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-forest disabled:cursor-not-allowed disabled:opacity-75"
             >
               <span>{submitting ? activation.processingCta : plan.cta}</span>

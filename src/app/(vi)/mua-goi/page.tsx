@@ -6,9 +6,9 @@ import { translations } from '@/lib/translations';
 import { MuaGoiPageClient } from './mua-goi-page-client';
 
 const VIETNAMESE_PURCHASE_METADATA = createPageMetadata({
-  title: 'Mua gói Nutree Premium 899.000đ/năm và kích hoạt trên app | Nutree',
+  title: 'Mua gói Nutree Premium theo năm và kích hoạt trên app | Nutree',
   description:
-    'Mua gói năm Nutree Premium 899.000đ/năm chỉ với email và nhận ngay link kích hoạt vào ứng dụng. Xem chính sách thanh toán, hủy và hoàn tiền trước khi mua.',
+    'Mua gói năm Nutree Premium chỉ với email và nhận ngay link kích hoạt vào ứng dụng. Xem chính sách thanh toán, hủy và hoàn tiền trước khi mua.',
   path: '/mua-goi',
 });
 

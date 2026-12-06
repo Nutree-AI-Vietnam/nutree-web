@@ -22,6 +22,7 @@ export interface PayActivationCopy {
   processingCta: string;
   stepsTitle: string;
   steps: string[];
+  perMonthTemplate: (price: string) => string;
   configMissingError: string;
   cancelledError: string;
   genericError: string;
@@ -95,10 +96,11 @@ export const payPageContent: Record<Locale, PayPageCopy> = {
       processingCta: 'Opening checkout...',
       stepsTitle: 'How activation works',
       steps: [
-        'Enter your email and complete checkout',
+        'Enter your email and complete yearly plan checkout',
         'Open the activation link or scan the QR code on your phone',
         'Finish a quick onboarding in Nutree to personalize your plan',
       ],
+      perMonthTemplate: (price) => `About ${price} per month`,
       configMissingError: 'Web checkout is not configured in this environment yet.',
       cancelledError: 'Checkout was closed before payment completed. You can try again anytime.',
       genericError: 'Could not start checkout right now. Please try again in a moment.',
@@ -155,10 +157,11 @@ export const payPageContent: Record<Locale, PayPageCopy> = {
       processingCta: 'Đang mở cổng thanh toán...',
       stepsTitle: 'Quy trình kích hoạt nhanh',
       steps: [
-        'Nhập email và hoàn tất thanh toán gói 899.000đ/năm',
+        'Nhập email và hoàn tất thanh toán gói năm',
         'Mở link kích hoạt hoặc quét mã QR trên điện thoại',
         'Hoàn tất vài câu hỏi ngắn trong app để Nutree tính mục tiêu riêng cho bạn',
       ],
+      perMonthTemplate: (price) => `Khoảng ${price} mỗi tháng`,
       configMissingError: 'Cổng thanh toán web chưa được cấu hình trên môi trường này.',
       cancelledError: 'Bạn đã đóng cửa sổ thanh toán trước khi hoàn tất. Bạn có thể thử lại bất cứ lúc nào.',
       genericError: 'Không thể khởi tạo phiên thanh toán lúc này. Vui lòng thử lại sau giây lát.',
