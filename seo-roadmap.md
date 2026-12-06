@@ -391,7 +391,7 @@ as that day's post.
 | 27 | DE | "Rösti Kalorien" `kalorien-roesti`: Swiss and Austrian angle; 7 of 9 titles match but no big brand ranks; use a calorie-table page, not a recipe | `food-calories` | Next |
 | 28 | DE | "Kalorien Weißwurst" `kalorien-weisswurst`: mostly databases plus small bayernpur and eatsmarter; only winnable with a Weißwurstfrühstück angle | `food-calories` | Next |
 | 29 | DE | "Kartoffeln oder Nudeln Kalorien" `kartoffeln-oder-nudeln-kalorien`: same comparison format as row 25; brands rank, but 0 of 9 titles use the exact phrase | `nutrition-basics` | Next |
-| 59 | DE | "Wie lange spazieren für 10.000 Schritte" `wie-lange-spazieren-fuer-10000-schritte`: pillar 5, first DE fitness post; page one is small sites and step apps, no title carries the exact phrase | `fitness` | PR #DE_PR 2026-12-06 |
+| 59 | DE | "Wie lange spazieren für 10.000 Schritte" `wie-lange-spazieren-fuer-10000-schritte`: pillar 5, first DE fitness post; page one is small sites and step apps, no title carries the exact phrase | `fitness` | PR #119 2026-12-06 |
 | 60 | DE | "Wie viel Wasser am Tag" `wie-viel-wasser-am-tag`: DGE reference values; check page one and link the water calculator rather than repeat it | `healthy-living` | Next (research 2026-12-06) |
 | 61 | DE | "Krafttraining zu Hause ohne Geräte Anfänger" `krafttraining-zu-hause-ohne-geraete`: many small sites; WHO and RKI two strength days a week as sources | `fitness` | Next (research 2026-12-06) |
 | 62 | DE | "Wie lange spazieren um abzunehmen" `wie-lange-spazieren-um-abzunehmen`: wmn.de and news.de lead, thin guides below; energy balance only, no promises | `weight-loss` | Next (research 2026-12-06) |
