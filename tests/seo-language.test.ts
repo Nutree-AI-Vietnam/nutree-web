@@ -134,8 +134,8 @@ test('root negotiation, crawlers, cookies, and purchase HTML', http, async () =>
   assert.match(withQuery.response.headers.get('location') ?? '', /\/en\?utm_source=test$/);
 
   const purchase = await load('/mua-goi');
-  assert.match(purchase.visible, /Thanh toán qua VietQR/);
-  assert.match(purchase.visible, /mã VietQR/);
+  assert.match(purchase.visible, /899\.000đ/);
+  assert.match(purchase.visible, /Tiếp tục thanh toán/);
 
   const englishPurchase = await load('/mua-goi', { Cookie: 'nutree-locale=en' });
   assert.equal(englishPurchase.visible.includes('mbbank-vietqr.png'), false);

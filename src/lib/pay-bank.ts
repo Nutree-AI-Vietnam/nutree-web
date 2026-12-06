@@ -8,7 +8,7 @@ export const PAY_BANK = {
 
 // Nutree sells one plan only: the yearly plan.
 export const PAY_AMOUNTS = {
-  yearly: 599_000,
+  yearly: 899_000,
 } as const;
 
 export type PayPlanId = keyof typeof PAY_AMOUNTS;
