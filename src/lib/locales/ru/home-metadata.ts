@@ -2,8 +2,8 @@ import type { INTL_HOME_METADATA } from '../../intl-languages';
 
 // ru: translation of the English source. See docs/adding-a-language.md.
 export const homeMetadata: (typeof INTL_HOME_METADATA)['ja'] = {
-    title: 'Nutree | AIカロリースキャナー・PFC管理・栄養アシスタント',
+    title: 'Nutree | AI-сканер калорий, трекер БЖУ и помощник по питанию',
     description:
-      'ただのカロリー計算アプリではありません。NutreeはAI栄養アシスタント。毎日の目標を自動で調整し、食事を提案し、PFCバランスを自動で記録します。',
-    imageAlt: 'Nutree、iOSとAndroid対応のAI栄養アシスタント',
+      'Не просто счётчик калорий. Nutree — AI-ассистент по питанию: подстраивает дневные цели, планирует приёмы пищи и автоматически учитывает все БЖУ.',
+    imageAlt: 'Nutree, AI-ассистент по питанию для iOS и Android',
   };
