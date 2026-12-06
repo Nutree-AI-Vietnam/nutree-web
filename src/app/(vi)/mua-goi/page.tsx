@@ -1,15 +1,14 @@
 import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
-import { quizEntryUrl } from '@/lib/constants';
 import { parseLocalePreference } from '@/lib/locale-preference';
 import { createPageMetadata } from '@/lib/seo';
 import { translations } from '@/lib/translations';
 import { MuaGoiPageClient } from './mua-goi-page-client';
 
 const VIETNAMESE_PURCHASE_METADATA = createPageMetadata({
-  title: 'Mua gói Nutree: chọn gói và thanh toán bằng mã QR | Nutree',
+  title: 'Mua gói Nutree Premium theo năm và kích hoạt trên app | Nutree',
   description:
-    'Mua gói năm Nutree, quét mã VietQR bằng app ngân hàng để thanh toán. Xem chính sách thanh toán, hủy và hoàn tiền trước khi mua.',
+    'Mua gói năm Nutree Premium chỉ với email và nhận ngay link kích hoạt vào ứng dụng. Xem chính sách thanh toán, hủy và hoàn tiền trước khi mua.',
   path: '/mua-goi',
 });
 
@@ -20,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return createPageMetadata({
     title: `${english.nav.purchase} | Nutree`,
     description:
-      'Buy the Nutree yearly plan and pay by VietQR from your banking app. Read the payment, cancellation and refund policies before you buy.',
+      'Get the Nutree Premium yearly plan and activate directly in the Nutree app. Read the payment, cancellation and refund policies before you buy.',
     path: '/mua-goi',
     ogLocale: 'en_US',
   });

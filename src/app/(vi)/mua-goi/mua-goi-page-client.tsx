@@ -4,36 +4,41 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { BankTransferCheckout } from '@/components/sections/BankTransferCheckout';
 import { PricingCard } from '@/components/sections/PricingCard';
+import { WebFunnelCheckout } from '@/components/sections/WebFunnelCheckout';
 import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 import { payPageContent } from '@/lib/pay-page-content';
 import { translations, type Locale } from '@/lib/translations';
 
+const USE_REVENUECAT_CHECKOUT =
+  (process.env.NEXT_PUBLIC_WEB_CHECKOUT_MODE ?? '').trim().toLowerCase() === 'revenuecat';
+
 export function MuaGoiPageClient({ serverLocale }: { serverLocale: Locale }) {
   const { locale, preferenceReady } = useLocale();
-  // Stay on the server cookie until the provider has applied that same cookie. Switching earlier
-  // reads the provider's initial vi and can paint VietQR, then open ?plan checkout, before the cookie wins.
   const displayLocale = preferenceReady ? locale : serverLocale;
   const copy = payPageContent[displayLocale];
-  const showVietQr = displayLocale !== 'en';
-  const [isCheckout, setIsCheckout] = useState(false);
+  const showDirectCheckout = displayLocale !== 'en';
+  const [isVietQrCheckout, setIsVietQrCheckout] = useState(false);
 
-  // Old /pay?plan=yearly links redirect here and still open checkout. The monthly plan is no longer
-  // sold, so ?plan=monthly shows the plan instead. Read after mount instead of useSearchParams, which
-  // would drop the whole page out of the static HTML.
   useEffect(() => {
-    if (!showVietQr) {
-      setIsCheckout(false);
+    if (!showDirectCheckout || USE_REVENUECAT_CHECKOUT) {
+      setIsVietQrCheckout(false);
       return;
     }
     const requested = new URLSearchParams(window.location.search).get('plan');
-    if (requested === copy.plan.id) setIsCheckout(true);
-  }, [copy.plan.id, showVietQr]);
+    if (requested === copy.plan.id) setIsVietQrCheckout(true);
+  }, [copy.plan.id, showDirectCheckout]);
 
-  const showCheckout = (value: boolean) => {
-    setIsCheckout(value);
+  const showVietQrStep = (value: boolean) => {
+    setIsVietQrCheckout(value);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const vietqrPlan = {
+    ...copy.plan,
+    cta: copy.vietqrCta,
+  };
+
   const legalLinks = [
     { href: '/payment', label: copy.legalPayment },
     { href: '/pricing', label: copy.legalPricing },
@@ -43,10 +48,14 @@ export function MuaGoiPageClient({ serverLocale }: { serverLocale: Locale }) {
 
   return (
     <div className="container mx-auto px-4 pb-16 pt-28 md:pt-32">
-      {showVietQr && isCheckout ? (
+      {showDirectCheckout && !USE_REVENUECAT_CHECKOUT && isVietQrCheckout ? (
         <>
           <h1 className="sr-only">{copy.title}</h1>
-          <BankTransferCheckout plan={copy.plan} copy={copy.checkout} onBack={() => showCheckout(false)} />
+          <BankTransferCheckout
+            plan={vietqrPlan}
+            copy={copy.checkout}
+            onBack={() => showVietQrStep(false)}
+          />
         </>
       ) : (
         <>
@@ -56,16 +65,29 @@ export function MuaGoiPageClient({ serverLocale }: { serverLocale: Locale }) {
           <h1 className="mx-auto mt-3 max-w-2xl text-balance text-center font-display text-3xl font-extrabold tracking-tight text-primary-forest md:text-5xl">
             {copy.title}
           </h1>
-          {showVietQr ? (
-            <p className="mx-auto mt-4 max-w-xl text-center text-base text-muted md:text-lg">{copy.subtitle}</p>
-          ) : null}
-          {showVietQr ? (
-            <>
-              <div className="mt-12">
-                <PricingCard plan={copy.plan} onSelect={() => showCheckout(true)} />
-              </div>
-              <p className="mt-6 text-center text-sm text-muted">{copy.footnote}</p>
-            </>
+
+          {showDirectCheckout ? (
+            USE_REVENUECAT_CHECKOUT ? (
+              <>
+                <p className="mx-auto mt-4 max-w-xl text-center text-base text-muted md:text-lg">
+                  {copy.subtitle}
+                </p>
+                <div className="mt-10 md:mt-12">
+                  <WebFunnelCheckout plan={copy.plan} activation={copy.activation} />
+                </div>
+                <p className="mt-6 text-center text-sm text-muted">{copy.footnote}</p>
+              </>
+            ) : (
+              <>
+                <p className="mx-auto mt-4 max-w-xl text-center text-base text-muted md:text-lg">
+                  {copy.vietqrSubtitle}
+                </p>
+                <div className="mt-12">
+                  <PricingCard plan={vietqrPlan} onSelect={() => showVietQrStep(true)} />
+                </div>
+                <p className="mt-6 text-center text-sm text-muted">{copy.vietqrFootnote}</p>
+              </>
+            )
           ) : (
             <div className="mx-auto mt-12 flex max-w-xl flex-col items-center gap-4 text-center">
               <a
@@ -75,10 +97,16 @@ export function MuaGoiPageClient({ serverLocale }: { serverLocale: Locale }) {
                 {translations.en.hero.primaryCta}
               </a>
               <p className="text-base text-muted">{translations[displayLocale].hero.orDownload}</p>
-              <a className="font-semibold text-primary-forest underline-offset-4 hover:underline" href={SITE_CONFIG.stores.appStore}>
+              <a
+                className="font-semibold text-primary-forest underline-offset-4 hover:underline"
+                href={SITE_CONFIG.stores.appStore}
+              >
                 {translations[displayLocale].common.appStoreDownloadLabel}
               </a>
-              <a className="font-semibold text-primary-forest underline-offset-4 hover:underline" href={SITE_CONFIG.stores.googlePlay}>
+              <a
+                className="font-semibold text-primary-forest underline-offset-4 hover:underline"
+                href={SITE_CONFIG.stores.googlePlay}
+              >
                 {translations[displayLocale].common.googlePlayDownloadLabel}
               </a>
             </div>
