@@ -32,6 +32,8 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-8">
       <form
         className="rounded-3xl bg-white p-5 ring-1 ring-primary-forest/10 sm:p-8"
+        toolname="nutree_protein_calculator"
+        tooldescription="Calculate adult daily protein target in grams using FAO/WHO/UNU, PROT-AGE (65+), and ISSN references."
         onSubmit={(event) => event.preventDefault()}
       >
         <h2 className="font-display text-xl font-bold text-foreground">{copy.form.legend}</h2>
@@ -53,8 +55,10 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
             </label>
             <input
               id={ids.weight}
+              name="weight"
               type="number"
               inputMode="decimal"
+              toolparamdescription="Body weight in kilograms (metric) or pounds (imperial)."
               value={measurements.weight}
               onChange={(event) => measurements.setWeight(event.target.value)}
               className={fieldClass}
@@ -67,6 +71,8 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
             </label>
             <select
               id={ids.profile}
+              name="profile"
+              toolparamdescription="Reference group: general adults, adults over 65 (older), or people who train (active)."
               value={profile}
               onChange={(event) => setProfile(event.target.value as ProteinProfile)}
               className={fieldClass}
