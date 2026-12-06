@@ -5,6 +5,8 @@ import { AdAttribution } from '@/components/providers/AdAttribution';
 import { CookieConsent } from '@/components/providers/CookieConsent';
 import { PostHogProvider } from '@/components/providers/PostHogProvider';
 import { TikTokEvents } from '@/components/providers/TikTokEvents';
+import { WebMcpTools } from '@/components/providers/WebMcpTools';
+import { AI_CATALOG_PATH } from '@/lib/agent-discovery/constants';
 import { LocaleProvider } from '@/lib/locale-context';
 import type { Locale } from '@/lib/translations';
 
@@ -35,7 +37,13 @@ export function RootDocument({
       lang={lang}
       className={`${beVietnamPro.variable} scroll-pt-16 md:scroll-pt-20 motion-safe:scroll-smooth`}
     >
+      {/* App Router root layout: next/head is Pages-Router only; Next merges Metadata into <head>. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <head>
+        <link rel="ai-catalog" href={AI_CATALOG_PATH} />
+      </head>
       <body className="flex min-h-screen flex-col">
+        <WebMcpTools />
         <TikTokEvents />
         <AdAttribution />
         <PostHogProvider>

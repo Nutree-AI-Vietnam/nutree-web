@@ -57,6 +57,8 @@ export function TdeeCalculator({ language }: { language: HomeLanguage }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-8">
       <form
         className="rounded-3xl bg-white p-5 ring-1 ring-primary-forest/10 sm:p-8"
+        toolname="nutree_tdee_calculator"
+        tooldescription="Calculate adult BMR, TDEE range, daily calorie target, weekly calorie budget, and protein range using Mifflin-St Jeor and FAO/WHO/UNU 2004 activity bands."
         onSubmit={(event) => event.preventDefault()}
       >
         <h2 className="font-display text-xl font-bold text-foreground">{copy.form.legend}</h2>
@@ -89,10 +91,12 @@ export function TdeeCalculator({ language }: { language: HomeLanguage }) {
               </label>
               <input
                 id={ids.age}
+                name="age"
                 type="number"
                 inputMode="numeric"
                 min={18}
                 max={80}
+                toolparamdescription="Adult age in years (18 to 80)."
                 value={age}
                 onChange={(event) => setAge(event.target.value)}
                 className={fieldClass}
@@ -104,8 +108,10 @@ export function TdeeCalculator({ language }: { language: HomeLanguage }) {
               </label>
               <input
                 id={ids.height}
+                name="height"
                 type="number"
                 inputMode="decimal"
+                toolparamdescription="Height in centimetres (metric) or inches (imperial)."
                 value={height}
                 onChange={(event) => setHeight(event.target.value)}
                 className={fieldClass}
@@ -117,8 +123,10 @@ export function TdeeCalculator({ language }: { language: HomeLanguage }) {
               </label>
               <input
                 id={ids.weight}
+                name="weight"
                 type="number"
                 inputMode="decimal"
+                toolparamdescription="Body weight in kilograms (metric) or pounds (imperial)."
                 value={weight}
                 onChange={(event) => setWeight(event.target.value)}
                 className={fieldClass}
@@ -132,6 +140,8 @@ export function TdeeCalculator({ language }: { language: HomeLanguage }) {
             </label>
             <select
               id={ids.activity}
+              name="activity"
+              toolparamdescription="FAO/WHO/UNU lifestyle activity level: light, moderate, or vigorous."
               value={activity}
               onChange={(event) => setActivity(event.target.value as ActivityLevel)}
               className={fieldClass}
