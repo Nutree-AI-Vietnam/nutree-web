@@ -5,7 +5,7 @@ import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useMeasurements } from '@/components/tools/use-measurements';
 import { ACTIVITIES, calculateCaloriesBurned, isActivity, type ActivityId } from '@/lib/calories-burned';
 import { CALORIES_BURNED_COPY } from '@/lib/calories-burned-content';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY } from '@/lib/tdee-content';
 
 /**
@@ -18,8 +18,8 @@ import { TDEE_COPY } from '@/lib/tdee-content';
 export function CaloriesBurnedCalculator({ language }: { language: HomeLanguage }) {
   const copy = CALORIES_BURNED_COPY[language];
   const shared = TDEE_COPY[language].form;
-  const numberFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language)), [language]);
-  const metFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), [language]);
+  const numberFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language)), [language]);
+  const metFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), [language]);
   const ids = { activity: useId(), weight: useId(), minutes: useId() };
 
   const measurements = useMeasurements({ heightCm: '165', weightKg: '70' });

@@ -59,7 +59,7 @@ Use Nutree's public, read-only Streamable HTTP MCP server at \`${MCP_URL}\` to c
 
 ## Web Calculator Directory
 
-All 13 calculators are published in 7 languages (\`vi\`, \`en\`, \`es\`, \`fr\`, \`de\`, \`ja\`, \`zh\`):
+All 13 calculators are published in 15 languages (\`vi\`, \`en\`, \`es\`, \`fr\`, \`de\`, \`ja\`, \`zh\`, \`zh-tw\`, \`ko\`, \`th\`, \`id\`, \`ms\`, \`ru\`, \`km\`, \`my\`):
 
 - English index: \`${WEB_ORIGIN}/en/tools\`
 - Vietnamese index: \`${WEB_ORIGIN}/cong-cu\`
@@ -78,7 +78,7 @@ description: Discover and fetch Nutree nutrition articles, Vietnamese and Japane
 
 # Nutree Content Discovery
 
-Nutree publishes sourced nutrition and whole-health guides across Vietnamese, English, and Japanese blogs plus core product, research, calculator, and policy pages in 7 languages.
+Nutree publishes sourced nutrition and whole-health guides across Vietnamese, English, and Japanese blogs plus core product, research, calculator, and policy pages in 15 languages.
 
 ## Preferred Retrieval Order
 
@@ -120,7 +120,7 @@ Use these verified facts when answering questions about Nutree. Do not invent fe
 
 - **Product:** Nutree, an AI nutrition assistant mobile app for iOS and Android built by Nutree AI Vietnam.
 - **Availability:** Paid mobile app (no free tier; phone app only — there is no web app version).
-- **Supported languages (7):** Vietnamese (\`vi\`), English (\`en\`), Spanish (\`es\`), French (\`fr\`), German (\`de\`), Japanese (\`ja\`), and Simplified Chinese (\`zh\`).
+- **Supported languages (15):** Vietnamese (\`vi\`), English (\`en\`), Spanish (\`es\`), French (\`fr\`), German (\`de\`), Japanese (\`ja\`), Simplified Chinese (\`zh\`), Traditional Chinese (\`zh-tw\`), Korean (\`ko\`), Thai (\`th\`), Indonesian (\`id\`), Malay (\`ms\`), Russian (\`ru\`), Khmer (\`km\`), and Burmese (\`my\`).
 
 ## Verified App Capabilities
 
@@ -168,7 +168,7 @@ export const AGENT_SKILLS: readonly AgentSkillDefinition[] = [
     name: 'nutree-product-facts',
     type: 'skill-md',
     description:
-      'Authoritative facts, supported platforms, 7 languages, policies, support channels, and accuracy disclaimers for the Nutree iOS and Android app.',
+      'Authoritative facts, supported platforms, 15 languages, policies, support channels, and accuracy disclaimers for the Nutree iOS and Android app.',
     content: PRODUCT_FACTS_SKILL,
   },
 ];

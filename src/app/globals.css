@@ -66,6 +66,19 @@
   :lang(ja) :is(h1, h2, h3) {
     word-break: auto-phrase;
   }
+
+  /* Korean breaks between words, as it is written, not inside one. */
+  :lang(ko) :is(h1, h2, h3) {
+    word-break: keep-all;
+  }
+}
+
+/* Thai, Khmer and Burmese stack marks above and below the line. The tight leading the display
+   headings use would clip them, so these scripts get room whatever the heading's utility says. */
+:lang(th) :is(h1, h2, h3, h4),
+:lang(km) :is(h1, h2, h3, h4),
+:lang(my) :is(h1, h2, h3, h4) {
+  line-height: 1.45 !important;
 }
 
 @layer utilities {

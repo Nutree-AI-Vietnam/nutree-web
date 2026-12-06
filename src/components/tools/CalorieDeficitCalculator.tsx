@@ -5,7 +5,7 @@ import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useMeasurements } from '@/components/tools/use-measurements';
 import { calculateCalorieDeficit, PACES, type PaceKgPerWeek } from '@/lib/calorie-deficit';
 import { CALORIE_DEFICIT_COPY } from '@/lib/calorie-deficit-content';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import type { ActivityLevel, Sex } from '@/lib/tdee';
 import { TDEE_COPY } from '@/lib/tdee-content';
 import { KG_PER_POUND } from '@/lib/units';
@@ -22,8 +22,8 @@ const ACTIVITY_LEVELS: ActivityLevel[] = ['light', 'moderate', 'vigorous'];
 export function CalorieDeficitCalculator({ language }: { language: HomeLanguage }) {
   const copy = CALORIE_DEFICIT_COPY[language];
   const shared = TDEE_COPY[language].form;
-  const kcalFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language)), [language]);
-  const paceFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 2 }), [language]);
+  const kcalFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language)), [language]);
+  const paceFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 2 }), [language]);
   const ids = { age: useId(), height: useId(), weight: useId(), activity: useId() };
 
   const measurements = useMeasurements({ heightCm: '160', weightKg: '58' });

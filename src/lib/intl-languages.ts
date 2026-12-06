@@ -164,6 +164,14 @@ export function htmlLang(language: HomeLanguage): string {
   return language;
 }
 
+/**
+ * Locale for formatting numbers. Same as `htmlLang`, except that Burmese keeps the digits 0–9:
+ * ICU would otherwise write Myanmar digits (၁၂၃), while the page text and the inputs use 0–9.
+ */
+export function numberLocale(language: HomeLanguage): string {
+  return language === 'my' ? 'my-u-nu-latn' : htmlLang(language);
+}
+
 /** Every home page, in the order the footer lists them. */
 export const HOME_LANGUAGE_LINKS: Array<{ code: HomeLanguage; href: string; name: string }> = [
   { code: 'vi', href: '/', name: HOME_LANGUAGE_NAMES.vi },

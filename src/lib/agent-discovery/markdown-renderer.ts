@@ -129,7 +129,7 @@ function renderHomeMarkdown(language: HomeLanguage): RenderedMarkdownPage {
     '- **Meal logging:** Photo, barcode, voice, text description, or food database search.',
     '- **Tracking:** Calories, macros, micronutrients (vitamins and minerals), workouts, steps, water, Apple Health, Health Connect, and smartwatch sync.',
     '- **Adaptive targets:** Adjusts daily calorie targets from a 7-day weekly calorie budget, with meal suggestions and an AI assistant chat.',
-    '- **Languages:** Vietnamese, English, Spanish, French, German, Japanese, and Simplified Chinese.',
+    '- **Languages:** Vietnamese, English, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, and Burmese.',
     '',
     '## Key Pages',
     '',
@@ -400,7 +400,7 @@ export async function renderPageAsMarkdown(rawPathname: string): Promise<Rendere
   const normalized = rawPathname.split('?')[0].split('#')[0];
   const pathname = normalized.length > 1 ? normalized.replace(/\/$/, '') : normalized || '/';
 
-  // 1. Homepages in all 7 languages
+  // 1. Homepages in every language
   if (pathname === '/') return renderHomeMarkdown('vi');
   if (pathname === '/en') return renderHomeMarkdown('en');
   const singleSegment = pathname.slice(1);
@@ -408,7 +408,7 @@ export async function renderPageAsMarkdown(rawPathname: string): Promise<Rendere
     return renderHomeMarkdown(singleSegment);
   }
 
-  // 2. Tools index & individual calculators in all 7 languages
+  // 2. Tools index & individual calculators in every language
   const toolsLang = toolsIndexFromPath(pathname);
   if (toolsLang) return renderToolsIndexMarkdown(toolsLang);
 

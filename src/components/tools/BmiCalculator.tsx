@@ -5,7 +5,7 @@ import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
 import { useMeasurements } from '@/components/tools/use-measurements';
 import { calculateBmi } from '@/lib/bmi';
 import { BMI_ASIAN_POINTS_DEFAULT, BMI_COPY } from '@/lib/bmi-content';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY } from '@/lib/tdee-content';
 import { KG_PER_POUND } from '@/lib/units';
 
@@ -19,10 +19,10 @@ export function BmiCalculator({ language }: { language: HomeLanguage }) {
   const copy = BMI_COPY[language];
   const shared = TDEE_COPY[language].form;
   const numberFormat = useMemo(
-    () => new Intl.NumberFormat(htmlLang(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    () => new Intl.NumberFormat(numberLocale(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     [language]
   );
-  const wholeFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language), { maximumFractionDigits: 0 }), [language]);
+  const wholeFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 0 }), [language]);
   const ids = { age: useId(), height: useId(), weight: useId(), asian: useId() };
 
   const measurements = useMeasurements({ heightCm: '165', weightKg: '60' });

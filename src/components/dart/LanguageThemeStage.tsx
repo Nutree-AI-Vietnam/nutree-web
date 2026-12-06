@@ -17,6 +17,14 @@ const LANG_OPTIONS: Array<{ code: HomeLanguage; short: string; native: string }>
   { code: 'de', short: 'DE', native: 'Deutsch' },
   { code: 'ja', short: 'JA', native: '日本語' },
   { code: 'zh', short: 'ZH', native: '中文' },
+  { code: 'zh-tw', short: '繁', native: '繁體中文' },
+  { code: 'ko', short: 'KO', native: '한국어' },
+  { code: 'th', short: 'TH', native: 'ภาษาไทย' },
+  { code: 'id', short: 'ID', native: 'Bahasa Indonesia' },
+  { code: 'ms', short: 'MS', native: 'Bahasa Melayu' },
+  { code: 'ru', short: 'RU', native: 'Русский' },
+  { code: 'km', short: 'KM', native: 'ខ្មែរ' },
+  { code: 'my', short: 'MY', native: 'မြန်မာ' },
 ];
 
 const SAMPLE_DAYS: WeekDayOption[] = [
@@ -40,7 +48,7 @@ const SAMPLE_SNAPSHOT: MacroDaySnapshot = {
 };
 
 /**
- * Interactive 7-language + Light (Sakara) / Dark (Forest) live theme switcher
+ * Interactive language (every app language) + Light (Sakara) / Dark (Forest) live theme switcher
  * rendering actual Dart-ported WeekCalendarPill + MacroBeakerCard components.
  */
 export function LanguageThemeStage({

@@ -8,19 +8,19 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 
 - [Home, Vietnamese](https://nutreeai.com/): what Nutree does and how it differs from a calorie counter
 - [Home, English](https://nutreeai.com/en)
-- Home in other languages: [Español](https://nutreeai.com/es), [Français](https://nutreeai.com/fr), [Deutsch](https://nutreeai.com/de), [日本語](https://nutreeai.com/ja), [简体中文](https://nutreeai.com/zh)
+- Home in other languages: [Español](https://nutreeai.com/es), [Français](https://nutreeai.com/fr), [Deutsch](https://nutreeai.com/de), [日本語](https://nutreeai.com/ja), [简体中文](https://nutreeai.com/zh), [繁體中文](https://nutreeai.com/zh-tw), [한국어](https://nutreeai.com/ko), [ภาษาไทย](https://nutreeai.com/th), [Bahasa Indonesia](https://nutreeai.com/id), [Bahasa Melayu](https://nutreeai.com/ms), [Русский](https://nutreeai.com/ru), [ខ្មែរ](https://nutreeai.com/km), [မြန်မာ](https://nutreeai.com/my)
 - [FAQ, Vietnamese](https://nutreeai.com/faq): meal logging, weekly budget rules, plans, account deletion, support
 - [FAQ, English](https://nutreeai.com/en/faq)
-- [TDEE calculator](https://nutreeai.com/en/tdee-calculator): daily calories, a weekly budget and a protein range from the Mifflin-St Jeor equation; also at /tinh-tdee (Vietnamese) and /es, /fr, /de, /ja, /zh + /tdee-calculator
-- [BMI calculator](https://nutreeai.com/en/bmi-calculator): body mass index with the WHO adult categories and the WHO action points for Asian populations; also at /tinh-bmi (Vietnamese) and /es, /fr, /de, /ja, /zh + /bmi-calculator
-- [Protein calculator](https://nutreeai.com/en/protein-calculator): daily protein from body weight, with sourced g/kg references for adults, people over 65 and people who train; also at /tinh-protein (Vietnamese) and /es, /fr, /de, /ja, /zh + /protein-calculator
-- [All calculators](https://nutreeai.com/en/tools): the index of every calculator, each with its method, limits and sources; also at /cong-cu (Vietnamese) and /es, /fr, /de, /ja, /zh + /tools
+- [TDEE calculator](https://nutreeai.com/en/tdee-calculator): daily calories, a weekly budget and a protein range from the Mifflin-St Jeor equation; also at /tinh-tdee (Vietnamese) and /es, /fr, /de, /ja, /zh, /zh-tw, /ko, /th, /id, /ms, /ru, /km, /my + /tdee-calculator
+- [BMI calculator](https://nutreeai.com/en/bmi-calculator): body mass index with the WHO adult categories and the WHO action points for Asian populations; also at /tinh-bmi (Vietnamese) and /es, /fr, /de, /ja, /zh, /zh-tw, /ko, /th, /id, /ms, /ru, /km, /my + /bmi-calculator
+- [Protein calculator](https://nutreeai.com/en/protein-calculator): daily protein from body weight, with sourced g/kg references for adults, people over 65 and people who train; also at /tinh-protein (Vietnamese) and /es, /fr, /de, /ja, /zh, /zh-tw, /ko, /th, /id, /ms, /ru, /km, /my + /protein-calculator
+- [All calculators](https://nutreeai.com/en/tools): the index of every calculator, each with its method, limits and sources; also at /cong-cu (Vietnamese) and /es, /fr, /de, /ja, /zh, /zh-tw, /ko, /th, /id, /ms, /ru, /km, /my + /tools
 - [Research, Vietnamese](https://nutreeai.com/research): the formulas and sources behind the targets
 - [Research, English](https://nutreeai.com/en/research)
-- Research in other languages: [Español](https://nutreeai.com/es/research), [Français](https://nutreeai.com/fr/research), [Deutsch](https://nutreeai.com/de/research), [日本語](https://nutreeai.com/ja/research), [简体中文](https://nutreeai.com/zh/research)
+- Research in other languages: [Español](https://nutreeai.com/es/research), [Français](https://nutreeai.com/fr/research), [Deutsch](https://nutreeai.com/de/research), [日本語](https://nutreeai.com/ja/research), [简体中文](https://nutreeai.com/zh/research), [繁體中文](https://nutreeai.com/zh-tw/research), [한국어](https://nutreeai.com/ko/research), [ภาษาไทย](https://nutreeai.com/th/research), [Bahasa Indonesia](https://nutreeai.com/id/research), [Bahasa Melayu](https://nutreeai.com/ms/research), [Русский](https://nutreeai.com/ru/research), [ខ្មែរ](https://nutreeai.com/km/research), [မြန်မာ](https://nutreeai.com/my/research)
 - [Why Nutree, Vietnamese](https://nutreeai.com/why)
 - [Why Nutree, English](https://nutreeai.com/en/why)
-- Why Nutree in other languages: [Español](https://nutreeai.com/es/why), [Français](https://nutreeai.com/fr/why), [Deutsch](https://nutreeai.com/de/why), [日本語](https://nutreeai.com/ja/why), [简体中文](https://nutreeai.com/zh/why)
+- Why Nutree in other languages: [Español](https://nutreeai.com/es/why), [Français](https://nutreeai.com/fr/why), [Deutsch](https://nutreeai.com/de/why), [日本語](https://nutreeai.com/ja/why), [简体中文](https://nutreeai.com/zh/why), [繁體中文](https://nutreeai.com/zh-tw/why), [한국어](https://nutreeai.com/ko/why), [ภาษาไทย](https://nutreeai.com/th/why), [Bahasa Indonesia](https://nutreeai.com/id/why), [Bahasa Melayu](https://nutreeai.com/ms/why), [Русский](https://nutreeai.com/ru/why), [ខ្មែរ](https://nutreeai.com/km/why), [မြန်မာ](https://nutreeai.com/my/why)
 
 ## Blog
 
@@ -47,7 +47,7 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 
 - [Contact, Vietnamese](https://nutreeai.com/contact)
 - [Contact, English](https://nutreeai.com/en/contact)
-- Contact in other languages: [Español](https://nutreeai.com/es/contact), [Français](https://nutreeai.com/fr/contact), [Deutsch](https://nutreeai.com/de/contact), [日本語](https://nutreeai.com/ja/contact), [简体中文](https://nutreeai.com/zh/contact)
+- Contact in other languages: [Español](https://nutreeai.com/es/contact), [Français](https://nutreeai.com/fr/contact), [Deutsch](https://nutreeai.com/de/contact), [日本語](https://nutreeai.com/ja/contact), [简体中文](https://nutreeai.com/zh/contact), [繁體中文](https://nutreeai.com/zh-tw/contact), [한국어](https://nutreeai.com/ko/contact), [ภาษาไทย](https://nutreeai.com/th/contact), [Bahasa Indonesia](https://nutreeai.com/id/contact), [Bahasa Melayu](https://nutreeai.com/ms/contact), [Русский](https://nutreeai.com/ru/contact), [ខ្មែរ](https://nutreeai.com/km/contact), [မြန်မာ](https://nutreeai.com/my/contact)
 - support@nutreeai.com
 - [App Store](https://apps.apple.com/app/id6751159552)
 - [Google Play](https://play.google.com/store/apps/details?id=com.nutreeai.mobile)

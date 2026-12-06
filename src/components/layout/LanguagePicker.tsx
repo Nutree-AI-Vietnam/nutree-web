@@ -178,7 +178,7 @@ export function LanguagePicker() {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute right-0 top-full z-50 mt-2 w-52 rounded-2xl border border-border bg-white p-1.5 shadow-glass-lg"
+        className="absolute right-0 top-full z-50 mt-2 max-h-[min(70vh,34rem)] w-52 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-white p-1.5 shadow-glass-lg"
       >
         <OptionList onChoose={() => setOpen(false)} />
       </div>
@@ -186,7 +186,7 @@ export function LanguagePicker() {
   );
 }
 
-/** Mobile menu: all seven languages as a two-column grid. */
+/** Mobile menu: every language as a two-column grid. */
 export function LanguageGrid({ onChoose }: { onChoose?: () => void }) {
   return <OptionList onChoose={onChoose} large />;
 }

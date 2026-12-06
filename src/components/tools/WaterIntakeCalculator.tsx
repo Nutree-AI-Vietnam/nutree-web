@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Segmented } from '@/components/tools/fields';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import {
   calculateWater,
   GLASS_ML,
@@ -21,10 +21,10 @@ import { WATER_INTAKE_COPY } from '@/lib/water-intake-content';
 export function WaterIntakeCalculator({ language }: { language: HomeLanguage }) {
   const copy = WATER_INTAKE_COPY[language];
   const litreFormat = useMemo(
-    () => new Intl.NumberFormat(htmlLang(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    () => new Intl.NumberFormat(numberLocale(language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     [language],
   );
-  const wholeFormat = useMemo(() => new Intl.NumberFormat(htmlLang(language)), [language]);
+  const wholeFormat = useMemo(() => new Intl.NumberFormat(numberLocale(language)), [language]);
 
   const [group, setGroup] = useState<WaterGroup>('woman');
   const [reference, setReference] = useState<WaterReference>('both');
