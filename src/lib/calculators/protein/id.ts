@@ -1,80 +1,80 @@
 import type { ProteinCopy } from '../types';
 
 export const PROTEIN_ID: ProteinCopy = {
-  metaTitle: 'タンパク質計算：体重別の1日の摂取目安 | Nutree',
+  metaTitle: 'Kalkulator protein: protein harian per berat badan | Nutree',
   metaDescription:
-    '体重と区分（成人、65歳以上、筋肉をつける・維持するトレーニング）から、1日のタンパク質量をg/kgの根拠つきの目安で計算します。',
-  h1: 'タンパク質計算',
+    'Hitung protein harian dari berat badan dan kelompok Anda: dewasa, usia 65+, atau berlatih membangun otot, dengan acuan gram per kg yang bersumber jelas.',
+  h1: 'Kalkulator protein',
   intro:
-    '体重を入力して区分を選ぶと、栄養の基準値と学会の見解にもとづく1日のタンパク質量の範囲が、出典つきで分かります。',
+    'Masukkan berat badan dan pilih kelompok Anda untuk melihat rentang protein harian berdasarkan nilai acuan gizi dan pernyataan sikap ilmiah, beserta sumbernya.',
   form: {
-    legend: 'あなたの情報',
-    profile: 'あなたの区分',
+    legend: 'Data Anda',
+    profile: 'Kelompok Anda',
     profiles: {
       general: {
-        label: '成人（定期的なトレーニングはしていない）',
-        hint: '健康な成人の安全な摂取レベル：1日0.83 g/kg',
+        label: 'Dewasa, tidak rutin berlatih',
+        hint: 'Tingkat asupan aman untuk orang dewasa sehat: 0,83 g/kg per hari',
       },
       older: {
-        label: '65歳以上',
-        hint: '1日1.0〜1.2 g/kg以上。運動する場合は1.2 g/kg以上',
+        label: 'Berusia 65 tahun ke atas',
+        hint: 'Setidaknya 1,0–1,2 g/kg per hari; setidaknya 1,2 g/kg jika Anda berolahraga',
       },
       active: {
-        label: '筋肉をつける・維持するためにトレーニングしている',
-        hint: '国際スポーツ栄養学会（ISSN）：1日1.4〜2.0 g/kg',
+        label: 'Berlatih untuk membangun atau mempertahankan otot',
+        hint: '1,4–2,0 g/kg per hari, menurut International Society of Sports Nutrition (ISSN)',
       },
     },
-    outOfRange: 'このツールは体重35〜250kgの成人が対象です。',
+    outOfRange: 'Alat ini untuk orang dewasa dengan berat badan 35–250 kg.',
   },
   result: {
-    title: '推定結果',
-    perDay: '1日のタンパク質',
-    grams: (low, high) => (low === high ? `約${low} g` : `${low}〜${high} g`),
-    perKg: '体重1kgあたり',
-    perKgValue: (low, high) => (low === high ? `${low} g/kg` : `${low}〜${high} g/kg`),
-    perMeal: '1食あたり',
-    perMealValue: (grams) => `約${grams} g（0.25 g/kg）、または20〜40 g。3〜4時間おき`,
-    note: '食品から摂る1日の合計タンパク質量の推定です。腎臓の病気がある場合は医師に相談してください。',
+    title: 'Perkiraan Anda',
+    perDay: 'Protein per hari',
+    grams: (low, high) => (low === high ? `sekitar ${low} g` : `${low}–${high} g`),
+    perKg: 'Per kilogram berat badan',
+    perKgValue: (low, high) => (low === high ? `${low} g/kg` : `${low}–${high} g/kg`),
+    perMeal: 'Per kali makan',
+    perMealValue: (grams) => `sekitar ${grams} g (0,25 g/kg), atau 20–40 g, setiap 3–4 jam`,
+    note: 'Ini adalah perkiraan total protein dari makanan dalam sehari. Tanyakan kepada dokter jika Anda memiliki penyakit ginjal.',
   },
   how: {
-    title: '計算方法',
+    title: 'Cara menghitungnya',
     paragraphs: [
-      '1日のタンパク質量（g）は、体重（kg）に、選んだ区分のg/kgの値を掛けたものです。',
-      '健康な成人：1日0.83 g/kgは、2007年のFAO/WHO/UNU専門家会議報告書にある安全な摂取レベルで、健康な成人の97.5%に十分とされます。米国の推奨量（RDA）は0.8 g/kgで、ISSNの論文でも触れられています。',
-      '65歳以上：PROT-AGE研究グループは、平均して1日1.0〜1.2 g/kg以上、運動していて活動的な人は1.2 g/kg以上を推奨しています。',
-      '筋肉をつける・維持するトレーニング：ISSNは1日1.4〜2.0 g/kgで十分としています。1食あたりの一般的な推奨は、体重1kgあたり0.25 gの良質なタンパク質、または20〜40 gで、1日を通して3〜4時間おきに均等に分けるのが望ましいとされています。',
+      'Protein harian dalam gram adalah berat badan Anda dalam kilogram dikalikan nilai gram per kilogram untuk kelompok yang Anda pilih.',
+      'Orang dewasa sehat: 0,83 g/kg per hari adalah tingkat asupan aman dalam laporan konsultasi pakar FAO/WHO/UNU tahun 2007, cukup untuk 97,5% orang dewasa sehat. Angka kecukupan gizi (RDA) Amerika Serikat adalah 0,8 g/kg, angka yang juga disebutkan ulang dalam makalah ISSN.',
+      'Berusia 65 tahun ke atas: PROT-AGE Study Group merekomendasikan rata-rata setidaknya 1,0–1,2 g/kg per hari, dan setidaknya 1,2 g/kg bagi mereka yang berolahraga dan aktif.',
+      'Berlatih untuk membangun dan mempertahankan otot: ISSN menyatakan 1,4–2,0 g/kg per hari sudah mencukupi. Untuk setiap kali makan, rekomendasi umumnya adalah 0,25 g protein berkualitas tinggi per kg berat badan, atau 20–40 g, idealnya dibagi rata setiap 3–4 jam sepanjang hari.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: '結果は一般的な情報であり、医学的助言ではありません。体重や筋肉の変化を約束するものでもありません。18歳未満の方は対象外です。妊娠中・授乳中の方、腎臓病・肝臓病・糖尿病のある方、食事療法中の方は、タンパク質の量を変える前に医師に相談してください。PROT-AGEグループは、透析を受けていない重い腎臓病の人はタンパク質を制限する必要がある場合があると述べています。',
+    title: 'Batasan alat ini',
+    text: 'Hasilnya adalah informasi umum, bukan nasihat medis, dan alat ini tidak menjanjikan hasil apa pun untuk berat badan atau otot. Alat ini tidak ditujukan untuk orang berusia di bawah 18 tahun. Jika Anda sedang hamil, menyusui, atau memiliki penyakit ginjal, penyakit hati, diabetes, atau diet yang diresepkan, tanyakan kepada dokter sebelum mengubah asupan protein Anda: kelompok PROT-AGE mencatat bahwa orang dengan penyakit ginjal berat yang tidak menjalani dialisis mungkin perlu membatasi protein.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Pertanyaan yang sering diajukan',
   faq: [
     {
-      question: '1日にタンパク質はどれくらい必要ですか？',
+      question: 'Berapa banyak protein yang saya butuhkan per hari?',
       answer:
-        '健康な成人については、FAO/WHO/UNUの報告書が体重1kgあたり1日0.83 gを安全な摂取レベルとしており、60kgの人で約50 gです。トレーニングをする人、高齢の人、摂取カロリーを抑えている人はもっと必要な場合があります。',
+        'Untuk orang dewasa sehat, laporan FAO/WHO/UNU memberikan tingkat asupan aman 0,83 g per kg berat badan per hari, sekitar 50 g untuk orang dengan berat 60 kg. Orang yang berlatih, lansia, dan orang yang makan dengan kalori lebih sedikit mungkin membutuhkan lebih banyak, seperti yang ditunjukkan jawaban di bawah.',
     },
     {
-      question: '筋肉をつけるにはタンパク質がどれくらい必要ですか？',
+      question: 'Berapa banyak protein yang saya butuhkan untuk membangun otot?',
       answer:
-        '国際スポーツ栄養学会は、トレーニングをする人が筋肉をつけ維持するには、1日1.4〜2.0 g/kgで十分としています。体重70kgの人なら1日約98〜140 gです。',
+        'International Society of Sports Nutrition menyatakan 1,4–2,0 g protein per kg per hari sudah cukup untuk membangun dan mempertahankan otot pada orang yang berlatih. Untuk orang dengan berat 70 kg, itu sekitar 98–140 g per hari.',
     },
     {
-      question: '65歳以上はタンパク質をどれくらい摂ればよいですか？',
+      question: 'Berapa banyak protein yang dibutuhkan orang berusia di atas 65 tahun?',
       answer:
-        'PROT-AGE研究グループは、除脂肪量と機能を維持・回復するため、平均して1日1.0〜1.2 g/kg以上を推奨し、運動していて活動的な人には1.2 g/kg以上を勧めています。重い腎臓病がある方は医師に相談してください。',
+        'PROT-AGE Study Group merekomendasikan rata-rata setidaknya 1,0–1,2 g/kg per hari untuk mempertahankan dan memulihkan massa tanpa lemak serta fungsi tubuh, dan setidaknya 1,2 g/kg bagi mereka yang berolahraga dan aktif. Orang dengan penyakit ginjal berat sebaiknya bertanya kepada dokter.',
     },
     {
-      question: 'タンパク質は食事にどう分ければよいですか？',
+      question: 'Bagaimana cara membagi protein di setiap kali makan?',
       answer:
-        'ISSNの1食あたりの一般的な推奨は、体重1kgあたり0.25 gの良質なタンパク質、または20〜40 gで、できれば3〜4時間おきに均等に分けます。このツールはトレーニングをする区分で表示します。',
+        'Rekomendasi umum ISSN per kali makan adalah 0,25 g protein berkualitas tinggi per kg berat badan, atau 20–40 g, idealnya dibagi rata setiap 3–4 jam. Alat ini menampilkannya untuk kelompok yang berlatih.',
     },
     {
-      question: 'タンパク質を多く摂っても安全ですか？',
+      question: 'Apakah diet tinggi protein aman?',
       answer:
-        'このツールは上に示した出典つきの目安だけを使い、もっと食べることを勧めるものではありません。腎臓病・肝臓病・糖尿病がある方や、妊娠中・授乳中の方は、増やす前に医師に相談してください。',
+        'Alat ini hanya memakai acuan bersumber di atas dan tidak menyarankan untuk makan lebih banyak. Jika Anda memiliki penyakit ginjal, penyakit hati, atau diabetes, atau Anda sedang hamil atau menyusui, tanyakan kepada dokter sebelum menaikkan asupan protein Anda.',
     },
   ],
 };

@@ -4,57 +4,60 @@ import type { CalculatorTool } from '../../calculator-tools';
 // id: translation of the English source. See docs/adding-a-language.md.
 export const cards: Record<CalculatorTool, CalculatorCard['ja']> = {
   'bmi': {
-      name: "BMI計算",
+      name: 'Kalkulator BMI',
       summary:
-        "身長と体重からBMIを計算し、WHOの成人区分を確認できます。",
+        'Hitung indeks massa tubuh (BMI) dari tinggi dan berat badan, lalu lihat kategori dewasanya menurut WHO.',
     },
   'bmr': {
-      name: '基礎代謝計算',
-      summary: '安静時に使うエネルギーを、ミフリン・セントジョール式、改訂ハリス・ベネディクト式、ケッチ・マカードル式の3つで並べて確認できます。',
+      name: 'Kalkulator BMR',
+      summary: 'Lihat energi yang digunakan tubuh Anda saat istirahat dari tiga persamaan sekaligus: Mifflin-St Jeor, Harris-Benedict revisi, dan Katch-McArdle.',
     },
   'body-fat': {
-      name: '体脂肪率の計算',
-      summary: '首回り・ウエスト・身長から、米海軍の周囲径法で体脂肪率を推定します。',
+      name: 'Kalkulator lemak tubuh',
+      summary: 'Perkirakan persentase lemak tubuh dari ukuran leher, pinggang, dan tinggi badan dengan metode lingkar tubuh US Navy.',
     },
   'calorie-deficit': {
-      name: '減量カロリー計算',
-      summary: 'ペースを選ぶと、維持カロリー、1日の不足分、そこから得られる1日の目標カロリーが分かります。',
+      name: 'Kalkulator defisit kalori',
+      summary: 'Pilih laju penurunan untuk melihat kalori pemeliharaan, defisit harian, dan target harian yang tersisa.',
     },
   'calories-burned': {
-      name: '消費カロリー計算',
-      summary: '体重を入力し、運動の種類と時間を選ぶと、その運動の MET 値をもとに、1回分と1時間あたりの消費カロリーが分かります。',
+      name: 'Kalkulator kalori terbakar',
+      summary:
+        'Masukkan berat badan, pilih aktivitas dan durasinya dalam menit untuk melihat kalori per sesi dan per jam, dihitung dari nilai MET aktivitas tersebut.',
     },
   'heart-rate-zones': {
-      name: '心拍ゾーン計算',
-      summary: '年齢を入力すると、推定最大心拍数と中強度・高強度の目標範囲が分かり、安静時心拍数が分かれば予備心拍数を使った結果も表示します。',
+      name: 'Kalkulator zona detak jantung',
+      summary:
+        'Masukkan usia Anda untuk melihat perkiraan detak jantung maksimum serta rentang target intensitas sedang dan berat, plus versi cadangan detak jantung jika Anda tahu detak jantung istirahat Anda.',
     },
   'ideal-weight': {
-      name: '適正体重の範囲の計算',
-      summary: '身長からBMIの正常範囲に当たる体重の範囲を示し、昔から使われる4つの標準体重式を歴史的な推定値として並べます。',
+      name: 'Kalkulator rentang berat badan sehat',
+      summary: 'Lihat rentang berat badan yang sesuai dengan rentang BMI sehat WHO untuk tinggi badan Anda, berdampingan dengan empat rumus berat badan ideal klasik sebagai perkiraan historis.',
     },
   'macro': {
-      name: 'マクロ計算',
-      summary: '1日のカロリーを目的に合わせてタンパク質・炭水化物・脂質のグラム数に分け、成人向けの範囲と照らし合わせます。',
+      name: 'Kalkulator makro',
+      summary: 'Bagi kalori harian Anda menjadi gram protein, karbohidrat, dan lemak sesuai tujuan Anda, lalu bandingkan masing-masing dengan rentang untuk orang dewasa.',
     },
   'protein': {
-      name: "タンパク質計算",
+      name: 'Kalkulator protein',
       summary:
-        "体重とグループに応じた1日のタンパク質の目安を、出典付きのg/kgの値から確認できます。",
+        'Lihat rentang kebutuhan protein harian untuk berat badan dan kelompok Anda, berdasarkan nilai gram per kilogram yang bersumber jelas.',
     },
   'sleep': {
-      name: '睡眠時間計算',
-      summary: '年齢区分と起床時刻または就寝時刻を入力すると、推奨される睡眠時間に合う時刻が分かり、成人では約90分の周期での表示もできます。',
+      name: 'Kalkulator tidur',
+      summary:
+        'Pilih kelompok usia dan masukkan jam bangun atau jam tidur untuk melihat waktu yang sesuai dengan durasi tidur yang direkomendasikan, dengan pilihan siklus 90 menit untuk orang dewasa.',
     },
   'tdee': {
-      name: 'TDEE計算',
-      summary: 'ミフリン・セントジョール式で、1日の消費カロリーと目標カロリーの目安を計算します。',
+      name: 'Kalkulator TDEE',
+      summary: 'Perkirakan kalori yang Anda bakar dalam sehari dan target harian dengan persamaan Mifflin-St Jeor.',
     },
   'waist-to-height': {
-      name: 'ウエスト身長比の計算',
-      summary: 'ウエストを身長で割って比とNICEの区分を確認し、ウエストを身長の半分未満に保つという目安も示します。',
+      name: 'Kalkulator rasio pinggang-tinggi badan',
+      summary: 'Bagi lingkar pinggang dengan tinggi badan untuk melihat rasionya dan kategori NICE-nya, dengan pesan untuk menjaga lingkar pinggang di bawah setengah tinggi badan.',
     },
   'water-intake': {
-      name: '水分摂取量計算',
-      summary: 'EFSAと米国ナショナル・アカデミーズが示す1日の水分の目安量（総水分）を並べて、リットルとコップ数で確認できます。',
+      name: 'Kalkulator kebutuhan air minum',
+      summary: 'Lihat kecukupan total air per hari dari EFSA dan US National Academies secara berdampingan, dalam liter dan gelas.',
     },
 };

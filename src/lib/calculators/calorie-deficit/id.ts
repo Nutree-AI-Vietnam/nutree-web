@@ -1,78 +1,79 @@
 import type { CalorieDeficitCopy } from '../types';
 
 export const CALORIE_DEFICIT_ID: CalorieDeficitCopy = {
-  metaTitle: '減量カロリー計算：ペース別の1日の目標カロリー | Nutree',
+  metaTitle: 'Kalkulator defisit kalori: target harian per laju | Nutree',
   metaDescription:
-    '維持カロリーと、週0.25〜1kgのペースに応じた1日の摂取カロリーの不足分を計算します。表示する下限と出典も掲載しています。',
-  h1: '減量カロリー計算（カロリー不足の目安）',
+    'Perkirakan kalori pemeliharaan dan defisit harian untuk laju 0,25 sampai 1 kg per minggu, dengan asupan terendah yang ditampilkan alat ini dan sumbernya.',
+  h1: 'Kalkulator defisit kalori',
   intro:
-    '情報を入力してペースを選ぶと、推定の維持カロリー、そのペースでの1日あたりの不足分、そこから得られる1日の目標カロリーが分かります。目安の根拠となる経験則とその限界も説明します。',
+    'Masukkan data Anda dan pilih laju penurunan untuk melihat perkiraan kalori pemeliharaan, defisit harian untuk laju tersebut, dan target harian yang tersisa, beserta patokan umum di baliknya dan batasannya.',
   form: {
-    legend: 'あなたの情報',
-    pace: 'ペース',
-    paceOption: (amount, unit) => `週${amount}${unit}`,
-    outOfRange: 'このツールは18〜80歳、身長130〜220cm、体重35〜250kgの成人向けです。',
+    legend: 'Data Anda',
+    pace: 'Laju',
+    paceOption: (amount, unit) => `${amount} ${unit} per minggu`,
+    outOfRange: 'Alat ini untuk orang dewasa berusia 18 sampai 80 tahun, dengan tinggi 130–220 cm dan berat 35–250 kg.',
   },
   result: {
-    title: '結果',
-    maintenance: '推定の維持カロリー',
-    deficit: 'このペースでの1日の不足分',
-    target: '1日の目標カロリー',
-    below: '維持カロリーより少ない割合',
-    perDay: 'kcal/日',
+    title: 'Hasil Anda',
+    maintenance: 'Perkiraan kalori pemeliharaan',
+    deficit: 'Defisit harian untuk laju ini',
+    target: 'Target harian',
+    below: 'Di bawah pemeliharaan',
+    perDay: 'kcal/hari',
     belowValue: (percent) => `${percent}%`,
-    floorTitle: '表示する下限',
+    floorTitle: 'Asupan terendah yang ditampilkan',
     floorText: (floor, sex) =>
-      `このペースでは目標が1日${floor}kcalを下回ります。これは、医療の専門家の管理下にない${
-        sex === 'female' ? '女性' : '男性'
-      }についてハーバード・ヘルス・パブリッシングが示す最低ラインです。そのため、推奨ではなく下限の値を表示します。選んだペースは、あなたの体格には速すぎます。`,
-    slowerPace: (pace) => `もっとゆっくりしたペース（${pace}）なら、目標は下限以上に保てます。`,
-    noPaceFits: 'ここで選べる最も遅いペースでも下限を下回ります。医師または管理栄養士に相談してください。',
+      `Dengan laju ini, target akan turun di bawah ${floor} kcal per hari, asupan terendah yang disebutkan Harvard Health Publishing untuk ${
+        sex === 'female' ? 'perempuan' : 'laki-laki'
+      } di luar pengawasan tenaga kesehatan. Jadi alat ini menampilkan batas bawah tersebut, bukan rekomendasi: laju yang Anda pilih terlalu cepat untuk ukuran tubuh Anda.`,
+    slowerPace: (pace) => `Laju yang lebih lambat, ${pace}, akan menjaga target tetap di atas atau sama dengan batas bawah.`,
+    noPaceFits:
+      'Bahkan laju paling lambat di sini pun akan turun di bawah batas bawah. Silakan bicarakan dengan dokter atau ahli gizi terdaftar.',
     fastNote:
-      'このペースは、CDCが「無理のない一定のペース」と説明する週1〜2ポンド（約0.45〜0.9kg）より速くなっています。',
+      'Laju ini lebih cepat daripada 1 sampai 2 pon (sekitar 0,45–0,9 kg) per minggu yang disebut CDC sebagai bertahap dan stabil.',
     adaptNote:
-      '実際の体重の減り方は、この経験則の予測よりゆっくりです。体重が減ると体が適応してエネルギー消費が下がるため、同じ不足分でも時間がたつと減る量は小さくなります。',
+      'Penurunan berat badan yang nyata berjalan lebih lambat daripada perkiraan patokan umum ini: saat berat badan turun, tubuh beradaptasi dan menggunakan lebih sedikit energi, sehingga defisit yang sama mengurangi lebih sedikit seiring waktu.',
   },
   how: {
-    title: '計算方法',
+    title: 'Cara menghitungnya',
     paragraphs: [
-      '維持カロリーは、ミフリン・セントジョール式（成人498人の測定から導かれた式）で求めた安静時のエネルギーに、FAO/WHO/UNUが示す活動レベルの範囲の中間の値を掛けたものです。TDEE計算と同じ数値です。',
-      '体脂肪1kgは約7,700kcalとみなします。これは「1ポンドあたり3,500kcal」という経験則をメートル法にした値です。1日の不足分は、ペース×7,700を7日で割って求めます。たとえば週0.5kgなら、0.5×7,700÷7＝550kcalです。',
-      'ハーバード・ヘルス・パブリッシングは、医療の専門家の管理下にある場合を除き、摂取量は女性で1日1,200kcal、男性で1,500kcalを下回らないようにすべきだとしています。1日の目標がそれより低くなる場合、ツールは目標の代わりにこの下限を表示し、そのペースが体格に対して速すぎることを伝え、もっとゆっくりしたペースを提案します。',
-      '結果の読み方：1日の目標は維持カロリーから不足分を引いた値で、割合は維持カロリーよりどれだけ少ないかを示します。CDCは週1〜2ポンド（0.45〜0.9kg）程度を無理のない一定のペースとしており、このペースで減量した人は体重を維持できる可能性が高いとしています。1kgの選択肢はこの範囲より速いため、注意を表示します。',
-      '経験則は単純化したものです。Hallらの研究（2011）は、この経験則が減量に対する体の適応を考慮していないこと、摂取量の変化への反応は遅く、半減期が約1年であることを示しています。そのため、実際の減量は計算結果より小さくなります。',
+      'Kalori pemeliharaan adalah energi istirahat Anda dari persamaan Mifflin–St Jeor (disusun dari pengukuran 498 orang dewasa) dikalikan nilai tengah rentang FAO/WHO/UNU untuk tingkat aktivitas Anda. Angkanya sama dengan yang ada di kalkulator TDEE.',
+      'Lemak tubuh dianggap menyimpan sekitar 7.700 kcal per kilogram, bentuk metrik dari patokan umum “3.500 kcal per pon”. Defisit harian adalah laju dikali 7.700, dibagi tujuh hari. Contohnya, 0,5 kg per minggu adalah 0,5 × 7.700 ÷ 7 = 550 kcal per hari.',
+      'Harvard Health Publishing menyatakan bahwa asupan sebaiknya tidak turun di bawah 1.200 kcal per hari untuk perempuan atau 1.500 kcal untuk laki-laki, kecuali di bawah pengawasan tenaga kesehatan. Jika target harian lebih rendah dari itu, alat ini menampilkan batas bawah tersebut sebagai ganti target, menyatakan bahwa laju terlalu cepat untuk ukuran tubuh Anda, dan menyarankan laju yang lebih lambat.',
+      'Cara membaca hasilnya: target harian adalah kalori pemeliharaan dikurangi defisit, dan persentasenya menunjukkan seberapa jauh di bawah pemeliharaan. CDC menyebut sekitar 1 sampai 2 pon (0,45–0,9 kg) per minggu sebagai laju yang bertahap dan stabil, dan orang yang menurunkan berat badan dengan laju itu lebih mungkin mempertahankannya; pilihan 1 kg lebih cepat dari rentang tersebut dan diberi tanda.',
+      'Patokan umum ini adalah penyederhanaan. Hall dan rekan-rekannya (2011) menunjukkan bahwa patokan ini mengabaikan cara tubuh beradaptasi terhadap penurunan berat badan, dan bahwa respons terhadap perubahan asupan berjalan lambat, dengan waktu paruh sekitar satu tahun, sehingga penurunan sebenarnya lebih kecil daripada yang ditunjukkan perhitungan.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: 'すべての数値は推定です。維持カロリーは人によって異なり、活動レベルは大まかな区分で、7,700kcalの経験則は実際の体が数週間から数か月でどう反応するかを表すものではありません。このツールは成人向けで、子どもや10代、妊娠中・授乳中の方、病気のある方には適していません。結果は一般的な情報であり、医学的助言、診断、計画ではなく、減量すべきかどうかを示すものでもありません。カロリーを減らす前に、医師または管理栄養士に相談してください。特に、妊娠中の方、18歳未満の方、病気のある方、摂食障害の経験がある方は必ず相談してください。',
+    title: 'Batasan kalkulator ini',
+    text: 'Setiap angka adalah perkiraan. Kalori pemeliharaan berbeda-beda pada setiap orang, tingkat aktivitas adalah rentang yang luas, dan patokan umum 7.700 kcal tidak menggambarkan bagaimana tubuh yang sebenarnya merespons selama berminggu-minggu dan berbulan-bulan. Alat ini untuk orang dewasa; tidak cocok untuk anak-anak dan remaja, ibu hamil atau menyusui, atau orang dengan kondisi medis. Hasilnya adalah informasi umum, bukan nasihat medis, diagnosis, atau rencana, dan tidak menyatakan bahwa Anda harus menurunkan berat badan. Konsultasikan dengan dokter atau ahli gizi terdaftar sebelum Anda mengurangi kalori, terutama jika Anda sedang hamil, berusia di bawah 18 tahun, memiliki kondisi medis, atau pernah mengalami gangguan makan.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Pertanyaan yang sering diajukan',
   faq: [
     {
-      question: '週0.5kgのペースは、1日どれくらいのカロリー不足ですか？',
+      question: 'Seberapa besar defisit kalori untuk laju 0,5 kg per minggu?',
       answer:
-        '体脂肪1kgが約7,700kcalという経験則では、週0.5kgは0.5×7,700÷7＝1日550kcalの不足にあたります。このツールは各数値を10kcal単位に丸めて表示します。',
+        'Berdasarkan patokan umum bahwa satu kilogram lemak tubuh menyimpan sekitar 7.700 kcal, 0,5 kg per minggu berarti defisit 0,5 × 7.700 ÷ 7 = 550 kcal per hari. Kalkulator ini membulatkan setiap angka ke 10 kcal terdekat.',
     },
     {
-      question: '計算より体重の減りが遅いのはなぜですか？',
+      question: 'Mengapa penurunan berat badan saya lebih lambat daripada kata kalkulator?',
       answer:
-        '1kgあたり7,700kcalという経験則は、体の適応を考慮していないためです。体重が減るとエネルギー消費も減り、Hallらの研究（2011）では、摂取量の変化への反応は遅く、半減期は約1年でした。ペースは約束ではなく、上限の目安として考えてください。',
+        'Karena aturan 7.700 kcal per kilogram mengabaikan adaptasi tubuh. Saat berat badan turun, tubuh menggunakan lebih sedikit energi, dan Hall dan rekan-rekannya (2011) menemukan bahwa respons terhadap perubahan asupan berjalan lambat, dengan waktu paruh sekitar satu tahun. Anggap laju ini sebagai perkiraan batas atas, bukan janji.',
     },
     {
-      question: '1日の摂取カロリーの下限はどれくらいですか？',
+      question: 'Berapa jumlah kalori terendah yang sebaiknya saya makan?',
       answer:
-        'ハーバード・ヘルス・パブリッシングは、医療の専門家の管理下にある場合を除き、摂取量は女性で1日1,200kcal、男性で1,500kcalを下回らないようにすべきだとしています。このツールは、これらの下限より低い目標を表示しません。',
+        'Harvard Health Publishing menyatakan bahwa asupan sebaiknya tidak turun di bawah 1.200 kcal per hari untuk perempuan atau 1.500 kcal untuk laki-laki, kecuali di bawah pengawasan tenaga kesehatan. Alat ini tidak pernah menampilkan target di bawah batas tersebut.',
     },
     {
-      question: 'どれくらいが速すぎるペースですか？',
+      question: 'Seberapa cepat yang terlalu cepat?',
       answer:
-        'CDCは週1〜2ポンド（0.45〜0.9kg）程度を無理のない一定のペースとし、このペースで減量した人は体重を維持できる可能性が高いとしています。このツールは、週1kgの選択肢をこの範囲より速いものとして表示し、下限を下回るペースにも注意を表示します。',
+        'CDC menyebut sekitar 1 sampai 2 pon (0,45–0,9 kg) per minggu sebagai laju yang bertahap dan stabil, dan menyatakan bahwa orang yang menurunkan berat badan dengan laju itu lebih mungkin mempertahankannya. Alat ini menandai pilihan 1 kg per minggu sebagai lebih cepat dari rentang tersebut, dan menandai laju apa pun yang akan membawa Anda di bawah batas bawah.',
     },
     {
-      question: '維持カロリーはどれくらい正確ですか？',
+      question: 'Seberapa akurat angka kalori pemeliharaannya?',
       answer:
-        'ミフリン・セントジョール式と一般的な活動レベルの区分から求めた推定値なので、実際の必要量とは異なることがあります。数週間体重が安定しているなら、その間に食べたカロリーのほうが、あなた自身の維持カロリーのよい手がかりになります。',
+        'Angka ini adalah perkiraan dari persamaan Mifflin–St Jeor dan rentang aktivitas yang umum, sehingga kebutuhan Anda yang sebenarnya bisa berbeda. Jika berat badan Anda tetap stabil selama beberapa minggu, kalori yang Anda makan selama waktu itu adalah panduan yang lebih baik untuk kalori pemeliharaan Anda sendiri.',
     },
   ],
 };

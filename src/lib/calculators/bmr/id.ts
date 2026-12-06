@@ -1,72 +1,72 @@
 import type { BmrCopy } from './types';
 
 export const BMR_ID: BmrCopy = {
-  metaTitle: '基礎代謝計算：3つの式を並べて比較 | Nutree',
+  metaTitle: 'Kalkulator BMR: tiga persamaan berdampingan | Nutree',
   metaDescription:
-    'ミフリン・セントジョール式、改訂ハリス・ベネディクト式、体脂肪率を入れるとケッチ・マカードル式で基礎代謝を推定し、並べて表示します。出典付きです。',
-  h1: '基礎代謝計算（BMR）',
+    'Perkirakan laju metabolisme basal Anda dengan Mifflin-St Jeor, Harris-Benedict revisi, dan (dengan lemak tubuh) Katch-McArdle, berdampingan dengan sumbernya.',
+  h1: 'Kalkulator BMR',
   intro:
-    '情報を入力すると、安静時に体が使うエネルギーである基礎代謝（BMR）を、公表されている3つの式で並べて確認できます。',
+    'Masukkan data Anda untuk melihat laju metabolisme basal (BMR), yaitu energi yang digunakan tubuh saat istirahat, dari tiga persamaan yang telah dipublikasikan secara berdampingan.',
   form: {
-    legend: 'あなたの情報',
-    bodyFat: '体脂肪率（任意）',
-    bodyFatHint: 'ケッチ・マカードル式だけが使います。空欄のままなら、ほかの2つを表示します。',
-    bodyFatInvalid: '体脂肪率は3〜60%の範囲で入力してください。ケッチ・マカードル式の値は表示しません。',
-    outOfRange: 'このツールは18〜80歳、身長130〜220cm、体重35〜250kgの成人向けです。',
+    legend: 'Data Anda',
+    bodyFat: 'Lemak tubuh (opsional)',
+    bodyFatHint: 'Hanya persamaan Katch-McArdle yang menggunakannya. Kosongkan untuk melihat dua persamaan lainnya.',
+    bodyFatInvalid: 'Lemak tubuh harus antara 3% dan 60%. Nilai Katch-McArdle tidak ditampilkan.',
+    outOfRange: 'Alat ini untuk orang dewasa berusia 18 sampai 80 tahun, dengan tinggi 130–220 cm dan berat 35–250 kg.',
   },
   result: {
-    title: '結果',
-    perDay: 'kcal/日',
-    mifflin: 'ミフリン・セントジョール式',
-    mifflinNote: 'TDEE計算が使っている式です。',
-    harris: '改訂ハリス・ベネディクト式',
-    harrisNote: 'ロザとシズガル、1984年。',
-    katch: 'ケッチ・マカードル式',
-    katchNote: '除脂肪量（体重から体脂肪を引いた値）を使います。',
-    katchMissing: '体脂肪率を入力すると表示されます。',
-    why: '式によって結果が違うのは、それぞれ異なる集団に合わせて作られ、使う入力も違うためです。2つは性別・年齢・身長・体重を使い、ケッチ・マカードル式は除脂肪量だけを使います。ミフリンらの研究（1990年）は、1919年のオリジナルのハリス・ベネディクト式が、対象者で測定した安静時エネルギーを5%過大に推定したことも示しています。',
-    next: { before: '1日の総エネルギーの目安は、', after: 'で確認できます。' },
+    title: 'Hasil Anda',
+    perDay: 'kcal/hari',
+    mifflin: 'Mifflin-St Jeor',
+    mifflinNote: 'Persamaan yang digunakan kalkulator TDEE.',
+    harris: 'Harris-Benedict revisi',
+    harrisNote: 'Roza dan Shizgal, 1984.',
+    katch: 'Katch-McArdle',
+    katchNote: 'Menggunakan massa tanpa lemak Anda: berat badan dikurangi lemak tubuh.',
+    katchMissing: 'Masukkan lemak tubuh Anda untuk melihat nilai ini.',
+    why: 'Persamaan-persamaan ini berbeda karena masing-masing disusun berdasarkan kelompok orang yang berbeda dan memakai input yang berbeda: dua di antaranya memakai jenis kelamin, usia, tinggi, dan berat badan, sedangkan Katch-McArdle hanya memakai massa tanpa lemak. Mifflin dan rekan-rekannya (1990) juga menemukan bahwa persamaan Harris-Benedict asli tahun 1919 melebih-lebihkan energi istirahat yang diukur sebesar 5% pada sampel mereka.',
+    next: { before: 'Untuk total kebutuhan harian Anda, gunakan ', after: '.' },
   },
   how: {
-    title: '計算方法',
+    title: 'Cara menghitungnya',
     paragraphs: [
-      '基礎代謝は、体が完全に安静にしているときに使うエネルギーです。このページでは公表されている3つの式を示し、どれくらい違うかを確認できます。',
-      'ミフリン・セントジョール式（Mifflinら、1990年）は、間接熱量測定で安静時エネルギーを測った19〜78歳の健康な成人498人から導かれました。10×体重（kg）＋6.25×身長（cm）−5×年齢（歳）に、男性は＋5、女性は−161を加えます。TDEE計算が使う式なので、2つのページで同じ数値が表示されます。',
-      '改訂ハリス・ベネディクト式（ロザとシズガル、1984年）は、1919年のオリジナルの式を337人のデータで調整し直したものです。男性は88.362＋13.397×体重＋4.799×身長−5.677×年齢、女性は447.593＋9.247×体重＋3.098×身長−4.330×年齢で、体重はkg、身長はcmです。著者は、通常の人の安静時エネルギー消費量を14%の精度で推定すると報告しています。',
-      'ケッチ・マカードル式は、370＋21.6×除脂肪量（kg）です。除脂肪量は、体重から入力した体脂肪率分を引いた値です。性別や年齢の項目はないため、結果の確かさは体脂肪率の数値しだいです。ずれた推定値はそのまま結果に反映されます。',
-      '結果の読み方：3つの数値は同じものをkcal/日で推定したもので、10の位に丸めてあり、完全には一致しません。基礎代謝は1日に食べる量ではありません。1日の総エネルギーには活動分も含まれ、それはTDEE計算が加えます。',
+      'BMR adalah energi yang digunakan tubuh saat istirahat total. Halaman ini menampilkan tiga persamaan yang telah dipublikasikan untuk menghitungnya, sehingga Anda bisa melihat seberapa jauh perbedaannya.',
+      'Mifflin-St Jeor (Mifflin dkk., 1990) disusun dari 498 orang dewasa sehat berusia 19–78 tahun yang energi istirahatnya diukur dengan kalorimetri tidak langsung: 10 × berat badan (kg) + 6,25 × tinggi badan (cm) − 5 × usia (tahun), lalu +5 untuk laki-laki atau −161 untuk perempuan. Ini adalah persamaan yang digunakan kalkulator TDEE, sehingga kedua halaman menampilkan angka yang sama.',
+      'Persamaan Harris-Benedict revisi (Roza dan Shizgal, 1984) menyusun ulang persamaan asli tahun 1919 berdasarkan 337 orang. Untuk laki-laki: 88,362 + 13,397 × berat badan + 4,799 × tinggi badan − 5,677 × usia; untuk perempuan: 447,593 + 9,247 × berat badan + 3,098 × tinggi badan − 4,330 × usia, dengan berat dalam kg dan tinggi dalam cm. Para penulis melaporkan bahwa persamaan ini memperkirakan pengeluaran energi istirahat subjek normal dengan presisi 14%.',
+      'Katch-McArdle adalah 370 + 21,6 × massa tubuh tanpa lemak (kg). Massa tanpa lemak adalah berat badan Anda dikurangi porsi lemak tubuh yang Anda masukkan. Persamaan ini tidak memiliki unsur jenis kelamin atau usia, jadi ketepatannya bergantung pada angka lemak tubuh Anda: perkiraan yang meleset akan langsung terbawa ke hasilnya.',
+      'Cara membaca hasilnya: ketiga angka memperkirakan hal yang sama dalam kcal per hari, dibulatkan ke 10 terdekat, dan tidak akan sama persis. BMR bukanlah jumlah yang Anda makan dalam sehari; total energi harian juga mencakup aktivitas, yang ditambahkan oleh kalkulator TDEE.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: 'すべての数値は推定です。式は成人の集団に合わせて作られているため、個人の実際の安静時エネルギーは異なることがあります。ロザとシズガルは自分たちの式の精度を14%と報告しています。ケッチ・マカードル式は体脂肪率の数値に左右され、それ自体も推定です。このツールは成人向けで、子どもや10代、妊娠中・授乳中の方、病気のある方には適していません。結果は一般的な情報であり、医学的助言や診断ではありません。食事を変える前に、医師または管理栄養士に相談してください。特に、妊娠中の方、18歳未満の方、病気のある方、摂食障害の経験がある方は必ず相談してください。',
+    title: 'Batasan kalkulator ini',
+    text: 'Setiap angka adalah perkiraan. Persamaan-persamaan ini disusun berdasarkan kelompok orang dewasa, sehingga energi istirahat sebenarnya pada satu orang bisa berbeda; Roza dan Shizgal melaporkan presisi 14% untuk persamaan mereka. Katch-McArdle bergantung pada angka lemak tubuh Anda, yang juga merupakan perkiraan. Alat ini untuk orang dewasa; tidak cocok untuk anak-anak dan remaja, ibu hamil atau menyusui, atau orang dengan kondisi medis. Hasilnya adalah informasi umum, bukan nasihat medis atau diagnosis. Konsultasikan dengan dokter atau ahli gizi terdaftar sebelum Anda mengubah pola makan, terutama jika Anda sedang hamil, berusia di bawah 18 tahun, memiliki kondisi medis, atau pernah mengalami gangguan makan.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Pertanyaan yang sering diajukan',
   faq: [
     {
-      question: '基礎代謝とは何ですか？',
+      question: 'Apa itu BMR?',
       answer:
-        '基礎代謝は、体が安静時に使うエネルギーです。このページの式は、性別・年齢・身長・体重、または除脂肪量から、kcal/日で推定します。',
+        'Laju metabolisme basal adalah energi yang digunakan tubuh saat istirahat. Persamaan di halaman ini memperkirakannya dalam kcal per hari dari jenis kelamin, usia, tinggi, dan berat badan, atau dari massa tanpa lemak.',
     },
     {
-      question: 'TDEE計算はどの式を使っていますか？',
+      question: 'Persamaan mana yang digunakan kalkulator TDEE?',
       answer:
-        'ミフリン・セントジョール式です。この式についてここに表示する基礎代謝は、TDEE計算が活動レベルを掛ける前の出発点となる数値です。',
+        'Mifflin-St Jeor. BMR yang ditampilkan di sini untuk persamaan tersebut adalah angka awal kalkulator TDEE sebelum menerapkan tingkat aktivitas.',
     },
     {
-      question: '3つの結果が違うのはなぜですか？',
+      question: 'Mengapa ketiga hasilnya berbeda?',
       answer:
-        'それぞれの式は異なる集団に合わせて作られ、使う入力も違います。ミフリン・セントジョール式（成人498人、1990年）と改訂ハリス・ベネディクト式（337人、1984年）は性別・年齢・身長・体重を使い、ケッチ・マカードル式は除脂肪量だけを使います。3つの数値が完全に一致することはまれで、どれもあなた自身の体を測った値ではありません。',
+        'Setiap persamaan disusun berdasarkan orang yang berbeda dan memakai input yang berbeda. Mifflin-St Jeor (498 orang dewasa, 1990) dan persamaan Harris-Benedict revisi (337 orang, 1984) memakai jenis kelamin, usia, tinggi, dan berat badan; Katch-McArdle hanya memakai massa tanpa lemak. Ketiga angka jarang sama persis, dan tidak satu pun merupakan hasil pengukuran tubuh Anda sendiri.',
     },
     {
-      question: '体脂肪率は入力する必要がありますか？',
+      question: 'Apakah saya perlu memasukkan lemak tubuh?',
       answer:
-        'いいえ。入力しなければ最初の2つの式が表示されます。入力すると、除脂肪量を使うケッチ・マカードル式が加わります。その値は、体脂肪率の推定がどれだけ正確かに左右されます。',
+        'Tidak. Tanpa itu Anda mendapatkan dua persamaan pertama. Dengan itu halaman ini menambahkan Katch-McArdle, yang memakai massa tanpa lemak, dan ketepatan nilainya bergantung pada perkiraan lemak tubuh Anda.',
     },
     {
-      question: '基礎代謝は、食べるべきカロリーのことですか？',
+      question: 'Apakah BMR adalah jumlah kalori yang harus saya makan?',
       answer:
-        'いいえ。基礎代謝は安静時のエネルギーです。1日の総エネルギーには活動分も含まれ、何をどれだけ食べるかは人それぞれの状況によります。TDEE計算は、ミフリン・セントジョール式の値に活動レベルを加えます。このページは情報の提供であり、計画ではありません。',
+        'Bukan. BMR adalah energi saat istirahat. Total energi harian juga mencakup aktivitas, dan apa yang Anda makan bergantung pada kondisi Anda sendiri; kalkulator TDEE menambahkan tingkat aktivitas ke angka Mifflin-St Jeor. Halaman ini memberikan informasi, bukan rencana.',
     },
   ],
 };

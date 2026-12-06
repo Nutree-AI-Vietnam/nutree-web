@@ -1,81 +1,70 @@
 import type { BmiCopy } from '../types';
 
 export const BMI_ID: BmiCopy = {
-  metaTitle: 'BMI計算：体格指数とWHO・日本の肥満度判定 | Nutree',
+  metaTitle: 'Kalkulator BMI: indeks massa tubuh dan kategori WHO | Nutree',
   metaDescription:
-    '身長と体重からBMIを計算し、WHOの成人区分、日本肥満学会の判定、アジア人向けのWHO基準値、身長に合った体重の範囲を確認できます。',
-  h1: 'BMI計算（体格指数）',
+    'Hitung BMI dari tinggi dan berat badan, lihat kategori dewasa WHO, titik tindakan WHO tambahan untuk populasi Asia, dan rentang berat untuk tinggi Anda.',
+  h1: 'Kalkulator BMI',
   intro:
-    '年齢・身長・体重を入力すると、BMI（体格指数）と、世界保健機関（WHO）および日本肥満学会の成人向け区分が分かります。',
+    'Masukkan usia, tinggi badan, dan berat badan Anda untuk mengetahui indeks massa tubuh (BMI) beserta kategori dewasanya menurut Organisasi Kesehatan Dunia (WHO).',
   form: {
-    legend: 'あなたの情報',
-    asian: 'アジア人向けのWHO基準値も表示する',
-    asianHint: 'WHOは、BMIが25未満でも2型糖尿病や心血管疾患のリスクが高い人がアジアには多いと報告しています。',
-    outOfRange: 'このツールは18〜100歳、身長120〜230cm、体重30〜300kgの成人が対象です。',
+    legend: 'Data Anda',
+    asian: 'Tampilkan juga titik tindakan WHO untuk populasi Asia',
+    asianHint: 'WHO menemukan bahwa banyak orang Asia sudah memiliki risiko diabetes tipe 2 dan penyakit jantung yang lebih tinggi pada BMI di bawah 25.',
+    outOfRange: 'Alat ini untuk orang dewasa berusia 18 sampai 100 tahun, dengan tinggi 120–230 cm dan berat 30–300 kg.',
   },
   result: {
-    title: '結果',
+    title: 'Hasil Anda',
     bmi: 'BMI',
-    category: 'WHOの区分',
-    healthy: 'BMI 18.5〜24.9に当たる体重',
-    healthyValue: (low, high, unit) => `${low}〜${high} ${unit}`,
-    asianBelow: 'あなたのBMIは、アジア人向けの最初の基準値（23.0）より低い値です。',
+    category: 'Kategori WHO',
+    healthy: 'Berat badan pada BMI 18,5–24,9',
+    healthyValue: (low, high, unit) => `${low}–${high} ${unit}`,
+    asianBelow: 'BMI Anda berada di bawah titik tindakan pertama untuk populasi Asia (23,0).',
     asianReached: (point) =>
-      `あなたのBMIは、アジア人向けのWHO基準値（23.0、27.5、32.5、37.5）のうち ${point} に達しています。`,
+      `BMI Anda telah mencapai titik ${point} dari titik tindakan WHO untuk populasi Asia (23,0; 27,5; 32,5; 37,5).`,
   },
   categories: {
-    underweight: '低体重',
-    normal: '普通体重',
-    overweight: '過体重（前肥満）',
-    obese1: '肥満クラスI',
-    obese2: '肥満クラスII',
-    obese3: '肥満クラスIII',
-  },
-  national: {
-    label: '日本肥満学会の判定',
-    japan: {
-      low: '低体重',
-      normal: '普通体重',
-      obese1: '肥満（1度）',
-      obese2: '肥満（2度）',
-      obese3: '肥満（3度・高度肥満）',
-      obese4: '肥満（4度・高度肥満）',
-    },
+    underweight: 'Berat badan kurang',
+    normal: 'Rentang normal',
+    overweight: 'Kelebihan berat badan (pra-obesitas)',
+    obese1: 'Obesitas kelas I',
+    obese2: 'Obesitas kelas II',
+    obese3: 'Obesitas kelas III',
   },
   how: {
-    title: '計算方法',
+    title: 'Cara menghitungnya',
     paragraphs: [
-      'BMIは体重（kg）を身長（m）の2乗で割った値です。例：65kg、1.70mなら 65 ÷ 2.89 ＝ 22.5。',
-      'WHOの成人区分は、18.50未満が低体重、18.50〜24.99が普通体重、25.00〜29.99が過体重（前肥満）、30.00〜34.99が肥満クラスI、35.00〜39.99がクラスII、40.00以上がクラスIIIです。この値は男女共通で、年齢に関係なく同じです。',
-      '日本肥満学会はBMI 25以上を「肥満」とし、25以上30未満を1度、30以上35未満を2度、35以上40未満を3度、40以上を4度に分けます。35以上は高度肥満です。ただし、BMI 25以上でも医学的に減量が必要とは限りません。',
-      '2004年、WHOの専門家会議は上記の基準を国際分類として維持したうえで、アジア人向けに公衆衛生上の基準値として23.0、27.5、32.5、37.5を示しました。このツールは到達した基準値を表示するだけで、区分は変わりません。',
-      '体重の範囲は、入力した身長でBMI 18.5と24.9に当たる体重です。',
+      'BMI adalah berat badan dalam kilogram dibagi tinggi badan dalam meter yang dikuadratkan. Contohnya, 65 kg dan 1,70 m menghasilkan 65 ÷ 2,89 = 22,5.',
+      'WHO mengelompokkan orang dewasa seperti ini: di bawah 18,50 adalah berat badan kurang; 18,50–24,99 adalah rentang normal; 25,00–29,99 adalah kelebihan berat badan (pra-obesitas); 30,00–34,99 adalah obesitas kelas I; 35,00–39,99 adalah kelas II; 40,00 ke atas adalah kelas III. Nilai-nilai ini sama untuk laki-laki dan perempuan serta di semua usia.',
+      'Pada tahun 2004, konsultasi pakar WHO mempertahankan batas-batas ini sebagai klasifikasi internasional dan menetapkan titik tindakan kesehatan masyarakat tambahan untuk populasi Asia pada 23,0; 27,5; 32,5; dan 37,5. Alat ini memberi tahu titik mana yang telah Anda capai; alat ini tidak mengubah kategori di atas.',
+      'Rentang berat badan adalah berat pada BMI 18,5 dan 24,9 untuk tinggi badan yang Anda masukkan.',
     ],
   },
   limits: {
-    title: 'BMIの限界',
-    text: 'BMIは身長と体重だけで計算するため、筋肉と脂肪を区別できず、脂肪のつき方も分かりません。同じBMIでも体脂肪の量は人によって異なり、WHOの基準値は年齢で変わらないため、高齢の方には目安にとどまります。BMIは成人向けで、子どもや青少年には使えません。妊娠中の方やスポーツ選手は別の方法で評価する必要があります。結果は一般的な情報であり、医学的助言や診断ではありません。体重については、特に妊娠中、持病がある、摂食障害の経験がある場合は、医師に相談してください。',
+    title: 'Batasan BMI',
+    text: 'BMI hanya menggunakan tinggi dan berat badan, sehingga tidak bisa membedakan otot dari lemak dan tidak menunjukkan di mana lemak tersimpan. BMI yang sama bisa berarti jumlah lemak tubuh yang berbeda, dan nilai WHO tidak berubah sesuai usia, jadi bagi lansia angka ini hanyalah panduan kasar. BMI ditujukan untuk orang dewasa, bukan untuk anak-anak dan remaja; ibu hamil dan atlet perlu dinilai dengan cara lain. Hasilnya adalah informasi umum, bukan nasihat medis atau diagnosis. Tanyakan kepada dokter tentang berat badan Anda, terutama jika Anda sedang hamil, memiliki kondisi medis, atau pernah mengalami gangguan makan.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Pertanyaan yang sering diajukan',
   faq: [
     {
-      question: 'BMIはいくつなら普通ですか？',
+      question: 'Berapa BMI yang normal?',
       answer:
-        'WHOの成人区分では、BMI 18.5〜24.99が普通体重です。日本肥満学会の区分でも18.5以上25未満が普通体重です。アジア人向けにWHOは23.0を基準値に加えています。BMIが25未満でも2型糖尿病や心血管疾患のリスクが高い人が多いためです。',
+        'Menurut klasifikasi dewasa WHO, BMI 18,5 sampai 24,99 adalah rentang normal. Untuk populasi Asia, WHO menambahkan titik tindakan pada 23,0, karena banyak orang Asia sudah memiliki risiko diabetes tipe 2 dan penyakit jantung yang lebih tinggi pada BMI di bawah 25.',
     },
     {
-      question: 'BMIはどう計算しますか？',
-      answer: 'BMIは体重（kg）を身長（m）の2乗で割って求めます。体重65kg、身長1.70mの人のBMIは約22.5です。',
+      question: 'Bagaimana cara menghitung BMI?',
+      answer:
+        'BMI adalah berat badan dalam kilogram dibagi kuadrat tinggi badan dalam meter. Seseorang dengan berat 65 kg dan tinggi 1,70 m memiliki BMI sekitar 22,5.',
     },
     {
-      question: 'BMIが自分の体を正しく表さないことはありますか？',
+      question: 'Mengapa BMI mungkin tidak mencerminkan kondisi tubuh saya?',
       answer:
-        'あります。BMIは筋肉と脂肪を区別できないため、筋肉質の人は体脂肪が少なくてもBMIが高くなることがあります。また、脂肪がつく場所も分かりません。同じBMIでも、お腹まわり（内臓脂肪）に脂肪が多いほうが、腰や太ももに多い場合より代謝面のリスクが高くなります。WHOも、BMIは腹囲などの脂肪の分布を示す指標とあわせて見る必要があるとしています。妊娠中の方やスポーツ選手にはBMIは当てはまりません。',
+        'BMI tidak bisa membedakan otot dari lemak, sehingga orang yang berotot bisa memiliki BMI tinggi dengan sedikit lemak tubuh. BMI juga tidak menunjukkan di mana lemak tersimpan: lemak perut membawa risiko metabolik yang lebih besar daripada lemak di pinggul dan paha, itulah sebabnya WHO menyatakan BMI sebaiknya dibaca bersama ukuran distribusi lemak seperti lingkar pinggang. BMI tidak berlaku untuk ibu hamil atau atlet.',
     },
     {
-      question: 'BMIの結果はどう受け止めればよいですか？',
+      question: 'Apa yang sebaiknya saya lakukan dengan hasil BMI saya?',
       answer:
-        '腹囲、健康状態、生活習慣とあわせて見る参考値として受け止め、気になる場合は医師に相談してください。このツールは体重を増やす・減らすことを勧めるものではありません。',
+        'Anggap sebagai satu angka acuan di samping ukuran lingkar pinggang, kesehatan, dan gaya hidup Anda, dan tanyakan kepada dokter jika Anda khawatir. Alat ini tidak menyarankan Anda untuk menaikkan atau menurunkan berat badan.',
     },
   ],
 };

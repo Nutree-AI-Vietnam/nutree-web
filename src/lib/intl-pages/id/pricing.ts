@@ -2,90 +2,90 @@ import type { LegalPageContent } from '../../legal-content';
 import { LEGAL_COMPANY } from '../../legal-company';
 
 export const pricing: LegalPageContent = {
-  title: '価格ポリシー',
+  title: 'Kebijakan Harga',
   description:
-    'Nutreeのサブスクリプション価格がどのように開示され、確認されるかを説明します。正確な金額は、お支払いの前にアプリ内で表示されます。',
-  toc: '目次',
-  backHome: 'ホームに戻る',
-  home: 'ホーム',
-  copyright: 'Nutree. All rights reserved.',
-  links: { privacy: 'プライバシーポリシー', terms: '利用規約' },
+    'Cara harga langganan Nutree diungkapkan dan dikonfirmasi. Jumlah pastinya ditampilkan di aplikasi sebelum Anda membayar.',
+  toc: 'Daftar Isi',
+  backHome: 'Kembali ke Beranda',
+  home: 'Beranda',
+  copyright: 'Nutree. Hak cipta dilindungi undang-undang.',
+  links: { privacy: 'Kebijakan Privasi', terms: 'Ketentuan Layanan' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
   updatedDate: '28/11/2026',
   version: '1.1',
   sections: [
     {
-      title: '本ポリシーについて',
+      title: 'Tentang kebijakan ini',
       body: [
-        `文書番号 03/2026/CSG-NT。本価格ポリシーは、${LEGAL_COMPANY.legalNameEn}（商号：${LEGAL_COMPANY.tradeName}）がベトナムで提供するNutreeのデジタルサブスクリプションプランに適用されます。`,
-        `企業登録番号：${LEGAL_COMPANY.taxId}。登録住所：${LEGAL_COMPANY.addressEn}。ウェブサイト：${LEGAL_COMPANY.websiteDisplay}。サポート：${LEGAL_COMPANY.email}。`,
-        '本ポリシーは、ベトナムの価格、消費者保護、および電子商取引に関する規則を参照して作成されています。',
-        'ご購入は、Appleのアプリ内課金、Google Playのアプリ内課金、Paddleのウェブ決済、または1回限りのVietQRによる銀行振込を通じて完了します。',
+        `Dokumen 03/2026/CSG-NT. Kebijakan Harga ini berlaku untuk paket langganan digital Nutree yang ditawarkan di Vietnam oleh ${LEGAL_COMPANY.legalNameEn} (nama dagang: ${LEGAL_COMPANY.tradeName}).`,
+        `Nomor registrasi perusahaan: ${LEGAL_COMPANY.taxId}. Alamat terdaftar: ${LEGAL_COMPANY.addressEn}. Situs web: ${LEGAL_COMPANY.websiteDisplay}. Dukungan: ${LEGAL_COMPANY.email}.`,
+        'Kebijakan ini disusun dengan mengacu pada peraturan Vietnam tentang harga, perlindungan konsumen, dan perdagangan elektronik.',
+        'Pembelian diselesaikan melalui pembelian dalam aplikasi Apple, pembelian dalam aplikasi Google Play, checkout web Paddle, atau transfer bank VietQR satu kali.',
       ],
     },
     {
-      title: '価格が提示される場所',
+      title: 'Di mana harga ditampilkan',
       body: [
-        '本ポリシーのページでは、価格を定めていません。本ウェブサイトのベトナム向けVietQR決済では、振込の前に、その画面に年額が表示されます。Appleでは、Appleの確認シートに金額が表示されます。Google Playでは、Google Play内に金額が表示されます。Paddleでは、Paddleの決済画面に金額が表示されます。お客様がご利用の画面で確認された金額が、その購入の金額となります。',
+        'Halaman kebijakan ini tidak menetapkan harga. Checkout VietQR berbahasa Vietnam di situs web ini menampilkan jumlah tahunan di layar tersebut sebelum Anda mentransfer. Apple menampilkan jumlahnya di lembar konfirmasi Apple. Google Play menampilkan jumlahnya di Google Play. Paddle menampilkan jumlahnya di checkout Paddle. Jumlah yang Anda konfirmasi di layar yang Anda gunakan adalah jumlah untuk pembelian tersebut.',
       ],
     },
     {
-      title: 'プランの種類',
+      title: 'Jenis paket',
       body: [
-        'Apple、Google Play、およびPaddleでは、自動更新のプランが提供される場合があります。プラン名、期間、および価格は、お客様が確認する前に、そのチャネル上に表示されます。本ページでは、それらの価格は掲載していません。',
-        'ウェブサイトのVietQR決済では、1つのプラン、すなわち1回限りの年間振込のみを提供しています。月額のVietQRプランは提供していません。VietQRは自動更新されません。更新されるプランの解約方法：[キャンセルと返金](/id/cancellation)。',
+        'Apple, Google Play, dan Paddle dapat menawarkan paket yang diperpanjang otomatis. Nama paket, periode, dan harga muncul di saluran tersebut sebelum Anda mengonfirmasi. Halaman ini tidak mencantumkan harga-harga tersebut.',
+        'Checkout VietQR di situs web menawarkan satu paket: transfer tahunan satu kali. Tidak ada paket VietQR bulanan. VietQR tidak diperpanjang secara otomatis. Cara membatalkan paket yang diperpanjang: [Pembatalan & Pengembalian Dana](/id/cancellation).',
       ],
     },
     {
-      title: '購入後に利用できる内容',
+      title: 'Apa yang Anda dapatkan setelah pembelian',
       body: [
-        'お支払いが確認されると、お客様のアカウントでは、取引時点の購入画面に記載された有料機能（たとえば、パーソナライズされた栄養プランの作成、食事の記録および分析ツール、進捗の追跡、および当社が公開するその他のNutree機能）が利用可能になります。',
-        '正確な機能の一覧は、お客様が確認する前に表示されます。当社は、安全上、法令上、プラットフォームの規則上、または正当な技術上の理由により変更が必要な場合を除き、お客様がすでに支払った期間について中核となる有料アクセスを取り除くことなく、機能を改善または置き換えることがあります。お客様に重大な影響を及ぼす変更については、お知らせします。',
+        'Setelah pembayaran dikonfirmasi, akun Anda membuka fitur berbayar yang dijelaskan di layar pembelian pada saat transaksi Anda—misalnya perencanaan nutrisi yang dipersonalisasi, alat pencatatan dan analisis makanan, pelacakan progres, dan fitur Nutree lain yang kami publikasikan.',
+        'Daftar fitur yang pasti ditampilkan sebelum Anda mengonfirmasi. Kami dapat menyempurnakan atau mengganti fitur dari waktu ke waktu tanpa menghapus akses berbayar inti untuk periode yang sudah Anda bayar, kecuali jika perubahan diperlukan demi keselamatan, hukum, aturan platform, atau alasan teknis yang sah. Kami akan memberi tahu Anda tentang perubahan yang berdampak material bagi Anda.',
       ],
     },
     {
-      title: '表示価格と最終的な請求額',
+      title: 'Harga yang ditampilkan dan tagihan akhir',
       body: [
-        '各チャネルは、お客様が確認する前に金額を表示します。Appleのアプリ内課金についてはApple、Google Playでの購入についてはGoogle Play、Paddleの決済についてはPaddleの決済画面、VietQRについては1回限りの振込金額として、それぞれ表示されます。',
-        'そのチャネルでお客様が確認した金額が、その購入の金額です。本ページでは、価格を公表していません。税金や通貨の表示は、そのチャネルに従います。',
+        'Setiap saluran menampilkan jumlahnya sebelum Anda mengonfirmasi. Apple menampilkannya untuk pembelian dalam aplikasi Apple, Google Play untuk pembelian Google Play, Paddle di checkout Paddle, dan VietQR sebagai jumlah transfer satu kali.',
+        'Jumlah yang Anda konfirmasi di saluran tersebut adalah jumlah untuk pembelian itu. Halaman ini tidak memublikasikan harga. Tampilan pajak atau mata uang mengikuti saluran tersebut.',
       ],
     },
     {
-      title: 'プロモーションコード、紹介、特別オファー',
+      title: 'Kode promo, referral, dan penawaran khusus',
       body: [
-        'Nutreeは、購入前にプロモーションコードまたは紹介コードの利用を認めたり、期間限定のオファーや価格に関する実験を実施したりすることがあります。',
-        '各プログラムには、それぞれ独自の適格要件、期間、対象者、利用制限、および割引があります。オファーは現金と交換できず、当社が別途示す場合を除き併用できません。また、期限切れ、対象外、使用済み、または不正利用の場合は、お断りすることがあります。',
-        'オファーによりお客様が支払う金額が変わる場合でも、その金額は、お支払いの前に、お客様が確認するチャネル（Apple、Google Play、Paddle、またはVietQRの画面）に表示されます。',
+        'Nutree dapat mengizinkan kode promo atau kode referral sebelum pembelian, atau menjalankan penawaran waktu terbatas atau eksperimen harga.',
+        'Setiap program memiliki ketentuan kelayakan, durasi, sasaran, batas penggunaan, dan diskonnya sendiri. Penawaran tidak dapat ditukar dengan uang tunai, tidak dapat digabungkan kecuali kami menyatakannya, dan dapat ditolak jika sudah kedaluwarsa, tidak memenuhi syarat, sudah digunakan, atau disalahgunakan.',
+        'Jika suatu penawaran mengubah jumlah yang Anda bayar, jumlah tersebut tetap muncul di saluran tempat Anda mengonfirmasi — Apple, Google Play, Paddle, atau layar VietQR — sebelum Anda membayar.',
       ],
     },
     {
-      title: '自動更新と価格の変更',
+      title: 'Perpanjangan otomatis dan perubahan harga',
       body: [
-        'Apple、Google Play、およびPaddleでの購入は、お客様がそのチャネルで解約するまで更新される場合があります。次回の請求額は、そのチャネルが表示する金額です。VietQRは自動更新されません。本ページでは、更新時の価格を定めていません。',
-        '当社は、今後の請求サイクルの価格を調整することがあります。プラットフォームが求める場合、お客様に通知され、新しい価格への同意が必要となることがあります。お客様がすでに支払ったサイクルの期間分について、追加の料金は請求しません。',
-        'ある時点で表示された価格が、今後変更されないことを約束するものではありません。プロモーション価格は、そのオファーについて公表された条件の下でのみ適用されます。',
+        'Pembelian melalui Apple, Google Play, dan Paddle dapat diperpanjang hingga Anda membatalkannya di saluran tersebut. Tagihan berikutnya adalah tagihan yang ditampilkan oleh saluran tersebut. VietQR tidak diperpanjang secara otomatis. Halaman ini tidak menetapkan harga perpanjangan.',
+        'Kami dapat menyesuaikan harga untuk siklus mendatang. Jika diwajibkan oleh platform, Anda akan diberi tahu dan mungkin perlu menyetujui harga baru. Kami tidak akan menagih biaya tambahan untuk bagian siklus yang sudah Anda bayar.',
+        'Harga yang ditampilkan pada suatu waktu bukanlah janji bahwa harga tersebut tidak akan pernah berubah. Harga promosi hanya berlaku sesuai ketentuan yang dipublikasikan untuk penawaran tersebut.',
       ],
     },
     {
-      title: '価格が正しくないと思われる場合',
+      title: 'Jika harga tampak salah',
       body: [
-        'Nutreeの画面と、Apple、Google Play、Paddle、またはVietQRの画面に表示される確認金額が異なる場合は、確認する前に、そのチャネル上の金額をご確認ください。',
-        `完了した請求が正しくないと思われる場合は、そのチャネルの領収書を添えて、[Facebook Messenger](https://m.me/1019820571221637)または ${LEGAL_COMPANY.email} までご連絡ください。[支払い](/id/payment)および[キャンセルと返金](/id/cancellation)もご覧ください。`,
+        'Jika layar Nutree dan jumlah konfirmasi di Apple, Google Play, Paddle, atau layar VietQR berbeda, periksa jumlah di saluran tersebut sebelum Anda mengonfirmasi.',
+        `Jika tagihan yang sudah selesai tampak salah, hubungi [Facebook Messenger](https://m.me/1019820571221637) atau ${LEGAL_COMPANY.email} dengan menyertakan bukti pembayaran dari saluran tersebut. Lihat [Pembayaran](/id/payment) dan [Pembatalan & Pengembalian Dana](/id/cancellation).`,
       ],
     },
     {
-      title: 'お問い合わせ',
+      title: 'Kontak',
       body: [
-        `本価格ポリシーに関するご質問：${LEGAL_COMPANY.legalNameEn}、メールアドレス：${LEGAL_COMPANY.email}、ウェブサイト：${LEGAL_COMPANY.websiteDisplay}。`,
-        '関連ページ：[支払いポリシー](/id/payment) · [キャンセルと返金](/id/cancellation) · [苦情](/id/complaints)。',
+        `Pertanyaan tentang Kebijakan Harga ini: ${LEGAL_COMPANY.legalNameEn}; email ${LEGAL_COMPANY.email}; situs web ${LEGAL_COMPANY.websiteDisplay}.`,
+        'Terkait: [Kebijakan Pembayaran](/id/payment) · [Pembatalan & Pengembalian Dana](/id/cancellation) · [Keluhan](/id/complaints).',
       ],
     },
     {
-      title: '効力発生と更新',
+      title: 'Keberlakuan dan pembaruan',
       body: [
-        `本ポリシーは、${LEGAL_COMPANY.tradeName}が提供するNutree製品について、${LEGAL_COMPANY.effectiveDate}に、バージョン${LEGAL_COMPANY.version}として効力を生じます。`,
-        '当社は、本ポリシーを公式ウェブサイトまたはアプリ内（あるいはその両方）で公表します。重要な変更については、法令により直ちに効力を生じさせる必要がある場合を除き、変更が適用される前に、効力発生日を更新し、適切な方法でお客様にお知らせします。',
-        '価格の提示方法または請求条件に重要な変更がある場合、当社は、必要に応じて、本ポリシーおよびアプリ内の購入画面を更新します。',
+        `Kebijakan ini berlaku mulai ${LEGAL_COMPANY.effectiveDate}, versi ${LEGAL_COMPANY.version}, untuk produk Nutree yang disediakan oleh ${LEGAL_COMPANY.tradeName}.`,
+        'Kami memublikasikan kebijakan ini di situs web resmi kami dan/atau di aplikasi. Untuk perubahan material, kami akan memperbarui tanggal berlaku dan memberi tahu Anda dengan cara yang sesuai sebelum perubahan berlaku, kecuali hukum mewajibkan perubahan berlaku seketika.',
+        'Jika penyajian harga atau ketentuan penagihan berubah secara material, kami memperbarui kebijakan ini dan layar pembelian dalam aplikasi sesuai kebutuhan.',
       ],
     },
   ],

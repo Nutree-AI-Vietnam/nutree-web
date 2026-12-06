@@ -1,76 +1,76 @@
 import type { WaterIntakeCopy } from './types';
 
 export const WATER_INTAKE_ID: WaterIntakeCopy = {
-  metaTitle: '水分摂取量計算：EFSAと米国の目安量を比較 | Nutree',
+  metaTitle: 'Kalkulator kebutuhan air minum: nilai EFSA dan AS | Nutree',
   metaDescription:
-    'EFSAと米国ナショナル・アカデミーズが示す1日の総水分の目安量を、性別・妊娠・授乳別に並べて表示し、リットルとコップ数で確認できます。',
-  h1: '水分摂取量計算（1日の総水分の目安）',
+    'Lihat kecukupan total air per hari dari EFSA dan US National Academies berdampingan, menurut jenis kelamin, kehamilan, atau menyusui, dalam liter dan gelas.',
+  h1: 'Kalkulator kebutuhan air minum',
   intro:
-    'あなたの区分を選ぶと、1日の総水分の目安量を、公表されている2つの基準（欧州のEFSAと米国のナショナル・アカデミーズ）で並べて確認できます。',
+    'Pilih kelompok Anda untuk melihat kecukupan asupan total air per hari dari dua acuan yang telah dipublikasikan secara berdampingan: EFSA di Eropa dan National Academies di Amerika Serikat.',
   form: {
-    legend: 'あなたの情報',
-    group: '区分',
-    groups: { woman: '女性', man: '男性', pregnant: '妊娠中の女性', breastfeeding: '授乳中の女性' },
-    reference: '表示する基準',
-    references: { both: '両方を並べて表示', efsa: 'EFSA（欧州）', nam: 'ナショナル・アカデミーズ（米国）' },
-    adultsOnly: '値は成人向けです（EFSA：18歳以上）。子どもや10代には別の値があり、このページでは表示しません。',
+    legend: 'Data Anda',
+    group: 'Kelompok',
+    groups: { woman: 'Perempuan', man: 'Laki-laki', pregnant: 'Ibu hamil', breastfeeding: 'Ibu menyusui' },
+    reference: 'Acuan yang ditampilkan',
+    references: { both: 'Keduanya berdampingan', efsa: 'EFSA (Eropa)', nam: 'National Academies (AS)' },
+    adultsOnly: 'Nilai ini untuk orang dewasa (EFSA: usia 18 tahun ke atas). Anak-anak dan remaja memiliki nilai berbeda yang tidak ditampilkan di halaman ini.',
   },
   result: {
-    title: '基準値',
-    efsaTitle: 'EFSA（欧州食品安全機関、2010年）',
-    efsaNote: '総水分の目安量：飲料水、そのほかの飲み物、食べ物に含まれる水分を合わせた値です。',
-    namTitle: '米国ナショナル・アカデミーズ（2004年）',
-    namNote: '温和な気候で暮らす、健康で身体活動の少ない人の総水分の目安量です。',
-    total: '1日の総水分',
-    litres: (litres) => `${litres}L`,
-    drinksShare: (percent) => `飲み物から（約${percent}%）`,
-    drinks: 'コップに換算',
-    glasses: (glasses, ml) => `${ml}mlのコップで約${glasses}杯`,
-    efsaNoSplit: 'このページでは、EFSAの値を飲み物と食べ物に分けて表示しません。',
-    namNotShown: 'このページでは、妊娠中・授乳中についてのナショナル・アカデミーズの値は表示しません。',
+    title: 'Nilai acuan',
+    efsaTitle: 'EFSA, European Food Safety Authority (2010)',
+    efsaNote: 'Kecukupan asupan total air: air minum, minuman lain, dan air dalam makanan.',
+    namTitle: 'US National Academies (2004)',
+    namNote: 'Kecukupan asupan total air untuk orang sehat yang kurang aktif di iklim sedang.',
+    total: 'Total air per hari',
+    litres: (litres) => `${litres} L`,
+    drinksShare: (percent) => `Dari minuman (sekitar ${percent}%)`,
+    drinks: 'Dalam gelas',
+    glasses: (glasses, ml) => `Sekitar ${glasses} gelas berukuran ${ml} ml`,
+    efsaNoSplit: 'Halaman ini tidak membagi nilai EFSA menjadi minuman dan makanan.',
+    namNotShown: 'Halaman ini tidak menampilkan nilai National Academies untuk kehamilan atau menyusui.',
     heatNote:
-      '水分の必要量は、暑さや運動で増えます。これらの値はそのような場合を含んでおらず、このページはその数値を示しません。',
+      'Kebutuhan air meningkat saat cuaca panas dan saat berolahraga. Nilai ini tidak mencakup kondisi tersebut, dan halaman ini tidak memberikan angka untuknya.',
   },
   how: {
-    title: 'しくみ',
+    title: 'Cara kerjanya',
     paragraphs: [
-      'このページは、体重や活動量から計算しません。選んだ区分について、公表されている2つの目安量を並べて表示し、機関によって数値が異なることを確認できるようにしています。',
-      'EFSA（2010年）は、18歳以上の成人の総水分の目安量を、女性は1日2.0L、男性は2.5L、妊娠中は2.3L、授乳中は2.7Lとしています。EFSAの表には、これらの値が、飲料水やミネラルウォーターを含むあらゆる飲み物の水分と、食べ物に含まれる水分を含むと記されています。',
-      '米国ナショナル・アカデミーズ（2004年）は、温和な気候で暮らす健康で身体活動の少ない人について、総水分を女性で1日約2.7L、男性で約3.7Lとしています。総水分の約80%は飲料水とカフェイン入りを含む飲み物から、残りの20%は食べ物から得られるとしています。このページはその割合を使って飲み物だけの量を示します。2.7Lの80%は2.2L、3.7Lの80%は3.0Lです。',
-      'コップは250mlで、このページのために決めた大きさです。飲み物だけで2.2Lは約9杯、3.0Lは約12杯です。',
-      '結果の読み方：ナショナル・アカデミーズの値はEFSAより高くなっています。このページはどちらが正しいとは言わず、差が分かるよう両方を示します。どちらも食べ物を含む総量であり、飲み物だけの目標ではありません。',
+      'Halaman ini tidak menghitung dari berat badan atau aktivitas Anda. Halaman ini menampilkan dua nilai kecukupan asupan yang telah dipublikasikan untuk kelompok yang Anda pilih, secara berdampingan, sehingga Anda bisa melihat bahwa lembaga-lembaga memberikan angka yang berbeda.',
+      'EFSA (2010) menetapkan kecukupan asupan total air untuk orang dewasa berusia 18 tahun ke atas sebesar 2,0 L per hari untuk perempuan dan 2,5 L untuk laki-laki, 2,3 L selama kehamilan, dan 2,7 L selama menyusui. Tabel EFSA menyatakan bahwa nilai tersebut mencakup air dari segala jenis minuman, termasuk air minum dan air mineral, serta dari kandungan air dalam makanan.',
+      'US National Academies (2004) memberikan sekitar 2,7 L total air per hari untuk perempuan dan 3,7 L untuk laki-laki, bagi orang sehat yang kurang aktif di iklim sedang. Mereka menyatakan bahwa sekitar 80 persen total air seseorang berasal dari air minum dan minuman, termasuk yang mengandung kafein, dan 20 persen lainnya dari makanan. Halaman ini menerapkan porsi tersebut untuk menampilkan minuman saja: 80% dari 2,7 L adalah 2,2 L, dan 80% dari 3,7 L adalah 3,0 L.',
+      'Satu gelas berukuran 250 ml, ukuran yang dipilih untuk halaman ini. Minuman saja sebanyak 2,2 L adalah sekitar 9 gelas, dan 3,0 L sekitar 12 gelas.',
+      'Cara membaca hasilnya: angka National Academies lebih tinggi daripada angka EFSA. Halaman ini tidak menyatakan mana yang benar; halaman ini menampilkan keduanya agar Anda bisa melihat rentangnya. Keduanya adalah total yang mencakup makanan, bukan target untuk minuman saja.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: 'これらは健康な成人向けの基準値であり、目標や処方ではありません。飲み物と食べ物を合わせた総水分を表すもので、飲み物だけの量ではありません。水分の必要量は暑さや運動で増えますが、このページはその数値を示しません。子ども、10代、病気のある方は必要量が異なることがあります。結果は一般的な情報であり、医学的助言や診断ではありません。どれくらい飲むべきかは、医師または管理栄養士に相談してください。特に、妊娠中の方、18歳未満の方、病気のある方、摂食障害の経験がある方は必ず相談してください。',
+    title: 'Batasan kalkulator ini',
+    text: 'Ini adalah nilai acuan untuk orang dewasa sehat, bukan target atau resep. Nilai ini menggambarkan total air dari minuman dan makanan sekaligus, bukan dari minuman saja. Kebutuhan air meningkat saat cuaca panas dan saat berolahraga, dan halaman ini tidak memberikan angka untuk kondisi tersebut. Anak-anak, remaja, dan orang dengan kondisi medis bisa memiliki kebutuhan yang berbeda. Hasilnya adalah informasi umum, bukan nasihat medis atau diagnosis. Tanyakan kepada dokter atau ahli gizi terdaftar tentang berapa banyak Anda perlu minum, terutama jika Anda sedang hamil, berusia di bawah 18 tahun, memiliki kondisi medis, atau pernah mengalami gangguan makan.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Pertanyaan yang sering diajukan',
   faq: [
     {
-      question: '1日にどれくらい水を飲めばよいですか？',
+      question: 'Berapa banyak air yang sebaiknya saya minum per hari?',
       answer:
-        'このページは個人の目標を決めません。総水分の目安量は、EFSAでは女性1日2.0L、男性2.5L、米国ナショナル・アカデミーズでは約2.7Lと約3.7Lです。これらは食べ物の水分を含むため、飲み物だけならそれより少なくなります。ナショナル・アカデミーズは、総水分の約80%が飲み物からだとしています。',
+        'Halaman ini tidak menetapkan target pribadi. Kecukupan asupan total air menurut EFSA adalah 2,0 L per hari untuk perempuan dan 2,5 L untuk laki-laki, dan menurut US National Academies sekitar 2,7 L dan 3,7 L. Angka ini mencakup air dari makanan, sehingga jumlah dari minuman saja lebih sedikit: National Academies menyatakan sekitar 80 persen total air berasal dari minuman.',
     },
     {
-      question: 'EFSAとナショナル・アカデミーズで数値が違うのはなぜですか？',
+      question: 'Mengapa EFSA dan National Academies memberikan angka yang berbeda?',
       answer:
-        '別々の機関による別々の評価で、ナショナル・アカデミーズの値のほうがEFSAより高くなっています。このページはどちらが正しいとは言わず、両方を示します。どちらも基準として見るもので、あなた自身の体のルールではありません。',
+        'Keduanya adalah tinjauan terpisah oleh lembaga yang berbeda, dan angka National Academies lebih tinggi daripada angka EFSA. Halaman ini tidak menyatakan mana yang benar; halaman ini menampilkan keduanya. Anggap salah satunya sebagai acuan, bukan aturan untuk tubuh Anda sendiri.',
     },
     {
-      question: 'コーヒーやお茶も数えますか？',
+      question: 'Apakah kopi dan teh ikut dihitung?',
       answer:
-        'ナショナル・アカデミーズは、総水分の約80%が飲料水とカフェイン入りを含む飲み物から得られるとしています。EFSAの表も、あらゆる飲み物の水分を数えています。どちらも飲み物を総水分に含めています。',
+        'National Academies menyatakan sekitar 80 persen total air berasal dari air minum dan minuman, termasuk yang mengandung kafein. Tabel EFSA menghitung air dari segala jenis minuman. Keduanya menghitung minuman sebagai bagian dari total air.',
     },
     {
-      question: '運動するときや暑いときは、もっと水が必要ですか？',
+      question: 'Apakah saya butuh lebih banyak air saat berolahraga atau saat cuaca panas?',
       answer:
-        'はい、水分の必要量は暑さや運動で増えます。ナショナル・アカデミーズは、とても活動的な人や暑い気候で暮らす人は、示された値より多く必要になることがあるとしています。このページはその数値を示しません。',
+        'Ya, kebutuhan air meningkat saat cuaca panas dan saat berolahraga. National Academies menyatakan bahwa orang yang sangat aktif dan orang yang tinggal di iklim panas mungkin membutuhkan lebih dari angka mereka. Halaman ini tidak memberikan angka untuk itu.',
     },
     {
-      question: '妊娠中や授乳中は値が違いますか？',
+      question: 'Apakah nilainya berbeda selama kehamilan dan menyusui?',
       answer:
-        'EFSAの目安量は、妊娠中は1日2.3L、授乳中は2.7Lで、そのほかの女性の2.0Lより多くなっています。このページでは、これらの区分についてのナショナル・アカデミーズの値は表示しません。自分に合う量は、医師や助産師に相談してください。',
+        'Kecukupan asupan EFSA adalah 2,3 L per hari selama kehamilan dan 2,7 L selama menyusui, dibandingkan 2,0 L untuk perempuan lainnya. Halaman ini tidak menampilkan nilai National Academies untuk kelompok tersebut. Tanyakan kepada dokter atau bidan Anda apa yang sesuai untuk Anda.',
     },
   ],
 };

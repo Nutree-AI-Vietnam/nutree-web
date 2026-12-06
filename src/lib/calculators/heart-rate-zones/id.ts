@@ -1,75 +1,76 @@
 import type { HeartRateZonesCopy } from './types';
 
 export const HEART_RATE_ZONES_ID: HeartRateZonesCopy = {
-  metaTitle: '心拍ゾーン計算：年齢別の目標心拍数の範囲 | Nutree',
+  metaTitle: 'Kalkulator zona detak jantung: rentang target usia | Nutree',
   metaDescription:
-    '最大心拍数を「220−年齢」と田中式で推定し、米国心臓協会が示す中強度と高強度の目標範囲を計算します。出典も掲載しています。',
-  h1: '心拍ゾーン計算',
+    'Perkirakan detak jantung maksimum dengan 220 − usia dan Tanaka, lalu rentang target sedang dan berat dari American Heart Association, beserta sumbernya.',
+  h1: 'Kalkulator zona detak jantung',
   intro:
-    '年齢と、分かる場合は安静時心拍数を入力すると、最大心拍数の2通りの推定値と、そこから求めた中強度・高強度の目標範囲が分かります。計算式とその限界も説明します。',
+    'Masukkan usia Anda, dan detak jantung istirahat jika Anda mengetahuinya, untuk melihat dua perkiraan detak jantung maksimum serta rentang target intensitas sedang dan berat yang mengikutinya, beserta rumus dan batasannya.',
   form: {
-    legend: 'あなたの情報',
-    age: '年齢（歳）',
-    resting: '安静時心拍数（任意、拍/分）',
-    restingHint: '落ち着いて座るか横になった状態で数えた値を入れてください。空欄にすると予備心拍数を使った結果は表示されません。',
-    outOfRange: 'このツールは18〜80歳の成人向けです。',
-    restingRejected: '安静時心拍数は30〜120拍/分の整数で入力してください。そのため、予備心拍数を使った結果は表示していません。',
+    legend: 'Data Anda',
+    age: 'Usia (tahun)',
+    resting: 'Detak jantung istirahat, opsional (bpm)',
+    restingHint: 'Dihitung saat Anda tenang dan sedang duduk atau berbaring. Kosongkan untuk melewati versi cadangan.',
+    outOfRange: 'Alat ini untuk orang dewasa berusia 18 sampai 80 tahun.',
+    restingRejected: 'Detak jantung istirahat harus berupa bilangan bulat antara 30 dan 120 bpm, jadi versi cadangan tidak ditampilkan.',
   },
   result: {
-    title: '結果',
-    maxTitle: '推定最大心拍数',
-    byAge: '220−年齢',
-    tanaka: '田中式：208−0.7×年齢',
-    bpm: '拍/分',
-    rangesTitle: '最大心拍数に対する割合で見た目標範囲',
-    moderate: '中強度、50〜70%',
-    vigorous: '高強度、70〜85%',
-    reserveTitle: '予備心拍数を使う場合（カルボーネン法）',
-    reserveHint: '安静時心拍数を入力すると、同じ2つの範囲を予備心拍数（最大心拍数から安静時心拍数を引いた値）で計算した結果が表示されます。',
+    title: 'Hasil Anda',
+    maxTitle: 'Perkiraan detak jantung maksimum',
+    byAge: '220 − usia',
+    tanaka: 'Tanaka: 208 − 0,7 × usia',
+    bpm: 'bpm',
+    rangesTitle: 'Rentang target sebagai persentase maksimum',
+    moderate: 'Intensitas sedang, 50–70%',
+    vigorous: 'Intensitas berat, 70–85%',
+    reserveTitle: 'Dengan cadangan detak jantung (metode Karvonen)',
+    reserveHint:
+      'Masukkan detak jantung istirahat untuk melihat dua rentang yang sama dihitung dari cadangan detak jantung Anda, yaitu detak maksimum dikurangi detak jantung istirahat.',
     spread:
-      'これらは集団の平均値です。実際の最大心拍数はどちらの式からも大きくずれることがあるため、数値は上限や厳密な目標ではなく、おおよその目安として使ってください。',
+      'Ini adalah rata-rata untuk kelompok orang. Detak maksimum Anda sendiri bisa jauh dari kedua rumus, jadi anggap angka ini sebagai panduan kasar, bukan batas atau target yang harus dicapai tepat.',
     medication:
-      '心臓の薬（β遮断薬など）を服用している方や心臓の病気がある方は、心拍数の反応が異なり、これらの範囲が当てはまらないことがあります。ご自身に合う心拍数は医師に確認してください。',
+      'Jika Anda mengonsumsi obat jantung, seperti beta blocker, atau memiliki gangguan jantung, detak jantung Anda merespons secara berbeda dan rentang ini mungkin tidak berlaku bagi Anda. Tanyakan kepada dokter detak jantung berapa yang tepat untuk Anda.',
   },
   how: {
-    title: '計算方法',
+    title: 'Cara menghitungnya',
     paragraphs: [
-      '最大心拍数は2通りの方法で推定します。米国心臓協会は「220から年齢を引く」式を示しています。Tanaka、Monahan、Seals（2001）は351件の研究（合計18,712人）をまとめて「208−0.7×年齢」を導き、健康な成人514人で確認しました。2つの式は40歳で一致し、田中式の値は若い成人ではやや低く、高齢になるほど高くなります。著者らは、「220−年齢」は高齢の成人で最大心拍数を低く見積もると述べています。',
-      '米国心臓協会は、中強度の活動を最大心拍数の約50〜70%、高強度の活動を約70〜85%としています。このツールは、それぞれの最大心拍数にこの割合を掛け、1拍単位に丸めます。「220−年齢」を使うと、協会自身の表と一致します。たとえば30歳では、50〜85%が95〜162拍/分です。',
-      '安静時心拍数を入力すると、カルボーネン法として知られる予備心拍数を使った結果も表示します。予備心拍数は最大心拍数から安静時心拍数を引いた値で、目標は「予備心拍数×割合＋安静時心拍数」です。安静時心拍数を出発点にするため、同じ割合でも安静時心拍数が低いほど目標は低くなります。',
-      'このページでは、予備心拍数にも同じ50〜70%と70〜85%を当てはめています。ほかのガイダンスでは予備心拍数に別の割合を使っており（米国スポーツ医学会は、予備心拍数の40〜59%を中強度としていると引用されています）、2つの表は置き換えられないため別々に示しています。中強度と高強度の範囲は70%で接します。',
+      'Detak jantung maksimum diperkirakan dengan dua cara. American Heart Association memakai 220 dikurangi usia Anda. Tanaka, Monahan, dan Seals (2001) menggabungkan 351 studi yang mencakup 18.712 orang, menemukan rumus 208 − 0,7 × usia, dan mengujinya pada 514 orang dewasa sehat. Kedua rumus sama pada usia 40; angka Tanaka sedikit lebih rendah untuk orang dewasa muda dan lebih tinggi untuk yang lebih tua, dan para penulisnya menemukan bahwa 220 − usia meremehkan detak maksimum pada orang dewasa yang lebih tua.',
+      'American Heart Association menggambarkan aktivitas intensitas sedang sebagai sekitar 50–70% dari detak jantung maksimum dan aktivitas berat sebagai sekitar 70–85%. Alat ini mengalikan setiap detak maksimum dengan persentase tersebut dan membulatkannya ke detak utuh. Dengan 220 − usia, alat ini menghasilkan ulang tabel American Heart Association sendiri: pada usia 30 tahun, misalnya, 50–85% adalah 95–162 bpm.',
+      'Jika Anda memasukkan detak jantung istirahat, alat ini juga menampilkan versi cadangan detak jantung, yang dikenal sebagai metode Karvonen. Cadangan adalah detak maksimum dikurangi detak jantung istirahat, dan targetnya adalah cadangan dikali persentase, ditambah detak jantung istirahat. Karena dimulai dari detak istirahat Anda, detak istirahat yang lebih rendah menghasilkan target yang lebih rendah pada persentase yang sama.',
+      'Halaman ini menerapkan 50–70% dan 70–85% yang sama pada cadangan. Panduan lain memakai persentase yang berbeda untuk cadangan (American College of Sports Medicine dikutip menyebut 40–59% dari cadangan sebagai sedang), sehingga kedua tabel tidak dapat dipertukarkan dan ditampilkan secara terpisah. Rentang sedang dan berat bertemu di 70%.',
     ],
   },
   limits: {
-    title: 'このツールの限界',
-    text: 'どちらの式も集団の平均値を表すもので、個人の最大心拍数は大きくばらつきます。2025年の論文は、「220−年齢」が7〜20拍ずれることがあると報告しています。このツールは健康な18〜80歳の成人向けで、子どもや10代、妊娠中の方には適していません。薬の中には心拍数に影響して最大心拍数を下げることがあるものがあり、心臓の病気があると適切な目標も変わります。そのため、β遮断薬などの心臓の薬を服用している方や心臓の病気がある方は、目指す心拍数を必ず医師に確認してください。結果は一般的な情報であり、医学的助言、診断、トレーニング計画ではありません。運動を始めたり強めたりする前に、医師に相談してください。特に、妊娠中の方、18歳未満の方、病気や心臓の病気がある方は必ず相談してください。',
+    title: 'Batasan kalkulator ini',
+    text: 'Kedua rumus menggambarkan rata-rata dari kelompok orang, dan detak jantung maksimum tiap individu sangat bervariasi: sebuah makalah tahun 2025 melaporkan bahwa 220 − usia bisa meleset 7 sampai 20 detak. Alat ini untuk orang dewasa sehat berusia 18 sampai 80 tahun; tidak cocok untuk anak-anak dan remaja atau ibu hamil. Beberapa obat memengaruhi detak jantung dan dapat menurunkan detak maksimum, dan gangguan jantung mengubah apa yang sesuai, sehingga siapa pun yang mengonsumsi obat jantung, seperti beta blocker, atau memiliki gangguan jantung harus bertanya kepada dokter detak jantung berapa yang harus dituju. Hasilnya adalah informasi umum, bukan nasihat medis, diagnosis, atau program latihan. Tanyakan kepada dokter sebelum Anda mulai atau meningkatkan olahraga, terutama jika Anda sedang hamil, berusia di bawah 18 tahun, memiliki kondisi medis, atau memiliki gangguan jantung.',
   },
-  faqTitle: 'よくある質問',
+  faqTitle: 'Pertanyaan yang sering diajukan',
   faq: [
     {
-      question: '最大心拍数はどちらの式を使えばよいですか。',
+      question: 'Rumus detak jantung maksimum mana yang sebaiknya saya gunakan?',
       answer:
-        'どちらも正確ではありません。「220−年齢」は米国心臓協会が目標範囲に使っている式です。田中式は351件の研究と、健康な成人514人での検証に基づいています。このページは両方を表示するので、どれだけ差があるか確認できます。どちらも人によって異なる値の推定にすぎません。',
+        'Tidak ada yang tepat. 220 − usia adalah rumus yang dipakai American Heart Association untuk rentang targetnya. Persamaan Tanaka berasal dari 351 studi dan pengujian laboratorium pada 514 orang dewasa sehat. Halaman ini menampilkan keduanya agar Anda bisa melihat seberapa jauh perbedaannya; masing-masing hanyalah perkiraan dari angka yang berbeda-beda pada setiap orang.',
     },
     {
-      question: '2つの表は何が違いますか。',
+      question: 'Apa perbedaan kedua tabel tersebut?',
       answer:
-        '1つ目は、推定した最大心拍数に割合を掛けたものです。2つ目の予備心拍数（カルボーネン法）は、最大心拍数と安静時心拍数の差に割合を掛け、そこに安静時心拍数を足し戻します。ご自身で測った値を使いますが、中に含まれる最大心拍数はやはり推定値です。',
+        'Tabel pertama menerapkan persentase pada perkiraan detak maksimum Anda. Tabel kedua, metode cadangan detak jantung (Karvonen), menerapkannya pada selisih antara detak maksimum dan detak jantung istirahat Anda, lalu menambahkan kembali detak istirahat. Metode ini memakai angka yang Anda ukur sendiri, tetapi detak maksimum di dalamnya tetap merupakan perkiraan.',
     },
     {
-      question: 'なぜ5段階のゾーンや「脂肪燃焼ゾーン」を表示しないのですか。',
+      question: 'Mengapa halaman ini tidak menampilkan lima zona atau “zona pembakaran lemak”?',
       answer:
-        'このページは、私たちが実際に開いて確認した出典に書かれていることだけを表示します。米国心臓協会は、最大心拍数に対する割合で、中強度と高強度の2つの強度を示しています。5段階のゾーン表や「脂肪燃焼ゾーン」という呼び方は広く使われていますが、その境界を一つに定める信頼できる出典は見つからなかったため、確立したものとしては表示していません。',
+        'Halaman ini hanya menampilkan apa yang dinyatakan oleh sumber yang kami buka. American Heart Association menggambarkan dua intensitas, sedang dan berat, dengan persentase dari detak maksimum. Grafik lima zona dan label “zona pembakaran lemak” memang umum, tetapi kami tidak menemukan sumber resmi yang menetapkan satu daftar batas yang disepakati untuk itu, jadi halaman ini tidak menyajikannya sebagai hal yang sudah mapan.',
     },
     {
-      question: '心拍数を測らずに強度を判断できますか。',
+      question: 'Bisakah saya menilai intensitas tanpa mengukur detak jantung?',
       answer:
-        'できます。CDCは、中強度の活動を「話はできるが歌えない」程度で、0〜10の尺度で5か6にあたるとしています。心拍数は努力の度合いを測る方法の一つにすぎず、薬で心拍数が変わる場合は役に立ちにくくなります。',
+        'Bisa. CDC menggambarkan aktivitas intensitas sedang sebagai tingkat di mana Anda masih bisa berbicara tetapi tidak bisa bernyanyi, dan sebagai angka 5 atau 6 pada skala 0 sampai 10. Detak jantung adalah salah satu cara untuk mengukur usaha, bukan satu-satunya, dan kurang berguna jika obat mengubah detak jantung Anda.',
     },
     {
-      question: 'β遮断薬を服用中、または心臓の病気があります。この範囲を使えますか。',
+      question: 'Saya mengonsumsi beta blocker atau memiliki gangguan jantung. Bisakah saya memakai rentang ini?',
       answer:
-        '自己判断では使わないでください。米国心臓協会は、薬によっては心拍数に影響し、最大心拍数や目標範囲が低くなることがあると述べています。心臓の病気がある方や薬を服用している方は、適切な心拍数を医療従事者に尋ねるよう勧めています。',
+        'Jangan secara mandiri. American Heart Association menyatakan bahwa beberapa obat memengaruhi detak jantung, sehingga detak jantung maksimum dan zona target Anda mungkin lebih rendah, dan menyarankan untuk bertanya kepada tenaga kesehatan Anda berapa detak jantung yang seharusnya jika Anda memiliki gangguan jantung atau mengonsumsi obat.',
     },
   ],
 };
