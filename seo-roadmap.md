@@ -365,6 +365,10 @@ as that day's post.
 | 39 | EN | "does lack of sleep make you hungry" `does-lack-of-sleep-make-you-hungry`: pillar 6 (healthy living), first EN post there; page one mixes Cleveland Clinic and Sleep Foundation with SBS, Yahoo, NPR and CSPI, few titles carry the exact phrase | `healthy-living` | PR #110 2026-12-04 |
 | 40 | EN | "why am I so hungry when I wake up" `why-am-i-so-hungry-when-i-wake-up`: Google suggests it; page one not yet read | `healthy-living` or `nutrition-basics` | Next (research 2026-12-04) |
 | 41 | EN | "how to stop late night snacking": Harvard, Vanderbilt, eatright.org and Consumer Reports on page one, out of reach (rule 12) unless a narrower angle turns up | `meal-plans` | Hold (research 2026-12-04) |
+| 55 | EN | "how long does meal prep last in the fridge" `how-long-does-meal-prep-last-in-the-fridge`: pillar 4, first EN post in meal-plans; page one mostly small and meal-service blogs plus eatright.org, about 6 of 14 titles carry the phrase | `meal-plans` | PR #117 2026-12-06 |
+| 56 | EN | "how to meal prep when you hate cooking" `how-to-meal-prep-when-you-hate-cooking`: small blogs and local news rank; component-prep angle | `meal-plans` | Next (research 2026-12-06) |
+| 57 | EN | "how to eat more fiber without bloating" `how-to-eat-more-fiber-without-bloating`: Google suggests it; page one not yet read | `nutrition-basics` | Next (research 2026-12-06) |
+| 58 | EN | "meal plan for one person" `meal-plan-for-one-person`: Google suggests grocery-list and budget variants; page one not yet read (no prices in the post) | `meal-plans` | Next (research 2026-12-06) |
 | 10 | VI | "thực đơn tăng cơ giảm mỡ" with gram weights and a calorie total per day | New category `thuc-don`: draft PR | Next |
 | 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | Next |
 | 12 | JA | `onigiri-calorie` ("おにぎり カロリー") | New JA blog, category `food-calories`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
