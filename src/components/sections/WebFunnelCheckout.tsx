@@ -57,28 +57,40 @@ function formatMonthlyBreakdown(amountMicros: number, currency: string): string 
   }
 }
 
+function packageMatchesId(pkg: Package, packageId: string): boolean {
+  if (pkg.identifier === packageId) return true;
+  const prod = pkg.webBillingProduct ?? pkg.rcBillingProduct;
+  if (!prod) return false;
+  if (prod.identifier === packageId || prod.identifier.includes(packageId)) return true;
+  const defaultOptId = prod.defaultPurchaseOption?.id;
+  if (defaultOptId && (defaultOptId === packageId || defaultOptId.includes(packageId))) return true;
+  const subOptionIds = Object.keys(prod.subscriptionOptions ?? {});
+  return subOptionIds.some((id) => id === packageId || id.includes(packageId));
+}
+
 function selectPackage(
   offerings: Awaited<ReturnType<Purchases['getOfferings']>>,
   offeringId: string,
   packageId: string
 ): Package | undefined {
   const offering = (offeringId ? offerings.all[offeringId] : undefined) ?? offerings.current;
-  if (!offering) return undefined;
   if (packageId) {
-    const matched = offering.availablePackages.find(
-      (pkg) =>
-        pkg.identifier === packageId ||
-        pkg.webBillingProduct?.identifier === packageId ||
-        pkg.rcBillingProduct?.identifier === packageId
-    );
-    if (matched) return matched;
+    const inOffering = offering?.availablePackages.find((pkg) => packageMatchesId(pkg, packageId));
+    if (inOffering) return inOffering;
+    for (const candidateOffering of Object.values(offerings.all)) {
+      const found = candidateOffering.availablePackages.find((pkg) =>
+        packageMatchesId(pkg, packageId)
+      );
+      if (found) return found;
+    }
   }
-  return offering.annual ?? offering.availablePackages[0];
+  return offering?.annual ?? offering?.availablePackages[0];
 }
 
 export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ActivationResult | null>(null);
   const [copied, setCopied] = useState(false);
@@ -93,6 +105,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
   const appUserIdRef = useRef<string | null>(null);
   const purchasesRef = useRef<Purchases | null>(null);
   const packageRef = useRef<Package | null>(null);
+  const checkoutTargetRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!rcApiKey) {
@@ -101,6 +114,10 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
     }
 
     let cancelled = false;
+    const timeoutId = window.setTimeout(() => {
+      if (!cancelled) setPricingLoading(false);
+    }, 6000);
+
     async function loadOfferingPrice() {
       try {
         const { Purchases } = await import('@revenuecat/purchases-js');
@@ -132,6 +149,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
       } catch {
         // Keep fallback copy if RevenueCat offerings cannot be fetched on mount.
       } finally {
+        window.clearTimeout(timeoutId);
         if (!cancelled) setPricingLoading(false);
       }
     }
@@ -139,6 +157,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
     void loadOfferingPrice();
     return () => {
       cancelled = true;
+      window.clearTimeout(timeoutId);
     };
   }, [rcApiKey, offeringId, packageId, activation, plan.perMonth]);
 
@@ -202,13 +221,20 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
         return;
       }
 
+      setCheckoutOpen(true);
+      await new Promise<void>((resolve) => {
+        window.requestAnimationFrame(() => resolve());
+      });
+
       let purchaseResult;
       try {
         purchaseResult = await purchases.purchase({
           rcPackage,
           customerEmail: trimmed,
+          htmlTarget: checkoutTargetRef.current ?? undefined,
         });
       } catch (purchaseErr: unknown) {
+        setCheckoutOpen(false);
         const code = (purchaseErr as { errorCode?: unknown } | null)?.errorCode;
         if (code === ErrorCode.UserCancelledError) {
           setError(activation.cancelledError);
@@ -216,6 +242,8 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
         }
         throw purchaseErr;
       }
+
+      setCheckoutOpen(false);
 
       const redeemUrl = purchaseResult.redemptionInfo?.redeemUrl ?? '';
       if (!redeemUrl) {
@@ -245,6 +273,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
+      setCheckoutOpen(false);
       setError(activation.genericError);
     } finally {
       setSubmitting(false);
@@ -361,7 +390,24 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
   }
 
   return (
-    <article className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-border bg-white shadow-glass-lg md:grid-cols-[1.08fr_0.92fr]">
+    <>
+      {checkoutOpen && (
+        <section className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[#1A4739]/15 bg-white p-4 shadow-glass-lg sm:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#EDE8E3] pb-3.5">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#5C5652]">
+              <EnvelopeSimple size={15} weight="duotone" className="text-primary-emerald" aria-hidden="true" />
+              <span>{email.trim().toLowerCase()}</span>
+            </div>
+            <span className="rounded-full bg-[#F4F8F5] px-3 py-1 text-xs font-semibold text-primary-forest">
+              {plan.name} · {displayedAmount}
+            </span>
+          </div>
+          <div ref={checkoutTargetRef} className="min-h-[540px] w-full overflow-hidden rounded-2xl" />
+        </section>
+      )}
+
+      {!checkoutOpen && (
+        <article className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-border bg-white shadow-glass-lg md:grid-cols-[1.08fr_0.92fr]">
       {/* Left: Dynamic RevenueCat Yearly Plan + Email Checkout Form */}
       <div className="relative overflow-hidden bg-primary-forest px-7 py-9 text-white md:px-10 md:py-11">
         <div
@@ -445,7 +491,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
 
             <button
               type="submit"
-              disabled={submitting || pricingLoading}
+              disabled={submitting}
               className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-base font-semibold text-primary-forest transition hover:bg-energy-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-forest disabled:cursor-not-allowed disabled:opacity-75"
             >
               <span>{submitting ? activation.processingCta : plan.cta}</span>
@@ -500,5 +546,7 @@ export function WebFunnelCheckout({ plan, activation }: WebFunnelCheckoutProps) 
         </div>
       </div>
     </article>
+      )}
+    </>
   );
 }
