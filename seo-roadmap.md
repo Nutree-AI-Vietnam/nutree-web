@@ -396,6 +396,10 @@ as that day's post.
 | 32 | ZH | "海南鸡饭热量" `hai-nan-ji-fan-re-liang`: no exact-title match among the top results, fits Malaysia and Singapore readers; a source for the numbers must be found first | `food-calories` | Next |
 | 33 | ZH | "糙米饭和白米饭哪个热量低" `cao-mi-fan-he-bai-mi-fan-na-ge-re-liang-di`: Baidu variants plus familydoctor and fh21, no exact match, moderate | `food-calories` | Next |
 | 34 | ZH | "吃米饭会胖吗" `chi-mi-fan-hui-pang-ma`: mixed zhihu, Baidu and small sites, moderate | `nutrition-basics` | Next |
+| 47 | ZH | "碳水化合物是糖吗" `tan-shui-hua-he-wu-shi-tang-ma`: pillar 2, first ZH post there; page one is wikis, general-science media and a UCSF page, few exact-phrase titles | `nutrition-basics` | PR #115 2026-12-06 |
+| 48 | ZH | "膳食纤维高的食物" `shan-shi-xian-wei-gao-de-shi-wu`: Google suggest shows it; lists and small sites rank; USDA fibre data allows a table | `nutrition-basics` | Next (research 2026-12-06) |
+| 49 | ZH | "热量缺口多少合适" `re-liang-que-kou-duo-shao-he-shi`: Google suggest; answer the safe size, link the deficit calculator rather than repeat it; needs health sources | `weight-loss` | Next (research 2026-12-06) |
+| 50 | ZH | "蛋白质食物有哪些" `dan-bai-zhi-shi-wu-you-na-xie`: Google suggest; USDA protein per 100 g table; page one not yet read | `nutrition-basics` | Next (research 2026-12-06) |
 | 35 | VI | "đi bộ 30 phút là bao nhiêu bước" `di-bo-30-phut-la-bao-nhieu-buoc`: pillar 5 (vận động), first VI post there; page one is Long Châu, VTC, Pharmacity, Hello Bacsi, meta.vn, none with the phrase in the title | `van-dong` | PR #109 2026-12-04 |
 | 36 | VI | "10000 bước là bao nhiêu km" `10000-buoc-la-bao-nhieu-km`: Google suggests it in several forms; check page one and avoid overlap with row 35 | `van-dong` | Next (research 2026-12-04) |
 | 37 | VI | "nên tập thể dục trước hay sau khi ăn" `tap-the-duc-truoc-hay-sau-khi-an`: many suggest variants (sáng, tối, sau ăn bao lâu); page one not yet read | `van-dong` | Next (research 2026-12-04) |
