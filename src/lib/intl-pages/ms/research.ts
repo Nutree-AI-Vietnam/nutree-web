@@ -2,12 +2,12 @@ import { referencesWithSupports } from '../../../app/(vi)/research/research-cont
 import type { IntlPagesContent } from '../types';
 
 export const research: IntlPagesContent['research'] = {
-  title: 'Sains & Sumber | Nutree',
+  title: 'Sains & Rujukan | Nutree',
   description:
     'Anggaran pemakanan Nutree berasaskan kajian disemak rakan sebaya, rujukan kesihatan awam dan peraturan produk berdokumen. Lihat sumber, formula dan hadnya.',
   copy: {
     eyebrow: 'Ketelusan bukti',
-    title: 'Sains & Sumber',
+    title: 'Sains & Rujukan',
     summary:
       'Anggaran pemakanan Nutree mengikut kertas kajian yang disemak rakan sebaya, rujukan kesihatan awam dan peraturan produk yang didokumenkan. Halaman ini menunjukkan sumber, formula dan hadnya.',
     reviewed: 'Semakan terakhir: 29 Ogos 2026',

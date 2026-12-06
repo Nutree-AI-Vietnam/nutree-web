@@ -3,7 +3,7 @@ import type { CaloriesBurnedCopy } from './types';
 export const CALORIES_BURNED_ID: CaloriesBurnedCopy = {
   metaTitle: 'Kalkulator kalori terbakar: per aktivitas dan berat | Nutree',
   metaDescription:
-    'Perkirakan kalori terbakar saat jalan kaki, lari, bersepeda, berenang, dan lainnya dari berat dan durasi, dengan nilai MET dari Compendium of Physical Activities.',
+    'Perkirakan kalori terbakar saat jalan kaki, lari, bersepeda, atau berenang dari berat dan durasi, dengan nilai MET dari Compendium of Physical Activities.',
   h1: 'Kalkulator kalori terbakar',
   intro:
     'Masukkan berat badan Anda, pilih aktivitas dan durasinya dalam menit untuk melihat kalori per sesi dan per jam, dihitung dari nilai MET aktivitas tersebut dalam Compendium of Physical Activities.',

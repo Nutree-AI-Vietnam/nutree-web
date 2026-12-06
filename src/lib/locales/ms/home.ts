@@ -113,7 +113,7 @@ export const home: HomeOverrides = {
     copyright: 'Nutree. Hak cipta terpelihara.',
     privacyPolicy: 'Dasar Privasi',
     termsOfService: 'Terma Perkhidmatan',
-    research: 'Sains & Sumber',
+    research: 'Sains & Rujukan',
     faq: 'Soalan Lazim',
     why: 'Mengapa Nutree',
     blog: 'Blog Pemakanan',
