@@ -60,7 +60,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Nutree có nhận diện được món ăn Việt Nam và đồng bộ Apple Health không?',
         answer:
-          'Có. Nutree nhận diện tốt các món ăn quen thuộc như phở, bún bò, cơm tấm, bánh mì cùng nhiều món quốc tế trên 7 ngôn ngữ, đồng thời đồng bộ vận động và số bước chân với Apple Health và Health Connect.',
+          'Có. Nutree nhận diện tốt các món ăn quen thuộc như phở, bún bò, cơm tấm, bánh mì cùng nhiều món quốc tế trên 15 ngôn ngữ, đồng thời đồng bộ vận động và số bước chân với Apple Health và Health Connect.',
       },
     ],
   },
@@ -89,7 +89,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Does Nutree support international cuisines and Apple Health or Health Connect?',
         answer:
-          'Yes. Nutree recognizes everyday home cooking, Vietnamese dishes, and international meals across 7 languages, and syncs steps and workout activity with Apple Health and Android Health Connect.',
+          'Yes. Nutree recognizes everyday home cooking, Vietnamese dishes, and international meals across 15 languages, and syncs steps and workout activity with Apple Health and Android Health Connect.',
       },
     ],
   },
