@@ -11,7 +11,8 @@ export type AdminPageHref =
   | '/admin/supplement-catalog'
   | '/admin/affiliate-invites'
   | '/admin/premium-grant'
-  | '/admin/promo-codes';
+  | '/admin/promo-codes'
+  | '/admin/crm';
 
 interface Props {
   admin: AdminSession;

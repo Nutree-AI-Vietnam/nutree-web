@@ -6,6 +6,13 @@ const FIREBASE_API_KEYS: Record<MealTrackAdminEnvironment, string | undefined> =
   prod: process.env.NEXT_PUBLIC_FIREBASE_PROD_API_KEY || LEGACY_FIREBASE_API_KEY,
 };
 
+const LEGACY_GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_OAUTH_CLIENT_ID;
+/** The Firebase project's web OAuth client ("Web client (auto created by Google Service)"). */
+const GOOGLE_CLIENT_IDS: Record<MealTrackAdminEnvironment, string | undefined> = {
+  sit: process.env.NEXT_PUBLIC_GOOGLE_OAUTH_SIT_CLIENT_ID || LEGACY_GOOGLE_CLIENT_ID,
+  prod: process.env.NEXT_PUBLIC_GOOGLE_OAUTH_PROD_CLIENT_ID || LEGACY_GOOGLE_CLIENT_ID,
+};
+
 interface FirebaseAuthResponse {
   email: string;
   expiresIn: string;
@@ -60,6 +67,52 @@ export async function signInAdminWithEmailPassword(
         email,
         password,
         returnSecureToken: true,
+      }),
+    }
+  );
+
+  const payload = (await response.json()) as FirebaseAuthResponse | FirebaseErrorResponse;
+  if (!response.ok || !('idToken' in payload)) {
+    throw new FirebaseAdminAuthError(toFirebaseErrorMessage(payload as FirebaseErrorResponse));
+  }
+
+  return {
+    email: payload.email,
+    expiresAt: toExpiresAt(payload.expiresIn),
+    idToken: payload.idToken,
+    refreshToken: payload.refreshToken,
+    userId: payload.localId,
+  };
+}
+
+export function googleClientIdForEnvironment(environment: MealTrackAdminEnvironment): string | undefined {
+  return GOOGLE_CLIENT_IDS[environment];
+}
+
+/**
+ * Trades a Google ID token (from Google Identity Services) for a Firebase session
+ * in this environment's project. The Firebase ID token then works for the backend
+ * admin API and, with the crm_admin claim, for the Neon Data API.
+ */
+export async function signInAdminWithGoogleIdToken(
+  googleIdToken: string,
+  environment: MealTrackAdminEnvironment
+): Promise<AdminAuthSession> {
+  const firebaseApiKey = firebaseApiKeyForEnvironment(environment);
+  if (!firebaseApiKey) {
+    throw new FirebaseAdminAuthError(firebaseConfigError(environment));
+  }
+
+  const response = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${firebaseApiKey}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        postBody: new URLSearchParams({ id_token: googleIdToken, providerId: 'google.com' }).toString(),
+        requestUri: typeof window === 'undefined' ? 'http://localhost' : window.location.origin,
+        returnSecureToken: true,
+        returnIdpCredential: true,
       }),
     }
   );

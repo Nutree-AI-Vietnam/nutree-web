@@ -9,7 +9,7 @@ import { Icon, type IconName } from '@/components/admin/ui/AdminUi';
 import { type AdminPageHref } from '@/components/admin/AdminPageShell';
 import { AdminSessionProvider, useAdminSessionState } from '@/hooks/useAdminSession';
 import { cn } from '@/lib/cn';
-import { hasFirebaseAdminAuthConfig } from '@/lib/firebase-admin-auth';
+import { googleClientIdForEnvironment, hasFirebaseAdminAuthConfig } from '@/lib/firebase-admin-auth';
 
 const NAV: { group: string; pages: { href: AdminPageHref; label: string; icon: IconName }[] }[] = [
   {
@@ -37,6 +37,7 @@ const NAV: { group: string; pages: { href: AdminPageHref; label: string; icon: I
       { href: '/admin/affiliate-invites', label: 'Lời mời cộng tác viên', icon: 'link' },
       { href: '/admin/premium-grant', label: 'Cấp Premium', icon: 'check' },
       { href: '/admin/promo-codes', label: 'Mã khuyến mãi', icon: 'code' },
+      { href: '/admin/crm', label: 'CRM người dùng', icon: 'inbox' },
     ],
   },
 ];
@@ -67,6 +68,9 @@ export function AdminFrame({ children }: { children: ReactNode }) {
           email={admin.loginEmail}
           environment={admin.environment}
           error={admin.loginError}
+          googleClientId={googleClientIdForEnvironment(admin.environment)}
+          onGoogleCredential={(credential) => void admin.signInWithGoogle(credential)}
+          onGoogleError={admin.setLoginError}
           isConfigured={hasFirebaseAdminAuthConfig(admin.environment)}
           isProxyEnabled={admin.isProxyEnabled}
           isSigningIn={admin.isSigningIn}

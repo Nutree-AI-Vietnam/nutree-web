@@ -18,6 +18,7 @@ import {
   FirebaseAdminAuthError,
   refreshAdminSession,
   signInAdminWithEmailPassword,
+  signInAdminWithGoogleIdToken,
 } from '@/lib/firebase-admin-auth';
 import type { MealTrackAdminEnvironment } from '@/types/meal-catalog';
 
@@ -46,6 +47,9 @@ export type AdminSession = {
   isSigningIn: boolean;
   getValidToken: () => Promise<string>;
   signIn: () => Promise<void>;
+  /** Signs in with a Google ID token from Google Identity Services. */
+  signInWithGoogle: (googleIdToken: string) => Promise<void>;
+  setLoginError: (message: string | null) => void;
   signOut: () => void;
   changeEnvironment: (environment: MealTrackAdminEnvironment) => void;
 };
@@ -170,6 +174,25 @@ export function useAdminSessionState(): AdminSessionContextValue {
     }
   }, [emit, environment, loginEmail, loginPassword]);
 
+  const signInWithGoogle = useCallback(
+    async (googleIdToken: string) => {
+      setIsSigningIn(true);
+      setLoginError(null);
+      try {
+        const nextSession = await signInAdminWithGoogleIdToken(googleIdToken, environment);
+        storeSession(nextSession, environment);
+        setSession(nextSession);
+        setLoginEmail(nextSession.email);
+        emit('reload');
+      } catch (requestError) {
+        setLoginError(adminErrorMessage(requestError));
+      } finally {
+        setIsSigningIn(false);
+      }
+    },
+    [emit, environment]
+  );
+
   const signOut = useCallback(() => {
     forgetSession(environment);
     setSession(null);
@@ -206,6 +229,8 @@ export function useAdminSessionState(): AdminSessionContextValue {
     isSigningIn,
     getValidToken,
     signIn,
+    signInWithGoogle,
+    setLoginError,
     signOut,
     changeEnvironment,
   };
