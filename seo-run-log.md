@@ -133,5 +133,5 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - `robots.txt`: no disallow for `ChatGPT-User`, `Claude-User`, `Perplexity-User`, `Googlebot` or `Bingbot`.
 - `page_speed`: skipped; the Search Console connector's free monthly quota (35) is used up until 2027-01-01.
 - Competitor facts (first Monday): MyFitnessPal and Cal AI sources re-opened; no fact changed. MyFitnessPal's Google Play wording drifted (quotes in the `facts.ts` comment are stale, facts hold). No PR.
-- Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 2 / 12-06; JA 3 / 12-02; ES 1 / 12-06; FR 1 / 12-06; DE 1 / 12-06; ZH 1 / 12-06. Open, not merged: VI #125.
+- Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 3 / 12-06; JA 3 / 12-02; ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06. Open, not merged: VI #125.
 - Open `seo/` drafts: none (FR #118 was merged by a person on 12-06). Other open PR: #38 (not this job's).
