@@ -135,3 +135,4 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - Competitor facts (first Monday): MyFitnessPal and Cal AI sources re-opened; no fact changed. MyFitnessPal's Google Play wording drifted (quotes in the `facts.ts` comment are stale, facts hold). No PR.
 - Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 3 / 12-06; JA 3 / 12-02; ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06. Open, not merged: VI #125.
 - Open `seo/` drafts: none (FR #118 was merged by a person on 12-06). Other open PR: #38 (not this job's).
+- Update, same run: a person squash-merged #125 at about 01:35 UTC (3095caa). Production deploy for 3095caa: success. Live check through Cloudflare: `/blog/meal-prep-la-gi` 200, title and self canonical right, in the sitemap; `/blog/chu-de/thuc-don` and `/blog` 200. Sitemap resubmitted (pending, 0 errors, `lastDownloaded` 12-06 01:41 UTC); IndexNow accepted 3 URLs (post, `/blog`, `/blog/chu-de/thuc-don`).
