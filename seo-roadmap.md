@@ -417,6 +417,9 @@ as that day's post.
 | 52 | VI | "một ngày cần bao nhiêu gam đường" `mot-ngay-can-bao-nhieu-gam-duong`: many Google suggestion variants (người lớn, phụ nữ); WHO free-sugar limit is the source; page one not yet read | `dinh-duong` | Next (research 2026-12-06) |
 | 53 | VI | "ăn bao nhiêu carb một ngày" `an-bao-nhieu-carb-mot-ngay`: Google suggests giảm cân and gym variants; overlaps macro-la-gi, check rule 1 first | `dinh-duong` | Next (research 2026-12-06) |
 | 54 | VI | "thực phẩm giàu chất xơ ít calo" `thuc-pham-giau-chat-xo-it-calo`: follow-up to the fibre post; research notes for row 4 below already hold USDA values | `thuc-don` | Next (research 2026-12-06) |
+| 65 | VI | "meal prep là gì" `meal-prep-la-gi`: pillar 4 (thực đơn), first VI post there since 10-16; page one is Hello Bacsi plus English pages (Wikipedia, Harvard Nutrition Source, Healthline, MasterClass); angle: Vietnamese boxed dishes with fridge and freezer times (Harvard, FSA, NHS), a 5-day two-session plan and box calories from USDA | `thuc-don` | PR #125 2026-12-07 |
+| 66 | VI | "thực đơn 1500 calo 1 ngày" `thuc-don-1500-calo-1-ngay`: strong Google suggest; page one is Long Châu (2 pages), Vinmec, Hello Bacsi and US hospitals, so out of reach today (rule 12); revisit once the blog has authority, never as a weight-loss promise | `thuc-don` | Hold (research 2026-12-07) |
+| 67 | VI | "thực đơn giảm cân cho dân văn phòng" `thuc-don-giam-can-dan-van-phong`: page one is Long Châu (several), Tâm Anh, VnExpress and Điện máy Xanh; out of reach today (rule 12); a narrower "cơm hộp văn phòng bao nhiêu calo" may be winnable, check suggest first | `thuc-don` | Next (research 2026-12-07) |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
