@@ -12,6 +12,8 @@ import { localePreferenceCookie, readLocaleCookie } from '@/lib/locale-preferenc
 import { pageLanguageDependsOnCookie } from '@/lib/route-locale';
 
 const ADMIN_HOST = 'admin.nutreeai.com';
+const WWW_HOST = 'www.nutreeai.com';
+const CANONICAL_HOST = 'nutreeai.com';
 const ADMIN_HOME_PATH = '/admin';
 const PATHNAME_HEADER = 'x-nutree-pathname';
 
@@ -34,8 +36,16 @@ function nextWithPath(request: NextRequest) {
 
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  const hostname = hostnameFromRequest(request);
 
-  if (hostnameFromRequest(request) === ADMIN_HOST) {
+  if (hostname === WWW_HOST) {
+    const destination = new URL(request.url);
+    destination.protocol = 'https:';
+    destination.host = CANONICAL_HOST;
+    return NextResponse.redirect(destination, 301);
+  }
+
+  if (hostname === ADMIN_HOST) {
     if (pathname === HOME_PATH.vi) return NextResponse.rewrite(new URL(ADMIN_HOME_PATH, request.url));
     return NextResponse.next();
   }

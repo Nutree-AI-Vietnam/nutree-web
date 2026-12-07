@@ -34,7 +34,7 @@ export function Logo({ size = 'md', className, linkHome = true }: LogoProps) {
           so this small icon never competes with the fonts and hero text for early bandwidth. */}
       <Image
         src="/logo-gradient-96.webp"
-        alt=""
+        alt="Nutree app icon"
         width={iconSize}
         height={iconSize}
         unoptimized

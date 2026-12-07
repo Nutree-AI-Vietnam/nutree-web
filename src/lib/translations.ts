@@ -201,7 +201,7 @@ export const translations: Record<Locale, TranslationStrings> = {
       badge: 'AI calorie counter & nutrition assistant',
       headlines: ['IDEAS.', 'TRACK.', 'THRIVE.'],
       subheadline:
-        'Not another calorie counter. Nutree adapts your daily targets, plans your meals, and tracks every macro — automatically.',
+        'Not another calorie counter. Nutree is an AI calorie scanner, macro tracker, and meal assistant that adapts your daily targets and plans your meals automatically.',
       primaryCta: 'Build my plan',
       primaryCtaHint: 'Answer a few questions and get a plan built around your body and goal.',
       orDownload: 'or get the app',

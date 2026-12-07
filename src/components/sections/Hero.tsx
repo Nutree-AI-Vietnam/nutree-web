@@ -16,11 +16,11 @@ export function HeroV2() {
         <div className="grid items-center gap-12 pb-16 pt-6 md:pt-10 lg:min-h-[calc(100dvh-5rem)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 xl:gap-16">
           {/* Left: Tight editorial display copy + primary action */}
           <div className="max-w-xl lg:max-w-none">
-            <h1 className="mb-4">
-              <span className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-primary-forest/15 bg-white/85 px-3.5 py-1.5 font-body text-[13px] font-semibold text-primary-forest backdrop-blur-sm">
-                <Sparkle size={14} weight="fill" className="text-primary-teal" />
-                {t.hero.badge}
-              </span>{' '}
+            <h1 className="mb-3.5 flex w-fit items-center gap-2 rounded-full border border-primary-forest/15 bg-white/85 px-3.5 py-1.5 font-body text-[13px] font-semibold text-primary-forest backdrop-blur-sm">
+              <Sparkle size={14} weight="fill" className="text-primary-teal" aria-hidden="true" />
+              {t.hero.badge}
+            </h1>
+            <p className="mb-4">
               {t.hero.headlines.map((line, index) => (
                 <span
                   key={line}
@@ -44,7 +44,7 @@ export function HeroV2() {
                   {t.hero.tagline}
                 </span>
               )}
-            </h1>
+            </p>
 
             {/* LCP text element: paints on first frame without opacity delay */}
             <p className="mb-6 max-w-[33rem] text-base leading-relaxed text-[#3F4A45] sm:text-lg">

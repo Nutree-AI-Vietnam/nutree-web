@@ -207,9 +207,9 @@ export function HowItWorks() {
                   <span className="font-mono text-xs font-bold tracking-wider text-energy-lime tabular-nums">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-white">
+                  <p className="font-display text-2xl font-bold tracking-[-0.02em] text-white">
                     {step.title}
-                  </h3>
+                  </p>
                 </div>
 
                 <p className="mt-2.5 text-sm leading-relaxed text-white/75 md:text-[15px]">

@@ -115,7 +115,7 @@ export function MacroBeakerCard({
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
-        <h3
+        <p
           className={cn(
             'font-display font-semibold tracking-[-0.02em]',
             compact ? 'text-[14px]' : 'text-[16px]',
@@ -123,7 +123,7 @@ export function MacroBeakerCard({
           )}
         >
           {copy.macrosTitle}
-        </h3>
+        </p>
         {headerSlot}
       </div>
 
