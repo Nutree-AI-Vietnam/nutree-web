@@ -108,9 +108,9 @@ export function CoachNextMealCard({
         </div>
 
         <div className="p-4 sm:p-5">
-          <h3 className="font-display text-[18px] font-semibold leading-snug tracking-[-0.02em] text-[#2D2926]">
+          <p className="font-display text-[18px] font-semibold leading-snug tracking-[-0.02em] text-[#2D2926]">
             {copy[featured.nameKey]}
-          </h3>
+          </p>
 
           <div className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#6B655F] tabular-nums">
             <Clock size={13} weight="bold" />

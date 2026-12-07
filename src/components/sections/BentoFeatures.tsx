@@ -102,9 +102,20 @@ export function BentoFeatures() {
   const [interacting, setInteracting] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const mobileTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const { t, language } = useLocale();
+
+  // Render the mobile active-feature summary only on < lg viewports after mount so SSR HTML
+  // does not duplicate the first feature heading and description already in the desktop list.
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const features = t.features.items.map((item) => ({
     ...item,
@@ -211,25 +222,27 @@ export function BentoFeatures() {
             })}
           </div>
 
-          <div className="relative overflow-hidden rounded-[20px] border border-[#1A4739]/10 bg-white px-4 py-3.5 shadow-[0_8px_24px_-16px_rgba(26,71,57,0.2)]">
-            <h3 className="font-display text-[15.5px] font-bold text-primary-forest">
-              {activeFeature.title}
-            </h3>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-[#3F4A45]">
-              {activeFeature.description}
-            </p>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-primary-forest/10"
-            >
+          {isMobileViewport && (
+            <div className="relative overflow-hidden rounded-[20px] border border-[#1A4739]/10 bg-white px-4 py-3.5 shadow-[0_8px_24px_-16px_rgba(26,71,57,0.2)]">
+              <p className="font-display text-[15.5px] font-bold text-primary-forest">
+                {activeFeature.title}
+              </p>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-[#3F4A45]">
+                {activeFeature.description}
+              </p>
               <span
-                key={`mobile-${activeFeature.id}-${selectedIndex}`}
-                className="feature-progress block h-full w-full bg-gradient-to-r from-primary-forest via-primary-teal to-energy-lime"
-                style={{ animationPlayState: playing ? 'running' : 'paused' }}
-                onAnimationEnd={advance}
-              />
-            </span>
-          </div>
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-primary-forest/10"
+              >
+                <span
+                  key={`mobile-${activeFeature.id}-${selectedIndex}`}
+                  className="feature-progress block h-full w-full bg-gradient-to-r from-primary-forest via-primary-teal to-energy-lime"
+                  style={{ animationPlayState: playing ? 'running' : 'paused' }}
+                  onAnimationEnd={advance}
+                />
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Asymmetric Product Studio: Frameless Live Dart Canvas (left) | Desktop Editorial Rail (right) */}

@@ -104,9 +104,9 @@ export function MealPortionEditorCard({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="truncate font-display text-[16px] font-bold text-[#2D2926]">
+            <p className="truncate font-display text-[16px] font-bold text-[#2D2926]">
               {copy.dishHeroTitle}
-            </h3>
+            </p>
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5 tabular-nums">
               <span className="rounded-full bg-[#1A4739]/10 px-2.5 py-0.5 text-[12px] font-bold text-[#1A4739]">
                 <AnimatedNumber value={totals.kcal} language={language} /> kcal

@@ -78,12 +78,12 @@ export function StartupPartners() {
       <div className="container mx-auto px-4">
         <div className="mx-auto mb-6 flex max-w-3xl items-center gap-4 md:mb-8">
           <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
-          <h2
+          <p
             id="startup-partners-title"
             className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-primary-forest"
           >
             {t.common.startupPartners}
-          </h2>
+          </p>
           <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
         </div>
       </div>
@@ -99,14 +99,7 @@ export function StartupPartners() {
           <ul key={copy} aria-hidden={copy === 1 || undefined} className="marquee-track items-center py-2">
             {partners.map((partner) => (
               <li key={partner.name} className="shrink-0">
-                <a
-                  href={partner.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.common.partnerWebsiteLabel(partner.name)}
-                  tabIndex={copy === 1 ? -1 : undefined}
-                  className="flex h-16 items-center gap-3 rounded-2xl px-3 opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:grayscale-0"
-                >
+                <div className="flex h-16 items-center gap-3 rounded-2xl px-3 opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0">
                   <Image
                     src={partner.logo}
                     alt={`${partner.name} logo`}
@@ -119,7 +112,7 @@ export function StartupPartners() {
                   {!partner.wideClass && (
                     <span className="text-xl font-bold tracking-tight text-foreground">{partner.name}</span>
                   )}
-                </a>
+                </div>
               </li>
             ))}
           </ul>

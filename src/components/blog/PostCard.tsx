@@ -16,10 +16,9 @@ export function PostCard({ post, headingLevel: Heading = 'h2', priority = false 
     <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-glass transition duration-300 hover:-translate-y-1 hover:shadow-glass-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-primary-teal motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {post.image && (
         <div className="relative aspect-[16/9] bg-primary-forest/5">
-          {/* The title already names the link, so the cover is decorative here. */}
           <Image
             src={post.image.src}
-            alt=""
+            alt={post.image.alt || post.title}
             fill
             priority={priority}
             sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"

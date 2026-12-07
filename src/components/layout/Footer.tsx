@@ -20,7 +20,7 @@ import { CALORIE_SCANNER_PATH } from '@/lib/calorie-scanner-content';
 import { COMPARE_LINK_LABEL } from '@/lib/compare/link-labels';
 import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
 import { openCookieConsent } from '@/lib/cookie-consent-store';
-import { privacyAwareHref, privacyPath } from '@/lib/privacy-path';
+import { privacyAwareHref } from '@/lib/privacy-path';
 import { getNavHref } from '@/lib/translations';
 import { footerGroupTitles as zhTwFooterGroupTitles } from '@/lib/locales/zh-tw/footer-titles';
 import { footerGroupTitles as koFooterGroupTitles } from '@/lib/locales/ko/footer-titles';
@@ -74,18 +74,6 @@ export function Footer() {
     : locale === 'en'
       ? '/en/delete-account'
       : '/delete-account';
-  const privacyHref = intlUi ? pageFamilyPath('privacy', language) : privacyPath(locale);
-  const termsHref = intlUi ? pageFamilyPath('terms', language) : privacyAwareHref('/terms', locale);
-  const usageHref = intlUi ? pageFamilyPath('usage', language) : privacyAwareHref('/usage', locale);
-  const cancellationHref = intlUi
-    ? pageFamilyPath('cancellation', language)
-    : privacyAwareHref('/cancellation', locale);
-  const usageLabel = intlUi ? intlUi.legalLinks.usage : legalLocale === 'vi' ? 'Chính sách sử dụng' : 'Usage';
-  const cancellationLabel = intlUi
-    ? intlUi.legalLinks.cancellation
-    : legalLocale === 'vi'
-      ? 'Hủy & hoàn tiền'
-      : 'Cancellation';
 
   const handleLanguageClick = (code: HomeLanguage) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (code !== 'vi' && code !== 'en') return;
@@ -122,9 +110,9 @@ export function Footer() {
 
           {/* Column 2: Explore / Product */}
           <div>
-            <h2 className="font-display text-[13px] font-bold text-primary-forest">
+            <p className="font-display text-[13px] font-bold text-primary-forest">
               {groupTitles.product}
-            </h2>
+            </p>
             <ul className="mt-3.5 space-y-1.5">
               {(language === 'vi' || language === 'en') && (
                 <li>
@@ -173,9 +161,9 @@ export function Footer() {
 
           {/* Column 3: Health Calculators */}
           <div>
-            <h2 className="font-display text-[13px] font-bold text-primary-forest">
+            <p className="font-display text-[13px] font-bold text-primary-forest">
               {groupTitles.tools}
-            </h2>
+            </p>
             <ul className="mt-3.5 space-y-1.5">
               <li>
                 <Link
@@ -197,9 +185,9 @@ export function Footer() {
 
           {/* Column 4: Policies & Legal */}
           <div>
-            <h2 className="font-display text-[13px] font-bold text-primary-forest">
+            <p className="font-display text-[13px] font-bold text-primary-forest">
               {groupTitles.policies}
-            </h2>
+            </p>
             <nav
               aria-label={intlUi ? intlUi.legalPolicies : legalLocale === 'vi' ? 'Chính sách pháp lý' : 'Legal policies'}
               className="mt-3.5 flex flex-col gap-1.5"
@@ -270,20 +258,6 @@ export function Footer() {
                   fatsecret Platform API
                 </a>
               </p>
-            </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[#5C5652]">
-              <Link href={privacyHref} className="hover:text-primary-forest">
-                {t.footer.privacyPolicy}
-              </Link>
-              <Link href={termsHref} className="hover:text-primary-forest">
-                {t.footer.termsOfService}
-              </Link>
-              <Link href={usageHref} className="hover:text-primary-forest">
-                {usageLabel}
-              </Link>
-              <Link href={cancellationHref} className="hover:text-primary-forest">
-                {cancellationLabel}
-              </Link>
             </div>
           </div>
 

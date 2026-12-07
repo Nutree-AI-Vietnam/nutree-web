@@ -50,6 +50,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Canonicalize www → apex with a 301 so search engines never split signals across hosts.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.nutreeai.com' }],
+        destination: 'https://nutreeai.com/:path*',
+        statusCode: 301,
+      },
       // Legacy Vietnamese slugs → English legal paths
       { source: '/chinh-sach-gia', destination: '/pricing', permanent: true },
       { source: '/chinh-sach-thanh-toan', destination: '/payment', permanent: true },

@@ -3,7 +3,7 @@
 import { CheckCircle, MinusCircle } from '@phosphor-icons/react';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
-import { COMPARE_LINK_LABEL } from '@/lib/compare/link-labels';
+import { COMPARE_SECTION_LINK_LABEL } from '@/lib/compare/link-labels';
 import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
 import { isIntlLanguage } from '@/lib/intl-languages';
 import { pageFamilyPath } from '@/lib/intl-page-paths';
@@ -60,7 +60,7 @@ export function Comparison() {
                   key={row.label}
                   className="rounded-[24px] border border-[#6B8F77]/15 bg-white p-5 shadow-sm md:contents"
                 >
-                  <h3
+                  <p
                     className={cn(
                       'font-display text-lg font-bold tracking-[-0.015em] text-[#2D2926] md:px-2 md:py-6 md:text-xl',
                       rule,
@@ -68,7 +68,7 @@ export function Comparison() {
                     )}
                   >
                     {row.label}
-                  </h3>
+                  </p>
 
                   <div className={cn('mt-4 md:mt-0 md:px-6 md:py-6', rule, 'md:border-[#D8D3CE]')}>
                     <span className={cn(MOBILE_LABEL, 'text-[#6B655F]')}>{columns.counter}</span>
@@ -112,7 +112,7 @@ export function Comparison() {
               href={compareIndexPath(language)}
               className="font-semibold text-primary-forest underline decoration-primary-teal/50 underline-offset-4 transition hover:decoration-primary-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 motion-reduce:transition-none"
             >
-              {COMPARE_LINK_LABEL[language]} →
+              {COMPARE_SECTION_LINK_LABEL[language]} →
             </a>
           )}
         </div>

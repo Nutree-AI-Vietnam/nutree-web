@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Calculator, Camera, Question, Scales } from '@phosphor-icons/react/dist/ssr';
 import { toolsIndexPath } from '@/lib/calculator-tools';
 import { CALORIE_SCANNER_PATH } from '@/lib/calorie-scanner-content';
-import { COMPARE_LINK_LABEL } from '@/lib/compare/link-labels';
+import { COMPARE_FAQ_LINK_LABEL } from '@/lib/compare/link-labels';
 import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
 import { HOME_FAQ_CONTENT } from '@/lib/home-faq-content';
 import { htmlLang, isIntlLanguage, type HomeLanguage } from '@/lib/intl-languages';
@@ -50,9 +50,9 @@ export function HomeFaq({ language }: { language: HomeLanguage }) {
                 <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1A4739]/10 font-mono text-[11px] font-bold text-primary-forest tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="font-display text-[17px] font-bold leading-snug tracking-[-0.015em] text-[#2D2926] sm:text-[18px]">
+                <span className="font-display text-[17px] font-bold leading-snug tracking-[-0.015em] text-[#2D2926] sm:text-[18px]">
                   {item.question}
-                </h3>
+                </span>
               </dt>
               <dd className="mt-3 pl-9 text-[14.5px] leading-relaxed text-[#5C5652]">
                 {item.answer}
@@ -96,7 +96,7 @@ export function HomeFaq({ language }: { language: HomeLanguage }) {
               className="inline-flex items-center gap-2 rounded-full border border-[#6B8F77]/25 bg-[#F2F6F3] px-5 py-2.5 text-sm font-semibold text-[#1A4739] transition-all duration-200 hover:border-primary-forest hover:bg-white active:scale-[0.98]"
             >
               <Scales size={16} weight="duotone" aria-hidden="true" />
-              <span>{COMPARE_LINK_LABEL[language]}</span>
+              <span>{COMPARE_FAQ_LINK_LABEL[language]}</span>
             </Link>
           )}
         </div>
