@@ -113,3 +113,25 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 3 / 12-06; JA 3 / 12-02; ES 2 / 12-06; FR 1 / 12-03; DE 2 / 12-06; ZH 2 / 12-06.
 - Open `seo/` drafts: #118 (FR). Other open PR: #38 (not this job's).
 - GitHub from the cloud: REST open and squash-merge both worked again.
+
+## 2026-12-07 (Mon), cloud routine run 5
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, newest VI and EN posts, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator`, `/tinh-bmi` all 200. Title, description, canonical (self) and robots in `<head>`; hreflang `<link>`s on indexes and home pages; `lang` right (`zh-Hans`). Sitemap 200, 556 URLs (8 new site languages from #123), all 48 posts listed. PASS.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 11-28..12-04 against 11-21..11-27:
+  - VI: 86 clicks (was 61), 10,677 impressions (was 5,996). EN: 12 clicks (was 2), 955 impressions (was 332).
+  - JA: 2 clicks, 483 impressions (was 0). ES 107, ZH 84, FR 11, DE 10 impressions, 0 clicks (all were 0).
+- Inspected 12-07 (64 URLs: all 48 posts, 7 blog indexes, calculators, `/fr`, `/zh`). Indexed: every VI post up to 11-08, `/en/blog/pho-calories`, `/en/blog/banh-mi-calories`, `/ja/blog/onigiri-calorie`, `/es/blog/cuantas-calorias-tiene-una-taza-de-arroz-cocido`, `/blog`, `/en/blog`, `/ja/blog`, `/es/blog`; new: `/en/tdee-calculator`, `/fr`, `/zh`.
+  - Discovered, not indexed: `tham-hut-calo-la-gi`, `an-bun-ca-co-beo-khong`, `di-bo-30-phut-la-bao-nhieu-buoc`, `uong-ca-phe-buoi-chieu-co-sao-khong`, EN `calorie-banking`, `how-long-does-meal-prep-last-in-the-fridge`, JA `photo-calorie-keisan`, both DE and both ZH posts, `/fr/blog`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/tinh-protein`, `/en/protein-calculator`, `/ja/tdee-calculator`, `/es/tdee-calculator`.
+  - Unknown to Google: `an-bao-nhieu-chat-xo-mot-ngay`, EN `does-lack-of-sleep-make-you-hungry`, ES `cuanto-aceite-absorben-las-papas-fritas`, both FR posts, JA `pfc-balance-1shoku`, `/tinh-bmi`.
+- Indexing gate: 1 post older than 14 days not indexed (`tham-hut-calo-la-gi`). Under 5.
+- Pace (Monday): VI 16 of 16 posts aged 14–45 days indexed, impressions yes: stays 7 (ceiling). EN 2 posts in the window (<4): stays 3. JA, ES, FR, DE, ZH: no posts in the window: stay. No table change.
+- Due today: VI only. Not due: EN (page 12-06, needs one clear day), JA (3 pages on 12-02, inside the last 7 days), ES, FR, DE, ZH (pages 12-06, need two clear days).
+- Opened: VI `/blog/meal-prep-la-gi` (pillar 4 `thuc-don`), PR #125. QA fail round 1 (rice kept 48 h in the sample plan vs the post's 24 h limit; two non-question h2s), pass round 2. type-check, lint, build, CodeQL, GitGuardian, Vercel green. Links in from 7 VI posts. Queue rows 65–67.
+- Merge refused: `PUT pulls/125/merge` was denied by the session's permission classifier (as on 12-04; it worked 12-05 and 12-06). Not retried. #125 left open and ready; step 4e (sitemap submit, IndexNow) skipped.
+- Step 4d: no rewrite. Every post was changed in the last 14 days (WHO citation fix 12-04, inbound links), so none is eligible until about 12-18.
+- PostHog, 28 days, entry pages on nutreeai.com: `/` 40 sessions, 7 reached the quiz (`quiz_cta_click` or a quiz pageview); every other entry page under 30 sessions. Too small to rank. Store-link clicks have no event.
+- Store rating: App Store VN 4.69941 from 4,764 ratings (constant 4.7 / 4,629: +2.9%, under 5%). No PR.
+- `robots.txt`: no disallow for `ChatGPT-User`, `Claude-User`, `Perplexity-User`, `Googlebot` or `Bingbot`.
+- `page_speed`: skipped; the Search Console connector's free monthly quota (35) is used up until 2027-01-01.
+- Competitor facts (first Monday): MyFitnessPal and Cal AI sources re-opened; no fact changed. MyFitnessPal's Google Play wording drifted (quotes in the `facts.ts` comment are stale, facts hold). No PR.
+- Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 2 / 12-06; JA 3 / 12-02; ES 1 / 12-06; FR 1 / 12-06; DE 1 / 12-06; ZH 1 / 12-06. Open, not merged: VI #125.
+- Open `seo/` drafts: none (FR #118 was merged by a person on 12-06). Other open PR: #38 (not this job's).
