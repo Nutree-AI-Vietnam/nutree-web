@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import { AppCta } from '@/components/blog/AppCta';
 import { Callout } from '@/components/blog/Callout';
+import { DishCalorieBuilder } from '@/components/blog/DishCalorieBuilder';
 import type { BlogPost, PostImage } from '@/lib/blog';
 import { BLOG_LOCALES, type BlogLocale } from '@/lib/blog-locales';
 import { cn } from '@/lib/cn';
@@ -155,6 +156,9 @@ function componentsFor(locale: BlogLocale) {
     a: (props: ComponentProps<'a'>) => <MdxLink {...props} locale={locale} />,
     Callout: (props: ComponentProps<typeof Callout>) => <Callout {...props} locale={locale} />,
     AppCta: () => <AppCta locale={locale} />,
+    DishCalorieBuilder: (props: ComponentProps<typeof DishCalorieBuilder>) => (
+      <DishCalorieBuilder {...props} locale={locale} />
+    ),
   };
 }
 
