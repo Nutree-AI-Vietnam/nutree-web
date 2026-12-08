@@ -29,10 +29,23 @@ const nextConfig = {
       '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
     ].join(', ');
 
+    // Block third-party framing site-wide (except /_next static assets). Embed routes that
+    // intentionally allow framing are added in a later commit with their own CSP exception.
+    // Prod currently sends neither X-Frame-Options nor CSP frame-ancestors from the app, so
+    // this is a behavior change. No in-repo admin or webview iframes of nutreeai.com pages
+    // were found; drop this commit if an external embed breaks.
+    const frameBlockingHeaders = [
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+    ];
+
     return [
       {
         source: '/',
-        headers: [{ key: 'Link', value: agentDiscoveryLinkHeader }],
+        headers: [
+          { key: 'Link', value: agentDiscoveryLinkHeader },
+          ...frameBlockingHeaders,
+        ],
       },
       {
         source: '/en',
@@ -45,6 +58,11 @@ const nextConfig = {
       {
         source: '/en/privacy',
         headers: [{ key: 'Content-Language', value: 'en' }],
+      },
+      {
+        // Matches every path except /_next/* so static chunks stay framable by the app itself.
+        source: '/:path((?!_next/).*)',
+        headers: frameBlockingHeaders,
       },
     ];
   },
