@@ -68,6 +68,9 @@ const nextConfig = {
     ];
   },
   images: {
+    // Serve pre-optimized static assets directly from public/ instead of routing through /_next/image
+    // (which Cloudflare treats as DYNAMIC with max-age=0 and can fail on Vercel optimizer limits/503s).
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
