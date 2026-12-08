@@ -36,9 +36,8 @@ test('embed_widget_loaded fires to dummy PostHog host with referrer', async ({ p
     });
   });
 
-  await page.setExtraHTTPHeaders({ Referer: 'https://publisher.example/article-page' });
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+  await page.setExtraHTTPHeaders({
+    Referer: 'https://publisher.example/article-page?token=secret#frag',
   });
   await page.goto(`${APP_ORIGIN}/embed/tdee?lang=vi&ref=embed`, {
     waitUntil: 'networkidle',
@@ -52,7 +51,10 @@ test('embed_widget_loaded fires to dummy PostHog host with referrer', async ({ p
   assert.match(joined, /tdee/);
   assert.match(joined, /"lang"\s*:\s*"vi"|lang%22%3A%22vi|lang\":\"vi/);
   assert.ok(
-    joined.includes('publisher.example') || joined.includes('publisher.example%2F') || joined.includes('referrer'),
-    `expected referrer fields in PostHog payload, got: ${joined.slice(0, 800)}`
+    joined.includes('publisher.example') || joined.includes('publisher.example%2F'),
+    `expected referrer host in PostHog payload, got: ${joined.slice(0, 800)}`
   );
+  // Custom `referrer` and PostHog `$referrer` / session-entry fields must be origin+path only.
+  assert.doesNotMatch(joined, /token=secret/);
+  assert.match(joined, /https:\/\/publisher\.example\/article-page"/);
 });
