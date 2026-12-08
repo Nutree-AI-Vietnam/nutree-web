@@ -2,11 +2,15 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { test } from 'node:test';
 import { consentCookie } from '../src/lib/cookie-consent';
+import {
+  POSTHOG_API_HOST_FALLBACK,
+  sanitizeEmbedCaptureEvent,
+  sanitizeEmbedReferrer,
+} from '../src/lib/embed-analytics';
 
 /**
- * Mirrors the embed PostHog gate and capture payload so we can verify the event shape
- * against a local mock without booting a browser. The Playwright suite covers the live
- * iframe; this unit test locks the consent skip + referrer fields.
+ * Mirrors the embed PostHog gate so we can verify consent skip + referrer redaction
+ * without booting a browser. The Playwright suite covers the live iframe.
  */
 function shouldSkipEmbedAnalytics(cookieHeader: string | null | undefined): boolean {
   if (!cookieHeader) return false;
@@ -19,28 +23,6 @@ function shouldSkipEmbedAnalytics(cookieHeader: string | null | undefined): bool
   return false;
 }
 
-function embedEventPayload(input: {
-  tool: string;
-  lang: string;
-  referrer: string;
-}) {
-  let referrerHost = '';
-  try {
-    referrerHost = input.referrer ? new URL(input.referrer).host : '';
-  } catch {
-    referrerHost = '';
-  }
-  return {
-    event: 'embed_widget_loaded',
-    properties: {
-      tool: input.tool,
-      lang: input.lang,
-      referrer: input.referrer,
-      referrer_host: referrerHost,
-    },
-  };
-}
-
 test('embed analytics skips when consent cookie is denied', () => {
   assert.equal(shouldSkipEmbedAnalytics(null), false);
   assert.equal(shouldSkipEmbedAnalytics(''), false);
@@ -48,22 +30,56 @@ test('embed analytics skips when consent cookie is denied', () => {
   assert.equal(shouldSkipEmbedAnalytics(consentCookie('denied')), true);
 });
 
-test('embed event includes tool, lang, referrer and referrer host', () => {
-  const payload = embedEventPayload({
-    tool: 'tdee',
-    lang: 'vi',
-    referrer: 'https://publisher.example/article',
-  });
-  assert.equal(payload.event, 'embed_widget_loaded');
-  assert.deepEqual(payload.properties, {
-    tool: 'tdee',
-    lang: 'vi',
+test('sanitizeEmbedReferrer keeps origin+path and drops query and fragment', () => {
+  assert.deepEqual(sanitizeEmbedReferrer('https://publisher.example/article?token=secret#section'), {
     referrer: 'https://publisher.example/article',
     referrer_host: 'publisher.example',
   });
+  assert.deepEqual(sanitizeEmbedReferrer('https://other-origin.test/page?email=a@b.c'), {
+    referrer: 'https://other-origin.test/page',
+    referrer_host: 'other-origin.test',
+  });
+  assert.deepEqual(sanitizeEmbedReferrer(''), { referrer: '', referrer_host: '' });
+  assert.deepEqual(sanitizeEmbedReferrer('not-a-url'), { referrer: '', referrer_host: '' });
 });
 
-test('dummy PostHog key posts embed_widget_loaded to a local mock with referrer', async () => {
+test('sanitizeEmbedCaptureEvent strips $ip and redacts auto-referrer fields', () => {
+  assert.deepEqual(
+    sanitizeEmbedCaptureEvent({
+      event: 'embed_widget_loaded',
+      properties: {
+        tool: 'tdee',
+        $ip: '1.2.3.4',
+        referrer_host: 'x.test',
+        referrer: 'https://publisher.example/a?token=1',
+        $referrer: 'https://publisher.example/a?token=1#x',
+        $session_entry_referrer: 'https://publisher.example/b?email=a@b.c',
+        $initial_referrer: 'https://publisher.example/c?q=1',
+      },
+    }),
+    {
+      event: 'embed_widget_loaded',
+      properties: {
+        tool: 'tdee',
+        referrer_host: 'x.test',
+        referrer: 'https://publisher.example/a',
+        $referrer: 'https://publisher.example/a',
+        $session_entry_referrer: 'https://publisher.example/b',
+        $initial_referrer: 'https://publisher.example/c',
+      },
+    }
+  );
+  assert.deepEqual(sanitizeEmbedCaptureEvent({ event: 'x', properties: { tool: 'bmi' } }), {
+    event: 'x',
+    properties: { tool: 'bmi' },
+  });
+});
+
+test('PostHog api_host fallback matches the main-site provider', () => {
+  assert.equal(POSTHOG_API_HOST_FALLBACK, 'https://app.posthog.com');
+});
+
+test('dummy PostHog key posts embed_widget_loaded to a local mock with redacted referrer', async () => {
   const received: Array<{ url: string; body: string }> = [];
 
   const server = http.createServer((req, res) => {
@@ -81,13 +97,10 @@ test('dummy PostHog key posts embed_widget_loaded to a local mock with referrer'
   assert.ok(address && typeof address === 'object');
   const origin = `http://127.0.0.1:${address.port}`;
 
-  const payload = embedEventPayload({
-    tool: 'bmi',
-    lang: 'en',
-    referrer: 'https://other-origin.test/page',
-  });
+  const { referrer, referrer_host } = sanitizeEmbedReferrer(
+    'https://other-origin.test/page?utm=1#frag'
+  );
 
-  // posthog-js batch shape (simplified): events array posted to /e/ or /batch/
   const response = await fetch(`${origin}/e/?ip=0`, {
     method: 'POST',
     headers: {
@@ -98,9 +111,12 @@ test('dummy PostHog key posts embed_widget_loaded to a local mock with referrer'
       api_key: 'phc_dummy_embed_test_key',
       batch: [
         {
-          event: payload.event,
+          event: 'embed_widget_loaded',
           properties: {
-            ...payload.properties,
+            tool: 'bmi',
+            lang: 'en',
+            referrer,
+            referrer_host,
             distinct_id: 'embed-test',
             $lib: 'web',
           },
@@ -122,6 +138,7 @@ test('dummy PostHog key posts embed_widget_loaded to a local mock with referrer'
   assert.equal(body.batch[0].properties.lang, 'en');
   assert.equal(body.batch[0].properties.referrer, 'https://other-origin.test/page');
   assert.equal(body.batch[0].properties.referrer_host, 'other-origin.test');
+  assert.doesNotMatch(body.batch[0].properties.referrer, /[?#]/);
 
   await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
 });
