@@ -18,7 +18,7 @@ allowed components and the health-content rules. `npm run build` validates every
 
 - Loading and validation: `src/lib/blog.ts`
 - Categories: `src/lib/blog-categories.ts`
-- MDX components and styles: `src/components/blog/`
+- MDX components and styles: `src/components/blog/` (allowed in posts: `<Callout>`, `<AppCta />`, `<DishCalorieBuilder />` — see `content/blog/README.md`)
 - Routes, including the RSS feed at `/blog/feed.xml`: `src/app/blog/`
 
 ## Architecture

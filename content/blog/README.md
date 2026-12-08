@@ -99,7 +99,7 @@ MDX treats some characters as code. The build reports these, but avoiding them s
 | HTML such as `<br>`, `<div>`, `<b>` | Plain Markdown |
 | `<https://example.com>` | `[link text](https://example.com)` |
 | `# Heading` | `## Heading` |
-| Any other component | Only `<Callout>` and `<AppCta />` exist |
+| Any other component | Only `<Callout>`, `<AppCta />` and `<DishCalorieBuilder />` exist |
 
 These rules don't apply inside `inline code` or fenced code blocks. For readability, prefer "trên" and
 "dưới" over `>` and `<` in prose anyway.
@@ -129,6 +129,31 @@ Xin thêm rau và giá, chọn thịt nạc và bớt nước béo.
 - At most once per post, on its own line with a blank line above and below.
 - Place it mid-article, after the section about tracking or eating where the app is relevant. Every post
   page already ends with a call-to-action section, so don't put it at the very end.
+
+### DishCalorieBuilder: interactive portion & topping estimator
+
+Use this on **food-calorie posts** (Pillar 1, in any blog language) right after the opening answer so readers
+can adjust portion size (`0.75×`, `1×`, `1.3×`) and toggle parts/toppings for a live calorie and macro estimate.
+
+```mdx
+<DishCalorieBuilder
+  dish="cơm tấm"
+  base="200 g cơm trắng nấu chín"
+  baseKcal="260"
+  baseMacros="5.4,56.4,0.6"
+  items="Sườn nướng (100 g)|209|25.6,0,11.1|1; Trứng ốp la (1 quả, 50 g)|98|6.8,0.4,7.4|1; Mỡ hành (5 g chất béo)|45|0,0,5|1"
+  note="Ước tính theo số liệu USDA FoodData Central và FAO nêu trong bài."
+/>
+```
+
+- All attribute values **must** be plain double-quoted strings (never `{...}`, which the MDX validator rejects).
+- `dish` (required): short dish name in the post's language.
+- `base` (required): description of the base serving scaled by the Small/Medium/Large buttons.
+- `baseKcal` (required): integer kcal string for the base serving.
+- `baseMacros` (optional): `"protein,carbs,fat"` in grams (e.g. `"5.4,56.4,0.6"`). Omit when the post has no per-ingredient macro source.
+- `items` (required): semicolon-separated entries in the form `"Label|kcal|protein,carbs,fat|defaultOn"`. Leave the macro slot empty (`"Thịt bò nạc (100 g)|118||1"`) if only kcal is sourced; `defaultOn` is `1` (selected by default) or `0` (off by default).
+- `note` (optional): one-line source/estimate disclaimer matching the post's language.
+- **Sourcing rule:** every calorie and macro number in `<DishCalorieBuilder />` must match a sourced figure already cited in the post — never invent topping calories.
 
 ## Links
 

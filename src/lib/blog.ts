@@ -27,7 +27,7 @@ const ALLOWED_FIELDS = [
   'translationOf',
 ];
 /** Custom components a post may use; src/components/blog/mdx.tsx provides them. */
-export const POST_COMPONENT_NAMES: readonly string[] = ['Callout', 'AppCta'];
+export const POST_COMPONENT_NAMES: readonly string[] = ['Callout', 'AppCta', 'DishCalorieBuilder'];
 /** Largest image file a post may use. Keep in sync with MAX_BYTES in scripts/blog-image.mjs. */
 export const MAX_IMAGE_BYTES = 400 * 1024;
 // Google Discover and large image previews in search want pictures at least 1200 px wide.
