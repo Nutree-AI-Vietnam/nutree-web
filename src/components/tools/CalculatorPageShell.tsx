@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
+import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
 import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
 import { calculatorStructuredData } from '@/lib/calculator-structured-data';
 import type { CalculatorTool } from '@/lib/calculator-tools';
 import type { CalculatorSource, FaqItem } from '@/lib/calculators/types';
 import { quizEntryUrl } from '@/lib/constants';
+import { isEmbedTool } from '@/lib/embed-snippet';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY } from '@/lib/tdee-content';
 
@@ -64,6 +66,7 @@ export function CalculatorPageShell({
         </header>
 
         <div className="mt-10">{children}</div>
+        {isEmbedTool(tool) ? <EmbedToolButton tool={tool} language={language} /> : null}
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
           <div className="max-w-2xl">

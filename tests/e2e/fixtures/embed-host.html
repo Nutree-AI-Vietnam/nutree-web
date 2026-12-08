@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Publisher host — Nutree embed fixture</title>
+    <style>
+      body {
+        font-family: Georgia, serif;
+        margin: 2rem;
+        background: #f7f3ea;
+        color: #1a1a1a;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Publisher article</h1>
+      <p>This page is served on a different origin/port than the Nutree app under test.</p>
+      <!-- SNIPPET_START -->
+      <iframe
+        id="nutree-embed"
+        src="__EMBED_SRC__"
+        width="100%"
+        height="520"
+        loading="lazy"
+        title="Công cụ tính TDEE"
+      ></iframe>
+      <p id="nutree-credit">
+        Công cụ tính TDEE bởi
+        <a id="nutree-credit-link" href="__CREDIT_HREF__">Nutree AI</a>
+      </p>
+      <!-- SNIPPET_END -->
+    </div>
+  </body>
+</html>
