@@ -17,6 +17,7 @@ import { ACTIVITIES, calculateCaloriesBurned, isActivity } from '@/lib/calories-
 import { calculateHeartRateZones } from '@/lib/heart-rate-zones';
 import { calculateIdealWeight } from '@/lib/ideal-weight';
 import { calculateMacros, isMacroGoal } from '@/lib/macro';
+import { calculateMicronutrients, type IronDiet } from '@/lib/micronutrients';
 import { calculateProtein, type ProteinProfile } from '@/lib/protein';
 import { AGE_GROUPS, calculateSleepTimes, formatClock, isAgeGroup, type SleepMode } from '@/lib/sleep';
 import { calculateTdee, type ActivityLevel, type Goal, type Sex } from '@/lib/tdee';
@@ -295,8 +296,28 @@ export const MCP_TOOLS: readonly McpToolDescriptor[] = [
     annotations: READ_ONLY_ANNOTATIONS,
   },
   {
+    name: 'calculate_micronutrients',
+    description:
+      'Look up daily iron, fiber, potassium, sodium and added-sugar targets, plus other vitamins and minerals, from Vietnam 2016 recommended intakes by age, sex and diet. Home-card amounts are rounded to whole numbers.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sex: { type: 'string', enum: ['female', 'male'], description: 'Sex. Only male uses the male column; any other value is rejected.' },
+        age: { type: 'integer', minimum: 12, maximum: 120, description: 'Age in whole years, from 12 to 120.' },
+        diet: {
+          type: 'string',
+          enum: ['mixed', 'plant'],
+          description: "mixed uses the 15% iron absorption column. plant (vegetarian or vegan) uses the 10% column.",
+        },
+      },
+      required: ['sex', 'age', 'diet'],
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
+  },
+  {
     name: 'list_nutree_tools',
-    description: 'List all 13 public Nutree nutrition and health calculators with canonical URLs in any supported language.',
+    description: 'List all 14 public Nutree nutrition and health calculators with canonical URLs in any supported language.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -339,7 +360,7 @@ export const MCP_RESOURCES: readonly McpResourceDescriptor[] = [
   {
     uri: 'nutree://tools',
     name: 'Nutree Calculators Directory',
-    description: 'JSON directory of all 13 Nutree nutrition and health calculators across 15 languages.',
+    description: 'JSON directory of all 14 Nutree nutrition and health calculators across 15 languages.',
     mimeType: 'application/json',
   },
   {
@@ -627,6 +648,20 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
         })),
         url: `${WEB_ORIGIN}/en/sleep-calculator`,
         sources: ['Watson et al. 2015 (AASM adult consensus)', 'Paruthi et al. 2016 (AASM pediatric)', 'NHLBI sleep cycles'],
+        disclaimer: HEALTH_DISCLAIMER,
+      });
+    }
+
+    case 'calculate_micronutrients': {
+      const sex = args.sex === 'female' || args.sex === 'male' ? args.sex : null;
+      const diet: IronDiet | null = args.diet === 'mixed' || args.diet === 'plant' ? args.diet : null;
+      if (!sex || !diet) return toolError('Invalid sex (expected female or male) or diet (expected mixed or plant).');
+      const result = calculateMicronutrients({ sex, age: asNumber(args.age), diet });
+      if (!result) return toolError('Age must be a whole number from 12 to 120.');
+      return toolSuccess({
+        nutrients: result,
+        url: `${WEB_ORIGIN}/en/micronutrient-calculator`,
+        sources: ['Bộ Y tế – Viện Dinh dưỡng 2016 (QĐ 2615/QĐ-BYT), tables 15, 19, 20, section 4.3 and appendix 7'],
         disclaimer: HEALTH_DISCLAIMER,
       });
     }

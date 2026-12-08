@@ -42,6 +42,7 @@ const TOOL_TO_MCP_NAME: Record<CalculatorTool, string> = {
   'heart-rate-zones': 'calculate_heart_rate_zones',
   'calories-burned': 'calculate_calories_burned',
   sleep: 'calculate_sleep_schedule',
+  micronutrients: 'calculate_micronutrients',
 };
 
 export interface RenderedMarkdownPage {
@@ -210,7 +211,7 @@ function renderToolsIndexMarkdown(language: HomeLanguage): RenderedMarkdownPage 
   const body = [
     `# ${title}`,
     '',
-    'All 13 calculators run on sourced scientific formulas and are also available via the public MCP endpoint at ' +
+    'All 14 calculators run on sourced scientific formulas and are also available via the public MCP endpoint at ' +
       `\`${MCP_URL}\`. Results are estimates, not medical advice.`,
     '',
     rows,

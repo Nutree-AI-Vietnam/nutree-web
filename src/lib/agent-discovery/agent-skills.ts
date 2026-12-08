@@ -56,10 +56,11 @@ Use Nutree's public, read-only Streamable HTTP MCP server at \`${MCP_URL}\` to c
 11. \`calculate_heart_rate_zones\` — AHA 220-age and Tanaka (208 - 0.7 * age) moderate/vigorous bands, plus optional Karvonen heart rate reserve.
 12. \`calculate_calories_burned\` — 2024 Adult Compendium of Physical Activities MET estimates.
 13. \`calculate_sleep_schedule\` — AASM consensus sleep durations and NHLBI 90-minute adult sleep cycles.
+14. \`calculate_micronutrients\` — Vietnam 2016 daily iron, fiber, potassium, sodium, added sugar and the other vitamins and minerals the Nutree app targets, by age, sex and diet.
 
 ## Web Calculator Directory
 
-All 13 calculators are published in 15 languages (\`vi\`, \`en\`, \`es\`, \`fr\`, \`de\`, \`ja\`, \`zh\`, \`zh-tw\`, \`ko\`, \`th\`, \`id\`, \`ms\`, \`ru\`, \`km\`, \`my\`):
+All 14 calculators are published in 15 languages (\`vi\`, \`en\`, \`es\`, \`fr\`, \`de\`, \`ja\`, \`zh\`, \`zh-tw\`, \`ko\`, \`th\`, \`id\`, \`ms\`, \`ru\`, \`km\`, \`my\`):
 
 - English index: \`${WEB_ORIGIN}/en/tools\`
 - Vietnamese index: \`${WEB_ORIGIN}/cong-cu\`

@@ -60,4 +60,8 @@ export const cards: Record<CalculatorTool, CalculatorCard['ja']> = {
       name: '물 섭취량 계산기',
       summary: 'EFSA와 미국 국립학술원이 제시한 하루 충분 섭취량(총수분)을 나란히 리터와 컵 수로 확인하세요.',
     },
+  micronutrients: {
+      name: '미량영양소 계산기',
+      summary: '나이와 성별에 따른 하루 철분, 식이섬유, 칼륨과 나트륨·첨가당 상한, 그리고 다른 비타민과 무기질을 확인하세요',
+    },
 };
