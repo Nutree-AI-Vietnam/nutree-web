@@ -49,7 +49,11 @@ function intlPageSettings(family: PageFamily): Pick<SitemapEntry, 'changeFrequen
   return { changeFrequency: 'yearly', priority: 0.3 };
 }
 
-const INTL_PAGE_ROUTES = PAGE_FAMILIES.flatMap((family) =>
+// Keep thin compliance/legal translations out of the sitemap so crawl budget stays on
+// homepages, blogs, calculators, comparisons, and core product pages (why/research/faq/contact).
+const SITEMAP_INTL_FAMILIES: ReadonlySet<PageFamily> = new Set(['why', 'research', 'faq', 'contact']);
+
+const INTL_PAGE_ROUTES = PAGE_FAMILIES.filter((family) => SITEMAP_INTL_FAMILIES.has(family)).flatMap((family) =>
   INTL_LANGUAGES.map((language) => ({ path: pageFamilyPath(family, language), ...intlPageSettings(family) }))
 );
 
