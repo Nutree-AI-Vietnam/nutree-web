@@ -136,3 +136,26 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - Pages in the last 7 days / last page (merged): VI 4 / 12-06; EN 3 / 12-06; JA 3 / 12-02; ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06. Open, not merged: VI #125.
 - Open `seo/` drafts: none (FR #118 was merged by a person on 12-06). Other open PR: #38 (not this job's).
 - Update, same run: a person squash-merged #125 at about 01:35 UTC (3095caa). Production deploy for 3095caa: success. Live check through Cloudflare: `/blog/meal-prep-la-gi` 200, title and self canonical right, in the sitemap; `/blog/chu-de/thuc-don` and `/blog` 200. Sitemap resubmitted (pending, 0 errors, `lastDownloaded` 12-06 01:41 UTC); IndexNow accepted 3 URLs (post, `/blog`, `/blog/chu-de/thuc-don`).
+
+## 2026-12-08 (Tue), cloud routine run 6
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, newest VI and EN posts, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator` and `/tinh-bmi` all returned 200. Title, description, canonical (self) and robots are in `<head>`, with hreflang on indexes. `lang` is right (`zh-Hans` on ZH). Sitemap 200 with 557 URLs, and all 49 posts are listed. PASS.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 11-29..12-05 against 11-22..11-28:
+  - VI: 90 clicks (was 58), 11,829 impressions (was 6,193). EN: 14 clicks (was 3), 1,178 impressions (was 369).
+  - JA: 4 clicks, 1,045 impressions (was 0). ES: 2 clicks, 771 impressions. ZH 164, DE 44 and FR 43 impressions, with 0 clicks (all were 0).
+- Inspected 12-08 (25 URLs: every post from the last 30 days not yet recorded as indexed, `/fr/blog`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`, `/tinh-protein` and `/en/protein-calculator`). None is indexed yet.
+  - Unknown to Google: `an-bun-ca-co-beo-khong`, `di-bo-30-phut-la-bao-nhieu-buoc` and both FR posts.
+  - Discovered, not indexed: all the rest, including `tham-hut-calo-la-gi`.
+- Indexing gate: 1 post older than 14 days is not indexed (`tham-hut-calo-la-gi`, from 10-15). That is under 5.
+- Due today: VI and EN.
+  - JA is not due: it has 3 pages from 12-02 (13:53 UTC), still inside 7 days, so it is due 12-09.
+  - ES, FR, DE and ZH are not due: their last page was 12-06, they need two clear days, so they are due 12-09.
+- Published (squash-merged by the job after QA, type-check, lint, build and green CodeQL, GitGuardian and Vercel checks):
+  - EN `/en/blog/how-to-eat-more-fiber-without-bloating` (pillar 2 `nutrition-basics`, the first EN post there), PR #128 (41f4a11). QA pass round 1. Links in from all 5 other EN posts. Queue rows 68–73 added; rows 57 and 68 marked. Live check through Cloudflare: 200, title and self canonical right, in the sitemap; `/en/blog/topic/nutrition-basics` 200.
+  - VI `/blog/tang-co-giam-mo-cung-luc-co-that-khong` (pillar 3 `giam-can-tang-co`, the longest gap, last post 10-17), PR #129 (564c98b). QA pass round 1, with Naddafha 2026 and Longland 2016 checked against their abstracts. Links in from 6 VI posts, including `app-tinh-calo-bang-hinh-anh`. Queue rows 74–78 added; rows 8 and 74 marked. Live check through Cloudflare: 200, title and self canonical right, in the sitemap; `/blog/chu-de/giam-can-tang-co` 200.
+- Step 4e: sitemap resubmitted (pending, 0 errors; `lastDownloaded` 12-07 01:45 UTC). IndexNow accepted 6 URLs: 2 posts, `/blog`, `/en/blog` and 2 topic pages.
+- Images: Workers AI (the Cloudflare variables are set).
+- Pages in the last 7 days / last page (merged):
+  - VI 5 / 12-08; EN 3 / 12-08; JA 3 / 12-02.
+  - ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06.
+- Open `seo/` drafts: none. Other open PR: #38 (not this job's).
+- GitHub from the cloud: REST open and squash-merge both worked for #128 and #129.
