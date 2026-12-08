@@ -60,4 +60,8 @@ export const cards: Record<CalculatorTool, CalculatorCard['zh']> = {
       name: '飲水量計算機',
       summary: '並排查看歐洲食品安全局（EFSA）與美國國家科學院的每日總水分足夠攝取量，以公升和杯數表示。',
     },
+  micronutrients: {
+      name: '微量營養素計算器',
+      summary: '依年齡和性別查看每日鐵、膳食纖維和鉀，以及鈉和添加糖的上限，還有其他維生素和礦物質',
+    },
 };

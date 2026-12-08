@@ -13,6 +13,7 @@ import { WAIST_TO_HEIGHT_CARD } from './calculators/waist-to-height/card';
 import { HEART_RATE_ZONES_CARD } from './calculators/heart-rate-zones/card';
 import { CALORIES_BURNED_CARD } from './calculators/calories-burned/card';
 import { SLEEP_CARD } from './calculators/sleep/card';
+import { MICRONUTRIENT_CARD } from './calculators/micronutrients/card';
 // --- add new tool imports above this line ---
 
 interface CalculatorRegistration {
@@ -63,6 +64,10 @@ export const CALCULATOR_CONTENT: Record<CalculatorTool, CalculatorRegistration> 
     content: () => import('./calories-burned-content').then((m) => m.CALORIES_BURNED_CONTENT),
   },
   sleep: { card: SLEEP_CARD, content: () => import('./sleep-content').then((m) => m.SLEEP_CONTENT) },
+  micronutrients: {
+    card: MICRONUTRIENT_CARD,
+    content: () => import('./micronutrient-content').then((m) => m.MICRONUTRIENT_CONTENT),
+  },
   // --- add new tools above this line ---
 };
 

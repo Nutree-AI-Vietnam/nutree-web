@@ -83,7 +83,7 @@ test('SEP-1649 MCP server card contains serverInfo, streamable-http transport, a
   assert.ok(card.capabilities.resources);
 });
 
-test('MCP JSON-RPC 2.0 server initializes, lists 15 tools, executes calculators, and reads resources', () => {
+test('MCP JSON-RPC 2.0 server initializes, lists 16 tools, executes calculators, and reads resources', () => {
   const init = handleMcpMessage({
     jsonrpc: '2.0',
     id: 1,
@@ -101,7 +101,7 @@ test('MCP JSON-RPC 2.0 server initializes, lists 15 tools, executes calculators,
   const toolsList = handleMcpMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
   assert.ok(toolsList && !toolsList.error);
   const listedTools = (toolsList.result as { tools: typeof MCP_TOOLS }).tools;
-  assert.equal(listedTools.length, 15);
+  assert.equal(listedTools.length, 16);
 
   const tdeeCall = handleMcpMessage({
     jsonrpc: '2.0',
@@ -354,7 +354,7 @@ test('Live HTTP discovery endpoints, headers, MCP RPC, and Markdown negotiation 
   });
   assert.equal(mcpRes.status, 200);
   const mcpJson = (await mcpRes.json()) as { result: { tools: unknown[] } };
-  assert.equal(mcpJson.result.tools.length, 15);
+  assert.equal(mcpJson.result.tools.length, 16);
 
   // 5. Agent Skills Index + verified SKILL.md SHA-256 digests
   const skillsRes = await fetch(`${base}/.well-known/agent-skills/index.json`);

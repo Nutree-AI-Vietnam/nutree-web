@@ -60,4 +60,8 @@ export const cards: Record<CalculatorTool, CalculatorCard['ja']> = {
       name: 'Kalkulator pengambilan air',
       summary: 'Lihat jumlah air harian yang mencukupi menurut EFSA dan US National Academies secara bersebelahan, dalam liter dan gelas.',
     },
+  micronutrients: {
+      name: 'Kalkulator mikronutrien',
+      summary: 'Lihat zat besi, serat dan kalium sehari, dengan had natrium dan gula tambahan, mengikut umur dan jantina, serta vitamin dan mineral lain',
+    },
 };

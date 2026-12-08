@@ -8,6 +8,7 @@ import {
   type CalculatorTool,
 } from '@/lib/calculator-tools';
 import { calculateMacros, isMacroGoal } from '@/lib/macro';
+import { calculateMicronutrients, type IronDiet } from '@/lib/micronutrients';
 import { calculateProtein, type ProteinProfile } from '@/lib/protein';
 import { calculateTdee, type ActivityLevel, type Goal, type Sex } from '@/lib/tdee';
 import { SEARCH_FOR_AGENTS_PATH, WEB_ORIGIN } from './constants';
@@ -173,8 +174,31 @@ export function createWebMcpTools(options: {
       },
     },
     {
+      name: 'calculate_micronutrients',
+      description:
+        'Look up daily iron, fiber, potassium, sodium and added-sugar targets, plus other vitamins and minerals, from Vietnam 2016 recommended intakes by age, sex and diet.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          sex: { type: 'string', enum: ['female', 'male'], description: 'Sex.' },
+          age: { type: 'integer', minimum: 12, maximum: 120, description: 'Age in whole years (12-120).' },
+          diet: { type: 'string', enum: ['mixed', 'plant'], description: 'mixed = 15% iron absorption; plant = 10%.' },
+        },
+        required: ['sex', 'age', 'diet'],
+      },
+      annotations: { readOnlyHint: true },
+      execute: async (input) => {
+        const sex = input.sex === 'female' || input.sex === 'male' ? input.sex : null;
+        const diet: IronDiet | null = input.diet === 'mixed' || input.diet === 'plant' ? input.diet : null;
+        if (!sex || !diet) return { error: 'sex must be female or male, and diet must be mixed or plant.' };
+        const result = calculateMicronutrients({ sex, age: Number(input.age), diet });
+        if (!result) return { error: 'Age must be a whole number from 12 to 120.' };
+        return { nutrients: result, disclaimer: ESTIMATE_NOTE, url: `${WEB_ORIGIN}/en/micronutrient-calculator` };
+      },
+    },
+    {
       name: 'list_health_calculators',
-      description: 'List all 13 public Nutree nutrition and health calculators and their localized URLs.',
+      description: 'List all 14 public Nutree nutrition and health calculators and their localized URLs.',
       inputSchema: {
         type: 'object',
         properties: {

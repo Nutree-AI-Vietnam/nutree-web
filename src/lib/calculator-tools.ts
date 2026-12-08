@@ -39,6 +39,7 @@ export const CALCULATOR_REGISTRY = [
   { id: 'heart-rate-zones', vi: 'tinh-nhip-tim', other: 'heart-rate-zone-calculator', group: 'lifestyle' },
   { id: 'calories-burned', vi: 'tinh-calo-tieu-hao', other: 'calories-burned-calculator', group: 'lifestyle' },
   { id: 'sleep', vi: 'tinh-gio-ngu', other: 'sleep-calculator', group: 'lifestyle' },
+  { id: 'micronutrients', vi: 'tinh-vi-chat', other: 'micronutrient-calculator', group: 'energy' },
   // --- add new tools above this line ---
 ] as const satisfies readonly CalculatorEntry[];
 

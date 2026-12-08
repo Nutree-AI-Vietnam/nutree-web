@@ -55,7 +55,7 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 ## Agent Discovery & APIs
 
 - [API Catalog (RFC 9727)](https://nutreeai.com/.well-known/api-catalog): links to the public MCP endpoint and MealTrack API OpenAPI specification
-- [MCP Server Card (SEP-1649)](https://nutreeai.com/.well-known/mcp/server-card.json): public Streamable HTTP MCP server at https://nutreeai.com/mcp exposing all 13 nutrition/health calculators and article search
+- [MCP Server Card (SEP-1649)](https://nutreeai.com/.well-known/mcp/server-card.json): public Streamable HTTP MCP server at https://nutreeai.com/mcp exposing all 14 nutrition/health calculators and article search
 - [Agent Skills Index (RFC v0.2.0)](https://nutreeai.com/.well-known/agent-skills/index.json): verified skills with SHA-256 digests
 - [ARD AI Catalog](https://nutreeai.com/.well-known/ai-catalog.json): Agentic Resource Discovery manifest
 - [Search for Agents](https://nutreeai.com/.well-known/search): natural-language site search returning Markdown
