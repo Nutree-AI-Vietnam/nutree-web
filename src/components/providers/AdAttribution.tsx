@@ -44,7 +44,17 @@ const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
 /** Conversion label for "clicked through to the quiz", from the Google Ads conversion action. */
 const GOOGLE_ADS_QUIZ_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_QUIZ_LABEL;
 const QUIZ_HOST = new URL(SITE_CONFIG.quizUrl).host;
+const APP_STORE_HOST = new URL(SITE_CONFIG.stores.appStore).host;
+const GOOGLE_PLAY_HOST = new URL(SITE_CONFIG.stores.googlePlay).host;
 const TAG_DELAY_MS = 1500;
+
+type StorePlatform = 'app_store' | 'google_play';
+
+function storePlatformForHost(host: string): StorePlatform | null {
+  if (host === APP_STORE_HOST) return 'app_store';
+  if (host === GOOGLE_PLAY_HOST) return 'google_play';
+  return null;
+}
 
 type Attribution = Partial<Record<(typeof ATTRIBUTION_PARAMS)[number], string>>;
 
@@ -92,6 +102,22 @@ function reportQuizClick(attribution: Attribution) {
   }
 }
 
+/** Reports a click to App Store or Google Play only after optional measurement was allowed. */
+function reportStoreClick(store: StorePlatform, href: string, attribution: Attribution) {
+  if (readConsentCookie(document.cookie) !== 'accepted') return;
+  if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
+  void import('posthog-js').then(({ default: posthog }) => {
+    if (posthog.__loaded) {
+      posthog.capture('store_link_click', {
+        store,
+        from_path: window.location.pathname,
+        href,
+        ...attribution,
+      });
+    }
+  });
+}
+
 export function AdAttribution() {
   const { choice } = useSyncExternalStore(
     subscribeCookieConsent,
@@ -117,11 +143,24 @@ export function AdAttribution() {
     const handleClick = (event: MouseEvent) => {
       const anchor = (event.target as Element | null)?.closest('a');
       if (!anchor?.href) return;
-      if (new URL(anchor.href).host !== QUIZ_HOST) return;
+      let targetUrl: URL;
+      try {
+        targetUrl = new URL(anchor.href);
+      } catch {
+        return;
+      }
 
-      const attribution = readAttribution();
-      anchor.href = applyQuizAttribution(anchor.href, attribution);
-      if (event.type === 'click') reportQuizClick(attribution);
+      if (targetUrl.host === QUIZ_HOST) {
+        const attribution = readAttribution();
+        anchor.href = applyQuizAttribution(anchor.href, attribution);
+        if (event.type === 'click') reportQuizClick(attribution);
+        return;
+      }
+
+      if (event.type === 'click') {
+        const store = storePlatformForHost(targetUrl.host);
+        if (store) reportStoreClick(store, targetUrl.href, readAttribution());
+      }
     };
 
     document.addEventListener('click', handleClick, true);
