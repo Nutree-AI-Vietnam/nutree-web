@@ -327,15 +327,15 @@ indexes only lengthens that queue, so each language starts low and earns a faste
 | --- | --- | --- | --- |
 | VI | 7 | 2026-12-03 | Already gets clicks; about ten posts were still unindexed, so watch for a step down |
 | EN | 3 | 2026-12-03 | Impressions but almost no clicks |
-| JA | 3 | 2026-12-03 | Three posts, no data yet |
-| ES | 2 | 2026-12-03 | Empty blog |
-| FR | 2 | 2026-12-03 | Empty blog |
-| DE | 2 | 2026-12-03 | Empty blog |
-| ZH | 2 | 2026-12-03 | Empty blog |
+| JA | 3 | 2026-12-03 | Three posts, early impressions |
+| ES | 1 | 2026-12-08 | Hold at 1/week while DR < 10 to focus crawl budget on VI, EN and JA |
+| FR | 1 | 2026-12-08 | Hold at 1/week while DR < 10 to focus crawl budget on VI, EN and JA |
+| DE | 1 | 2026-12-08 | Hold at 1/week while DR < 10 to focus crawl budget on VI, EN and JA |
+| ZH | 1 | 2026-12-08 | Hold at 1/week while DR < 10 to focus crawl budget on VI, EN and JA |
 
-The steps are 2, 3, 5 and 7 pages a week. A language is due on a given day when it has published fewer
+The steps are 1, 2, 3, 5 and 7 pages a week. A language is due on a given day when it has published fewer
 pages in the last 7 days than its number here and none in the last `floor(7 / number)` days minus one
-(so 2 a week leaves at least two clear days between pages, 3 a week at least one).
+(so 1 a week waits 6 clear days, 2 a week at least two clear days, 3 a week at least one).
 
 Each Monday, for each language, from Search Console and the run log:
 
