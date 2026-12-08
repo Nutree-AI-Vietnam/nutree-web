@@ -9,6 +9,7 @@
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "test": "tsx --tsconfig tsconfig.tests.json --test tests/*.test.ts",
+    "test:e2e:embed": "playwright test tests/e2e/embed-iframe.spec.ts tests/e2e/embed-posthog.spec.ts",
     "blog:image": "node scripts/blog-image.mjs",
     "blog:ai-image": "node scripts/blog-ai-image.mjs",
     "blog:objects": "node scripts/blog-art/objects.mjs"
@@ -32,6 +33,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^20.11.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

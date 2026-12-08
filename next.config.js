@@ -1,6 +1,7 @@
 const withPostHog = require('@posthog/nextjs-config').withPostHogConfig;
 
 const { liveBlogLocales } = require('./scripts/blog-live-locales.cjs');
+const { buildHeaderEntries } = require('./src/lib/frame-headers.js');
 
 const hasPostHogSourceMapConfig =
   process.env.POSTHOG_PERSONAL_API_KEY && process.env.POSTHOG_ENV_ID;
@@ -29,42 +30,11 @@ const nextConfig = {
       '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
     ].join(', ');
 
-    // Block third-party framing site-wide (except /_next static assets). Embed routes that
-    // intentionally allow framing are added in a later commit with their own CSP exception.
-    // Prod currently sends neither X-Frame-Options nor CSP frame-ancestors from the app, so
-    // this is a behavior change. No in-repo admin or webview iframes of nutreeai.com pages
-    // were found; drop this commit if an external embed breaks.
-    const frameBlockingHeaders = [
-      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-      { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
-    ];
-
-    return [
-      {
-        source: '/',
-        headers: [
-          { key: 'Link', value: agentDiscoveryLinkHeader },
-          ...frameBlockingHeaders,
-        ],
-      },
-      {
-        source: '/en',
-        headers: [{ key: 'Link', value: agentDiscoveryLinkHeader }],
-      },
-      {
-        source: '/:lang(es|fr|de|ja|zh)',
-        headers: [{ key: 'Link', value: agentDiscoveryLinkHeader }],
-      },
-      {
-        source: '/en/privacy',
-        headers: [{ key: 'Content-Language', value: 'en' }],
-      },
-      {
-        // Matches every path except /_next/* so static chunks stay framable by the app itself.
-        source: '/:path((?!_next/).*)',
-        headers: frameBlockingHeaders,
-      },
-    ];
+    // Framing policy lives in src/lib/frame-headers.js (unit-tested). Site-wide blocking was
+    // introduced in a separate commit so it can be dropped; /embed/* allows framing and sets
+    // X-Robots-Tag: noindex. Prod previously sent neither XFO nor CSP frame-ancestors from the
+    // app. No in-repo admin/webview iframes of nutreeai.com pages were found.
+    return buildHeaderEntries({ agentDiscoveryLinkHeader });
   },
   async redirects() {
     return [
