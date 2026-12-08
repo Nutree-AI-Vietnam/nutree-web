@@ -53,7 +53,10 @@ function buildMobileApplication(language: HomeLanguage) {
       : language === 'en'
         ? SITE_DESCRIPTION_EN
         : INTL_HOME_METADATA[language].description;
-  const dashboardShot = `${SITE_CONFIG.url}/images/${language === 'vi' ? 'vi' : 'en'}/dashboard.webp`;
+  const dashboardShot =
+    language === 'vi'
+      ? `${SITE_CONFIG.url}/images/vi/dashboard.webp`
+      : `${SITE_CONFIG.url}/images/dashboard.webp`;
 
   // Google shows app rich results (stars in search) only with a rating and an offer. The rating is
   // the store figure the home page shows (STORE_RATING); the count is the App Store's. The offer is
