@@ -159,3 +159,25 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
   - ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06.
 - Open `seo/` drafts: none. Other open PR: #38 (not this job's).
 - GitHub from the cloud: REST open and squash-merge both worked for #128 and #129.
+
+## 2026-12-09 (Wed), cloud routine run 7
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, newest VI and EN posts, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator` and `/tinh-bmi` all 200. Title, description, canonical (self) and robots in `<head>`; hreflang on every page; `lang` right (`zh-Hans` on ZH). Sitemap 200, 471 URLs (intl legal pages trimmed by #132), all 51 posts listed. PASS.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 11-30..12-06 against 11-23..11-29:
+  - VI: 99 clicks (was 63), 12,828 impressions (was 6,575). EN: 12 clicks (was 4), 1,600 impressions (was 428).
+  - JA: 7 clicks, 1,949 impressions. ES: 4 clicks, 2,039 impressions. ZH: 1 click, 284 impressions. FR 148, DE 92 impressions, 0 clicks. (JA, ES, FR, DE, ZH were all 0 the week before.)
+- Inspected 12-09 (29 URLs: every post from the last 30 days not yet recorded as indexed, plus `/fr/blog`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`, `/tinh-protein`, `/en/protein-calculator`, `/ja/tdee-calculator`, `/es/tdee-calculator`).
+  - Indexed (new): `/fr/blog`, `/es/tdee-calculator`. No post yet.
+  - Unknown to Google: `an-bun-ca-co-beo-khong`, `di-bo-30-phut-la-bao-nhieu-buoc`, JA `pfc-balance-1shoku`, FR `calories-du-soir-grossir`, DE `brezel-oder-broetchen-kalorien`, both ZH posts, `/de/blog`.
+  - Discovered, not indexed: all the rest, including `tham-hut-calo-la-gi`.
+- Indexing gate: 1 post older than 14 days is not indexed (`tham-hut-calo-la-gi`, from 10-15). Under 5.
+- Due today: VI (7/week) and JA (3/week, last pages 12-02). Not due: EN (3 in the last 7 days, last 12-08); ES, FR, DE, ZH (1/week since 12-08, each had a page on 12-06).
+- Published (squash-merged by the job after QA, type-check, lint, build and green CodeQL, GitGuardian and Vercel checks; live check through Cloudflare 200, title and self canonical right, in the sitemap):
+  - VI `/blog/dong-ho-thong-minh-do-calo-nhu-the-nao` (pillar 7 `ung-dung-ai`, longest gap, last post 10-18), PR #137 (ea9171b). QA fail round 1 (description 167 characters), pass round 2. Links in from 5 VI posts (incl. `app-tinh-calo-bang-hinh-anh`). Queue rows 79–81. `/blog/chu-de/ung-dung-ai` 200.
+  - JA `/ja/blog/taiju-1nichi-de-1kilo-fueta` (pillar 3 `weight-loss`, first JA post there), PR #138 (8fd3247). QA pass round 1. Links in from all 3 other JA posts (rule 3's 5 cannot be met yet). Queue rows 82–87 (JA had no Next rows). Rebased on main after #137 (queue-row conflict resolved by keeping both). `/ja/blog/topic/weight-loss` 200.
+- Images: Workers AI. The JA cover failed twice (letters on the scale), so it was made the frosted-glass way from existing objects, as the README says.
+- Step 4e: sitemap resubmitted (pending, 0 errors; `lastDownloaded` 12-08 01:27 UTC). IndexNow accepted 6 URLs (2 posts, `/blog`, `/ja/blog`, 2 topic pages).
+- Pages in the last 7 days / last page (merged):
+  - VI 7 / 12-09; EN 3 / 12-08; JA 1 / 12-09.
+  - ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06.
+- Open `seo/` drafts: none. Other open PRs: #38, #135 (not this job's).
+- GitHub from the cloud: REST open and squash-merge both worked for #137 and #138.
