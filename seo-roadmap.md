@@ -370,7 +370,7 @@ as that day's post.
 | 57 | EN | "how to eat more fiber without bloating" `how-to-eat-more-fiber-without-bloating`: Google suggests it; page one not yet read | `nutrition-basics` | PR #128 2026-12-08 |
 | 58 | EN | "meal plan for one person" `meal-plan-for-one-person`: Google suggests grocery-list and budget variants; page one not yet read (no prices in the post) | `meal-plans` | Next (research 2026-12-06) |
 | 10 | VI | "thực đơn tăng cơ giảm mỡ" with gram weights and a calorie total per day | New category `thuc-don`: draft PR | Next |
-| 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | PR #PRNUM 2026-12-10 (`/blog/bun-cha-ca-bao-nhieu-calo`); stays Next for later dishes |
+| 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | PR #140 2026-12-10 (`/blog/bun-cha-ca-bao-nhieu-calo`); stays Next for later dishes |
 | 12 | JA | `onigiri-calorie` ("おにぎり カロリー") | New JA blog, category `food-calories`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
 | 13 | JA | `pfc-balance-1shoku` ("PFCバランス 1食") | New JA blog, category `nutrition-basics`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
 | 14 | JA | `photo-calorie-keisan` ("写真でカロリー計算") | New JA blog, category `ai-calorie-tracking`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
