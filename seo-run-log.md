@@ -181,3 +181,27 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
   - ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06.
 - Open `seo/` drafts: none. Other open PRs: #38, #135 (not this job's).
 - GitHub from the cloud: REST open and squash-merge both worked for #137 and #138.
+
+## 2026-12-10 (Thu), cloud routine run 8
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, newest VI and EN posts, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator` and `/tinh-bmi` all 200. Title, description, canonical (self) and robots in `<head>`; hreflang on indexes and home pages; `lang` right (`zh-Hans` on ZH). Sitemap 200, 474 URLs, all 53 posts listed. PASS.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 12-01..12-07 against 11-24..11-30:
+  - VI: 95 clicks (was 72), 13,669 impressions (was 6,973). EN: 14 clicks (was 5), 1,954 impressions (was 492).
+  - JA: 12 clicks, 2,593 impressions. ES: 7 clicks, 3,281 impressions. FR: 3 clicks, 251 impressions. ZH: 1 click, 414 impressions. DE: 0 clicks, 149 impressions. (All five were 0 the week before.)
+- Inspected 12-10 (61 URLs: every post, plus `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`, `/tinh-protein`, `/en/protein-calculator` and `/ja/tdee-calculator`).
+  - Indexed: every VI post up to 11-08 except `tham-hut-calo-la-gi`, `/en/blog/pho-calories`, `/en/blog/banh-mi-calories`, `/ja/blog/onigiri-calorie` and `/es/blog/cuantas-calorias-tiene-una-taza-de-arroz-cocido`. No new post was indexed since 12-09.
+  - Unknown to Google: EN `how-to-eat-more-fiber-without-bloating`, JA `photo-calorie-keisan`, both ZH posts, `/de/blog` and `/en/protein-calculator`.
+  - Discovered, not indexed: all the other posts from 12-02 on, `tham-hut-calo-la-gi`, `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`, `/tinh-protein` and `/ja/tdee-calculator`.
+- Indexing gate: 1 post older than 14 days is not indexed (`tham-hut-calo-la-gi`, from 10-15). Under 5.
+- Due today: VI (7/week). Its 12-03 post (03:20 UTC) leaves the 7-day window at 03:20 UTC, so the merge waits until then.
+  - Not due: EN (3 in the last 7 days, last 12-08), JA (last 12-09, needs one clear day), ES, FR, DE and ZH (1/week, last 12-06, due 12-13).
+- Keyword research, VI, pillar 1 (longest gap, last post 12-03; the one-in-four limit holds):
+  - Candidates from Google suggest and GSC: món ăn sáng ít calo, bữa sáng ít calo, bún chả cá bao nhiêu calo, bún chay bao nhiêu calo, cháo trắng bao nhiêu calo, bánh giò bao nhiêu calo, bánh mì ốp la bao nhiêu calo and ăn sáng gì ít calo.
+  - Picked "bún chả cá bao nhiêu calo": page one has no page about the dish, and GSC shows its queries landing on `bun-cha-bao-nhieu-calo`.
+  - Runners-up queued as rows 88–91.
+- Opened: VI `/blog/bun-cha-ca-bao-nhieu-calo` (`calo-mon-viet`), PR #140. QA pass round 1. type-check, lint and build passed. Links in from bun-cha, an-bun-ca-co-beo-khong, mi-quang, banh-canh and bun-rieu. Numbers come from Bảng thành phần thực phẩm Việt Nam via dulieuphapluat.vn; tamanhhospital.vn's table is behind a Cloudflare challenge from the cloud and was not used.
+- Step 4d (Thursday): no rewrite. Every post was changed on or after 11-26 (WHO fix 12-04, inbound links), so none is eligible.
+- Images: Workers AI. The fish-cake photo was regenerated once.
+- Pages in the last 7 days / last page (merged, counted before #140):
+  - VI 7 / 12-09; EN 3 / 12-08; JA 1 / 12-09.
+  - ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06.
+- Open `seo/` drafts: none. This entry goes in with #140; the merge result and live check are in the run's report.
