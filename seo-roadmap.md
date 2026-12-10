@@ -370,7 +370,7 @@ as that day's post.
 | 57 | EN | "how to eat more fiber without bloating" `how-to-eat-more-fiber-without-bloating`: Google suggests it; page one not yet read | `nutrition-basics` | PR #128 2026-12-08 |
 | 58 | EN | "meal plan for one person" `meal-plan-for-one-person`: Google suggests grocery-list and budget variants; page one not yet read (no prices in the post) | `meal-plans` | Next (research 2026-12-06) |
 | 10 | VI | "thực đơn tăng cơ giảm mỡ" with gram weights and a calorie total per day | New category `thuc-don`: draft PR | Next |
-| 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | Next |
+| 11 | VI | Next "[món] bao nhiêu calo" dish (at most one in every four pages from now on) | Approved | PR #PRNUM 2026-12-10 (`/blog/bun-cha-ca-bao-nhieu-calo`); stays Next for later dishes |
 | 12 | JA | `onigiri-calorie` ("おにぎり カロリー") | New JA blog, category `food-calories`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
 | 13 | JA | `pfc-balance-1shoku` ("PFCバランス 1食") | New JA blog, category `nutrition-basics`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
 | 14 | JA | `photo-calorie-keisan` ("写真でカロリー計算") | New JA blog, category `ai-calorie-tracking`: draft PR | Draft PR https://github.com/Nutree-AI-Vietnam/nutree-web/pull/87 (2026-12-02) |
@@ -440,6 +440,10 @@ as that day's post.
 | 85 | JA | 「寝る前 食べる 太る」 `neru-mae-taberu-futoru`: Google suggests it with 「何時間前」; FR has a similar topic, so write from Japanese searches only; page one not yet read | `meal-plans` | Next (research 2026-12-09) |
 | 86 | JA | 「筋トレ 毎日 逆効果」 `kintore-mainichi-gyakukouka`: Google suggests 毎日/逆効果/やりすぎ variants; cite a recovery or frequency review; page one not yet read | `fitness` | Next (research 2026-12-09) |
 | 87 | JA | 「体脂肪 1kg カロリー」 `taishibou-1kg-calorie`: Google suggests it; overlaps row 82 (same 7,000kcal source), so only as a calorie-deficit planning page, check rule 1 against row 82 first | `weight-loss` | Hold (research 2026-12-09) |
+| 88 | VI | "bún chay bao nhiêu calo" `bun-chay-bao-nhieu-calo`: GSC shows 13 impressions in 28 days landing on `bun-cha-bao-nhieu-calo` (position 7.7), which does not answer it; Google suggests xào chay, riêu chay, bún bò chay variants; page one not yet read. Pillar 1, so wait until three other pillars have had a post | `calo-mon-viet` | Next (research 2026-12-10) |
+| 89 | VI | "bánh giò bao nhiêu calo" `banh-gio-bao-nhieu-calo`: Google suggests "1 cái", "100g", "bánh giò chay"; page one not yet read; Bảng thành phần thực phẩm Việt Nam may have an entry (check the traditional-dish group on dulieuphapluat.vn) | `calo-mon-viet` | Next (research 2026-12-10) |
+| 90 | VI | "món ăn sáng ít calo" (also "món ăn sáng việt nam ít calo", "cho người giảm cân"): strong Google suggest and 16 GSC impressions on `mon-an-sang-giau-protein`; page one is Long Châu (3 pages), Hello Bacsi (several), VnExpress and VTC, so out of reach today (rule 12); lost on 12-10 | `thuc-don` | Hold (research 2026-12-10) |
+| 91 | VI | "cháo trắng bao nhiêu calo" (also cháo gà, cháo sườn, cháo lòng): Google suggest; page one is Long Châu (several dedicated pages) and FPT Shop; out of reach today (rule 12); lost on 12-10 | `calo-mon-viet` | Hold (research 2026-12-10) |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
