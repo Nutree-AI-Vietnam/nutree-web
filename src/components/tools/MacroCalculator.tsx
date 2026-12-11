@@ -22,11 +22,20 @@ const linkClass = 'font-semibold underline decoration-primary-teal/60 underline-
  * `lib/macro.ts` (which reads its protein ranges from `lib/protein.ts`) and runs in the browser.
  * Labels shared with the TDEE calculator (units, weight) come from its copy.
  */
-export function MacroCalculator({ language }: { language: HomeLanguage }) {
+export function MacroCalculator({
+  language,
+  openLinksInNewTab = false,
+}: {
+  language: HomeLanguage;
+  /** When true (embed widget), related-tool links open in a new tab. */
+  openLinksInNewTab?: boolean;
+}) {
   const copy = MACRO_COPY[language];
   const shared = TDEE_COPY[language].form;
   const number = useMemo(() => new Intl.NumberFormat(numberLocale(language), { maximumFractionDigits: 2 }), [language]);
   const ids = { calories: useId(), weight: useId() };
+  const linkTarget = openLinksInNewTab ? '_blank' : undefined;
+  const linkRel = openLinksInNewTab ? 'noopener noreferrer' : undefined;
 
   const measurements = useMeasurements({ heightCm: '170', weightKg: '70' });
   const { imperial } = measurements;
@@ -64,11 +73,21 @@ export function MacroCalculator({ language }: { language: HomeLanguage }) {
             />
             <p className="mt-1.5 text-sm text-muted">
               {copy.form.calorieHelp.before}
-              <Link href={calculatorPath('tdee', language)} className={linkClass}>
+              <Link
+                href={calculatorPath('tdee', language)}
+                className={linkClass}
+                target={linkTarget}
+                rel={linkRel}
+              >
                 {calculatorName('tdee', language)}
               </Link>
               {copy.form.calorieHelp.between}
-              <Link href={calculatorPath('calorie-deficit', language)} className={linkClass}>
+              <Link
+                href={calculatorPath('calorie-deficit', language)}
+                className={linkClass}
+                target={linkTarget}
+                rel={linkRel}
+              >
                 {calculatorName('calorie-deficit', language)}
               </Link>
               {copy.form.calorieHelp.after}

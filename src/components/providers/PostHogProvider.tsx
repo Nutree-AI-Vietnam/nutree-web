@@ -7,6 +7,7 @@ import {
   getCookieConsentSnapshot,
   subscribeCookieConsent,
 } from '@/lib/cookie-consent-store';
+import { POSTHOG_API_HOST_FALLBACK } from '@/lib/embed-analytics';
 import { stopPostHog } from '@/lib/optional-analytics';
 import { optionalAnalyticsCalls } from '@/lib/optional-analytics-gate';
 
@@ -56,7 +57,7 @@ export function PostHogProvider({
         }
         if (calls.some((call) => call.method === 'init')) {
           posthog.init(key, {
-            api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? 'https://app.posthog.com',
+            api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? POSTHOG_API_HOST_FALLBACK,
             capture_pageview: true,
             session_recording: {
               recordCrossOriginIframes: true,
