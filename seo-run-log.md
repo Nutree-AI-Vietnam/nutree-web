@@ -205,3 +205,26 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
   - VI 7 / 12-09; EN 3 / 12-08; JA 1 / 12-09.
   - ES 2 / 12-06; FR 2 / 12-06; DE 2 / 12-06; ZH 2 / 12-06.
 - Open `seo/` drafts: none. This entry goes in with #140; the merge result and live check are in the run's report.
+
+## 2026-12-11 (Fri), cloud routine run 9
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, newest VI and EN posts, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator` and `/tinh-bmi` all 200. Title, description, canonical (self) and robots in `<head>`; hreflang on indexes and home pages; `lang` right (`zh-Hans` on ZH). Sitemap 200, 475 URLs, all 54 posts listed. PASS.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 12-02..12-08 against 11-25..12-01:
+  - VI: 106 clicks (was 68), 17,722 impressions (was 7,495). EN: 16 clicks (was 5), 2,295 impressions (was 520).
+  - JA: 17 clicks, 3,044 impressions. ES: 11 clicks, 4,959 impressions. FR: 3 clicks, 368. ZH: 1 click, 595. DE: 0 clicks, 220. (All five were 0 the week before.)
+- Inspected 12-11 (62 URLs: every post from the last 30 days, `tham-hut-calo-la-gi`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`, `/tinh-protein`, `/en/protein-calculator`, `/ja/tdee-calculator`). 31 indexed, all already recorded; no new post indexed since 12-07.
+  - Unknown to Google: VI `di-bo-30-phut-la-bao-nhieu-buoc`, `tang-co-giam-mo-cung-luc-co-that-khong`, `uong-ca-phe-buoi-chieu-co-sao-khong`; ES `cuanto-aceite-absorben-las-papas-fritas`; FR `calories-du-soir-grossir`; DE `wie-lange-spazieren-fuer-10000-schritte`; JA `photo-calorie-keisan`; ZH `yi-wan-mi-fan-duo-shao-re-liang`; `/tinh-tdee`, `/ja/tdee-calculator`.
+  - Discovered, not indexed: all other posts from 12-02 on, `tham-hut-calo-la-gi`, `/de/blog`, `/zh/blog`, `/tinh-bmi`, `/tinh-protein`, `/en/protein-calculator`.
+- Indexing gate: 1 post older than 14 days not indexed (`tham-hut-calo-la-gi`, from 10-15). Under 5.
+- Due today: VI (7/week; the 12-04 post left the window at 01:43 UTC), EN (3/week; same), JA (3/week; last 12-09). Not due: ES, FR, DE, ZH (1/week, last 12-06, due 12-13).
+- Drafted in parallel by one writer subagent per language (own worktree), each checked by a separate QA subagent.
+- Published (squash-merged by the job after QA, type-check, lint, build and green CodeQL, GitGuardian and Vercel checks):
+  - JA `/ja/blog/suimin-jikan-6jikan-tarinai` (pillar 6 `healthy-living`, first JA post there), PR #142 (4872c8d). Keyword 「睡眠時間 6時間 足りない」; runners-up 「昼寝 何分」 (mixed clinics, borderline), 「睡眠時間 理想」 (head term, brands). QA pass round 1; three polish points applied after. Links in from `taiju-1nichi-de-1kilo-fueta` only (other JA posts off-topic). Row 84 marked, rows 100–103 added. Live check through Cloudflare: 200, title and self canonical right, in the sitemap; `/ja/blog/topic/healthy-living` 200.
+  - EN `/en/blog/do-ai-calorie-counters-work` (pillar 7 `ai-calorie-tracking`, first EN post there), PR #141 (6c5d11a), merged after 01:45 UTC. Keyword "do ai calorie counters work"; runners-up "how to track calories without weighing food" (How-to pattern repeat, vendor-only figures), "are photo calorie counters accurate" (same intent, folded in). Sources: ASN/NUTRITION 2026 release (preliminary), Shonkoff 2023 review. QA fail round 1 ("lead researcher" wording, an ingredient-breakdown app claim), pass round 2. Links in from all 6 other EN posts. Rows 96–99 added. Rebased after #142 (queue conflict, both kept).
+  - VI `/blog/nen-nghi-bao-lau-giua-cac-set` (pillar 5 `van-dong`, longest gap), PR #143, this entry goes in with it. Keyword "nên nghỉ bao lâu giữa các set"; runners-up rows 37 (Long Châu, Pharmacity, out of reach) and 38 (news-heavy, borderline). Sources: ACSM 2009, Schoenfeld 2016, Singer 2024 via Europe PMC. QA pass round 1; polish applied after (unconfirmed "no rest timer" app claim removed, title promise 1–3 → 1–5 phút). Links in from 6 VI posts; links out to `app-tinh-calo-bang-hinh-anh`. Rows 92–95 added. Merge result and live check are in the run's report.
+- Step 4d: not a Monday or Thursday.
+- Images: Workers AI; three pictures regenerated once (numerals or text-like marks), none fell back.
+- Pages in the last 7 days / last page (merged, counting #143):
+  - VI 7 / 12-11; EN 3 / 12-11; JA 2 / 12-11.
+  - ES 1 / 12-06; FR 1 / 12-06; DE 1 / 12-06; ZH 1 / 12-06.
+- Open `seo/` drafts: none. Other open PRs: #38, #135 (not this job's).
+- GitHub from the cloud: REST open and squash-merge worked for #141 and #142.
