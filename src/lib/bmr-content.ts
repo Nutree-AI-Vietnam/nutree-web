@@ -17,6 +17,7 @@ import { BMR_MS } from './calculators/bmr/ms';
 import { BMR_RU } from './calculators/bmr/ru';
 import { BMR_KM } from './calculators/bmr/km';
 import { BMR_MY } from './calculators/bmr/my';
+import { BMR_AR } from './calculators/bmr/ar';
 
 export const BMR_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.bmr;
 
@@ -39,6 +40,7 @@ export const BMR_COPY: Record<HomeLanguage, BmrCopy> = {
   ru: BMR_RU,
   km: BMR_KM,
   my: BMR_MY,
+  ar: BMR_AR,
 };
 
 /**

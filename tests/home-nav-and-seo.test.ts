@@ -14,7 +14,7 @@ import { homeStructuredData } from '../src/lib/structured-data';
 
 const ALL_HOME_LANGUAGES: readonly HomeLanguage[] = ['vi', 'en', ...INTL_LANGUAGES];
 const BANNED_SUBSTRINGS = ['#1', '95%', '5000+', '10K', 'K+', '100%', '$', '€', '¥', '￥', '—'];
-const FREE_PATTERN = /\b(free|miễn phí|gratis|gratuit|kostenlos|percuma)\b|無料|免费|免費|무료|ฟรี|бесплатн|ឥតគិតថ្លៃ|အခမဲ့/i;
+const FREE_PATTERN = /\b(free|miễn phí|gratis|gratuit|kostenlos|percuma)\b|無料|免费|免費|무료|ฟรี|бесплатн|ឥតគិតថ្លៃ|အခမဲ့|مجان/i;
 
 test('Purchase (/mua-goi) appears in nav only for Vietnamese', () => {
   const viHrefs = getVisibleNavLinks('vi').map((item) => item.href);

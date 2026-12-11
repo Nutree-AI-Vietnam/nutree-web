@@ -17,6 +17,7 @@ import { SLEEP_MS } from './calculators/sleep/ms';
 import { SLEEP_RU } from './calculators/sleep/ru';
 import { SLEEP_KM } from './calculators/sleep/km';
 import { SLEEP_MY } from './calculators/sleep/my';
+import { SLEEP_AR } from './calculators/sleep/ar';
 
 export const SLEEP_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.sleep;
 
@@ -39,6 +40,7 @@ export const SLEEP_COPY: Record<HomeLanguage, SleepCopy> = {
   ru: SLEEP_RU,
   km: SLEEP_KM,
   my: SLEEP_MY,
+  ar: SLEEP_AR,
 };
 
 /**

@@ -24,7 +24,7 @@ export const home: HomeOverrides = {
     primaryCta: '建立我的計畫',
     primaryCtaHint: '回答幾個問題，取得依你的身體與目標量身打造的計畫。',
     orDownload: '或下載 App',
-    trustBadges: { personalizedPlan: '個人化 Premium 方案', languages: '15 種語言' },
+    trustBadges: { personalizedPlan: '個人化 Premium 方案', languages: '16 種語言' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -64,8 +64,8 @@ export const home: HomeOverrides = {
       { id: 'edit', title: '以科學為基礎的目標', description: '減脂、增肌或體態重組，依體重設定巨量營養素（g/kg），TDEE 也依你的身體個人化計算。' },
       {
         id: 'languages',
-        title: '15 種語言',
-        description: '可用英文、越南文、西班牙文、法文、德文、日文、簡體中文、繁體中文、韓文、泰文、印尼文、馬來文、俄文、高棉文或緬甸文使用 Nutree，並支援深色／淺色主題與公制／英制單位。',
+        title: '16 種語言',
+        description: '可用英文、越南文、西班牙文、法文、德文、日文、簡體中文、繁體中文、韓文、泰文、印尼文、馬來文、俄文、高棉文、緬甸文或阿拉伯文使用 Nutree，並支援深色／淺色主題與公制／英制單位。',
       },
     ],
   },

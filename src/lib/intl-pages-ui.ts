@@ -13,9 +13,10 @@ import { ui as ms } from './intl-pages/ms/ui';
 import { ui as ru } from './intl-pages/ru/ui';
 import { ui as km } from './intl-pages/km/ui';
 import { ui as my } from './intl-pages/my/ui';
+import { ui as ar } from './intl-pages/ar/ui';
 
 /**
  * The page-chrome labels alone, for client components such as the footer. `INTL_PAGES` also holds
  * every policy's full text, which would end up in the browser bundle of every page.
  */
-export const INTL_PAGES_UI: Record<IntlLanguage, IntlPagesUi> = { es, fr, de, ja, zh, 'zh-tw': zhTw, ko, th, id, ms, ru, km, my };
+export const INTL_PAGES_UI: Record<IntlLanguage, IntlPagesUi> = { es, fr, de, ja, zh, 'zh-tw': zhTw, ko, th, id, ms, ru, km, my, ar };

@@ -21,7 +21,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'Bahasa apa saja yang didukung Nutree?',
           answer:
-            'Aplikasi Nutree mendukung 15 bahasa: Inggris, Vietnam, Spanyol, Prancis, Jerman, Jepang, Mandarin Sederhana, Mandarin Tradisional, Korea, Thai, Indonesia, Melayu, Rusia, Khmer, dan Myanmar. Halaman utama nutreeai.com tersedia dalam 15 bahasa yang sama; blognya tersedia dalam bahasa Inggris, Vietnam, dan Jepang.',
+            'Aplikasi Nutree mendukung 16 bahasa: Inggris, Vietnam, Spanyol, Prancis, Jerman, Jepang, Mandarin Sederhana, Mandarin Tradisional, Korea, Thai, Indonesia, Melayu, Rusia, Khmer, Myanmar, dan Arab. Halaman utama nutreeai.com tersedia dalam 16 bahasa yang sama; blognya tersedia dalam bahasa Inggris, Vietnam, dan Jepang.',
         },
       ],
     },
@@ -46,7 +46,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'Bagaimana jika AI tidak mengenali makanan saya?',
           answer:
-            'Gunakan entri teks manual untuk menjelaskan makanan Anda. AI dapat memahami sebagian besar deskripsi makanan dalam 15 bahasa aplikasi.',
+            'Gunakan entri teks manual untuk menjelaskan makanan Anda. AI dapat memahami sebagian besar deskripsi makanan dalam 16 bahasa aplikasi.',
         },
         {
           question: 'Berapa banyak makanan yang bisa saya pindai?',

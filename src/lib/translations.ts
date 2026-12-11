@@ -207,7 +207,7 @@ export const translations: Record<Locale, TranslationStrings> = {
       orDownload: 'or get the app',
       trustBadges: {
         personalizedPlan: 'Personalized Premium plans',
-        languages: '15 Languages',
+        languages: '16 Languages',
       },
     },
     socialProof: {
@@ -274,9 +274,9 @@ export const translations: Record<Locale, TranslationStrings> = {
         },
         {
           id: 'languages',
-          title: '15 Languages',
+          title: '16 Languages',
           description:
-            'Use Nutree in English, Vietnamese, Spanish, French, German, Japanese, Simplified or Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, or Burmese — with dark/light themes and metric/imperial support.',
+            'Use Nutree in English, Vietnamese, Spanish, French, German, Japanese, Simplified or Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, Burmese, or Arabic — with dark/light themes and metric/imperial support.',
         },
       ],
     },
@@ -435,7 +435,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'What languages does Nutree support?',
-              answer: 'The Nutree app supports 15 languages: English, Vietnamese, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, and Burmese. The main pages of nutreeai.com are available in the same 15 languages; the blog is in English, Vietnamese and Japanese.',
+              answer: 'The Nutree app supports 16 languages: English, Vietnamese, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, Burmese, and Arabic. The main pages of nutreeai.com are available in the same 16 languages; the blog is in English, Vietnamese and Japanese.',
             },
           ],
         },
@@ -456,7 +456,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: "What if the AI doesn't recognize my food?",
-              answer: 'Use manual text entry to describe your meal. The AI handles most food descriptions in the app’s 15 languages.',
+              answer: 'Use manual text entry to describe your meal. The AI handles most food descriptions in the app’s 16 languages.',
             },
             {
               question: 'How many meals can I scan?',
@@ -604,7 +604,7 @@ export const translations: Record<Locale, TranslationStrings> = {
       orDownload: 'hoặc tải app',
       trustBadges: {
         personalizedPlan: 'Gói Premium cá nhân hóa',
-        languages: '15 ngôn ngữ',
+        languages: '16 ngôn ngữ',
       },
     },
     socialProof: {
@@ -671,9 +671,9 @@ export const translations: Record<Locale, TranslationStrings> = {
         },
         {
           id: 'languages',
-          title: '15 ngôn ngữ',
+          title: '16 ngôn ngữ',
           description:
-            'Dùng Nutree bằng tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật, Trung giản thể, Trung phồn thể, Hàn, Thái, Indonesia, Mã Lai, Nga, Khmer hoặc Miến Điện — kèm giao diện tối/sáng và đơn vị tùy chọn.',
+            'Dùng Nutree bằng tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật, Trung giản thể, Trung phồn thể, Hàn, Thái, Indonesia, Mã Lai, Nga, Khmer, Miến Điện hoặc Ả Rập — kèm giao diện tối/sáng và đơn vị tùy chọn.',
         },
       ],
     },
@@ -830,7 +830,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'Nutree hỗ trợ những ngôn ngữ nào?',
-              answer: 'App Nutree hỗ trợ 15 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật, Trung giản thể, Trung phồn thể, Hàn, Thái, Indonesia, Mã Lai, Nga, Khmer và Miến Điện. Các trang chính của nutreeai.com có đủ 15 ngôn ngữ này; blog có tiếng Anh, tiếng Việt và tiếng Nhật.',
+              answer: 'App Nutree hỗ trợ 16 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật, Trung giản thể, Trung phồn thể, Hàn, Thái, Indonesia, Mã Lai, Nga, Khmer, Miến Điện và Ả Rập. Các trang chính của nutreeai.com có đủ 16 ngôn ngữ này; blog có tiếng Anh, tiếng Việt và tiếng Nhật.',
             },
           ],
         },
@@ -851,7 +851,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'AI không nhận ra món ăn của tôi thì sao?',
-              answer: 'Dùng chức năng nhập văn bản thủ công để mô tả bữa ăn. AI xử lý được hầu hết các mô tả thức ăn trong 15 ngôn ngữ của app.',
+              answer: 'Dùng chức năng nhập văn bản thủ công để mô tả bữa ăn. AI xử lý được hầu hết các mô tả thức ăn trong 16 ngôn ngữ của app.',
             },
             {
               question: 'Tôi có thể scan bao nhiêu bữa?',

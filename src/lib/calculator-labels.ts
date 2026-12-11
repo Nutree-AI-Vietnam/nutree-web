@@ -17,6 +17,7 @@ export const ALL_TOOLS_LABEL: Record<CalculatorLanguage, string> = {
   ru: 'Все инструменты',
   km: 'ឧបករណ៍ទាំងអស់',
   my: 'ကိရိယာအားလုံး',
+  ar: 'كل الأدوات',
 };
 
 /** Heading of the "other calculators" block, in each language. */
@@ -36,4 +37,5 @@ export const RELATED_CALCULATORS_TITLE: Record<CalculatorLanguage, string> = {
   ru: 'Другие калькуляторы',
   km: 'ម៉ាស៊ីនគណនាផ្សេងទៀត',
   my: 'အခြားတွက်ချက်စက်များ',
+  ar: 'حاسبات أخرى',
 };

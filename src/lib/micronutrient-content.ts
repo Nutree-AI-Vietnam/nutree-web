@@ -17,6 +17,7 @@ import { MICRONUTRIENT_MS } from './calculators/micronutrients/ms';
 import { MICRONUTRIENT_RU } from './calculators/micronutrients/ru';
 import { MICRONUTRIENT_KM } from './calculators/micronutrients/km';
 import { MICRONUTRIENT_MY } from './calculators/micronutrients/my';
+import { MICRONUTRIENT_AR } from './calculators/micronutrients/ar';
 
 export const MICRONUTRIENT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.micronutrients;
 
@@ -39,6 +40,7 @@ export const MICRONUTRIENT_COPY: Record<HomeLanguage, MicronutrientCopy> = {
   ru: MICRONUTRIENT_RU,
   km: MICRONUTRIENT_KM,
   my: MICRONUTRIENT_MY,
+  ar: MICRONUTRIENT_AR,
 };
 
 /**

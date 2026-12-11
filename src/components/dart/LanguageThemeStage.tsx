@@ -25,6 +25,7 @@ const LANG_OPTIONS: Array<{ code: HomeLanguage; short: string; native: string }>
   { code: 'ru', short: 'RU', native: 'Русский' },
   { code: 'km', short: 'KM', native: 'ខ្មែរ' },
   { code: 'my', short: 'MY', native: 'မြန်မာ' },
+  { code: 'ar', short: 'AR', native: 'العربية' },
 ];
 
 const SAMPLE_DAYS: WeekDayOption[] = [

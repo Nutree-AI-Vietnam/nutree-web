@@ -13,6 +13,7 @@ import { pages as ms } from './ms';
 import { pages as ru } from './ru';
 import { pages as km } from './km';
 import { pages as my } from './my';
+import { pages as ar } from './ar';
 
 export {
   INTL_LEGAL_SLUGS,
@@ -24,4 +25,4 @@ export {
 } from './types';
 
 /** Policy, FAQ and delete-account text for the five languages beyond Vietnamese and English. */
-export const INTL_PAGES: Record<IntlLanguage, IntlPagesContent> = { es, fr, de, ja, zh, 'zh-tw': zhTw, ko, th, id, ms, ru, km, my };
+export const INTL_PAGES: Record<IntlLanguage, IntlPagesContent> = { es, fr, de, ja, zh, 'zh-tw': zhTw, ko, th, id, ms, ru, km, my, ar };

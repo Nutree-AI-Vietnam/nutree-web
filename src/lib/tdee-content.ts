@@ -9,6 +9,7 @@ import { tdee as msTdee } from './locales/ms/tdee';
 import { tdee as ruTdee } from './locales/ru/tdee';
 import { tdee as kmTdee } from './locales/km/tdee';
 import { tdee as myTdee } from './locales/my/tdee';
+import { tdee as arTdee } from './locales/ar/tdee';
 
 /** The calculator's URL in each language. */
 export const TDEE_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.tdee;
@@ -513,6 +514,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   ru: ruTdee,
   km: kmTdee,
   my: myTdee,
+  ar: arTdee,
 };
 
 /** The same four sources in every language; titles stay in their original English. */

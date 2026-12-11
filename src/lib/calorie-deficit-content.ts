@@ -16,6 +16,7 @@ import { CALORIE_DEFICIT_MS } from './calculators/calorie-deficit/ms';
 import { CALORIE_DEFICIT_RU } from './calculators/calorie-deficit/ru';
 import { CALORIE_DEFICIT_KM } from './calculators/calorie-deficit/km';
 import { CALORIE_DEFICIT_MY } from './calculators/calorie-deficit/my';
+import { CALORIE_DEFICIT_AR } from './calculators/calorie-deficit/ar';
 
 export const CALORIE_DEFICIT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['calorie-deficit'];
 
@@ -38,6 +39,7 @@ export const CALORIE_DEFICIT_COPY: Record<HomeLanguage, CalorieDeficitCopy> = {
   ru: CALORIE_DEFICIT_RU,
   km: CALORIE_DEFICIT_KM,
   my: CALORIE_DEFICIT_MY,
+  ar: CALORIE_DEFICIT_AR,
 };
 
 /**

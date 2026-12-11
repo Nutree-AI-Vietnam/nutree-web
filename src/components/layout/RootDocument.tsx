@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Noto_Sans_Arabic } from 'next/font/google';
 import localFont from 'next/font/local';
 import { AppChrome } from '@/components/layout/AppChrome';
 import { AdAttribution } from '@/components/providers/AdAttribution';
@@ -55,7 +56,19 @@ const notoSansThai = localFont({
   declarations: [{ prop: 'unicode-range', value: 'U+0E01-0E5B, U+200C-200D, U+25CC' }],
 });
 
-const FONT_VARIABLES = [beVietnamPro, notoSansMyanmar, notoSansKhmer, notoSansThai].map((font) => font.variable).join(' ');
+/* Arabic is not subset locally (no fonttools in this environment). Google's Noto Sans Arabic
+   covers the script, weights 400–800, and is not preloaded. */
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-noto-arabic',
+  display: 'swap',
+  preload: false,
+});
+
+const FONT_VARIABLES = [beVietnamPro, notoSansMyanmar, notoSansKhmer, notoSansThai, notoSansArabic]
+  .map((font) => font.variable)
+  .join(' ');
 
 export function RootDocument({
   lang,
@@ -70,6 +83,7 @@ export function RootDocument({
   return (
     <html
       lang={lang}
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
       className={`${FONT_VARIABLES} scroll-pt-16 md:scroll-pt-20 motion-safe:scroll-smooth`}
     >
       {/* App Router root layout: next/head is Pages-Router only; Next merges Metadata into <head>. */}

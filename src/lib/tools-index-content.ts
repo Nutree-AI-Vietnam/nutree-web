@@ -8,6 +8,7 @@ import { toolsIndex as msToolsIndex } from './locales/ms/tools-index';
 import { toolsIndex as ruToolsIndex } from './locales/ru/tools-index';
 import { toolsIndex as kmToolsIndex } from './locales/km/tools-index';
 import { toolsIndex as myToolsIndex } from './locales/my/tools-index';
+import { toolsIndex as arToolsIndex } from './locales/ar/tools-index';
 
 /** The tools index in each language. The cards come from the registry; only this page copy is here. */
 export interface ToolsIndexCopy {
@@ -122,4 +123,5 @@ export const TOOLS_INDEX_COPY: Record<HomeLanguage, ToolsIndexCopy> = {
   ru: ruToolsIndex,
   km: kmToolsIndex,
   my: myToolsIndex,
+  ar: arToolsIndex,
 };
