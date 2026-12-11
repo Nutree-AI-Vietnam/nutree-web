@@ -55,8 +55,8 @@ export const NUTREE_FACTS: Record<FactKey, NutreeFact> = {
   },
   languages: {
     status: 'yes',
-    detail: 'EN, VI, ES, FR, DE, JA, ZH',
-    source: `${TRANSLATIONS}, en.faq "What languages does Nutree support?": "The Nutree app supports seven languages: English, Vietnamese, Spanish, French, German, Japanese, and Simplified Chinese."`,
+    detail: 'EN, VI, ES, FR, DE, JA, ZH, ZH-TW, KO, TH, ID, MS, RU, KM, MY, AR',
+    source: `${TRANSLATIONS}, en.faq "What languages does Nutree support?": "The Nutree app supports 16 languages: English, Vietnamese, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, Burmese, and Arabic. The main pages of nutreeai.com are available in the same 16 languages; the blog is in English, Vietnamese and Japanese."`,
   },
 };
 

@@ -7,6 +7,7 @@ import { cards as msCards } from '../../locales/ms/cards';
 import { cards as ruCards } from '../../locales/ru/cards';
 import { cards as kmCards } from '../../locales/km/cards';
 import { cards as myCards } from '../../locales/my/cards';
+import { cards as arCards } from '../../locales/ar/cards';
 
 export const BODY_FAT_CARD: CalculatorCard = {
   vi: {
@@ -45,4 +46,5 @@ export const BODY_FAT_CARD: CalculatorCard = {
   ru: ruCards['body-fat'],
   km: kmCards['body-fat'],
   my: myCards['body-fat'],
+  ar: arCards['body-fat'],
 };

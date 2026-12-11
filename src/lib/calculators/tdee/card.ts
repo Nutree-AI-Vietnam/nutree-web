@@ -7,6 +7,7 @@ import { cards as msCards } from '../../locales/ms/cards';
 import { cards as ruCards } from '../../locales/ru/cards';
 import { cards as kmCards } from '../../locales/km/cards';
 import { cards as myCards } from '../../locales/my/cards';
+import { cards as arCards } from '../../locales/ar/cards';
 
 /**
  * The TDEE page keeps its older copy shape in `tdee-content.ts`. What the shared pages need on top
@@ -49,4 +50,5 @@ export const TDEE_CARD: CalculatorCard = {
   ru: ruCards['tdee'],
   km: kmCards['tdee'],
   my: myCards['tdee'],
+  ar: arCards['tdee'],
 };

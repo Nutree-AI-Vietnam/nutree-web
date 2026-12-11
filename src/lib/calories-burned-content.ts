@@ -17,6 +17,7 @@ import { CALORIES_BURNED_MS } from './calculators/calories-burned/ms';
 import { CALORIES_BURNED_RU } from './calculators/calories-burned/ru';
 import { CALORIES_BURNED_KM } from './calculators/calories-burned/km';
 import { CALORIES_BURNED_MY } from './calculators/calories-burned/my';
+import { CALORIES_BURNED_AR } from './calculators/calories-burned/ar';
 
 export const CALORIES_BURNED_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['calories-burned'];
 
@@ -39,6 +40,7 @@ export const CALORIES_BURNED_COPY: Record<HomeLanguage, CaloriesBurnedCopy> = {
   ru: CALORIES_BURNED_RU,
   km: CALORIES_BURNED_KM,
   my: CALORIES_BURNED_MY,
+  ar: CALORIES_BURNED_AR,
 };
 
 /**

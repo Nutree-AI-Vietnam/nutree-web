@@ -19,6 +19,7 @@ import { languageWord as msLanguageWord } from '@/lib/locales/ms/language-word';
 import { languageWord as ruLanguageWord } from '@/lib/locales/ru/language-word';
 import { languageWord as kmLanguageWord } from '@/lib/locales/km/language-word';
 import { languageWord as myLanguageWord } from '@/lib/locales/my/language-word';
+import { languageWord as arLanguageWord } from '@/lib/locales/ar/language-word';
 
 function GlobeIcon({ className }: { className?: string }) {
   return (
@@ -125,6 +126,7 @@ export const LANGUAGE_WORD: Record<HomeLanguage, string> = {
   ru: ruLanguageWord,
   km: kmLanguageWord,
   my: myLanguageWord,
+  ar: arLanguageWord,
 };
 
 function languageLabel(language: HomeLanguage) {

@@ -17,6 +17,7 @@ import { IDEAL_WEIGHT_MS } from './calculators/ideal-weight/ms';
 import { IDEAL_WEIGHT_RU } from './calculators/ideal-weight/ru';
 import { IDEAL_WEIGHT_KM } from './calculators/ideal-weight/km';
 import { IDEAL_WEIGHT_MY } from './calculators/ideal-weight/my';
+import { IDEAL_WEIGHT_AR } from './calculators/ideal-weight/ar';
 
 export const IDEAL_WEIGHT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['ideal-weight'];
 
@@ -39,6 +40,7 @@ export const IDEAL_WEIGHT_COPY: Record<HomeLanguage, IdealWeightCopy> = {
   ru: IDEAL_WEIGHT_RU,
   km: IDEAL_WEIGHT_KM,
   my: IDEAL_WEIGHT_MY,
+  ar: IDEAL_WEIGHT_AR,
 };
 
 /**

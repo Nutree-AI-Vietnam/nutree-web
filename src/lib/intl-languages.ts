@@ -1,5 +1,5 @@
 /**
- * Pages in the app's other languages: /es, /fr, /de, /ja, /zh, /zh-tw, /ko, /th, /id, /ms, /ru, /km, /my.
+ * Pages in the app's other languages: /es, /fr, /de, /ja, /zh, /zh-tw, /ko, /th, /id, /ms, /ru, /km, /my, /ar.
  *
  * Besides the home page they have every calculator in the registry, the tools index, the comparison pages that exist in their language, the seven policies, the FAQ, the
  * account-deletion page, Why Nutree, Science & Sources and Contact. Everything else they link to (blog, quiz) is the English version, so the
@@ -18,8 +18,9 @@ import { homeMetadata as msHomeMetadata } from './locales/ms/home-metadata';
 import { homeMetadata as ruHomeMetadata } from './locales/ru/home-metadata';
 import { homeMetadata as kmHomeMetadata } from './locales/km/home-metadata';
 import { homeMetadata as myHomeMetadata } from './locales/my/home-metadata';
+import { homeMetadata as arHomeMetadata } from './locales/ar/home-metadata';
 
-export const INTL_LANGUAGES = ['es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my'] as const;
+export const INTL_LANGUAGES = ['es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my', 'ar'] as const;
 export type IntlLanguage = (typeof INTL_LANGUAGES)[number];
 
 /** Every language the home page is published in. */
@@ -75,6 +76,7 @@ export const INTL_HOME_PATH: Record<IntlLanguage, string> = {
   ru: '/ru',
   km: '/km',
   my: '/my',
+  ar: '/ar',
 };
 
 /** Name of each language in that language, for the language links in the footer. */
@@ -94,6 +96,7 @@ export const HOME_LANGUAGE_NAMES: Record<HomeLanguage, string> = {
   ru: 'Русский',
   km: 'ខ្មែរ',
   my: 'မြန်မာ',
+  ar: 'العربية',
 };
 
 /** Open Graph locale for each language's home page. */
@@ -111,6 +114,7 @@ export const INTL_OG_LOCALE: Record<IntlLanguage, string> = {
   ru: 'ru_RU',
   km: 'km_KH',
   my: 'my_MM',
+  ar: 'ar_SA',
 };
 
 export const INTL_HOME_METADATA: Record<IntlLanguage, { title: string; description: string; imageAlt: string }> = {
@@ -152,6 +156,7 @@ export const INTL_HOME_METADATA: Record<IntlLanguage, { title: string; descripti
   ru: ruHomeMetadata,
   km: kmHomeMetadata,
   my: myHomeMetadata,
+  ar: arHomeMetadata,
 };
 
 /**

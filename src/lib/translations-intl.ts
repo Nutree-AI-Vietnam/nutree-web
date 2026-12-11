@@ -8,6 +8,7 @@ import { home as msHome } from './locales/ms/home';
 import { home as ruHome } from './locales/ru/home';
 import { home as kmHome } from './locales/km/home';
 import { home as myHome } from './locales/my/home';
+import { home as arHome } from './locales/ar/home';
 
 /**
  * Home page text for /es, /fr, /de, /ja and /zh. Each language overrides the sections the home
@@ -46,7 +47,7 @@ const es: HomeOverrides = {
     primaryCta: 'Crear mi plan',
     primaryCtaHint: 'Responde unas preguntas y recibe un plan hecho para tu cuerpo y tu objetivo.',
     orDownload: 'o descarga la app',
-    trustBadges: { personalizedPlan: 'Planes Premium personalizados', languages: '15 idiomas' },
+    trustBadges: { personalizedPlan: 'Planes Premium personalizados', languages: '16 idiomas' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -88,9 +89,9 @@ const es: HomeOverrides = {
       { id: 'edit', title: 'Objetivos basados en la ciencia', description: 'Definición, volumen o recomposición: macros según tu peso (g/kg) y un TDEE personalizado para tu cuerpo.' },
       {
         id: 'languages',
-        title: '15 idiomas',
+        title: '16 idiomas',
         description:
-          'Usa Nutree en inglés, vietnamita, español, francés, alemán, japonés, chino simplificado, chino tradicional, coreano, tailandés, indonesio, malayo, ruso, jemer o birmano, con tema claro u oscuro y unidades métricas o imperiales.',
+          'Usa Nutree en inglés, vietnamita, español, francés, alemán, japonés, chino simplificado, chino tradicional, coreano, tailandés, indonesio, malayo, ruso, jemer, birmano o árabe, con tema claro u oscuro y unidades métricas o imperiales.',
       },
     ],
   },
@@ -177,7 +178,7 @@ const fr: HomeOverrides = {
     primaryCta: 'Créer mon plan',
     primaryCtaHint: 'Répondez à quelques questions et recevez un plan conçu pour votre corps et votre objectif.',
     orDownload: 'ou téléchargez l’app',
-    trustBadges: { personalizedPlan: 'Plans Premium personnalisés', languages: '15 langues' },
+    trustBadges: { personalizedPlan: 'Plans Premium personnalisés', languages: '16 langues' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -219,9 +220,9 @@ const fr: HomeOverrides = {
       { id: 'edit', title: 'Des objectifs fondés sur la science', description: 'Sèche, prise de masse ou recomposition : des macros selon votre poids (g/kg) et un TDEE adapté à votre corps.' },
       {
         id: 'languages',
-        title: '15 langues',
+        title: '16 langues',
         description:
-          'Utilisez Nutree en anglais, vietnamien, espagnol, français, allemand, japonais, chinois simplifié, chinois traditionnel, coréen, thaï, indonésien, malais, russe, khmer ou birman, avec thème clair ou sombre et unités métriques ou impériales.',
+          'Utilisez Nutree en anglais, vietnamien, espagnol, français, allemand, japonais, chinois simplifié, chinois traditionnel, coréen, thaï, indonésien, malais, russe, khmer, birman ou arabe, avec thème clair ou sombre et unités métriques ou impériales.',
       },
     ],
   },
@@ -308,7 +309,7 @@ const de: HomeOverrides = {
     primaryCta: 'Meinen Plan erstellen',
     primaryCtaHint: 'Beantworte ein paar Fragen und erhalte einen Plan für deinen Körper und dein Ziel.',
     orDownload: 'oder App laden',
-    trustBadges: { personalizedPlan: 'Personalisierte Premium-Pläne', languages: '15 Sprachen' },
+    trustBadges: { personalizedPlan: 'Personalisierte Premium-Pläne', languages: '16 Sprachen' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -350,9 +351,9 @@ const de: HomeOverrides = {
       { id: 'edit', title: 'Wissenschaftlich fundierte Ziele', description: 'Diät, Aufbau oder Rekomposition – Makros nach Körpergewicht (g/kg) und ein TDEE, der zu deinem Körper passt.' },
       {
         id: 'languages',
-        title: '15 Sprachen',
+        title: '16 Sprachen',
         description:
-          'Nutze Nutree auf Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch, vereinfachtem oder traditionellem Chinesisch, Koreanisch, Thai, Indonesisch, Malaiisch, Russisch, Khmer oder Birmanisch – mit hellem oder dunklem Design und metrischen oder imperialen Einheiten.',
+          'Nutze Nutree auf Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch, vereinfachtem oder traditionellem Chinesisch, Koreanisch, Thai, Indonesisch, Malaiisch, Russisch, Khmer, Birmanisch oder Arabisch – mit hellem oder dunklem Design und metrischen oder imperialen Einheiten.',
       },
     ],
   },
@@ -438,7 +439,7 @@ const ja: HomeOverrides = {
     primaryCta: 'プランを作成する',
     primaryCtaHint: 'いくつかの質問に答えるだけで、体と目標に合わせたプランが届きます。',
     orDownload: 'またはアプリを入手',
-    trustBadges: { personalizedPlan: 'あなた専用のPremiumプラン', languages: '15言語対応' },
+    trustBadges: { personalizedPlan: 'あなた専用のPremiumプラン', languages: '16言語対応' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -479,8 +480,8 @@ const ja: HomeOverrides = {
       { id: 'edit', title: '科学に基づく目標設定', description: '減量・増量・リコンプ。体重あたり（g/kg）のPFCと、あなたの体に合わせたTDEEで設定します。' },
       {
         id: 'languages',
-        title: '15言語対応',
-        description: '英語、ベトナム語、スペイン語、フランス語、ドイツ語、日本語、簡体字中国語、繁体字中国語、韓国語、タイ語、インドネシア語、マレー語、ロシア語、クメール語、ミャンマー語で使えます。ダーク／ライトテーマ、メートル法／ヤード・ポンド法にも対応。',
+        title: '16言語対応',
+        description: '英語、ベトナム語、スペイン語、フランス語、ドイツ語、日本語、簡体字中国語、繁体字中国語、韓国語、タイ語、インドネシア語、マレー語、ロシア語、クメール語、ミャンマー語、アラビア語で使えます。ダーク／ライトテーマ、メートル法／ヤード・ポンド法にも対応。',
       },
     ],
   },
@@ -566,7 +567,7 @@ const zh: HomeOverrides = {
     primaryCta: '生成我的计划',
     primaryCtaHint: '回答几个问题，获得一份根据你的身体和目标制定的计划。',
     orDownload: '或下载应用',
-    trustBadges: { personalizedPlan: '个性化 Premium 计划', languages: '15 种语言' },
+    trustBadges: { personalizedPlan: '个性化 Premium 计划', languages: '16 种语言' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -606,8 +607,8 @@ const zh: HomeOverrides = {
       { id: 'edit', title: '以科学为依据的目标', description: '减脂、增肌或身体重组，按体重（克/公斤）设定宏量营养素，TDEE 也根据你的身体量身计算。' },
       {
         id: 'languages',
-        title: '15 种语言',
-        description: '支持英语、越南语、西班牙语、法语、德语、日语、简体中文、繁体中文、韩语、泰语、印尼语、马来语、俄语、高棉语和缅甸语，并提供深色/浅色主题和公制/英制单位。',
+        title: '16 种语言',
+        description: '支持英语、越南语、西班牙语、法语、德语、日语、简体中文、繁体中文、韩语、泰语、印尼语、马来语、俄语、高棉语、缅甸语和阿拉伯语，并提供深色/浅色主题和公制/英制单位。',
       },
     ],
   },
@@ -688,4 +689,5 @@ export const intlTranslations: Record<IntlLanguage, TranslationStrings> = {
   ru: withEnglishFallback(ruHome),
   km: withEnglishFallback(kmHome),
   my: withEnglishFallback(myHome),
+  ar: withEnglishFallback(arHome),
 };

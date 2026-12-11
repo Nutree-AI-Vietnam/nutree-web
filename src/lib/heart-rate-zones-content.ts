@@ -17,6 +17,7 @@ import { HEART_RATE_ZONES_MS } from './calculators/heart-rate-zones/ms';
 import { HEART_RATE_ZONES_RU } from './calculators/heart-rate-zones/ru';
 import { HEART_RATE_ZONES_KM } from './calculators/heart-rate-zones/km';
 import { HEART_RATE_ZONES_MY } from './calculators/heart-rate-zones/my';
+import { HEART_RATE_ZONES_AR } from './calculators/heart-rate-zones/ar';
 
 export const HEART_RATE_ZONES_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['heart-rate-zones'];
 
@@ -39,6 +40,7 @@ export const HEART_RATE_ZONES_COPY: Record<HomeLanguage, HeartRateZonesCopy> = {
   ru: HEART_RATE_ZONES_RU,
   km: HEART_RATE_ZONES_KM,
   my: HEART_RATE_ZONES_MY,
+  ar: HEART_RATE_ZONES_AR,
 };
 
 /**

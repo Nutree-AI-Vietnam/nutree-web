@@ -12,6 +12,7 @@ import { heroWeek as msHeroWeek } from '@/lib/locales/ms/hero-week';
 import { heroWeek as ruHeroWeek } from '@/lib/locales/ru/hero-week';
 import { heroWeek as kmHeroWeek } from '@/lib/locales/km/hero-week';
 import { heroWeek as myHeroWeek } from '@/lib/locales/my/hero-week';
+import { heroWeek as arHeroWeek } from '@/lib/locales/ar/hero-week';
 
 /**
  * The idea Nutree is built on, shown as one week: a big Wednesday dinner goes over that day's
@@ -68,6 +69,7 @@ export const HERO_WEEK_COPY: Record<HomeLanguage, { title: string; caption: stri
   ru: ruHeroWeek,
   km: kmHeroWeek,
   my: myHeroWeek,
+  ar: arHeroWeek,
 };
 
 function weekdayLabels(language: HomeLanguage): string[] {

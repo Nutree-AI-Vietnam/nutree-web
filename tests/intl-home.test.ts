@@ -12,7 +12,7 @@ const base = process.env.BASE_URL?.replace(/\/$/, '');
 const http = { skip: base ? false : 'set BASE_URL to check rendered HTML' } as const;
 
 test('only the listed paths are home pages in another language', () => {
-  assert.deepEqual([...INTL_LANGUAGES], ['es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my']);
+  assert.deepEqual([...INTL_LANGUAGES], ['es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my', 'ar']);
   assert.equal(intlLanguageFromPath('/es'), 'es');
   assert.equal(intlLanguageFromPath('/zh/'), 'zh');
   for (const path of ['/', '/en', '/blog', '/es/unknown', '/faq', '/it', null]) {
@@ -37,6 +37,7 @@ test('every home page names every language and the English default', () => {
     ru: '/ru',
     km: '/km',
     my: '/my',
+    ar: '/ar',
     'x-default': '/en',
   });
 });
@@ -71,7 +72,7 @@ test('the translations make no claim English does not', () => {
     for (const banned of ['#1', '95%', '5000+', '10K', 'K+', '100%', '$', '€', '¥', '￥']) {
       assert.equal(blob.includes(banned), false, `${language} contains ${banned}`);
     }
-    assert.doesNotMatch(blob, /gratis|gratuit|kostenlos|無料|免费|免費|무료|ฟรี|percuma|бесплатн|ឥតគិតថ្លៃ|အခမဲ့/i, `${language} calls something free`);
+    assert.doesNotMatch(blob, /gratis|gratuit|kostenlos|無料|免费|免費|무료|ฟรี|percuma|бесплатн|ឥតគិតថ្លៃ|အခမဲ့|مجان/i, `${language} calls something free`);
   }
 });
 

@@ -130,7 +130,7 @@ function renderHomeMarkdown(language: HomeLanguage): RenderedMarkdownPage {
     '- **Meal logging:** Photo, barcode, voice, text description, or food database search.',
     '- **Tracking:** Calories, macros, micronutrients (vitamins and minerals), workouts, steps, water, Apple Health, Health Connect, and smartwatch sync.',
     '- **Adaptive targets:** Adjusts daily calorie targets from a 7-day weekly calorie budget, with meal suggestions and an AI assistant chat.',
-    '- **Languages:** Vietnamese, English, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, and Burmese.',
+    '- **Languages:** Vietnamese, English, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, Burmese, and Arabic.',
     '',
     '## Key Pages',
     '',

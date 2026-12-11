@@ -2,7 +2,7 @@
 
 The site is published in every language of the mobile app: `vi`, `en`, and the languages in
 `INTL_LANGUAGES` (`src/lib/intl-languages.ts`): `es`, `fr`, `de`, `ja`, `zh`, `zh-tw`, `ko`, `th`,
-`id`, `ms`, `ru`, `km`, `my`. Each of those has `/<code>` (home), `/<code>/<calculator>`,
+`id`, `ms`, `ru`, `km`, `my`, `ar`. Each of those has `/<code>` (home), `/<code>/<calculator>`,
 `/<code>/tools`, the seven policies, `/<code>/faq`, `/<code>/why`, `/<code>/research`,
 `/<code>/contact` and `/<code>/delete-account`. Blog and comparison pages exist only in the
 languages listed in `BLOG_LOCALES` and `COMPARE_LANGUAGES`.
@@ -33,7 +33,9 @@ checks it).
    "free" patterns in `tests/intl-home.test.ts` and `tests/home-nav-and-seo.test.ts`, and to
    `public/llms.txt`.
 4. If its script needs it, add a rule in `src/app/globals.css` (Thai, Khmer and Burmese headings
-   get extra line height) and check `numberLocale` (Burmese keeps the digits 0–9).
+   get extra line height; Arabic headings use letter-spacing 0 so the letters stay joined) and
+   check `numberLocale` (Burmese keeps the digits 0–9). Arabic’s default `Intl` numbering is
+   already Western digits, so it does not need `ar-u-nu-latn`.
 5. `npm run type-check && npm run lint && npm test && npm run build`.
 
 Store links need nothing per language: the App Store link is id-only and the Google Play link has

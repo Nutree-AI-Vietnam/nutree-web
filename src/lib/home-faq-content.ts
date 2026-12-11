@@ -7,6 +7,7 @@ import { homeFaq as msHomeFaq } from './locales/ms/home-faq';
 import { homeFaq as ruHomeFaq } from './locales/ru/home-faq';
 import { homeFaq as kmHomeFaq } from './locales/km/home-faq';
 import { homeFaq as myHomeFaq } from './locales/my/home-faq';
+import { homeFaq as arHomeFaq } from './locales/ar/home-faq';
 import { homeFeatures as zhTwHomeFeatures } from './locales/zh-tw/home-features';
 import { homeFeatures as koHomeFeatures } from './locales/ko/home-features';
 import { homeFeatures as thHomeFeatures } from './locales/th/home-features';
@@ -15,6 +16,7 @@ import { homeFeatures as msHomeFeatures } from './locales/ms/home-features';
 import { homeFeatures as ruHomeFeatures } from './locales/ru/home-features';
 import { homeFeatures as kmHomeFeatures } from './locales/km/home-features';
 import { homeFeatures as myHomeFeatures } from './locales/my/home-features';
+import { homeFeatures as arHomeFeatures } from './locales/ar/home-features';
 
 export interface HomeFaqItem {
   question: string;
@@ -60,7 +62,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Nutree có nhận diện được món ăn Việt Nam và đồng bộ Apple Health không?',
         answer:
-          'Có. Nutree nhận diện tốt các món ăn quen thuộc như phở, bún bò, cơm tấm, bánh mì cùng nhiều món quốc tế trên 15 ngôn ngữ, đồng thời đồng bộ vận động và số bước chân với Apple Health và Health Connect.',
+          'Có. Nutree nhận diện tốt các món ăn quen thuộc như phở, bún bò, cơm tấm, bánh mì cùng nhiều món quốc tế trên 16 ngôn ngữ, đồng thời đồng bộ vận động và số bước chân với Apple Health và Health Connect.',
       },
     ],
   },
@@ -89,7 +91,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Does Nutree support international cuisines and Apple Health or Health Connect?',
         answer:
-          'Yes. Nutree recognizes everyday home cooking, Vietnamese dishes, and international meals across 15 languages, and syncs steps and workout activity with Apple Health and Android Health Connect.',
+          'Yes. Nutree recognizes everyday home cooking, Vietnamese dishes, and international meals across 16 languages, and syncs steps and workout activity with Apple Health and Android Health Connect.',
       },
     ],
   },
@@ -118,7 +120,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: '¿Reconoce platos locales y se sincroniza con Apple Health o Health Connect?',
         answer:
-          'Sí. Nutree trabaja en 15 idiomas con cocina cotidiana e internacional, y sincroniza actividad y pasos con Apple Health y Health Connect.',
+          'Sí. Nutree trabaja en 16 idiomas con cocina cotidiana e internacional, y sincroniza actividad y pasos con Apple Health y Health Connect.',
       },
     ],
   },
@@ -147,7 +149,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Nutree reconnaît-il les plats du quotidien et se synchronise-t-il avec Apple Health ?',
         answer:
-          'Oui. Nutree prend en charge 15 langues et des cuisines variées, tout en synchronisant vos pas et séances avec Apple Health et Health Connect.',
+          'Oui. Nutree prend en charge 16 langues et des cuisines variées, tout en synchronisant vos pas et séances avec Apple Health et Health Connect.',
       },
     ],
   },
@@ -176,7 +178,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Synchronisiert Nutree mit Apple Health und Health Connect?',
         answer:
-          'Ja. Nutree unterstützt 15 Sprachen inklusive internationaler Gerichte und synchronisiert Schritte sowie Trainings mit Apple Health und Health Connect.',
+          'Ja. Nutree unterstützt 16 Sprachen inklusive internationaler Gerichte und synchronisiert Schritte sowie Trainings mit Apple Health und Health Connect.',
       },
     ],
   },
@@ -205,7 +207,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Apple HealthやHealth Connectとの連携はできますか？',
         answer:
-          'はい。15言語と幅広い日常食に対応し、歩数やワークアウト消費カロリーをApple HealthおよびHealth Connectと同期できます。',
+          'はい。16言語と幅広い日常食に対応し、歩数やワークアウト消費カロリーをApple HealthおよびHealth Connectと同期できます。',
       },
     ],
   },
@@ -234,7 +236,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: '是否支持多国日常饮食，并同步 Apple Health 或 Health Connect？',
         answer:
-          '支持。Nutree 支持 15 种语言及多样化日常家常菜与国际餐食，并可与 Apple Health 和 Health Connect 同步步数与运动消耗。',
+          '支持。Nutree 支持 16 种语言及多样化日常家常菜与国际餐食，并可与 Apple Health 和 Health Connect 同步步数与运动消耗。',
       },
     ],
   },
@@ -246,6 +248,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
   ru: ruHomeFaq,
   km: kmHomeFaq,
   my: myHomeFaq,
+  ar: arHomeFaq,
 };
 
 export const HOME_APP_FEATURE_LIST: Record<HomeLanguage, readonly string[]> = {
@@ -313,4 +316,5 @@ export const HOME_APP_FEATURE_LIST: Record<HomeLanguage, readonly string[]> = {
   ru: ruHomeFeatures,
   km: kmHomeFeatures,
   my: myHomeFeatures,
+  ar: arHomeFeatures,
 };

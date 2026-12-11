@@ -17,6 +17,7 @@ import { WAIST_TO_HEIGHT_MS } from './calculators/waist-to-height/ms';
 import { WAIST_TO_HEIGHT_RU } from './calculators/waist-to-height/ru';
 import { WAIST_TO_HEIGHT_KM } from './calculators/waist-to-height/km';
 import { WAIST_TO_HEIGHT_MY } from './calculators/waist-to-height/my';
+import { WAIST_TO_HEIGHT_AR } from './calculators/waist-to-height/ar';
 
 export const WAIST_TO_HEIGHT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['waist-to-height'];
 
@@ -39,6 +40,7 @@ export const WAIST_TO_HEIGHT_COPY: Record<HomeLanguage, WaistToHeightCopy> = {
   ru: WAIST_TO_HEIGHT_RU,
   km: WAIST_TO_HEIGHT_KM,
   my: WAIST_TO_HEIGHT_MY,
+  ar: WAIST_TO_HEIGHT_AR,
 };
 
 /**

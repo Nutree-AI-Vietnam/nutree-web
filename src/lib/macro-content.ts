@@ -17,6 +17,7 @@ import { MACRO_MS } from './calculators/macro/ms';
 import { MACRO_RU } from './calculators/macro/ru';
 import { MACRO_KM } from './calculators/macro/km';
 import { MACRO_MY } from './calculators/macro/my';
+import { MACRO_AR } from './calculators/macro/ar';
 
 export const MACRO_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.macro;
 
@@ -39,6 +40,7 @@ export const MACRO_COPY: Record<HomeLanguage, MacroCopy> = {
   ru: MACRO_RU,
   km: MACRO_KM,
   my: MACRO_MY,
+  ar: MACRO_AR,
 };
 
 /**

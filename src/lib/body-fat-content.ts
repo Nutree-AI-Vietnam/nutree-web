@@ -17,6 +17,7 @@ import { BODY_FAT_MS } from './calculators/body-fat/ms';
 import { BODY_FAT_RU } from './calculators/body-fat/ru';
 import { BODY_FAT_KM } from './calculators/body-fat/km';
 import { BODY_FAT_MY } from './calculators/body-fat/my';
+import { BODY_FAT_AR } from './calculators/body-fat/ar';
 
 export const BODY_FAT_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['body-fat'];
 
@@ -39,6 +40,7 @@ export const BODY_FAT_COPY: Record<HomeLanguage, BodyFatCopy> = {
   ru: BODY_FAT_RU,
   km: BODY_FAT_KM,
   my: BODY_FAT_MY,
+  ar: BODY_FAT_AR,
 };
 
 /**

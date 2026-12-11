@@ -50,6 +50,7 @@ test('hreflang for a paired page lists every language and keeps the Vietnamese x
     ru: '/ru/privacy',
     km: '/km/privacy',
     my: '/my/privacy',
+    ar: '/ar/privacy',
     'x-default': '/privacy',
   });
   assert.deepEqual(PRIVACY_LANGUAGE_ALTERNATES, alternates);
@@ -73,7 +74,7 @@ test('page family helper reads family and language from a path', () => {
 });
 
 const NEW_FAMILIES = ['why', 'research', 'contact'] as const;
-const LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my'] as const;
+const LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my', 'ar'] as const;
 
 test('Why Nutree, Science & Sources and Contact are page families in every language', () => {
   for (const family of NEW_FAMILIES) {
@@ -94,6 +95,7 @@ test('Why Nutree, Science & Sources and Contact are page families in every langu
       ru: `/ru/${family}`,
       km: `/km/${family}`,
       my: `/my/${family}`,
+      ar: `/ar/${family}`,
       'x-default': `/${family}`,
     });
     for (const language of LANGUAGES) {

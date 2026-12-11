@@ -7,6 +7,7 @@ import { cards as msCards } from '../../locales/ms/cards';
 import { cards as ruCards } from '../../locales/ru/cards';
 import { cards as kmCards } from '../../locales/km/cards';
 import { cards as myCards } from '../../locales/my/cards';
+import { cards as arCards } from '../../locales/ar/cards';
 
 export const BMI_CARD: CalculatorCard = {
   vi: {
@@ -52,4 +53,5 @@ export const BMI_CARD: CalculatorCard = {
   ru: ruCards['bmi'],
   km: kmCards['bmi'],
   my: myCards['bmi'],
+  ar: arCards['bmi'],
 };

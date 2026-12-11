@@ -16,6 +16,7 @@ import { PROTEIN_MS } from './calculators/protein/ms';
 import { PROTEIN_RU } from './calculators/protein/ru';
 import { PROTEIN_KM } from './calculators/protein/km';
 import { PROTEIN_MY } from './calculators/protein/my';
+import { PROTEIN_AR } from './calculators/protein/ar';
 
 export const PROTEIN_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.protein;
 
@@ -38,6 +39,7 @@ export const PROTEIN_COPY: Record<HomeLanguage, ProteinCopy> = {
   ru: PROTEIN_RU,
   km: PROTEIN_KM,
   my: PROTEIN_MY,
+  ar: PROTEIN_AR,
 };
 
 /**

@@ -16,6 +16,7 @@ import { BMI_MS } from './calculators/bmi/ms';
 import { BMI_RU } from './calculators/bmi/ru';
 import { BMI_KM } from './calculators/bmi/km';
 import { BMI_MY } from './calculators/bmi/my';
+import { BMI_AR } from './calculators/bmi/ar';
 
 export const BMI_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.bmi;
 
@@ -38,6 +39,7 @@ export const BMI_COPY: Record<HomeLanguage, BmiCopy> = {
   ru: BMI_RU,
   km: BMI_KM,
   my: BMI_MY,
+  ar: BMI_AR,
 };
 
 /** Pages in these languages start with the WHO action points for Asian populations switched on. */

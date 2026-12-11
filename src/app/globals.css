@@ -85,12 +85,34 @@ html[lang='km'] {
 html[lang='my'] {
   --font-script: var(--font-noto-myanmar);
 }
+html[lang='ar'] {
+  --font-script: var(--font-noto-arabic);
+}
 
 /* Thai, Khmer and Burmese stack marks above and below the line. The tight leading the display
    headings use would clip them, so these scripts get room whatever the heading's utility says. */
 :lang(th) :is(h1, h2, h3, h4),
 :lang(km) :is(h1, h2, h3, h4),
 :lang(my) :is(h1, h2, h3, h4) {
+  line-height: 1.45 !important;
+}
+
+/* Negative tracking pulls Arabic letters apart, and the display leading clips them.
+   Headings, and the hero lines that set tracking or a tight leading, stay joined. */
+html[lang='ar'] :is(h1, h2, h3, h4),
+html[lang='ar'] :is(
+  .tracking-tight,
+  .tracking-\[-0\.015em\],
+  .tracking-\[-0\.02em\],
+  .tracking-\[-0\.025em\],
+  .tracking-\[-0\.03em\],
+  .tracking-\[-0\.035em\],
+  .tracking-\[-0\.04em\]
+) {
+  letter-spacing: 0 !important;
+}
+
+html[lang='ar'] :is(h1, h2, h3, h4, .leading-none, .leading-\[0\.94\], .leading-\[1\.08\], .leading-\[1\.1\]) {
   line-height: 1.45 !important;
 }
 

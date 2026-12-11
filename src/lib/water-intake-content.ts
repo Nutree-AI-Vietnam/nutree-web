@@ -17,6 +17,7 @@ import { WATER_INTAKE_MS } from './calculators/water-intake/ms';
 import { WATER_INTAKE_RU } from './calculators/water-intake/ru';
 import { WATER_INTAKE_KM } from './calculators/water-intake/km';
 import { WATER_INTAKE_MY } from './calculators/water-intake/my';
+import { WATER_INTAKE_AR } from './calculators/water-intake/ar';
 
 export const WATER_INTAKE_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS['water-intake'];
 
@@ -39,6 +40,7 @@ export const WATER_INTAKE_COPY: Record<HomeLanguage, WaterIntakeCopy> = {
   ru: WATER_INTAKE_RU,
   km: WATER_INTAKE_KM,
   my: WATER_INTAKE_MY,
+  ar: WATER_INTAKE_AR,
 };
 
 /**

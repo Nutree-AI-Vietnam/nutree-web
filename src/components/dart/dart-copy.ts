@@ -7,6 +7,7 @@ import { dartUi as msDartUi } from '@/lib/locales/ms/dart';
 import { dartUi as ruDartUi } from '@/lib/locales/ru/dart';
 import { dartUi as kmDartUi } from '@/lib/locales/km/dart';
 import { dartUi as myDartUi } from '@/lib/locales/my/dart';
+import { dartUi as arDartUi } from '@/lib/locales/ar/dart';
 
 export interface DartUiCopy {
   macrosTitle: string;
@@ -573,4 +574,5 @@ export const DART_UI_COPY: Record<HomeLanguage, DartUiCopy> = {
   ru: ruDartUi,
   km: kmDartUi,
   my: myDartUi,
+  ar: arDartUi,
 };

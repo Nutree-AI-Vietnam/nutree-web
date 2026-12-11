@@ -30,6 +30,7 @@ import { footerGroupTitles as msFooterGroupTitles } from '@/lib/locales/ms/foote
 import { footerGroupTitles as ruFooterGroupTitles } from '@/lib/locales/ru/footer-titles';
 import { footerGroupTitles as kmFooterGroupTitles } from '@/lib/locales/km/footer-titles';
 import { footerGroupTitles as myFooterGroupTitles } from '@/lib/locales/my/footer-titles';
+import { footerGroupTitles as arFooterGroupTitles } from '@/lib/locales/ar/footer-titles';
 
 const FOOTER_TOOLS: readonly CalculatorTool[] = ['tdee', 'calorie-deficit', 'bmi', 'protein'];
 
@@ -49,6 +50,7 @@ export const FOOTER_GROUP_TITLES: Record<HomeLanguage, { product: string; tools:
   ru: ruFooterGroupTitles,
   km: kmFooterGroupTitles,
   my: myFooterGroupTitles,
+  ar: arFooterGroupTitles,
 };
 
 const linkClass =
