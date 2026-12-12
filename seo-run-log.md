@@ -228,3 +228,26 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
   - ES 1 / 12-06; FR 1 / 12-06; DE 1 / 12-06; ZH 1 / 12-06.
 - Open `seo/` drafts: none. Other open PRs: #38, #135 (not this job's).
 - GitHub from the cloud: REST open and squash-merge worked for #141 and #142.
+
+## 2026-12-12 (Sat), cloud routine run 10
+- Health, checked through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, newest VI and EN posts, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator` and `/tinh-bmi` all 200. Title, description, canonical (self) and robots in `<head>`; hreflang present; `lang` right (`zh-Hans` on ZH). Sitemap 200, 500 URLs, all 57 posts listed. PASS.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 12-03..12-09 against 11-26..12-02:
+  - VI: 91 clicks (was 71), 14,771 impressions (was 8,357). EN: 14 clicks (was 8), 2,464 impressions (was 711).
+  - JA: 18 clicks, 3,465 impressions (was 1 / 11). ES: 12 clicks, 6,321 (was 0 / 1). FR: 6 clicks, 552. ZH: 2 clicks, 747. DE: 0 clicks, 338.
+  - Site languages without a blog also show impressions now (id 1,849, th 1,727, ru 1,231, ms 681).
+- Inspected 12-12 (35 URLs: every post from the last 30 days, `tham-hut-calo-la-gi`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`, `/tinh-protein`, `/en/protein-calculator`, `/ja/tdee-calculator`).
+  - Indexed (new): `/ja/tdee-calculator` (crawled 12-11). No new post indexed.
+  - Unknown to Google: VI `bun-cha-ca-bao-nhieu-calo`; EN `does-lack-of-sleep-make-you-hungry`, `how-to-eat-more-fiber-without-bloating`; FR `calories-du-soir-grossir`; JA `pfc-balance-1shoku`, `taiju-1nichi-de-1kilo-fueta`; `/tinh-tdee`, `/tinh-bmi`.
+  - Discovered, not indexed: all other posts from the last 30 days, `tham-hut-calo-la-gi`, `/de/blog`, `/zh/blog`, `/tinh-protein`, `/en/protein-calculator`.
+- Indexing gate: 1 post older than 14 days not indexed (`tham-hut-calo-la-gi`, from 10-15). Under 5.
+- Due today: VI only (7/week; the 12-05 post left the window at 01:24 UTC). Not due: EN (3 in 7 days), JA (page 12-11, needs one clear day), ES, FR, DE, ZH (1/week, last 12-06, due 12-13).
+- Keyword research, VI, pillar 6 `song-khoe` (longest gap, last post 12-05):
+  - No pillar-6 gaps in GSC (28 days). Candidates from Google suggest: ngủ trưa có mập không, ngủ trưa nên ngủ bao nhiêu phút (row 43), uống nước trước khi ngủ có tốt không, uống nước ấm buổi sáng có giảm cân không, ngủ đủ giấc nhưng vẫn mệt, thức khuya có tăng cân không, ngủ bao nhiêu tiếng là đủ, ngủ trưa 1 tiếng có tốt không.
+  - Picked "ngủ trưa có mập không": no page on page one answers the exact question with evidence (Tâm Anh, Long Châu, VnExpress, Vietnamnet cover nearby questions); borderline (rule 12). Runners-up: "ngủ trưa nên ngủ bao nhiêu phút" (Long Châu ×6, VnExpress, VTC; also repeats yesterday's "bao lâu" pattern), "uống nước trước khi ngủ có tốt không" (Hello Bacsi ×3, Long Châu). Rows 104–108.
+- Opened: VI `/blog/ngu-trua-co-map-khong` (`song-khoe`), PR #PRNUM. QA fail round 1 (mediator wording, unconfirmed 21%), fail round 2 (unsourced 20–30 min alarm and comparisons, non-question h2), pass round 3; "385 kcal mỗi ngày" softened to "385 kcal" after. Sources: Vizmanos 2023, Brigham and Women's release 2023, Du 2026, Al Khatib 2017, CDC. Links in from 5 VI posts; links out include `app-tinh-calo-bang-hinh-anh`. type-check, lint, build passed.
+- Images: Workers AI; the body picture was regenerated once (odd fruit), none fell back.
+- Step 4d: not a Monday or Thursday.
+- Pages in the last 7 days / last page (merged, counting this PR):
+  - VI 7 / 12-12; EN 3 / 12-11; JA 2 / 12-11.
+  - ES 1 / 12-06; FR 1 / 12-06; DE 1 / 12-06; ZH 1 / 12-06.
+- Open `seo/` drafts: none. Merge result and live check are in the run's report.

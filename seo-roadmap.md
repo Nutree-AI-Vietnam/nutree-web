@@ -456,6 +456,11 @@ as that day's post.
 | 101 | JA | 「睡眠時間 理想 40代」 `suimin-jikan-riso-40dai`: Google suggests 30代/40代/50代/年齢別 variants; page one is health sites (alinamin, Amway, meiji), clinics and sleep brands (MTG, Kameya), borderline; lost on 12-11 because it overlaps the new 6時間 post; use the MHLW age table | `healthy-living` | Next (research 2026-12-11) |
 | 102 | JA | 「寝不足 太る」 `nebusoku-futoru`: Google suggests 理由/嘘/知恵袋; page one not yet read; the MHLW guide's 5時間未満 and obesity figure (1.13倍) is a ready source, and English `does-lack-of-sleep-make-you-hungry` exists, so write from Japanese searches only | `weight-loss` | Next (research 2026-12-11) |
 | 103 | JA | 「寝る前 スマホ」 `neru-mae-sumaho`: Google suggests やめられない/睡眠の質/やめる アプリ; page one not yet read; check the MHLW guide's 睡眠環境 section for a source, no app advice | `healthy-living` | Next (research 2026-12-11) |
+| 104 | VI | "ngủ trưa có mập không" `ngu-trua-co-map-khong`: Google suggest; page one has no page on the exact question (Tâm Anh "ngủ nhiều có mập không", Long Châu nap-length pages, VnExpress nap features), borderline (rule 12); angle: Vizmanos 2023 (long vs short siesta), Du 2026 umbrella review, Al Khatib 2017 | `song-khoe` | PR #PRNUM 2026-12-12 |
+| 105 | VI | "uống nước trước khi ngủ có tốt không": strong Google suggest (có sao không, có tốt cho thận không); page one is Hello Bacsi (3 pages), Long Châu (2), CafeF; out of reach today (rule 12); lost on 12-12 | `song-khoe` | Hold (research 2026-12-12) |
+| 106 | VI | "uống nước ấm buổi sáng có giảm cân không": Google suggest; page one is Long Châu (several), VnExpress, CafeF, Pharmacity; out of reach today (rule 12); lost on 12-12 | `song-khoe` | Hold (research 2026-12-12) |
+| 107 | VI | "ngủ đủ giấc nhưng vẫn mệt" (also "vẫn buồn ngủ"): Google suggest; page one not yet read; stay with everyday sleep habits, no diagnosis (the "là bệnh gì" variant is out of scope) | `song-khoe` | Next (research 2026-12-12) |
+| 108 | VI | "thức khuya có tăng cân không": Google suggest; overlaps row 44 (hospitals on page one); check page one before picking | `song-khoe` | Next (research 2026-12-12) |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
