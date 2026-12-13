@@ -492,6 +492,12 @@ as that day's post.
 | 137 | ZH | "跳绳伤膝盖吗" `tiao-sheng-shang-xi-gai-ma`: Google suggests it with "是有氧运动吗"; page one not yet read; needs a sourced impact-loading study | `fitness` | Next (research 2026-12-13) |
 | 138 | ZH | "运动后吃什么" `yun-dong-hou-chi-shen-me`: many Google suggest variants (水果, 长肌肉, 帮助燃脂); close to row 110, so wait a few posts; avoid fat-burning promises | `fitness` | Next (research 2026-12-13) |
 | 139 | ZH | "运动后多久可以洗澡" `yun-dong-hou-duo-jiu-ke-yi-xi-zao`: Google suggests it; page one not yet read; sources hard to find, so check first | `healthy-living` | Next (research 2026-12-13) |
+| 140 | FR | "café après quelle heure" `cafe-apres-quelle-heure`: page one mixes neozone, Paris Match, coffeeness and Cleveland Clinic with few exact-phrase titles; sources EFSA and Drake 2013 | `healthy-living` | PR #152 2026-12-13 (`/fr/blog/cafe-apres-quelle-heure`) |
+| 141 | FR | "combien de litres d'eau par jour" `combien-de-litres-d-eau-par-jour`: strong Google suggest (femme, homme, maigrir); crowded head term, check page one; link the water calculator, ANSES/EFSA reference values | `healthy-living` | Next (research 2026-12-13) |
+| 142 | FR | "manque de sommeil et prise de poids" `manque-de-sommeil-prise-de-poids`: Google suggests it; page one not read; avoid the "fait grossir" title pattern | `healthy-living` | Next (research 2026-12-13) |
+| 143 | FR | "boire de l'eau chaude le matin" `boire-de-l-eau-chaude-le-matin`: top suggestion, page one is small blogs and media; evidence thin, would be an honest "what is proven" post | `healthy-living` | Next (research 2026-12-13) |
+| 144 | FR | "combien d'heures de sommeil pour un adulte" `combien-d-heures-de-sommeil-pour-un-adulte`: top suggestion; page one is mutuelles, sante.fr and media (borderline, rule 12); overlaps JA sleep post | `healthy-living` | Next (research 2026-12-13) |
+| 145 | FR | "fatigue le matin après petit déjeuner" `fatigue-le-matin-apres-petit-dejeuner`: Google suggests it; page one not read; stay with everyday habits, no symptoms advice | `nutrition-basics` | Next (research 2026-12-13) |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
