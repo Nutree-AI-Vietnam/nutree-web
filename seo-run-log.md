@@ -251,3 +251,30 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
   - VI 7 / 12-12; EN 3 / 12-11; JA 2 / 12-11.
   - ES 1 / 12-06; FR 1 / 12-06; DE 1 / 12-06; ZH 1 / 12-06.
 - Open `seo/` drafts: none. Merge result and live check are in the run's report.
+
+## 2026-12-13 (Sun), cloud routine run 11
+- Health, through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, the newest EN post, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator`, `/tinh-bmi` all 200, metadata in `<head>`, canonicals self, `lang` right. FAIL at 01:12 UTC: `/blog/ngu-trua-co-map-khong` (#145) 404 and missing from the sitemap. Cause: the Vercel production build for f2818a1 (project `prj_92Eq…`, team `aaa-s-nutreeai`) errored in `next/font/google` loading Noto Sans Arabic (added by #144): "Cannot read properties of null (reading '1')". `origin/main` built locally, so treated as a transient Google Fonts fetch. The next merge (#146) built READY and both posts are live. Note: GitHub's "Vercel – nutree-web" status comes from a second Vercel project (team `nutree-ai-vietnam`) and showed success for f2818a1; check deploys in team `aaa-s-nutreeai` with the Vercel tools, not the GitHub status.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 12-04..12-10 against 11-27..12-03:
+  - VI: 91 clicks (was 75), 14,505 impressions (was 9,408). EN: 15 clicks (was 9), 2,559 impressions (was 830).
+  - JA: 21 / 3,650 (was 1 / 182). ES: 13 / 7,488 (was 0 / 24). FR: 7 / 737. ZH: 2 / 813. DE: 0 / 463.
+  - No-blog site languages: id 8 / 2,706, th 5 / 2,648, ru 2 / 1,948, ms 14 / 980, ko 2 / 303.
+- Inspected 12-13 (67 URLs: every post from the last 30 days, `tham-hut-calo-la-gi`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`, `/tinh-protein`, `/en/protein-calculator`, `/fr`, `/zh`). 33 indexed.
+  - Indexed (new): `/fr`, `/zh` (open issue 9 closes). No new post indexed.
+  - Unknown to Google: EN `does-lack-of-sleep-make-you-hungry`; ES `cuanto-aceite-absorben-las-papas-fritas`; FR `calories-tranche-pain-de-mie`; JA `suimin-jikan-6jikan-tarinai`, `taiju-1nichi-de-1kilo-fueta`; VI `meal-prep-la-gi`, `ngu-trua-co-map-khong`; `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`.
+  - Crawled, not indexed: `/en/protein-calculator`. Discovered, not indexed: all other posts from the last 30 days, `tham-hut-calo-la-gi`, `/de/blog`, `/tinh-protein`.
+- Indexing gate: 1 post older than 14 days not indexed (`tham-hut-calo-la-gi`). Under 5.
+- Due today: all seven. VI after 01:35 UTC, EN 01:37, ES 01:32, ZH 01:38, DE 01:40 (their 12-06 pages left the window), JA (2 in 7 days, last 12-11). FR is due at 07:16 UTC (its 12-06 page was merged 07:16 UTC).
+- Drafted in parallel, one writer subagent per language in its own worktree; QA by a separate subagent each round. Two writers committed stray `nutree-web/node_modules` files; removed before push.
+- Published (squash-merged after QA, type-check, lint, build and green CodeQL, GitGuardian and Vercel checks; live check through Cloudflare 200, title and self canonical right, in the sitemap):
+  - VI `/blog/nen-can-thuc-an-song-hay-chin` (pillar 2 `dinh-duong`, longest gap), PR #146 (341199c). Keyword "nên cân thức ăn sống hay chín" (row 80); runners-up "ăn cơm xong buồn ngủ" (Vinmec, medical overtone), row 81. Sources: USDA FDC (6 entries, via the FDC API). QA fail round 1 (unlisted "edit weight" claim, unclear sentence), pass round 2. Links in from 6 VI posts incl. `app-tinh-calo-bang-hinh-anh`.
+  - EN `/en/blog/cardio-or-weights-first` (pillar 5 `fitness`, first EN post there), PR #147 (ec3337e). Runners-up "is it ok to workout when sore", "do i need rest days" (brands, clinics). Sources: Murlasits 2018, Eddens 2018, Lafontant 2025, CDC. QA fail round 1 (3 links in, unsourced minutes), pass round 2. Links in from 5 EN posts.
+  - JA `/ja/blog/hitorigurashi-kondate-mendokusai` (pillar 4 `meal-plans`, first JA post there), PR #148 (f2113ff). Runners-up 「一人暮らし 食事 バランス」 (brands), 「寝る何時間前 食事」 (clinics). Sources: MAFF 食事バランスガイド, MHLW. QA fail round 1 (quiz link went to the Vietnamese quiz entry; also fixed in `suimin-jikan-6jikan-tarinai`), pass round 2. Links in from all 5 JA posts.
+  - ES `/es/blog/perder-grasa-y-perder-peso-es-lo-mismo` (pillar 3 `weight-loss`, first ES post there), PR #149 (d5dabcb). Runners-up "cada cuánto pesarse", "bajar de peso sin perder masa muscular" (media). Sources: Heymsfield 2014, Chan 1982, CUN, NICHD, WHO. QA round 1 flagged barcode logging only (an established site claim missing from the QA list), pass round 2 unchanged. Links in from both ES posts.
+  - DE `/de/blog/kalorien-zaehlen-ohne-waage` (pillar 2 `nutrition-basics`, first DE post there), PR #150 (3b6bbee). Row 26; runners-up "Wie viel Eiweiß hat ein Ei", "Makronährstoffe Verteilung". Sources: DGE, Verbraucherzentrale Südtirol, Konstanz 2019, BLS via bmi-rechner.net. QA pass round 1. Links in from both DE posts.
+  - ZH `/zh/blog/yun-dong-hou-duo-jiu-ke-yi-chi-dong-xi` (pillar 5 `fitness`, first ZH post there), this PR. Runners-up 运动后肌肉酸痛还能继续运动吗, 爬楼梯伤膝盖吗. Sources: ISSN 2017, Aragon and Schoenfeld 2013. QA fail rounds 1 and 2 (unsourced statements), pass round 3. Links in from both ZH posts.
+  - FR `/fr/blog/cafe-apres-quelle-heure` (pillar 6 `healthy-living`): QA fail round 1 (quiz entry, wording), pass round 2; build passed. Opened after this PR and merged once FR is due (07:16 UTC); result in the report.
+- Queue rows: re-numbered on each rebase (parallel writers all started at 109); new rows 109–139 across languages.
+- Step 4d: not a Monday or Thursday.
+- Pages in the last 7 days / last page (merged, counting this PR): VI 7 / 12-13; EN 3 / 12-13; JA 3 / 12-13; ES 1 / 12-13; DE 1 / 12-13; ZH 1 / 12-13; FR 1 / 12-06 (12-13 once merged).
+- Open `seo/` drafts: none. Other open PRs: #38, #135 (not this job's).
+- GitHub from the cloud: REST open and squash-merge worked for #146–#150.
