@@ -33,8 +33,10 @@ export async function generateMetadata({ params, searchParams }: EmbedPageProps)
   return {
     title,
     alternates: { canonical: embedCanonicalUrl(tool, language) },
-    // Matches the requested <meta name="robots" content="noindex"> (header also sends X-Robots-Tag).
-    robots: 'noindex',
+    // The widget is a thin copy of the calculator. noindex keeps it out of search; follow
+    // leaves any on-page links crawlable. X-Robots-Tag: noindex is also set in frame-headers.js.
+    // This route is not listed in sitemap.ts.
+    robots: { index: false, follow: true },
   };
 }
 

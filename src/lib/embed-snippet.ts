@@ -42,6 +42,7 @@ export const EMBED_BUTTON_LABEL: Record<CalculatorLanguage, string> = {
   ru: 'Встроить этот инструмент',
   km: 'បង្កប់ឧបករណ៍នេះ',
   my: 'ဤကိရိယာကို မြှုပ်နှံရန်',
+  ar: 'ضمّن هذه الأداة',
 };
 
 export const EMBED_COPIED_LABEL: Record<CalculatorLanguage, string> = {
@@ -60,6 +61,7 @@ export const EMBED_COPIED_LABEL: Record<CalculatorLanguage, string> = {
   ru: 'Код встраивания скопирован',
   km: 'បានចម្លងកូដបង្កប់',
   my: 'မြှုပ်နှံကုဒ်ကို ကူးယူပြီးပါပြီ',
+  ar: 'تم نسخ شفرة التضمين',
 };
 
 export const EMBED_FALLBACK_HINT: Record<CalculatorLanguage, string> = {
@@ -78,6 +80,7 @@ export const EMBED_FALLBACK_HINT: Record<CalculatorLanguage, string> = {
   ru: 'Не удалось скопировать автоматически. Выделите и скопируйте код ниже.',
   km: 'មិនអាចចម្លងដោយស្វ័យប្រវត្តិបានទេ។ សូមជ្រើសរើស ហើយចម្លងកូដខាងក្រោម។',
   my: 'အလိုအလျောက် ကူးယူမရပါ။ အောက်က ကုဒ်ကို ရွေးပြီး ကူးယူပါ။',
+  ar: 'تعذّر النسخ تلقائيًا. حدّد الشفرة أدناه وانسخها.',
 };
 
 /**
@@ -101,6 +104,7 @@ const EMBED_TOOL_LABEL: Record<EmbedTool, Record<CalculatorLanguage, string>> = 
     ru: 'Калькулятор TDEE',
     km: 'ម៉ាស៊ីនគណនា TDEE',
     my: 'TDEE တွက်ချက်စက်',
+    ar: 'حاسبة TDEE',
   },
   bmi: {
     vi: 'Công cụ tính BMI',
@@ -118,6 +122,7 @@ const EMBED_TOOL_LABEL: Record<EmbedTool, Record<CalculatorLanguage, string>> = 
     ru: 'Калькулятор ИМТ',
     km: 'ម៉ាស៊ីនគណនា BMI',
     my: 'BMI တွက်ချက်စက်',
+    ar: 'حاسبة مؤشر كتلة الجسم',
   },
   macro: {
     vi: 'Công cụ tính macro',
@@ -135,26 +140,31 @@ const EMBED_TOOL_LABEL: Record<EmbedTool, Record<CalculatorLanguage, string>> = 
     ru: 'Калькулятор макросов',
     km: 'ម៉ាស៊ីនគណនាម៉ាក្រូ',
     my: 'မက်ခရို တွက်ချက်စက်',
+    ar: 'حاسبة المغذيات الكبرى',
   },
 };
 
-/** "… by" / "bởi" phrase before the Nutree AI credit link. */
-const EMBED_BY: Record<CalculatorLanguage, string> = {
-  vi: 'bởi',
-  en: 'by',
-  es: 'por',
-  fr: 'par',
-  de: 'von',
-  ja: '提供：',
-  zh: '由',
-  'zh-tw': '由',
-  ko: '제공:',
-  th: 'โดย',
-  id: 'oleh',
-  ms: 'oleh',
-  ru: 'от',
-  km: 'ដោយ',
-  my: 'မှ',
+/**
+ * The only clickable credit. Brand text only: a keyword such as "TDEE calculator" as the
+ * anchor would look like a widget link scheme. The tool name stays in the iframe title.
+ */
+export const EMBED_CREDIT_ANCHOR: Record<CalculatorLanguage, string> = {
+  vi: 'Công cụ của Nutree',
+  en: 'Nutree',
+  es: 'Nutree',
+  fr: 'Nutree',
+  de: 'Nutree',
+  ja: 'Nutree',
+  zh: 'Nutree',
+  'zh-tw': 'Nutree',
+  ko: 'Nutree',
+  th: 'Nutree',
+  id: 'Nutree',
+  ms: 'Nutree',
+  ru: 'Nutree',
+  km: 'Nutree',
+  my: 'Nutree',
+  ar: 'Nutree',
 };
 
 export function embedToolLabel(tool: EmbedTool, language: CalculatorLanguage): string {
@@ -173,18 +183,12 @@ export function embedIframeSrc(tool: EmbedTool, language: CalculatorLanguage): s
 }
 
 /**
- * HTML publishers paste on their site. The credit `<a>` MUST stay outside the iframe and
- * dofollow (no rel=nofollow/sponsored/ugc) so the link remains a normal referral.
+ * HTML publishers paste on their site. One dofollow credit link, outside the iframe, with
+ * branded anchor text. No rel=nofollow/sponsored/ugc.
  */
 export function buildEmbedSnippet(tool: EmbedTool, language: CalculatorLanguage): string {
   const label = embedToolLabel(tool, language);
-  const by = EMBED_BY[language];
-  const credit =
-    language === 'ja' || language === 'ko'
-      ? `${label}${by}<a href="${embedCanonicalUrl(tool, language)}">Nutree AI</a>`
-      : language === 'zh' || language === 'zh-tw'
-        ? `${label}${by}<a href="${embedCanonicalUrl(tool, language)}">Nutree AI</a> 提供`
-        : `${label} ${by} <a href="${embedCanonicalUrl(tool, language)}">Nutree AI</a>`;
+  const credit = `<a href="${embedCanonicalUrl(tool, language)}">${EMBED_CREDIT_ANCHOR[language]}</a>`;
 
   return [
     `<iframe src="${embedIframeSrc(tool, language)}" width="100%" height="520" loading="lazy" title="${label}"></iframe>`,
