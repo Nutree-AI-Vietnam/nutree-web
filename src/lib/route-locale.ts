@@ -21,7 +21,7 @@ import type { Locale } from './translations';
  */
 export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (!pathname) return undefined;
-  if (pathname === HOME_PATH.en) return 'en';
+  if (pathname === HOME_PATH.en || pathname === '/en/about') return 'en';
   if (pathname === PRIVACY_PATH.en || pathname.startsWith(`${PRIVACY_PATH.en}/`)) return 'en';
   // The twelve page families that exist in all seven languages: /en/terms, /en/faq, /en/why, …
   if (pageFamilyFromPath(pathname)?.language === 'en') return 'en';
@@ -30,7 +30,7 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (calculatorFromPath(pathname)?.language === 'en') return 'en';
   if (toolsIndexFromPath(pathname) === 'en') return 'en';
   if (compareFromPath(pathname)?.language === 'en' || compareIndexFromPath(pathname) === 'en') return 'en';
-  if (pathname === HOME_PATH.vi) return 'vi';
+  if (pathname === HOME_PATH.vi || pathname === '/about') return 'vi';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
   if (pathname === '/delete-account') return 'vi';
   if (pathname === CALORIE_SCANNER_PATH.vi) return 'vi';
@@ -56,6 +56,7 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/why', '/en/why'],
   ['/research', '/en/research'],
   ['/contact', '/en/contact'],
+  ['/about', '/en/about'],
   [CALORIE_SCANNER_PATH.vi, CALORIE_SCANNER_PATH.en],
   [TOOLS_INDEX_PATHS.vi, TOOLS_INDEX_PATHS.en],
   ...CALCULATOR_TOOLS.map((tool) => [CALCULATOR_PATHS[tool].vi, CALCULATOR_PATHS[tool].en] as const),

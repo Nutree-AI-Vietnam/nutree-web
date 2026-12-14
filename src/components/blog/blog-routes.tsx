@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BlogCta } from '@/components/blog/BlogCta';
+import { RelatedToolBlock } from '@/components/blog/RelatedToolBlock';
 import { BlogListing } from '@/components/blog/BlogListing';
 import { Breadcrumbs } from '@/components/blog/Breadcrumbs';
 import { PostCard } from '@/components/blog/PostCard';
@@ -28,6 +29,7 @@ import {
 } from '@/lib/blog';
 import { BLOG_LOCALES, type BlogLocale } from '@/lib/blog-locales';
 import { getBlogBreadcrumbs, getPostStructuredData } from '@/lib/blog-structured-data';
+import { aboutPath } from '@/lib/about-content';
 import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { blogIndexMetadata, listingMetadata } from '@/lib/blog-metadata';
 import { createPageMetadata, postPageTitle } from '@/lib/seo';
@@ -71,6 +73,8 @@ export function blogNumberedRoute(locale: BlogLocale) {
         title: `${config.name} – ${config.text.page(page)}`,
         description: config.description,
         path: getBlogPagePath(locale, page),
+        // Numbered listings only repeat post cards. Keep them out of the index; links stay followable.
+        noindex: true,
       });
     },
     Page: async function BlogNumberedPage({ params }: NumberedPageProps) {
@@ -159,6 +163,7 @@ export function categoryNumberedRoute(locale: BlogLocale) {
         title: `${category.label} – ${config.text.page(page)} | ${config.name}`,
         description: category.description,
         path: getCategoryPath(locale, category.slug, page),
+        noindex: true,
       });
     },
     Page: async function CategoryNumberedPage({ params }: CategoryNumberedPageProps) {
@@ -246,7 +251,9 @@ export function postRoute(locale: BlogLocale) {
                 </h1>
                 <p className="mt-5 text-lg leading-relaxed text-muted md:text-xl">{post.description}</p>
                 <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-                  <span className="font-semibold text-foreground">{text.byline}</span>
+                  <Link href={aboutPath(locale === 'vi' ? 'vi' : 'en')} className="font-semibold text-foreground underline decoration-primary-teal/50 underline-offset-2">
+                    {text.byline}
+                  </Link>
                   <span aria-hidden="true">·</span>
                   <span>
                     {text.published} <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>
@@ -296,6 +303,8 @@ export function postRoute(locale: BlogLocale) {
               <TableOfContents headings={headings} locale={locale} />
 
               <div className="mt-8">{content}</div>
+
+              <RelatedToolBlock locale={locale} slug={post.slug} />
 
               {post.tags.length > 0 && (
                 <ul aria-label={text.tags} className="mt-10 flex flex-wrap gap-2">

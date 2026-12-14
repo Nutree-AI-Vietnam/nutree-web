@@ -9,6 +9,8 @@ import { AndroidIcon } from '@/components/ui/AndroidIcon';
 import { LanguagePicker } from './LanguagePicker';
 import { MobileMenu } from './MobileMenu';
 import { cn } from '@/lib/cn';
+import { ALL_TOOLS_LABEL } from '@/lib/calculator-labels';
+import { toolsIndexPath } from '@/lib/calculator-tools';
 import { getVisibleNavLinks, SITE_CONFIG } from '@/lib/constants';
 import { htmlLang } from '@/lib/intl-languages';
 import { useLocale } from '@/lib/locale-context';
@@ -69,6 +71,12 @@ export function Header() {
                   {getNavLabel(link.href, t.nav)}
                 </Link>
               ))}
+              <Link
+                href={toolsIndexPath(language)}
+                className="whitespace-nowrap font-body text-[14px] font-medium text-[#2D2926]/75 transition-colors duration-200 hover:text-primary-forest"
+              >
+                {ALL_TOOLS_LABEL[language]}
+              </Link>
             </nav>
 
             {/* Desktop: language picker + store links */}

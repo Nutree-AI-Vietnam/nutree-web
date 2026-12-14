@@ -131,7 +131,7 @@ export const INTL_HOME_METADATA: Record<IntlLanguage, { title: string; descripti
     imageAlt: 'Nutree, assistant nutrition IA sur iOS et Android',
   },
   de: {
-    title: 'Nutree | KI-Kalorienscanner App, Makro-Tracker & Ernährungsassistent',
+    title: 'Nutree | KI-Kalorienscanner, Makro-Tracker & Ernährungsassistent',
     description:
       'Nicht noch ein Kalorienzähler. Nutree ist ein KI-Ernährungsassistent, der deine Tagesziele anpasst, Mahlzeiten plant und jedes Makro automatisch trackt.',
     imageAlt: 'Nutree, KI-Ernährungsassistent für iOS und Android',

@@ -58,9 +58,9 @@ function buildMobileApplication(language: HomeLanguage) {
       ? `${SITE_CONFIG.url}/images/vi/dashboard.webp`
       : `${SITE_CONFIG.url}/images/dashboard.webp`;
 
-  // Google shows app rich results (stars in search) only with a rating and an offer. The rating is
-  // the store figure the home page shows (STORE_RATING); the count is the App Store's. The offer is
-  // the store price of the download: the listing is free to install and sells plans inside the app.
+  // The rating is the App Store figure the home page shows next to the count and an App Store
+  // link (STORE_RATING). It sits on MobileApplication, not on Organization. The offer is the store
+  // price of the download: the listing is free to install and sells plans inside the app.
   return {
     '@type': 'MobileApplication',
     name: SITE_CONFIG.name,

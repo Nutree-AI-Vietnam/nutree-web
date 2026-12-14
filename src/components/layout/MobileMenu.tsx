@@ -6,6 +6,8 @@ import { X } from '@phosphor-icons/react';
 import { Logo } from '@/components/ui/Logo';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { LanguageGrid } from './LanguagePicker';
+import { ALL_TOOLS_LABEL } from '@/lib/calculator-labels';
+import { toolsIndexPath } from '@/lib/calculator-tools';
 import { getVisibleNavLinks } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 import { getNavHref, getNavLabel } from '@/lib/translations';
@@ -77,6 +79,15 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
               </Link>
             </div>
           ))}
+          <div className="menu-item-in" style={rowDelay(navLinks.length)}>
+            <Link
+              href={toolsIndexPath(language)}
+              className="font-display text-2xl font-bold tracking-[-0.02em] text-primary-forest transition-colors hover:text-primary-emerald"
+              onClick={onClose}
+            >
+              {ALL_TOOLS_LABEL[language]}
+            </Link>
+          </div>
 
           {/* Language picker */}
           <div className="menu-item-in mt-2 w-full max-w-xs" style={rowDelay(navLinks.length)}>

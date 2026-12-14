@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { CALORIE_SCANNER_PATH } from '@/lib/calorie-scanner-content';
 import { calculatorName, calculatorSummary } from '@/lib/calculator-content';
 import { toolsIndexStructuredData } from '@/lib/calculator-structured-data';
 import { calculatorGroup, CALCULATOR_GROUPS, CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
@@ -37,6 +38,16 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
             {copy.h1}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{copy.intro}</p>
+          {(language === 'vi' || language === 'en') && (
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              <Link
+                href={CALORIE_SCANNER_PATH[language]}
+                className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2 hover:text-foreground"
+              >
+                {language === 'vi' ? 'App scan calo bằng hình ảnh của Nutree' : 'AI Calorie Scanner'}
+              </Link>
+            </p>
+          )}
         </header>
 
         {groups.map(({ group, tools }) => (
