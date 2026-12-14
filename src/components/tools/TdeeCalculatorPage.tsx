@@ -1,5 +1,6 @@
 import { JsonLd } from '@/components/seo/JsonLd';
 import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
+import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
 import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
 import { TdeeCalculator } from '@/components/tools/TdeeCalculator';
 import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
@@ -59,6 +60,7 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
         <div className="mt-10">
           <TdeeCalculator language={language} />
         </div>
+        <EmbedToolButton tool="tdee" language={language} />
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
           <div className="max-w-2xl">
