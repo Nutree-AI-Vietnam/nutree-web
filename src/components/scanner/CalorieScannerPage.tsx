@@ -18,6 +18,7 @@ import { AiScannerStage } from '@/components/dart/AiScannerStage';
 import { MealPortionEditorCard } from '@/components/dart/MealPortionEditorCard';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { RelatedToolLinks } from '@/components/tools/RelatedCalculators';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import {
   CALORIE_SCANNER_CONTENT,
@@ -26,6 +27,7 @@ import {
 } from '@/lib/calorie-scanner-content';
 import { quizEntryUrl } from '@/lib/constants';
 import type { Locale } from '@/lib/translations';
+import { VIETNAMESE_RELATED_TOOLS_HEADING, vietnameseScannerRelatedLinks } from '@/lib/vietnamese-tool-links';
 
 function ModeIcon({ id }: { id: ScannerModeCard['id'] }) {
   switch (id) {
@@ -308,6 +310,10 @@ export function CalorieScannerPage({ locale }: { locale: Locale }) {
               </div>
             ))}
           </dl>
+
+          {locale === 'vi' && (
+            <RelatedToolLinks label={VIETNAMESE_RELATED_TOOLS_HEADING} links={vietnameseScannerRelatedLinks()} />
+          )}
 
           {/* Related hub links */}
           <div className="mt-10 rounded-[24px] border border-[#1A4739]/10 bg-white/85 p-6">

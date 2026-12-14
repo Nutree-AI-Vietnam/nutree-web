@@ -288,16 +288,15 @@ export function postRoute(locale: BlogLocale) {
               </header>
 
               {post.image && (
-                <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-3xl bg-primary-forest/5">
-                  <Image
-                    src={post.image.src}
-                    alt={post.image.alt}
-                    fill
-                    priority
-                    sizes="(min-width: 768px) 736px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
+                <Image
+                  src={post.image.src}
+                  alt={post.image.alt}
+                  width={post.image.width}
+                  height={post.image.height}
+                  priority
+                  sizes="(min-width: 768px) 736px, 100vw"
+                  className="mt-10 h-auto w-full rounded-3xl bg-primary-forest/5"
+                />
               )}
 
               <TableOfContents headings={headings} locale={locale} />
