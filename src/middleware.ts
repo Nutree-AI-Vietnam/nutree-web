@@ -9,6 +9,7 @@ import {
   visitorCountry,
 } from '@/lib/home-language';
 import { localePreferenceCookie, readLocaleCookie } from '@/lib/locale-preference';
+import { isNoindexLocalePath, NOINDEX_ROBOTS_TAG } from '@/lib/noindex-locales';
 import { pageLanguageDependsOnCookie } from '@/lib/route-locale';
 
 const ADMIN_HOST = 'admin.nutreeai.com';
@@ -30,6 +31,9 @@ function nextWithPath(request: NextRequest) {
   }
   if (isMarkdownNegotiablePath(request.nextUrl.pathname)) {
     response.headers.append('Vary', 'Accept');
+  }
+  if (isNoindexLocalePath(request.nextUrl.pathname)) {
+    response.headers.set('X-Robots-Tag', NOINDEX_ROBOTS_TAG);
   }
   return response;
 }

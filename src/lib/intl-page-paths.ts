@@ -1,4 +1,5 @@
 import { INTL_LANGUAGES, isIntlLanguage, type HomeLanguage } from './intl-languages';
+import { indexedLanguageAlternates } from './noindex-locales';
 import { INTL_LEGAL_SLUGS, INTL_SUBPAGE_SLUGS, type IntlLegalSlug } from './intl-pages/types';
 
 /**
@@ -23,14 +24,14 @@ export function pageFamilyPath(family: PageFamily, language: HomeLanguage): stri
   return `/${language}/${family}`;
 }
 
-/** hreflang map for one page family: all seven languages, and x-default on the Vietnamese URL. */
+/** hreflang map for one page family. x-default stays on the Vietnamese URL. Noindexed locales are omitted. */
 export function pageFamilyAlternates(family: PageFamily): Record<string, string> {
-  return {
+  return indexedLanguageAlternates({
     vi: pageFamilyPath(family, 'vi'),
     en: pageFamilyPath(family, 'en'),
     ...Object.fromEntries(INTL_LANGUAGES.map((language) => [language, pageFamilyPath(family, language)])),
     'x-default': pageFamilyPath(family, 'vi'),
-  };
+  });
 }
 
 /**

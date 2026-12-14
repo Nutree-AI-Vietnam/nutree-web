@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SITE_CONFIG } from '../src/lib/constants';
 import { HOME_LANGUAGE_ALTERNATES } from '../src/lib/home-language';
+import { isNoindexLocale, NOINDEX_LOCALES } from '../src/lib/noindex-locales';
 import { INTL_HOME_METADATA, INTL_LANGUAGES, intlLanguageFromPath } from '../src/lib/intl-languages';
 import { languageSwitchHref, pageLanguageDependsOnCookie } from '../src/lib/route-locale';
 import { homeStructuredData } from '../src/lib/structured-data';
@@ -20,26 +21,23 @@ test('only the listed paths are home pages in another language', () => {
   }
 });
 
-test('every home page names every language and the English default', () => {
+test('indexed home pages name each other, and noindexed locales are left out', () => {
   assert.deepEqual(HOME_LANGUAGE_ALTERNATES, {
     vi: '/',
     en: '/en',
     es: '/es',
     fr: '/fr',
-    de: '/de',
     ja: '/ja',
-    zh: '/zh',
     'zh-tw': '/zh-tw',
     ko: '/ko',
     th: '/th',
     id: '/id',
     ms: '/ms',
     ru: '/ru',
-    km: '/km',
-    my: '/my',
-    ar: '/ar',
     'x-default': '/en',
   });
+  const homeAlternates: Record<string, string> = HOME_LANGUAGE_ALTERNATES;
+  for (const code of NOINDEX_LOCALES) assert.equal(homeAlternates[code], undefined, code);
 });
 
 test('each language translates the same sections, with the same items, as English', () => {
@@ -107,8 +105,12 @@ for (const language of INTL_LANGUAGES) {
     const expectedLang = language === 'zh' ? 'zh-Hans' : language;
     assert.match(html, new RegExp(`<html[^>]*lang="${expectedLang}"`));
     assert.ok(head.includes(`<link rel="canonical" href="https://nutreeai.com/${language}"`), 'canonical');
-    for (const code of ['vi', 'en', ...INTL_LANGUAGES, 'x-default']) {
+    const indexed = ['vi', 'en', ...INTL_LANGUAGES.filter((code) => !isNoindexLocale(code)), 'x-default'];
+    for (const code of indexed) {
       assert.ok(head.includes(`hrefLang="${code}"`), `hreflang ${code}`);
+    }
+    for (const code of NOINDEX_LOCALES) {
+      assert.equal(head.includes(`hrefLang="${code}"`), false, `no hreflang ${code}`);
     }
     assert.ok(head.includes(INTL_HOME_METADATA[language].title.replace(/&/g, '&amp;')), 'title');
     assert.ok(html.includes(intlTranslations[language].hero.primaryCta), 'hero call to action');

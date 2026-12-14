@@ -1,13 +1,24 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { RootDocument } from '@/components/layout/RootDocument';
 import { htmlLang, INTL_LANGUAGES, isIntlLanguage } from '@/lib/intl-languages';
+import { isNoindexLocale, NOINDEX_ROBOTS } from '@/lib/noindex-locales';
 import { englishRootMetadata, rootViewport } from '@/lib/root-metadata';
 import '../../globals.css';
 
-// Icons, robots and the metadata base are shared with English; the page sets its own title,
-// description and hreflang.
-export const metadata = englishRootMetadata;
+// Icons and the metadata base are shared with English; the page sets its own title,
+// description and hreflang. Noindexed locales replace the shared index,follow robots.
 export const viewport = rootViewport;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isNoindexLocale(lang)) return englishRootMetadata;
+  return { ...englishRootMetadata, robots: NOINDEX_ROBOTS };
+}
 
 // Only the five listed languages exist. Any other single-segment path is a 404.
 export const dynamicParams = false;

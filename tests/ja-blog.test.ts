@@ -18,6 +18,7 @@ import { BLOG_CATEGORIES } from '../src/lib/blog-categories';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, isBlogLocale, type BlogLocale } from '../src/lib/blog-locales';
 import { getBlogBreadcrumbs, getPostStructuredData } from '../src/lib/blog-structured-data';
 import { INTL_BLOG_LANGUAGES, intlLanguageFromPath } from '../src/lib/intl-languages';
+import { isNoindexLocale } from '../src/lib/noindex-locales';
 import { languageSwitchHref } from '../src/lib/route-locale';
 import { getNavHref } from '../src/lib/translations';
 import { liveBlogLocales } from './live-blogs';
@@ -185,9 +186,9 @@ test('the sitemap lists the Japanese blog, its posts and the index pairing with 
   const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
   const index = byUrl.get('https://nutreeai.com/ja/blog');
   assert.ok(index);
-  // Every blog that has a post is listed, keyed by its hreflang tag; which ones do changes daily.
+  // Every indexed blog that has a post is listed, keyed by its hreflang tag.
   const expected: Record<string, string> = { 'x-default': 'https://nutreeai.com/blog' };
-  for (const locale of BLOG_LOCALE_LIST.filter(blogHasPosts)) {
+  for (const locale of BLOG_LOCALE_LIST.filter((item) => blogHasPosts(item) && !isNoindexLocale(item))) {
     expected[BLOG_LOCALES[locale].htmlLang] = `https://nutreeai.com${BLOG_LOCALES[locale].path}`;
   }
   assert.deepEqual(index.alternates?.languages, expected);

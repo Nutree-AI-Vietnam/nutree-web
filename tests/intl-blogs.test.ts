@@ -10,6 +10,7 @@ import { isBlogLive } from '../src/lib/blog-live';
 import { blogIndexMetadata } from '../src/lib/blog-metadata';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from '../src/lib/blog-locales';
 import { htmlLang, intlLanguageFromPath } from '../src/lib/intl-languages';
+import { isNoindexLocale } from '../src/lib/noindex-locales';
 import { languageSwitchHref } from '../src/lib/route-locale';
 import { getNavHref } from '../src/lib/translations';
 import { liveBlogLocales } from './live-blogs';
@@ -97,14 +98,13 @@ for (const { code } of emptyBlogs) {
         assert.equal(String(href).includes(`/${code}/blog`), false, `${entry.url} lists ${href}`);
       }
     }
-    // Index pairing of the blogs that do have posts is unchanged.
+    // Indexed blogs that have posts stay paired. Which ones do changes as posts are added.
     const index = entries.find((entry) => entry.url === 'https://nutreeai.com/ja/blog');
-    assert.deepEqual(index?.alternates?.languages, {
-      vi: 'https://nutreeai.com/blog',
-      en: 'https://nutreeai.com/en/blog',
-      ja: 'https://nutreeai.com/ja/blog',
-      'x-default': 'https://nutreeai.com/blog',
-    });
+    const expected: Record<string, string> = { 'x-default': 'https://nutreeai.com/blog' };
+    for (const locale of BLOG_LOCALE_LIST.filter((item) => blogHasPosts(item) && !isNoindexLocale(item))) {
+      expected[BLOG_LOCALES[locale].htmlLang] = `https://nutreeai.com${BLOG_LOCALES[locale].path}`;
+    }
+    assert.deepEqual(index?.alternates?.languages, expected);
   });
 
   test(`${code}: an empty blog index is noindex, and the other blogs' index pages skip it`, () => {
@@ -114,7 +114,11 @@ for (const { code } of emptyBlogs) {
     assert.equal(empty.alternates?.canonical, `/${code}/blog`);
     for (const live of BLOG_LOCALE_LIST.filter(blogHasPosts)) {
       const metadata = blogIndexMetadata(live);
-      assert.equal(metadata.robots, undefined, live);
+      if (isNoindexLocale(live)) {
+        assert.deepEqual(metadata.robots, { index: false, follow: true }, live);
+      } else {
+        assert.equal(metadata.robots, undefined, live);
+      }
       const languages = metadata.alternates?.languages as Record<string, string> | undefined;
       assert.ok(languages, live);
       assert.equal(Object.values(languages).includes(`/${code}/blog`), false, live);
@@ -137,13 +141,16 @@ for (const { code } of emptyBlogs) {
   });
 }
 
-test('blogs that have posts stay indexable, and the browser list agrees with blogHasPosts', () => {
+test('blogs that have posts stay indexable, except noindexed locales, and the browser list agrees', () => {
   // The daily job adds posts, so which blogs are live changes; only the two lists must agree.
   assert.deepEqual([...liveBlogLocales()].sort(), BLOG_LOCALE_LIST.filter(blogHasPosts).sort());
   for (const locale of ['vi', 'en', 'ja'] as const) {
     assert.equal(blogHasPosts(locale), true, locale);
     assert.equal(isBlogLive(locale), true, locale);
     assert.equal(blogIndexMetadata(locale).robots, undefined, locale);
+  }
+  for (const locale of BLOG_LOCALE_LIST.filter((item) => blogHasPosts(item) && isNoindexLocale(item))) {
+    assert.deepEqual(blogIndexMetadata(locale).robots, { index: false, follow: true }, locale);
   }
   assert.equal(getNavHref('/blog', 'en', '/ja'), '/ja/blog');
   assert.deepEqual(getLanguageAlternates({ vi: '/blog', en: '/en/blog' }), {
