@@ -85,6 +85,7 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: '/delete-account', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/en/delete-account', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/mua-goi', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/thuc-don-giam-can', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/en/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },

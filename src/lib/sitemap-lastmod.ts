@@ -128,6 +128,9 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
   }
 
   if (pathname === '/mua-goi') return existing(['src/lib/pay-page-content.ts']);
+  if (pathname === '/thuc-don-giam-can') {
+    return existing(['src/lib/meal-plan.ts', 'src/lib/meal-plan-content.ts']);
+  }
 
   const page = pageFamilyFromPath(pathname);
   if (page) return existing(pageFamilyFiles(page.family, page.language));

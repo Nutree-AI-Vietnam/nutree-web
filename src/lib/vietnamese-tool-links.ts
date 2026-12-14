@@ -40,12 +40,22 @@ const RELATED: Record<CalculatorTool, readonly CalculatorTool[]> = {
 
 const WITH_SCANNER = new Set<CalculatorTool>(['tdee', 'protein', 'macro', 'calorie-deficit']);
 
+/** Day-of-eating tool. Linked from the energy calculators a visitor uses to pick a calorie target. */
+const MEAL_PLAN_LINK: VietnameseToolLink = { href: '/thuc-don-giam-can', label: 'Thực đơn giảm cân' };
+const WITH_MEAL_PLAN = new Set<CalculatorTool>(['tdee', 'calorie-deficit', 'macro']);
+
 export const VIETNAMESE_RELATED_TOOLS_HEADING = 'Công cụ liên quan';
 
 export function vietnameseRelatedToolLinks(current: CalculatorTool): VietnameseToolLink[] {
   const links = RELATED[current].map(tool);
   if (WITH_SCANNER.has(current)) links.push(SCANNER_LINK);
+  if (WITH_MEAL_PLAN.has(current)) links.push(MEAL_PLAN_LINK);
   return links;
+}
+
+/** Neighbours on the meal-plan page itself. It is not a calculator-registry id. */
+export function mealPlanRelatedLinks(): VietnameseToolLink[] {
+  return [...(['tdee', 'macro', 'calorie-deficit'] as const).map(tool), SCANNER_LINK];
 }
 
 /** The scanner page is not in the calculator registry, so its neighbours are listed here. */

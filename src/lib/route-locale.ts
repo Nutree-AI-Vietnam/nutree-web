@@ -34,6 +34,7 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
   if (pathname === '/delete-account') return 'vi';
   if (pathname === CALORIE_SCANNER_PATH.vi) return 'vi';
+  if (pathname === '/thuc-don-giam-can') return 'vi';
   if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
   if (toolsIndexFromPath(pathname) === 'vi') return 'vi';
   if (compareFromPath(pathname)?.language === 'vi' || compareIndexFromPath(pathname) === 'vi') return 'vi';
