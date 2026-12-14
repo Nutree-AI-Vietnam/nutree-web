@@ -25,7 +25,7 @@ export const dartUi: (typeof DART_UI_COPY)['ja'] = {
     weeklyTargetSwitch: 'တနင်္လာနေ့တိုင်း ပန်းတိုင် အသစ်ပြင်ရန်',
     weeklyBalanceSwitch: 'အပတ်စဉ် ကယ်လိုရီ ချိန်ညှိမှု',
     goalCut: 'လျှော့',
-    goalRecomp: 'Recomp',
+    goalRecomp: 'ပြန်လည်ဖွဲ့စည်း',
     goalBulk: 'တိုး',
     goalProgressTitle: 'ပန်းတိုင် တိုးတက်မှု',
     weighInBtn: '+ ကိုယ်အလေးချိန်',

@@ -49,20 +49,20 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
   return (
     <div className="bg-[#EEF4F0]">
       <JsonLd data={structuredData(language)} />
-      <div className="container mx-auto px-4 pb-20 pt-28 sm:px-6 md:pt-32 lg:px-10 xl:px-16">
+      <div className="container mx-auto px-4 pb-20 pt-20 sm:px-6 md:pt-24 lg:px-10 xl:px-16">
         <header className="max-w-2xl">
-          <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-primary-forest md:text-5xl">
+          <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary-forest md:text-4xl">
             {copy.h1}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted">{copy.intro}</p>
+          <p className="mt-2 text-base leading-snug text-muted">{copy.intro}</p>
         </header>
 
-        <div className="mt-10">
+        <div className="mt-4">
           <TdeeCalculator language={language} />
         </div>
         <EmbedToolButton tool="tdee" language={language} />
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
+        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
           <div className="max-w-2xl">
             <section>
               <h2 className="font-display text-2xl font-bold text-foreground">{copy.how.title}</h2>
@@ -71,14 +71,18 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
+              <CalculatorTrust
+                language={language}
+                sourcesTitle={copy.sourcesTitle}
+                sources={[...TDEE_SOURCES]}
+                showDisclaimer={false}
+              />
             </section>
 
             <section className="mt-10">
               <h2 className="font-display text-2xl font-bold text-foreground">{copy.limits.title}</h2>
               <p className="mt-4 text-base leading-relaxed text-muted">{copy.limits.text}</p>
             </section>
-
-            <CalculatorTrust language={language} sourcesTitle={copy.sourcesTitle} sources={[...TDEE_SOURCES]} />
 
             <RelatedCalculators current="tdee" language={language} />
           </div>

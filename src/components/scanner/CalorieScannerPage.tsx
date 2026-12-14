@@ -66,9 +66,9 @@ export function CalorieScannerPage({ locale }: { locale: Locale }) {
       <JsonLd data={calorieScannerStructuredData(locale)} />
 
       {/* 1. Hero + Live Interactive AiScannerStage */}
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#EAF3EE_0%,#F4F8F5_60%,#FAF9F6_100%)] pb-16 pt-24 md:pb-24 md:pt-28">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#EAF3EE_0%,#F4F8F5_60%,#FAF9F6_100%)] pb-16 pt-20 md:pb-24 md:pt-24">
         <div className="container mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-14">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs font-medium text-[#5C5652]">
+          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-xs font-medium text-[#5C5652]">
             <Link href={homeHref} className="transition-colors hover:text-primary-forest">
               {content.breadcrumbHome}
             </Link>
@@ -76,59 +76,60 @@ export function CalorieScannerPage({ locale }: { locale: Locale }) {
             <span className="font-semibold text-primary-forest">{content.breadcrumbCurrent}</span>
           </nav>
 
-          <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+          <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-10">
             <div className="max-w-xl lg:max-w-none">
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary-forest/15 bg-white/85 px-3.5 py-1.5 text-[13px] font-semibold text-primary-forest backdrop-blur-sm">
-                <Sparkle size={14} weight="fill" className="text-primary-teal" aria-hidden="true" />
-                <span>{content.badge}</span>
-              </p>
-
-              <h1 className="text-balance font-display text-[2.35rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-primary-forest sm:text-[3rem] lg:text-[3.5rem]">
+              <h1 className="text-balance font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-primary-forest sm:text-[2.6rem] lg:text-[3rem]">
                 {content.h1}
               </h1>
-
-              <p className="mt-5 max-w-[36rem] text-base leading-relaxed text-[#3F4A45] sm:text-lg">
+              <p className="mt-3 max-w-[36rem] text-base leading-snug text-[#3F4A45]">
                 {content.lead}
               </p>
-
-              <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <a
-                  href={quizEntryUrl(locale)}
-                  className="cta-primary group inline-flex h-[52px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary-forest px-8 text-base font-semibold text-white shadow-[0_18px_38px_-14px_rgba(26,71,57,0.55)] transition duration-200 hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 active:scale-[0.98] sm:w-auto"
-                >
-                  <Sparkle size={18} weight="fill" className="text-energy-lime" aria-hidden="true" />
-                  <span>{content.primaryCta}</span>
-                  <ArrowRight
-                    size={18}
-                    weight="bold"
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  />
-                </a>
-              </div>
-
-              <div className="mt-5">
-                <p className="mb-2 text-xs font-medium text-[#6B655F]">{content.orDownload}</p>
-                <StoreBadges size="sm" className="justify-start" />
-              </div>
-
-              <ul className="mt-6 space-y-2 text-sm font-medium text-[#3F4A45]">
-                {content.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle size={18} weight="duotone" className="mt-0.5 shrink-0 text-primary-teal" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            {/* Live interactive 3-mode AI Scanner widget */}
+            {/* Live interactive scanner: first on the page, beside the title on desktop. */}
             <div className="relative isolate overflow-hidden rounded-[32px] border border-[#1A4739]/10 bg-[linear-gradient(145deg,#F3F7F4_0%,#FAF9F6_55%,#F2F6F3_100%)] p-5 shadow-[0_24px_64px_-28px_rgba(26,71,57,0.22)] sm:p-7">
               <div aria-hidden="true" className="dart-canvas-dots pointer-events-none absolute inset-0 opacity-50" />
               <div className="relative z-10">
-                <AiScannerStage language={locale} />
+                <AiScannerStage language={locale} answerFirst />
               </div>
             </div>
+          </div>
+
+          <div className="mt-8 max-w-xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-primary-forest/15 bg-white/85 px-3.5 py-1.5 text-[13px] font-semibold text-primary-forest backdrop-blur-sm">
+              <Sparkle size={14} weight="fill" className="text-primary-teal" aria-hidden="true" />
+              <span>{content.badge}</span>
+            </p>
+
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <a
+                href={quizEntryUrl(locale)}
+                className="cta-primary group inline-flex h-[52px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary-forest px-8 text-base font-semibold text-white shadow-[0_18px_38px_-14px_rgba(26,71,57,0.55)] transition duration-200 hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 active:scale-[0.98] sm:w-auto"
+              >
+                <Sparkle size={18} weight="fill" className="text-energy-lime" aria-hidden="true" />
+                <span>{content.primaryCta}</span>
+                <ArrowRight
+                  size={18}
+                  weight="bold"
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              </a>
+            </div>
+
+            <div className="mt-5">
+              <p className="mb-2 text-xs font-medium text-[#6B655F]">{content.orDownload}</p>
+              <StoreBadges size="sm" className="justify-start" />
+            </div>
+
+            <ul className="mt-6 space-y-2 text-sm font-medium text-[#3F4A45]">
+              {content.highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <CheckCircle size={18} weight="duotone" className="mt-0.5 shrink-0 text-primary-teal" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

@@ -202,6 +202,14 @@ function languagesForSitemapPath(path: string) {
   return undefined;
 }
 
+/** Embeds, API handlers, and image routes are not documents. They stay out even if a route is added later. */
+function isDocumentUrl(url: string): boolean {
+  const pathname = new URL(url).pathname;
+  if (pathname.startsWith('/embed') || pathname.startsWith('/api')) return false;
+  if (pathname.includes('opengraph-image') || pathname.includes('twitter-image')) return false;
+  return true;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ROUTES.map(({ path, changeFrequency, priority }) => {
     const languages = languagesForSitemapPath(path);
@@ -215,7 +223,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...pages, ...BLOG_LOCALE_LIST.flatMap(blogEntries)].filter(
-    (entry) => !isNoindexLocalePath(entry.url.slice(SITE_CONFIG.url.length) || '/')
-  );
+  return [...pages, ...BLOG_LOCALE_LIST.flatMap(blogEntries)].filter((entry) => {
+    const pathname = entry.url.slice(SITE_CONFIG.url.length) || '/';
+    return isDocumentUrl(entry.url) && !isNoindexLocalePath(pathname);
+  });
 }

@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { SITEMAP_FILE_DATES } from './sitemap-lastmod-map';
 import { aboutFromPath } from './about-content';
 import { CALORIE_SCANNER_PATH } from './calorie-scanner-content';
 import { calculatorFromPath, toolsIndexFromPath, type CalculatorLanguage, type CalculatorTool } from './calculator-tools';
@@ -57,6 +58,7 @@ const POLICY_FAMILIES = new Set<PageFamily>([
 
 const gitDates = new Map<string, string>();
 let gitReady = false;
+let historyComplete: boolean | undefined;
 
 function existing(files: string[]): string[] {
   return files.filter((file) => existsSync(path.join(ROOT, file)));
@@ -71,7 +73,12 @@ function homeFiles(pathname: string): string[] {
   if (pathname === HOME_PATH.vi || pathname === HOME_PATH.en) return ['src/lib/translations.ts', 'src/lib/seo.ts'];
   const language = intlLanguageFromPath(pathname);
   if (!language) return ['src/lib/intl-languages.ts'];
-  return [`src/lib/locales/${language}/home-metadata.ts`, 'src/lib/intl-languages.ts', 'src/lib/translations-intl.ts'];
+  return [
+    `src/lib/locales/${language}/home.ts`,
+    `src/lib/locales/${language}/home-metadata.ts`,
+    'src/lib/intl-languages.ts',
+    'src/lib/translations-intl.ts',
+  ];
 }
 
 function pageFamilyFiles(family: PageFamily, language: string): string[] {
@@ -85,7 +92,7 @@ function pageFamilyFiles(family: PageFamily, language: string): string[] {
   return intl;
 }
 
-/** Source files whose last commit (or, if uncommitted, mtime) dates this URL. */
+/** Source files whose last commit dates this URL. A shallow clone uses the checked-in map instead. */
 export function sourceFilesForSitemapPath(pathname: string): string[] {
   const about = aboutFromPath(pathname);
   if (about) return existing(['src/lib/about-content.ts']);
@@ -132,8 +139,28 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
   return existing(['src/lib/constants.ts']);
 }
 
-function rememberGitHistory() {
-  if (gitReady) return;
+/**
+ * A shallow clone only contains recent commits, so `git log` misses older files and a
+ * checkout timestamp would stamp them with the deploy. That history is not used. The checked-in
+ * map is the date of each file's last commit when this map was generated from a full clone.
+ */
+function gitHistoryIsComplete(): boolean {
+  if (historyComplete !== undefined) return historyComplete;
+  try {
+    const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    historyComplete = shallow === 'false';
+  } catch {
+    historyComplete = false;
+  }
+  return historyComplete;
+}
+
+function rememberGitHistory(): Map<string, string> {
+  if (gitReady) return gitDates;
   gitReady = true;
   try {
     const output = execFileSync('git', ['log', '--pretty=format:%cI', '--name-only'], {
@@ -155,28 +182,33 @@ function rememberGitHistory() {
       if (current && !gitDates.has(line)) gitDates.set(line, current);
     }
   } catch {
-    // No git history in this environment. File mtimes are the fallback, not the build clock.
+    // No usable git history. The static map is the only date source.
   }
+  return gitDates;
 }
 
-function mtime(file: string): string | undefined {
-  try {
-    return statSync(path.join(ROOT, file)).mtime.toISOString();
-  } catch {
-    return undefined;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Newest YYYY-MM-DD among files that have one. A file with no date is skipped, never filled in. */
+export function newestContentDate(files: string[], dateOf: (file: string) => string | undefined): string | undefined {
+  let newest: string | undefined;
+  for (const file of files) {
+    const day = dateOf(file)?.slice(0, 10);
+    if (!day || !DAY.test(day)) continue;
+    if (!newest || day > newest) newest = day;
   }
+  return newest;
 }
 
 /**
- * Newest real content date among the files. Git commit time when the file is tracked,
- * otherwise the file's own mtime. Never the time the sitemap happened to be built.
+ * Newest real content date among the files.
+ * Full git history: the last commit that touched the file, then the static map.
+ * Shallow or missing git: the static map only. Never the build clock or a file's modification time.
  */
 export function contentLastModified(files: string[]): string | undefined {
-  rememberGitHistory();
-  let newest: string | undefined;
-  for (const file of files) {
-    const date = gitDates.get(file) ?? mtime(file);
-    if (date && (!newest || date > newest)) newest = date;
+  if (!gitHistoryIsComplete()) {
+    return newestContentDate(files, (file) => SITEMAP_FILE_DATES[file]);
   }
-  return newest;
+  const git = rememberGitHistory();
+  return newestContentDate(files, (file) => git.get(file) ?? SITEMAP_FILE_DATES[file]);
 }

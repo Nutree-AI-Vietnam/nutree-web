@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     index: false,
     follow: false,
   },
+  alternates: { canonical: '/admin/affiliate-invites' },
 };
 
 export default function AdminAffiliateInvitesPage() {
