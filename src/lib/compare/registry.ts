@@ -8,7 +8,10 @@
  * of hreflang and of that language's index.
  *
  * This file must stay free of imports from the rest of `src/lib` (intl-languages imports it).
+ * `noindex-locales` is the exception: that module imports nothing, so the cycle stays broken.
  */
+import { indexedLanguageAlternates } from '../noindex-locales';
+
 export const COMPARE_LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh'] as const;
 export type CompareLanguage = (typeof COMPARE_LANGUAGES)[number];
 
@@ -87,12 +90,12 @@ export function comparePath(id: CompetitorId, language: CompareLanguage): string
   return `${compareIndexPath(language)}/${ENTRIES[id].slug}`;
 }
 
-/** hreflang → path for one competitor: only its languages, and x-default on English (else its first language). */
+/** hreflang → path for one competitor: its indexed languages, and x-default on English (else its first language). */
 export function compareAlternates(id: CompetitorId): Record<string, string> {
   const languages = ENTRIES[id].languages;
   const alternates = Object.fromEntries(languages.map((language) => [language, comparePath(id, language)]));
   const fallback = languages.includes('en') ? 'en' : languages[0];
-  return { ...alternates, 'x-default': comparePath(id, fallback) };
+  return indexedLanguageAlternates({ ...alternates, 'x-default': comparePath(id, fallback) });
 }
 
 /** hreflang → path for the indexes that exist, x-default on English (else the first that exists). */
@@ -100,7 +103,7 @@ export function compareIndexAlternates(): Record<string, string> {
   const languages = COMPARE_LANGUAGES.filter(compareIndexAvailable);
   const alternates = Object.fromEntries(languages.map((language) => [language, compareIndexPath(language)]));
   const fallback = languages.includes('en') ? 'en' : languages[0];
-  return { ...alternates, 'x-default': compareIndexPath(fallback) };
+  return indexedLanguageAlternates({ ...alternates, 'x-default': compareIndexPath(fallback) });
 }
 
 function cleanPath(pathname: string | null | undefined): string | undefined {

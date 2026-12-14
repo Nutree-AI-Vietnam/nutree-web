@@ -24,6 +24,7 @@ import {
 /** The languages beyond vi and en that comparison pages are written in. */
 const INTL_COMPARE_LANGUAGES = COMPARE_LANGUAGES.filter((language) => language !== 'vi' && language !== 'en');
 import { intlLanguageFromPath, INTL_LANGUAGES } from '../src/lib/intl-languages';
+import { isNoindexLocale } from '../src/lib/noindex-locales';
 import { getRouteLocale, languageSwitchHref } from '../src/lib/route-locale';
 
 test('the documented URLs: /so-sanh for Vietnamese, /en/compare for English, /<lang>/compare for the rest', () => {
@@ -39,18 +40,22 @@ test('MyFitnessPal has a page in all seven languages', () => {
   assert.deepEqual([...competitorLanguages('myfitnesspal')].sort(), [...COMPARE_LANGUAGES].sort());
 });
 
-test('hreflang lists exactly the languages the competitor has, plus x-default', () => {
+test('hreflang lists the competitor’s indexed languages, plus x-default', () => {
   for (const id of COMPETITOR_IDS) {
     const languages = competitorLanguages(id);
+    const indexed = languages.filter((language) => !isNoindexLocale(language));
     const alternates = compareAlternates(id);
-    assert.deepEqual(Object.keys(alternates).filter((key) => key !== 'x-default').sort(), [...languages].sort(), id);
-    for (const language of languages) assert.equal(alternates[language], comparePath(id, language));
+    assert.deepEqual(Object.keys(alternates).filter((key) => key !== 'x-default').sort(), [...indexed].sort(), id);
+    for (const language of indexed) assert.equal(alternates[language], comparePath(id, language));
+    for (const language of languages) {
+      if (isNoindexLocale(language)) assert.equal(alternates[language], undefined, `${id} ${language}`);
+    }
     assert.equal(alternates['x-default'], comparePath(id, languages.includes('en') ? 'en' : languages[0]), id);
   }
   const indexes = compareIndexAlternates();
   assert.deepEqual(
     Object.keys(indexes).filter((key) => key !== 'x-default').sort(),
-    COMPARE_LANGUAGES.filter(compareIndexAvailable).sort(),
+    COMPARE_LANGUAGES.filter(compareIndexAvailable).filter((language) => !isNoindexLocale(language)).sort(),
   );
 });
 
@@ -116,18 +121,25 @@ test('the sitemap contains every comparison page and index, with hreflang for th
   const entries = sitemap();
   const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
   for (const id of COMPETITOR_IDS) {
+    const indexed = competitorLanguages(id).filter((language) => !isNoindexLocale(language));
     for (const language of competitorLanguages(id)) {
-      const entry = byUrl.get(`https://nutreeai.com${comparePath(id, language)}`);
+      const url = `https://nutreeai.com${comparePath(id, language)}`;
+      if (isNoindexLocale(language)) {
+        assert.equal(byUrl.has(url), false, `${id} ${language} should be out of the sitemap`);
+        continue;
+      }
+      const entry = byUrl.get(url);
       assert.ok(entry, `${id} ${language} missing from the sitemap`);
       const languages = (entry.alternates?.languages ?? {}) as Record<string, string>;
       assert.deepEqual(
         Object.keys(languages).filter((key) => key !== 'x-default').sort(),
-        [...competitorLanguages(id)].sort(),
+        [...indexed].sort(),
       );
     }
   }
   for (const language of COMPARE_LANGUAGES.filter(compareIndexAvailable)) {
-    assert.ok(byUrl.has(`https://nutreeai.com${compareIndexPath(language)}`), `${language} index`);
+    const listed = byUrl.has(`https://nutreeai.com${compareIndexPath(language)}`);
+    assert.equal(listed, !isNoindexLocale(language), `${language} index`);
   }
   const urls = entries.map((entry) => entry.url);
   assert.equal(new Set(urls).size, urls.length, 'duplicate sitemap URLs');

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { BLOG_CATEGORIES, getCategory, type BlogCategory } from './blog-categories';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, DEFAULT_BLOG_LOCALE, type BlogLocale } from './blog-locales';
+import { isNoindexLocale } from './noindex-locales';
 import { getImageSize } from './image-size';
 
 /**
@@ -254,13 +255,14 @@ export function getRelatedPosts(post: BlogPost, limit = 3): BlogPost[] {
 }
 
 /**
- * hreflang → path for a page that exists in more than one language, plus x-default on the default
- * language's version. Undefined when only one language has the page: there is nothing to pair.
+ * hreflang → path for a page that exists in more than one indexed language, plus x-default on the
+ * default language's version. Noindexed locales are omitted. Undefined when fewer than two indexed
+ * languages have the page: there is nothing to pair.
  */
 export function getLanguageAlternates(
   paths: Partial<Record<BlogLocale, string>>
 ): Record<string, string> | undefined {
-  const locales = BLOG_LOCALE_LIST.filter((locale) => paths[locale]);
+  const locales = BLOG_LOCALE_LIST.filter((locale) => paths[locale] && !isNoindexLocale(locale));
   if (locales.length < 2) return undefined;
   return {
     ...Object.fromEntries(locales.map((locale) => [BLOG_LOCALES[locale].htmlLang, paths[locale] as string])),

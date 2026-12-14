@@ -38,6 +38,7 @@ import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath, type PageFamily } from '@/lib/intl-page-paths';
 import { ABOUT_ALTERNATES, ABOUT_PATH, aboutFromPath } from '@/lib/about-content';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
+import { isNoindexLocalePath } from '@/lib/noindex-locales';
 import { contentLastModified, sourceFilesForSitemapPath } from '@/lib/sitemap-lastmod';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
@@ -214,5 +215,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...pages, ...BLOG_LOCALE_LIST.flatMap(blogEntries)];
+  return [...pages, ...BLOG_LOCALE_LIST.flatMap(blogEntries)].filter(
+    (entry) => !isNoindexLocalePath(entry.url.slice(SITE_CONFIG.url.length) || '/')
+  );
 }

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { intlLanguageFromPath } from '../src/lib/intl-languages';
+import { isNoindexLocale, NOINDEX_LOCALES } from '../src/lib/noindex-locales';
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath } from '../src/lib/intl-page-paths';
 import { languageAlternatesFor, localizedPublicHref, PRIVACY_LANGUAGE_ALTERNATES } from '../src/lib/privacy-path';
 import sitemap from '../src/app/sitemap';
@@ -32,27 +33,24 @@ test('an intl sub-page switches to its Vietnamese or English twin', () => {
   assert.equal(languageSwitchHref('/ja', 'en'), '/en');
 });
 
-test('hreflang for a paired page lists every language and keeps the Vietnamese x-default', () => {
+test('hreflang for a paired page lists indexed languages and keeps the Vietnamese x-default', () => {
   const alternates = languageAlternatesFor('/privacy');
   assert.deepEqual(alternates, {
     vi: '/privacy',
     en: '/en/privacy',
     es: '/es/privacy',
     fr: '/fr/privacy',
-    de: '/de/privacy',
     ja: '/ja/privacy',
-    zh: '/zh/privacy',
     'zh-tw': '/zh-tw/privacy',
     ko: '/ko/privacy',
     th: '/th/privacy',
     id: '/id/privacy',
     ms: '/ms/privacy',
     ru: '/ru/privacy',
-    km: '/km/privacy',
-    my: '/my/privacy',
-    ar: '/ar/privacy',
     'x-default': '/privacy',
   });
+  const paired: Record<string, string> = alternates;
+  for (const code of NOINDEX_LOCALES) assert.equal(paired[code], undefined, code);
   assert.deepEqual(PRIVACY_LANGUAGE_ALTERNATES, alternates);
   assert.deepEqual(pageFamilyAlternates('delete-account'), {
     ...Object.fromEntries(Object.entries(alternates).map(([lang, path]) => [lang, path.replace('privacy', 'delete-account')])),
@@ -84,18 +82,13 @@ test('Why Nutree, Science & Sources and Contact are page families in every langu
       en: `/en/${family}`,
       es: `/es/${family}`,
       fr: `/fr/${family}`,
-      de: `/de/${family}`,
       ja: `/ja/${family}`,
-      zh: `/zh/${family}`,
       'zh-tw': `/zh-tw/${family}`,
       ko: `/ko/${family}`,
       th: `/th/${family}`,
       id: `/id/${family}`,
       ms: `/ms/${family}`,
       ru: `/ru/${family}`,
-      km: `/km/${family}`,
-      my: `/my/${family}`,
-      ar: `/ar/${family}`,
       'x-default': `/${family}`,
     });
     for (const language of LANGUAGES) {
@@ -134,18 +127,23 @@ test('English new pages are locked to English, the other four keep their own tex
   }
 });
 
-test('the sitemap lists all eighteen new URLs, each with every language and x-default', () => {
+test('the sitemap lists indexed translations of the new pages, and omits noindexed locales', () => {
   const entries = sitemap();
+  const indexed = LANGUAGES.filter((language) => !isNoindexLocale(language));
   for (const family of NEW_FAMILIES) {
-    for (const language of LANGUAGES.filter((item) => item !== 'vi')) {
+    for (const language of indexed.filter((item) => item !== 'vi')) {
       const url = `https://nutreeai.com${pageFamilyPath(family, language)}`;
       const entry = entries.find((item) => item.url === url);
       assert.ok(entry, url);
       assert.deepEqual(
         Object.keys(entry.alternates?.languages ?? {}).sort(),
-        [...LANGUAGES, 'x-default'].sort()
+        [...indexed, 'x-default'].sort()
       );
       assert.equal(entry.alternates?.languages?.['x-default'], `https://nutreeai.com/${family}`);
+    }
+    for (const language of NOINDEX_LOCALES) {
+      const url = `https://nutreeai.com${pageFamilyPath(family, language)}`;
+      assert.equal(entries.some((item) => item.url === url), false, url);
     }
     assert.equal(entries.filter((item) => item.url === `https://nutreeai.com/${family}`).length, 1);
   }

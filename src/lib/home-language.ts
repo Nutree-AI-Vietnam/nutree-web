@@ -1,5 +1,6 @@
 import { INTL_HOME_PATH } from './intl-languages';
 import { readLocaleCookie } from './locale-preference';
+import { indexedLanguageAlternates } from './noindex-locales';
 
 /**
  * Homepage language negotiation.
@@ -21,13 +22,13 @@ export function homePath(locale: 'vi' | 'en'): string {
   return locale === 'en' ? HOME_PATH.en : HOME_PATH.vi;
 }
 
-/** Homepage pair. x-default is the English URL, as an international fallback hint, not a redirect. */
-export const HOME_LANGUAGE_ALTERNATES: Record<string, string> = {
+/** Homepage hreflang. x-default is the English URL. Noindexed locales are omitted. */
+export const HOME_LANGUAGE_ALTERNATES: Record<string, string> = indexedLanguageAlternates({
   vi: HOME_PATH.vi,
   en: HOME_PATH.en,
   ...INTL_HOME_PATH,
   'x-default': HOME_PATH.en,
-};
+});
 
 const KNOWN_CRAWLERS = [
   'googlebot',

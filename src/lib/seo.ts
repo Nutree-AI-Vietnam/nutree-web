@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from './constants';
+import { indexedLanguageAlternates, isNoindexLocalePath, NOINDEX_ROBOTS } from './noindex-locales';
 
 export const SITE_TITLE = 'Nutree | App Đếm Calo Bằng Hình Ảnh AI, Track Macro & Bữa Ăn';
 
@@ -74,6 +75,10 @@ export function createPageMetadata({
   noindex,
 }: PageMetadataInput): Metadata {
   const socialDescription = ogDescription ?? description;
+  const indexedLanguages = languages ? indexedLanguageAlternates(languages) : undefined;
+  const languageAlternates =
+    indexedLanguages && Object.keys(indexedLanguages).length > 0 ? indexedLanguages : undefined;
+  const hideFromIndex = Boolean(noindex) || Boolean(path && isNoindexLocalePath(path));
   const openGraph = {
     title,
     description: socialDescription,
@@ -87,11 +92,11 @@ export function createPageMetadata({
     title,
     description,
     ...(keywords && keywords.length > 0 && { keywords }),
-    ...(noindex && { robots: { index: false, follow: true } }),
-    ...((path || feed || languages) && {
+    ...(hideFromIndex && { robots: NOINDEX_ROBOTS }),
+    ...((path || feed || languageAlternates) && {
       alternates: {
         ...(path && { canonical: path }),
-        ...(languages && { languages }),
+        ...(languageAlternates && { languages: languageAlternates }),
         ...(feed && { types: { 'application/rss+xml': [feed] } }),
       },
     }),

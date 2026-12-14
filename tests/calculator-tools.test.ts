@@ -12,6 +12,7 @@ import {
   CALCULATOR_TOOLS,
 } from '../src/lib/calculator-tools';
 import { intlLanguageFromPath } from '../src/lib/intl-languages';
+import { isNoindexLocale, NOINDEX_LOCALES } from '../src/lib/noindex-locales';
 import { getRouteLocale, languageSwitchHref } from '../src/lib/route-locale';
 
 test('each tool has the documented URL in every language', () => {
@@ -28,12 +29,14 @@ test('each tool has the documented URL in every language', () => {
   assert.equal(calculatorPath('calorie-deficit', 'ja'), '/ja/calorie-deficit-calculator');
 });
 
-test('hreflang has every site language and x-default on English', () => {
+test('hreflang lists indexed languages and x-default on English', () => {
+  const indexed = CALCULATOR_LANGUAGES.filter((language) => !isNoindexLocale(language));
   for (const tool of CALCULATOR_TOOLS) {
     const alternates = calculatorAlternates(tool);
-    assert.equal(Object.keys(alternates).length, CALCULATOR_LANGUAGES.length + 1);
+    assert.equal(Object.keys(alternates).length, indexed.length + 1);
     assert.equal(alternates['x-default'], alternates.en);
-    for (const language of CALCULATOR_LANGUAGES) assert.equal(alternates[language], calculatorPath(tool, language));
+    for (const language of indexed) assert.equal(alternates[language], calculatorPath(tool, language));
+    for (const language of NOINDEX_LOCALES) assert.equal(alternates[language], undefined, language);
   }
 });
 
@@ -81,11 +84,13 @@ test('the tools index has the documented URL in every language', () => {
   for (const language of ['es', 'fr', 'de', 'ja', 'zh'] as const) assert.equal(toolsIndexPath(language), `/${language}/tools`);
 });
 
-test('the tools index has an hreflang entry per site language and x-default on English', () => {
+test('the tools index hreflang lists indexed languages and x-default on English', () => {
+  const indexed = CALCULATOR_LANGUAGES.filter((language) => !isNoindexLocale(language));
   const alternates = toolsIndexAlternates();
-  assert.equal(Object.keys(alternates).length, CALCULATOR_LANGUAGES.length + 1);
+  assert.equal(Object.keys(alternates).length, indexed.length + 1);
   assert.equal(alternates['x-default'], '/en/tools');
-  for (const language of CALCULATOR_LANGUAGES) assert.equal(alternates[language], TOOLS_INDEX_PATHS[language]);
+  for (const language of indexed) assert.equal(alternates[language], TOOLS_INDEX_PATHS[language]);
+  for (const language of NOINDEX_LOCALES) assert.equal(alternates[language], undefined, language);
 });
 
 test('an index path maps back to its language and is not a tool', () => {

@@ -7,6 +7,8 @@
  * Vietnamese keeps its own slug (`/tinh-bmi`); English is `/en/<slug>` and the other five are
  * `/<lang>/<slug>`, all with the same English slug.
  */
+import { indexedLanguageAlternates } from './noindex-locales';
+
 export const CALCULATOR_LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'th', 'id', 'ms', 'ru', 'km', 'my', 'ar'] as const;
 export type CalculatorLanguage = (typeof CALCULATOR_LANGUAGES)[number];
 
@@ -72,9 +74,9 @@ export const CALCULATOR_PATHS: Record<CalculatorTool, Record<CalculatorLanguage,
   CALCULATOR_TOOLS.map((tool) => [tool, pathsFor(tool)]),
 ) as Record<CalculatorTool, Record<CalculatorLanguage, string>>;
 
-/** hreflang → path for one tool: the seven languages, and x-default on English (as the home page does). */
+/** hreflang → path for one tool. x-default is English. Noindexed locales are omitted. */
 export function calculatorAlternates(tool: CalculatorTool): Record<string, string> {
-  return { ...CALCULATOR_PATHS[tool], 'x-default': CALCULATOR_PATHS[tool].en };
+  return indexedLanguageAlternates({ ...CALCULATOR_PATHS[tool], 'x-default': CALCULATOR_PATHS[tool].en });
 }
 
 function cleanPath(pathname: string | null | undefined): string | undefined {
@@ -108,9 +110,9 @@ export const TOOLS_INDEX_PATHS: Record<CalculatorLanguage, string> = Object.from
   CALCULATOR_LANGUAGES.map((language) => [language, toolsIndexPath(language)]),
 ) as Record<CalculatorLanguage, string>;
 
-/** hreflang → path for the tools index: seven languages, x-default on English. */
+/** hreflang → path for the tools index. x-default is English. Noindexed locales are omitted. */
 export function toolsIndexAlternates(): Record<string, string> {
-  return { ...TOOLS_INDEX_PATHS, 'x-default': TOOLS_INDEX_PATHS.en };
+  return indexedLanguageAlternates({ ...TOOLS_INDEX_PATHS, 'x-default': TOOLS_INDEX_PATHS.en });
 }
 
 /** Which language's tools index a path is, if it is one. */
