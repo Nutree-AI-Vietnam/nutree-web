@@ -156,6 +156,8 @@ export const SITEMAP_FILE_DATES: Record<string, string> = {
   "src/lib/calculators/water-intake/zh-tw.ts": "2026-12-06",
   "src/lib/calorie-deficit-content.ts": "2026-12-11",
   "src/lib/calorie-scanner-content.ts": "2026-12-14",
+  "src/lib/calorie-scanner-es.ts": "2026-12-14",
+  "src/lib/editorial-policy-content.ts": "2026-12-14",
   "src/lib/calories-burned-content.ts": "2026-12-11",
   "src/lib/compare/competitors/asken/en.ts": "2026-12-03",
   "src/lib/compare/competitors/asken/facts.ts": "2026-12-03",

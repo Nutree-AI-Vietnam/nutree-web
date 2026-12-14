@@ -130,23 +130,23 @@ test('the table shows each state, Premium grant and removal, and each row\'s act
     })
   );
 
-  assert.match(html, /Open/);
-  assert.match(html, /Claimed/);
+  assert.match(html, /Đang mở/);
+  assert.match(html, /Đã nhận/);
   assert.match(html, /minh@example\.com/);
-  assert.match(html, /Revoked/);
-  assert.match(html, /Never/);
+  assert.match(html, /Đã thu hồi/);
+  assert.match(html, /Không hết hạn/);
   // Open, claimed and granted rows can be revoked; revoked ones cannot.
-  assert.equal((html.match(/>Revoke</g) ?? []).length, 3);
-  assert.equal((html.match(/>Revoking\.\.\.</g) ?? []).length, 0);
+  assert.equal((html.match(/>Thu hồi</g) ?? []).length, 3);
+  assert.equal((html.match(/>Đang thu hồi\.\.\.</g) ?? []).length, 0);
   // Only the live claimed row without Premium offers a retry, and it is in progress.
-  assert.equal((html.match(/>Not granted</g) ?? []).length, 1);
-  assert.equal((html.match(/>Granting\.\.\.</g) ?? []).length, 1);
-  assert.equal((html.match(/>Retry Premium</g) ?? []).length, 0);
-  assert.match(html, /Granted 11 Nov 2026/);
+  assert.equal((html.match(/>Chưa cấp</g) ?? []).length, 1);
+  assert.equal((html.match(/>Đang cấp\.\.\.</g) ?? []).length, 1);
+  assert.equal((html.match(/>Cấp lại Premium</g) ?? []).length, 0);
+  assert.match(html, /Đã cấp /);
   // After a revoke: removal shown, and only a failed removal offers Revoke again.
-  assert.match(html, /Removed 11 Nov 2026/);
-  assert.equal((html.match(/>Not removed</g) ?? []).length, 1);
-  assert.equal((html.match(/>Revoke again</g) ?? []).length, 1);
+  assert.match(html, /Đã gỡ /);
+  assert.equal((html.match(/>Chưa gỡ</g) ?? []).length, 1);
+  assert.equal((html.match(/>Thu hồi lại</g) ?? []).length, 1);
 });
 
 test('the new link is shown once with a copy button', () => {
@@ -155,8 +155,8 @@ test('the new link is shown once with a copy button', () => {
     createElement(AffiliateInviteLink, { label: 'Lan', link, onDone: () => undefined })
   );
 
-  assert.match(html, /Invite link for Lan/);
+  assert.match(html, /Link lời mời cho Lan/);
   assert.match(html, /value="https:\/\/quiz\.nutreeai\.com\/affiliate\?invite=abc123"/);
-  assert.match(html, /Copy link/);
-  assert.match(html, /shown only once/);
+  assert.match(html, /Sao chép link/);
+  assert.match(html, /chỉ hiện một lần/);
 });

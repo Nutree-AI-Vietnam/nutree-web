@@ -17,7 +17,8 @@ import { ABOUT_LINK_LABEL, aboutPath } from '@/lib/about-content';
 import { calculatorName } from '@/lib/calculator-content';
 import { ALL_TOOLS_LABEL } from '@/lib/calculator-labels';
 import { CALCULATOR_PATHS, CALCULATOR_TOOLS, toolsIndexPath } from '@/lib/calculator-tools';
-import { CALORIE_SCANNER_PATH } from '@/lib/calorie-scanner-content';
+import { CALORIE_SCANNER_PATH, isScannerLocale } from '@/lib/calorie-scanner-content';
+import { EDITORIAL_LINK_LABEL, EDITORIAL_PATH, isEditorialLanguage } from '@/lib/editorial-paths';
 import { COMPARE_LINK_LABEL } from '@/lib/compare/link-labels';
 import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
 import { openCookieConsent } from '@/lib/cookie-consent-store';
@@ -115,13 +116,13 @@ export function Footer() {
               {groupTitles.product}
             </p>
             <ul className="mt-3.5 space-y-1.5">
-              {(language === 'vi' || language === 'en') && (
+              {isScannerLocale(language) && (
                 <li>
                   <Link
                     href={CALORIE_SCANNER_PATH[language]}
                     className={cn(linkClass, 'font-semibold text-primary-forest')}
                   >
-                    {language === 'vi' ? 'App scan calo AI' : 'AI Calorie Scanner'}
+                    {language === 'vi' ? 'App scan calo AI' : language === 'es' ? 'Escáner de calorías con IA' : 'AI Calorie Scanner'}
                   </Link>
                 </li>
               )}
@@ -210,6 +211,11 @@ export function Footer() {
                   {item.label}
                 </Link>
               ))}
+              {isEditorialLanguage(language) && (
+                <Link href={EDITORIAL_PATH[language]} className={linkClass}>
+                  {EDITORIAL_LINK_LABEL[language]}
+                </Link>
+              )}
               <Link href={deleteAccountHref} className={linkClass}>
                 {t.footer.deleteAccount}
               </Link>

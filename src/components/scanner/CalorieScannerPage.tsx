@@ -16,6 +16,7 @@ import {
 import { AdaptiveWeekDashboardStage } from '@/components/dart/AdaptiveWeekDashboardStage';
 import { AiScannerStage } from '@/components/dart/AiScannerStage';
 import { MealPortionEditorCard } from '@/components/dart/MealPortionEditorCard';
+import { ContentByline } from '@/components/editorial/ContentByline';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { RelatedToolLinks } from '@/components/tools/RelatedCalculators';
@@ -23,10 +24,10 @@ import { StoreBadges } from '@/components/ui/StoreBadges';
 import {
   CALORIE_SCANNER_CONTENT,
   calorieScannerStructuredData,
+  type ScannerLocale,
   type ScannerModeCard,
 } from '@/lib/calorie-scanner-content';
 import { quizEntryUrl } from '@/lib/constants';
-import type { Locale } from '@/lib/translations';
 import { VIETNAMESE_RELATED_TOOLS_HEADING, vietnameseScannerRelatedLinks } from '@/lib/vietnamese-tool-links';
 
 function ModeIcon({ id }: { id: ScannerModeCard['id'] }) {
@@ -56,12 +57,14 @@ function RelatedIcon({ kind }: { kind: 'blog' | 'tools' | 'compare' | 'faq' }) {
 }
 
 /**
- * Dedicated commercial landing page for AI calorie scanner queries (/app-scan-calo and /en/ai-calorie-scanner).
+ * Dedicated commercial landing page for AI calorie scanner queries
+ * (/app-scan-calo, /en/ai-calorie-scanner and /es/ai-calorie-scanner).
  * Pairs crawlable editorial copy and structured data with live interactive Dart-ported UI widgets.
  */
-export function CalorieScannerPage({ locale }: { locale: Locale }) {
+export function CalorieScannerPage({ locale }: { locale: ScannerLocale }) {
   const content = CALORIE_SCANNER_CONTENT[locale];
-  const homeHref = locale === 'vi' ? '/' : '/en';
+  const homeHref = locale === 'vi' ? '/' : `/${locale}`;
+  const quizLocale = locale === 'vi' ? 'vi' : 'en';
 
   return (
     <>
@@ -86,6 +89,7 @@ export function CalorieScannerPage({ locale }: { locale: Locale }) {
               <p className="mt-3 max-w-[36rem] text-base leading-snug text-[#3F4A45]">
                 {content.lead}
               </p>
+              <ContentByline language={locale} />
             </div>
 
             {/* Live interactive scanner: first on the page, beside the title on desktop. */}
@@ -105,7 +109,7 @@ export function CalorieScannerPage({ locale }: { locale: Locale }) {
 
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
-                href={quizEntryUrl(locale)}
+                href={quizEntryUrl(quizLocale)}
                 className="cta-primary group inline-flex h-[52px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary-forest px-8 text-base font-semibold text-white shadow-[0_18px_38px_-14px_rgba(26,71,57,0.55)] transition duration-200 hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 active:scale-[0.98] sm:w-auto"
               >
                 <Sparkle size={18} weight="fill" className="text-energy-lime" aria-hidden="true" />
@@ -275,6 +279,25 @@ export function CalorieScannerPage({ locale }: { locale: Locale }) {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Visible steps match the HowTo JSON-LD. */}
+      <section className="section-padding bg-[#FAF9F6]" aria-labelledby="scanner-howto">
+        <div className="container mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-14">
+          <h2 id="scanner-howto" className="section-title text-balance">
+            {content.howToName}
+          </h2>
+          <p className="section-subtitle">{content.howToDescription}</p>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            {content.howToSteps.map((step, index) => (
+              <li key={step.name} className="rounded-[24px] border border-[#1A4739]/10 bg-white p-6">
+                <p className="font-mono text-sm font-bold text-primary-teal">{String(index + 1).padStart(2, '0')}</p>
+                <h3 className="mt-2 font-display text-lg font-bold text-primary-forest">{step.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#5C5652]">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

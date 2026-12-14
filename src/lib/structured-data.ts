@@ -9,6 +9,14 @@ import { translations, type Locale, type TranslationStrings } from './translatio
 export const ORGANIZATION_ID = `${SITE_CONFIG.url}/#organization`;
 export const WEBSITE_ID = `${SITE_CONFIG.url}/#website`;
 const LOGO_URL = `${SITE_CONFIG.url}/logo-512.png`;
+
+/** Logo file is 512×512. ImageObject so Article publisher logo has a size. */
+export const ORGANIZATION_LOGO = {
+  '@type': 'ImageObject',
+  url: LOGO_URL,
+  width: 512,
+  height: 512,
+} as const;
 const ALL_APP_LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh-Hans'] as const;
 
 export const organization = {
@@ -18,7 +26,7 @@ export const organization = {
   legalName: LEGAL_COMPANY.legalName,
   alternateName: LEGAL_COMPANY.legalNameEn,
   url: SITE_CONFIG.url,
-  logo: LOGO_URL,
+  logo: ORGANIZATION_LOGO,
   email: LEGAL_COMPANY.email,
   taxID: LEGAL_COMPANY.taxId,
   address: {

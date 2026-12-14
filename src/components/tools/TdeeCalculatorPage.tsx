@@ -1,3 +1,4 @@
+import { ContentByline } from '@/components/editorial/ContentByline';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
@@ -55,6 +56,7 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
             {copy.h1}
           </h1>
           <p className="mt-2 text-base leading-snug text-muted">{copy.intro}</p>
+          <ContentByline language={language} />
         </header>
 
         <div className="mt-4">

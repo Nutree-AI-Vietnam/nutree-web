@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { CALORIE_SCANNER_HUB, CALORIE_SCANNER_PATH } from '@/lib/calorie-scanner-content';
+import { CALORIE_SCANNER_HUB, CALORIE_SCANNER_PATH, isScannerLocale } from '@/lib/calorie-scanner-content';
 import { calculatorName, calculatorSummary } from '@/lib/calculator-content';
 import { toolsIndexStructuredData } from '@/lib/calculator-structured-data';
 import { calculatorGroup, CALCULATOR_GROUPS, CALCULATOR_PATHS, CALCULATOR_TOOLS } from '@/lib/calculator-tools';
@@ -22,6 +22,7 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
     group,
     tools: CALCULATOR_TOOLS.filter((tool) => calculatorGroup(tool) === group),
   })).filter(({ tools }) => tools.length > 0);
+  const scanner = isScannerLocale(language) ? language : undefined;
   const ordered = groups.flatMap(({ tools }) => tools);
   const toolItems = ordered.map((tool) => ({ name: calculatorName(tool, language), path: CALCULATOR_PATHS[tool][language] }));
   const energyCount = groups.find((group) => group.group === 'energy')?.tools.length ?? 0;
@@ -42,9 +43,7 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
           name: copy.h1,
           description: copy.metaDescription,
           items: [
-            ...(language === 'vi' || language === 'en'
-              ? [{ name: CALORIE_SCANNER_HUB[language].name, path: CALORIE_SCANNER_PATH[language] }]
-              : []),
+            ...(scanner ? [{ name: CALORIE_SCANNER_HUB[scanner].name, path: CALORIE_SCANNER_PATH[scanner] }] : []),
             ...listed,
           ],
         })}
@@ -61,16 +60,16 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
           <section key={group} className="mt-12">
             <h2 className="font-display text-2xl font-bold text-foreground">{copy.groups[group]}</h2>
             <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {group === 'energy' && (language === 'vi' || language === 'en') && (
+              {group === 'energy' && scanner && (
                 <li>
                   <Link
-                    href={CALORIE_SCANNER_PATH[language]}
+                    href={CALORIE_SCANNER_PATH[scanner]}
                     className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
                   >
                     <h3 className="font-display text-lg font-bold text-primary-forest">
-                      {CALORIE_SCANNER_HUB[language].name}
+                      {CALORIE_SCANNER_HUB[scanner].name}
                     </h3>
-                    <p className="mt-2 text-base leading-relaxed text-muted">{CALORIE_SCANNER_HUB[language].summary}</p>
+                    <p className="mt-2 text-base leading-relaxed text-muted">{CALORIE_SCANNER_HUB[scanner].summary}</p>
                   </Link>
                 </li>
               )}

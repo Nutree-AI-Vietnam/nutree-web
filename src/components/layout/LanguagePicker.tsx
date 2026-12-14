@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { calculatorFromPath, CALCULATOR_PATHS, toolsIndexFromPath, TOOLS_INDEX_PATHS } from '@/lib/calculator-tools';
+import { CALORIE_SCANNER_PATH, calorieScannerFromPath, type ScannerLocale } from '@/lib/calorie-scanner-content';
+import { EDITORIAL_PATH, editorialFromPath, type EditorialLanguage } from '@/lib/editorial-paths';
 import { cn } from '@/lib/cn';
 import { compareSwitchTarget } from '@/lib/compare/registry';
 import { isBlogLive } from '@/lib/blog-live';
@@ -51,13 +53,20 @@ function useLanguageOptions() {
   const calculator = calculatorFromPath(pathname)?.tool;
   const onToolsIndex = toolsIndexFromPath(pathname) !== undefined;
   const pageFamily = pageFamilyFromPath(pathname)?.family;
+  const scanner = calorieScannerFromPath(pathname);
+  const editorial = editorialFromPath(pathname);
   const onBlog = Object.values(BLOG_LOCALES).some(({ path }) => pathname === path || pathname.startsWith(`${path}/`));
   return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
     const isSiteLocale = code === 'vi' || code === 'en';
     const blogIndex = onBlog && isBlogLive(code) ? BLOG_LOCALES[code].path : undefined;
+    const scannerHref = scanner && (code === 'vi' || code === 'en' || code === 'es') ? CALORIE_SCANNER_PATH[code as ScannerLocale] : undefined;
+    const editorialHref =
+      editorial && (code === 'vi' || code === 'en' || code === 'es') ? EDITORIAL_PATH[code as EditorialLanguage] : undefined;
     const intlTarget =
       blogIndex ??
       compareSwitchTarget(pathname, code) ??
+      scannerHref ??
+      editorialHref ??
       (calculator
         ? CALCULATOR_PATHS[calculator][code]
         : onToolsIndex

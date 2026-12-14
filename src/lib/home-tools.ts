@@ -26,7 +26,7 @@ export interface HomeToolLink {
 /**
  * Crawlable tool links for the homepage. Calculator hrefs come from CALCULATOR_PATHS.
  * calculatorName() is the label when it is already the anchor this block should use.
- * Spanish has no scanner page, so that card links the English scanner.
+ * Spanish links its own scanner page.
  */
 export function homeToolLinks(language: HomeToolsLanguage): HomeToolLink[] {
   if (language === 'vi') {
@@ -49,7 +49,7 @@ export function homeToolLinks(language: HomeToolsLanguage): HomeToolLink[] {
     { href: CALCULATOR_PATHS.tdee.es, label: 'calculadora de TDEE' },
     { href: CALCULATOR_PATHS.protein.es, label: 'calculadora de proteínas' },
     { href: CALCULATOR_PATHS.macro.es, label: 'calculadora de macros' },
-    { href: CALORIE_SCANNER_PATH.en, label: 'escáner de calorías con IA' },
+    { href: CALORIE_SCANNER_PATH.es, label: 'escáner de calorías con IA' },
   ];
 }
 
