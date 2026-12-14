@@ -28,9 +28,12 @@ const VIEWFINDER_CORNERS = [
 export function AiScannerStage({
   language,
   className,
+  answerFirst = false,
 }: {
   language: HomeLanguage;
   className?: string;
+  /** Puts the calorie total ahead of the ingredient label. The homepage demo leaves this off. */
+  answerFirst?: boolean;
 }) {
   const [mode, setMode] = useState<ScanMode>('food');
   const copy = DART_UI_COPY[language];
@@ -175,11 +178,18 @@ export function AiScannerStage({
       >
         {mode === 'food' && (
           <>
+            {answerFirst ? (
+              <p className="mb-3 font-display text-4xl font-extrabold tracking-tight text-[#1A4739] tabular-nums">
+                {formatDartNumber(totalKcal, language)} kcal
+              </p>
+            ) : null}
             <div className="mb-3 flex items-center justify-between gap-2">
               <span className="text-[12px] font-semibold text-[#5C5652]">{copy.ingredientsTitle}</span>
-              <span className="rounded-full bg-[#1A4739]/10 px-2.5 py-0.5 text-[12px] font-bold text-[#1A4739] tabular-nums">
-                {formatDartNumber(totalKcal, language)} kcal
-              </span>
+              {answerFirst ? null : (
+                <span className="rounded-full bg-[#1A4739]/10 px-2.5 py-0.5 text-[12px] font-bold text-[#1A4739] tabular-nums">
+                  {formatDartNumber(totalKcal, language)} kcal
+                </span>
+              )}
             </div>
             <div className="space-y-2">
               {copy.ingredients.slice(0, 3).map((item) => (
@@ -209,15 +219,20 @@ export function AiScannerStage({
         )}
 
         {mode === 'barcode' && (
-          <div className="flex items-center justify-between gap-3">
+          <div className={cn('flex gap-3', answerFirst ? 'flex-col' : 'items-center justify-between')}>
+            {answerFirst ? (
+              <p className="font-display text-4xl font-extrabold tracking-tight text-[#1A4739] tabular-nums">95 kcal</p>
+            ) : null}
             <div>
               <p className="font-display text-[15px] font-bold text-[#2D2926]">{copy.barcodeProduct}</p>
               <p className="mt-0.5 text-[12px] text-[#5C5652]">{copy.barcodeBrand}</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="rounded-full bg-[#5C5652]/10 px-2.5 py-1 text-[12px] font-bold text-[#475569] tabular-nums">
-                95 kcal
-              </span>
+              {answerFirst ? null : (
+                <span className="rounded-full bg-[#5C5652]/10 px-2.5 py-1 text-[12px] font-bold text-[#475569] tabular-nums">
+                  95 kcal
+                </span>
+              )}
               <span
                 className="rounded-full px-2.5 py-1 text-[12px] font-bold tabular-nums"
                 style={{ backgroundColor: 'rgba(255,107,53,0.12)', color: DART_COLORS.proteinInkLight }}
@@ -229,7 +244,10 @@ export function AiScannerStage({
         )}
 
         {mode === 'label' && (
-          <div className="flex items-center justify-between gap-3">
+          <div className={cn('flex gap-3', answerFirst ? 'flex-col' : 'items-center justify-between')}>
+            {answerFirst ? (
+              <p className="font-display text-4xl font-extrabold tracking-tight text-[#1A4739] tabular-nums">210 kcal</p>
+            ) : null}
             <div>
               <p className="font-display text-[15px] font-bold text-[#2D2926]">{copy.labelTitle}</p>
               <p className="mt-0.5 text-[12px] text-[#5C5652]">{copy.labelServing}</p>

@@ -9,6 +9,8 @@ export const dynamic = 'force-static';
  * `Agentmap` directive alongside the standard crawl rules and `Sitemap` directive.
  * `/admin` stays crawlable on purpose: its page sets noindex, and a crawler blocked here
  * would never fetch the page to see that.
+ * `Allow: /` leaves CSS, JavaScript and `/_next/static` crawlable. Query strings such as
+ * `?_rsc=` are not disallowed: blocking them stops Google from rendering the page.
  */
 export function GET() {
   const body = [

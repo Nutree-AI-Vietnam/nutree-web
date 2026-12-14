@@ -31,7 +31,7 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-8">
       <form
-        className="rounded-3xl bg-white p-5 ring-1 ring-primary-forest/10 sm:p-8"
+        className="order-2 rounded-3xl bg-white p-5 ring-1 ring-primary-forest/10 sm:p-8 lg:order-1"
         toolname="nutree_protein_calculator"
         tooldescription="Calculate adult daily protein target in grams using FAO/WHO/UNU, PROT-AGE (65+), and ISSN references."
         onSubmit={(event) => event.preventDefault()}
@@ -91,16 +91,15 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
       <section
         aria-live="polite"
         aria-label={copy.result.title}
-        className="rounded-3xl bg-primary-forest p-5 text-white sm:p-8 lg:sticky lg:top-28"
+        className="order-1 rounded-3xl bg-primary-forest p-5 text-white sm:p-8 lg:sticky lg:order-2 lg:top-24"
       >
-        <h2 className="font-display text-xl font-bold">{copy.result.title}</h2>
-
         {result ? (
           <>
-            <p className="mt-6 text-sm text-white/85">{copy.result.perDay}</p>
-            <p className="mt-1 font-display text-4xl font-extrabold tracking-tight text-energy-lime sm:text-5xl">
+            <p className="font-display text-4xl font-extrabold tracking-tight text-energy-lime sm:text-5xl">
               {copy.result.grams(text(result.gramsLow), text(result.gramsHigh))}
             </p>
+            <h2 className="mt-2 font-display text-lg font-bold">{copy.result.title}</h2>
+            <p className="mt-1 text-sm text-white/85">{copy.result.perDay}</p>
 
             <dl className="mt-6 divide-y divide-white/15 border-y border-white/15">
               <div className="flex items-baseline justify-between gap-4 py-3">
@@ -119,7 +118,10 @@ export function ProteinCalculator({ language }: { language: HomeLanguage }) {
             <p className="mt-4 text-sm text-white/85">{copy.result.note}</p>
           </>
         ) : (
-          <p className="mt-6 text-base text-white/90">{copy.form.outOfRange}</p>
+          <>
+            <h2 className="font-display text-xl font-bold">{copy.result.title}</h2>
+            <p className="mt-4 text-base text-white/90">{copy.form.outOfRange}</p>
+          </>
         )}
       </section>
     </div>
