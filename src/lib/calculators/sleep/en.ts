@@ -49,6 +49,7 @@ export const SLEEP_EN: SleepCopy = {
       'The durations come from two consensus statements of the American Academy of Sleep Medicine (AASM). For adults, the AASM and the Sleep Research Society recommend 7 or more hours per night on a regular basis, and add that more than 9 hours may be appropriate for young adults, people recovering from sleep debt and people with illnesses. For children aged 6 to 12 the AASM recommends 9 to 12 hours per 24 hours, and for teenagers aged 13 to 18, 8 to 10 hours. The page shows whole hours inside those ranges; for adults, 7, 8 and 9 hours.',
       'For adults the page also shows the times as multiples of 90 minutes. The NHLBI says a sleep cycle starts over every 80 to 100 minutes and that there are usually four to six cycles a night, so 90 minutes is a rounded figure; five cycles is 7 hours 30 minutes and six is 9 hours. The mix of sleep stages also changes through the night, and the recommended duration is the evidence-based part, so cycles are only another way to read the same times. They are not shown for children and teenagers, because the NHLBI notes that sleep patterns change as people mature.',
       'The AASM statements for children under 6 count naps in the 24 hours, so a bedtime for the night alone cannot be worked out from them, and those ages are not included.',
+      'To split a day\'s calories into protein, carbohydrate and fat, use the [macro calculator](/en/macro-calculator).',
     ],
   },
   limits: {

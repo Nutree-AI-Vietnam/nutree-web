@@ -329,8 +329,9 @@ npm run blog:image -- --input content/blog/images/<slug>/<name>.json --out /blog
 - Captions follow the health content rules like any other sentence: no numbers without a source.
 
 The build checks that every picture is in `public/blog/<slug>/` with a lowercase hyphenated name, is a
-JPEG, PNG or WebP at least 1200 px wide and under 400 KB, and has alt text; that the cover is 16:9; and
-that each body picture has a caption and appears once.
+JPEG, PNG or WebP under 400 KB, and has alt text; that the cover is 16:9 and at least 736 px wide
+(the article header shows it at 736 px); and that each body picture is at least 1200 px wide, has a
+caption and appears once.
 
 ## Health content rules
 

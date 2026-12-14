@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
@@ -74,7 +75,7 @@ export function CalculatorPageShell({
               <h2 className="font-display text-2xl font-bold text-foreground">{copy.how.title}</h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
                 {copy.how.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                  <p key={paragraph}>{renderLinkedText(paragraph)}</p>
                 ))}
               </div>
               <CalculatorTrust
@@ -123,4 +124,31 @@ export function CalculatorPageShell({
       </div>
     </div>
   );
+}
+
+/** Turns `[label](/path)` in a how-it-works paragraph into a crawlable link. Other text stays text. */
+function renderLinkedText(text: string): ReactNode {
+  const matches = [...text.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)];
+  if (matches.length === 0) return text;
+
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  for (const match of matches) {
+    const index = match.index ?? 0;
+    if (index > cursor) nodes.push(text.slice(cursor, index));
+    const label = match[1];
+    const href = match[2];
+    nodes.push(
+      <Link
+        key={`${href}-${index}`}
+        href={href}
+        className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2"
+      >
+        {label}
+      </Link>
+    );
+    cursor = index + match[0].length;
+  }
+  if (cursor < text.length) nodes.push(text.slice(cursor));
+  return nodes;
 }
