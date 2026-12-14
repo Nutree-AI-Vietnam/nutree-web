@@ -86,7 +86,8 @@ export function getPostStructuredData(post: BlogPost) {
                 url: absoluteUrl(image.src),
                 width: image.width,
                 height: image.height,
-                ...(image.caption && { caption: image.caption }),
+                ...(image.alt && { description: image.alt }),
+                ...(image.caption ? { caption: image.caption } : image.alt ? { caption: image.alt } : {}),
               }))
             : [absoluteUrl(DEFAULT_OG_IMAGE.url)],
         ...(post.image && { thumbnailUrl: absoluteUrl(post.image.src) }),

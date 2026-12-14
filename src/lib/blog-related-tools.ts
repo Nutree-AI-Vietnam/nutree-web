@@ -2,7 +2,8 @@ import type { BlogLocale } from './blog-locales';
 
 /**
  * Contextual tool links for posts that already rank for a calorie or explainer query.
- * Anchor text is reused only when an older post already points that exact phrase at the same URL.
+ * Each calorie post names its own dish and uses its own anchor text. An anchor is reused
+ * only when an older post already points that exact phrase at the same URL.
  */
 export interface RelatedToolLink {
   href: string;
@@ -12,7 +13,7 @@ export interface RelatedToolLink {
 export interface RelatedToolBlockCopy {
   heading: string;
   links: RelatedToolLink[];
-  /** Sentence around the links. `{0}` and `{1}` are replaced by the link anchors, in order. */
+  /** One or two sentences. `{0}`, `{1}` and `{2}` are replaced by the link anchors, in order. */
   template: string;
 }
 
@@ -25,37 +26,208 @@ const TDEE_EN: RelatedToolLink = { href: '/en/tdee-calculator', anchor: 'TDEE ca
 const SCAN_EN: RelatedToolLink = { href: '/en/ai-calorie-scanner', anchor: 'AI Calorie Scanner' };
 const MACRO_EN: RelatedToolLink = { href: '/en/macro-calculator', anchor: 'macro calculator' };
 
-const VI_FOOD_SLUGS = [
-  'banh-bao-bao-nhieu-calo',
-  'banh-canh-bao-nhieu-calo',
-  'banh-cuon-bao-nhieu-calo',
-  'banh-mi-thit-bao-nhieu-calo',
-  'banh-xeo-bao-nhieu-calo',
-  'bun-bo-hue-bao-nhieu-calo',
-  'bun-cha-bao-nhieu-calo',
-  'bun-cha-ca-bao-nhieu-calo',
-  'bun-dau-mam-tom-bao-nhieu-calo',
-  'bun-rieu-bao-nhieu-calo',
-  'bun-thit-nuong-bao-nhieu-calo',
-  'ca-phe-sua-da-bao-nhieu-calo',
-  'cha-gio-bao-nhieu-calo',
-  'com-chien-bao-nhieu-calo',
-  'com-ga-bao-nhieu-calo',
-  'com-tam-bao-nhieu-calo',
-  'goi-cuon-bao-nhieu-calo',
-  'hu-tieu-bao-nhieu-calo',
-  'mi-quang-bao-nhieu-calo',
-  'pho-bo-bao-nhieu-calo',
-  'tra-sua-tran-chau-bao-nhieu-calo',
-  'trung-vit-lon-bao-nhieu-calo',
-  'xoi-bao-nhieu-calo',
-] as const;
+const TDEE = '/tinh-tdee';
+const SCAN = '/app-scan-calo';
+const PROTEIN = '/tinh-protein';
+const BMI = '/tinh-bmi';
 
-const VI_FOOD: RelatedToolBlockCopy = {
-  heading: 'Công cụ đi cùng bài',
-  links: [TDEE_VI, SCAN_VI],
-  template: 'Đối chiếu suất trong bài với năng lượng bạn tiêu hao bằng công cụ {0}, hoặc ước tính một suất từ ảnh với {1}.',
+function calorieBlock(template: string, links: RelatedToolLink[]): RelatedToolBlockCopy {
+  return { heading: 'Công cụ đi cùng bài', links, template };
+}
+
+/**
+ * One block per Vietnamese dish-calorie post. Every post links the daily energy tool and the
+ * photo scanner. A third link is protein when the dish's protein is part of the article, or BMI
+ * when the article is about a drink or a topping-heavy dish and body weight. At most three.
+ */
+const VI_CALORIE_POSTS: Record<string, RelatedToolBlockCopy> = {
+  'pho-bo-bao-nhieu-calo': calorieBlock(
+    'Tô phở trong bài nên đặt cạnh {0} để thấy nó chiếm bao nhiêu phần năng lượng cả ngày. Phần thịt bò thì đối chiếu với {1}; khi chỉ có ảnh tô phở, {2} ước tính từ ảnh.',
+    [
+      { href: TDEE, anchor: 'nhu cầu calo mỗi ngày' },
+      { href: PROTEIN, anchor: 'lượng đạm cần theo cân nặng' },
+      { href: SCAN, anchor: 'quét calo từ ảnh món ăn' },
+    ]
+  ),
+  'bun-cha-bao-nhieu-calo': calorieBlock(
+    'Suất bún chả rõ nghĩa hơn khi so với {0}. Thịt nướng là phần nhiều đạm, nên xem thêm {1}. Nếu bạn đang ở quán và chỉ kịp chụp đĩa, {2} đọc calo từ ảnh.',
+    [
+      { href: TDEE, anchor: 'mức năng lượng tiêu hao trong ngày' },
+      { href: PROTEIN, anchor: 'tính protein theo cân nặng' },
+      { href: SCAN, anchor: 'ước tính calo từ ảnh đĩa ăn' },
+    ]
+  ),
+  'bun-bo-hue-bao-nhieu-calo': calorieBlock(
+    'Tô bún bò Huế thường nặng hơn một bữa nhẹ, nên đối chiếu với {0}. Muốn tách phần đạm của thịt và chả, mở {1}. Ảnh tô ăn ngoài có thể đưa vào {2}.',
+    [
+      { href: TDEE, anchor: 'calo cơ thể đốt mỗi ngày' },
+      { href: PROTEIN, anchor: 'nhu cầu protein mỗi ngày' },
+      { href: SCAN, anchor: 'chụp ảnh món để ước tính calo' },
+    ]
+  ),
+  'com-tam-bao-nhieu-calo': calorieBlock(
+    'Đĩa cơm tấm gồm cơm, sườn và trứng, nên vừa xem {0} vừa xem {1} cho phần đạm. Khi gọi món ở quán, {2} giúp ước lượng từ ảnh đĩa.',
+    [
+      { href: TDEE, anchor: 'mục tiêu calo hằng ngày' },
+      { href: PROTEIN, anchor: 'công cụ tính lượng đạm' },
+      { href: SCAN, anchor: 'scan ảnh bữa ăn' },
+    ]
+  ),
+  'bun-thit-nuong-bao-nhieu-calo': calorieBlock(
+    'Tô bún thịt nướng có thịt nướng và đôi khi cả chả giò. Đặt tô cạnh {0}, rồi xem phần đạm với {1}. Ảnh tô trên bàn ước tính được bằng {2}.',
+    [
+      { href: TDEE, anchor: 'ước tính calo cần trong ngày' },
+      { href: PROTEIN, anchor: 'lượng protein theo cân nặng' },
+      { href: SCAN, anchor: 'app quét calo bằng hình ảnh' },
+    ]
+  ),
+  'com-ga-bao-nhieu-calo': calorieBlock(
+    'Đĩa cơm gà đổi calo nhiều theo phần da và lượng cơm. So đĩa với {0}, và xem thịt gà đóng góp bao nhiêu đạm bằng {1}. Ảnh đĩa thì {2} ước tính nhanh.',
+    [
+      { href: TDEE, anchor: 'calo duy trì trong một ngày' },
+      { href: PROTEIN, anchor: 'gam đạm mỗi ngày theo cân nặng' },
+      { href: SCAN, anchor: 'nhận diện calo từ ảnh món' },
+    ]
+  ),
+  'banh-mi-thit-bao-nhieu-calo': calorieBlock(
+    'Một ổ bánh mì thịt là bữa sáng gọn. Đối chiếu ổ với {0}, phần chả và thịt với {1}, và nếu chỉ có ảnh ổ bánh thì dùng {2}.',
+    [
+      { href: TDEE, anchor: 'nhu cầu năng lượng cả ngày' },
+      { href: PROTEIN, anchor: 'mục tiêu protein hằng ngày' },
+      { href: SCAN, anchor: 'scan ảnh ổ bánh mì' },
+    ]
+  ),
+  'goi-cuon-bao-nhieu-calo': calorieBlock(
+    'Gỏi cuốn nhẹ hơn nhiều món cơm, nhưng nước chấm vẫn cộng thêm. So đĩa với {0}. Nhân tôm thịt thì xem {1}. Ảnh đĩa cuốn có thể đưa vào {2}.',
+    [
+      { href: TDEE, anchor: 'mức calo cơ thể dùng mỗi ngày' },
+      { href: PROTEIN, anchor: 'tính đạm theo cân nặng' },
+      { href: SCAN, anchor: 'ước lượng calo bằng ảnh món' },
+    ]
+  ),
+  'bun-dau-mam-tom-bao-nhieu-calo': calorieBlock(
+    'Mẹt bún đậu nặng chủ yếu vì đậu rán. Đặt mẹt cạnh {0}, phần đậu và thịt luộc cạnh {1}, và ảnh mẹt thì dùng {2}.',
+    [
+      { href: TDEE, anchor: 'tổng năng lượng tiêu hao mỗi ngày' },
+      { href: PROTEIN, anchor: 'nhu cầu đạm của bạn' },
+      { href: SCAN, anchor: 'chụp mẹt đồ ăn để xem calo' },
+    ]
+  ),
+  'cha-gio-bao-nhieu-calo': calorieBlock(
+    'Chả giò chiên đặc calo vì dầu. Vài cuốn vẫn nên tính vào {0}. Nhân thịt thì đối chiếu {1}. Ảnh đĩa cuốn có thể đưa vào {2}.',
+    [
+      { href: TDEE, anchor: 'calo tiêu hao của cả ngày' },
+      { href: PROTEIN, anchor: 'lượng đạm cần mỗi ngày' },
+      { href: SCAN, anchor: 'quét ảnh đĩa thức ăn' },
+    ]
+  ),
+  'trung-vit-lon-bao-nhieu-calo': calorieBlock(
+    'Một quả trứng vịt lộn có cả calo và đạm. Đặt quả trứng vào {0} và phần đạm vào {1}. Ảnh đĩa trứng thì {2} đọc giúp.',
+    [
+      { href: TDEE, anchor: 'nhu cầu calo theo vận động' },
+      { href: PROTEIN, anchor: 'protein mỗi ký cân nặng' },
+      { href: SCAN, anchor: 'app ước tính calo từ hình món' },
+    ]
+  ),
+  'banh-bao-bao-nhieu-calo': calorieBlock(
+    'Chiếc bánh bao nhân thịt gói cả vỏ bột và phần nhân. So chiếc bánh với {0}, nhân thịt với {1}, và ảnh chiếc bánh với {2}.',
+    [
+      { href: TDEE, anchor: 'mục tiêu năng lượng mỗi ngày' },
+      { href: PROTEIN, anchor: 'tính protein theo nhóm và cân nặng' },
+      { href: SCAN, anchor: 'ước tính calo từ ảnh bánh' },
+    ]
+  ),
+  'banh-cuon-bao-nhieu-calo': calorieBlock(
+    'Đĩa bánh cuốn nhân thịt chủ yếu là bột gạo; đạm nằm ở nhân và chả. Xem {0} cho cả ngày và {1} cho phần đạm. Ảnh đĩa bánh cuốn thì dùng {2}.',
+    [
+      { href: TDEE, anchor: 'công cụ ước tính calo mỗi ngày' },
+      { href: PROTEIN, anchor: 'nhu cầu protein theo cân nặng' },
+      { href: SCAN, anchor: 'chụp ảnh đĩa ăn để tính calo' },
+    ]
+  ),
+  'bun-rieu-bao-nhieu-calo': calorieBlock(
+    'Tô bún riêu có riêu cua, đậu và có khi cả giò. Đặt tô cạnh {0}, phần đạm cạnh {1}. Ảnh tô ở quán ước tính bằng {2}.',
+    [
+      { href: TDEE, anchor: 'năng lượng tiêu hao hằng ngày' },
+      { href: PROTEIN, anchor: 'công cụ ước tính protein' },
+      { href: SCAN, anchor: 'scan tô bún từ ảnh' },
+    ]
+  ),
+  'bun-cha-ca-bao-nhieu-calo': calorieBlock(
+    'Tô bún chả cá có cả chả chiên và chả hấp. So tô với {0} và phần cá với {1}. Khi chỉ có ảnh tô, dùng {2}.',
+    [
+      { href: TDEE, anchor: 'mức calo duy trì theo cân nặng' },
+      { href: PROTEIN, anchor: 'đạm cần mỗi ngày' },
+      { href: SCAN, anchor: 'ước tính calo của tô ăn từ ảnh' },
+    ]
+  ),
+  'mi-quang-bao-nhieu-calo': calorieBlock(
+    'Tô mì Quảng nặng thêm ở đậu phộng và dầu, không chỉ ở sợi mì. Đối chiếu tô với {0}. Thịt và tôm thì xem {1}. Ảnh tô mì có thể đưa vào {2}.',
+    [
+      { href: TDEE, anchor: 'tính năng lượng tiêu hao mỗi ngày' },
+      { href: PROTEIN, anchor: 'lượng protein phù hợp với cân nặng' },
+      { href: SCAN, anchor: 'quét ảnh một tô mì' },
+    ]
+  ),
+  'hu-tieu-bao-nhieu-calo': calorieBlock(
+    'Tô hủ tiếu đổi calo theo phần thịt và theo kiểu nước hay khô. So tô với {0}, phần heo và tôm với {1}. Ảnh tô hủ tiếu ước tính bằng {2}.',
+    [
+      { href: TDEE, anchor: 'calo cần dựa trên cân nặng và vận động' },
+      { href: PROTEIN, anchor: 'mục tiêu đạm mỗi ngày' },
+      { href: SCAN, anchor: 'app đọc calo từ ảnh món nước' },
+    ]
+  ),
+  'banh-canh-bao-nhieu-calo': calorieBlock(
+    'Tô bánh canh cá thường nhẹ hơn mì Quảng hay bún bò, nhưng vẫn là một bữa. Đặt tô cạnh {0}. Phần chả cá thì xem {1}. Ảnh tô ước tính được với {2}.',
+    [
+      { href: TDEE, anchor: 'nhu cầu năng lượng theo ngày' },
+      { href: PROTEIN, anchor: 'tính đạm từ cân nặng' },
+      { href: SCAN, anchor: 'scan ảnh tô bánh canh' },
+    ]
+  ),
+  'tra-sua-tran-chau-bao-nhieu-calo': calorieBlock(
+    'Ly trà sữa dễ uống ngoài bữa, nên cộng vào {0} chứ đừng để nó đứng riêng. Nếu bạn đang theo dõi cân nặng, {1} là một số đo khác với calo của ly. Ảnh ly trên tay ước tính bằng {2}.',
+    [
+      { href: TDEE, anchor: 'ngân sách năng lượng mỗi ngày' },
+      { href: BMI, anchor: 'chỉ số khối cơ thể' },
+      { href: SCAN, anchor: 'ước tính calo từ ảnh đồ uống' },
+    ]
+  ),
+  'ca-phe-sua-da-bao-nhieu-calo': calorieBlock(
+    'Phần lớn calo của ly cà phê sữa nằm ở sữa đặc. Đặt ly đó vào {0}. Cân nặng là chuyện khác, xem {1}. Ảnh ly chưa khuấy vẫn ước tính được với {2}.',
+    [
+      { href: TDEE, anchor: 'công cụ tính năng lượng tiêu hao mỗi ngày' },
+      { href: BMI, anchor: 'tính chỉ số BMI' },
+      { href: SCAN, anchor: 'quét ảnh thức ăn và đồ uống' },
+    ]
+  ),
+  'xoi-bao-nhieu-calo': calorieBlock(
+    'Gói xôi đổi calo theo topping hơn là theo nếp. So gói với {0}. Nếu bạn đang xem cân nặng chứ không chỉ một bữa, {1} tính từ chiều cao và cân. Ảnh gói xôi ước tính bằng {2}.',
+    [
+      { href: TDEE, anchor: 'calo bạn đốt trong ngày' },
+      { href: BMI, anchor: 'công cụ tính BMI' },
+      { href: SCAN, anchor: 'quét calo của món ăn từ ảnh' },
+    ]
+  ),
+  'com-chien-bao-nhieu-calo': calorieBlock(
+    'Cơm chiên nhiều dầu hơn cơm trắng, nên một đĩa quán dễ vượt một bữa. Đối chiếu đĩa với {0}. Cân nặng theo chiều cao là {1}. Ảnh đĩa cơm chiên thì dùng {2}.',
+    [
+      { href: TDEE, anchor: 'năng lượng cần cho cả ngày' },
+      { href: BMI, anchor: 'tính BMI từ chiều cao và cân nặng' },
+      { href: SCAN, anchor: 'ước tính calo bằng cách chụp đĩa' },
+    ]
+  ),
+  'banh-xeo-bao-nhieu-calo': calorieBlock(
+    'Một cái bánh xèo đã gần một bữa nhỏ, hai cái là bữa nặng. So với {0}. Nếu câu hỏi là cân nặng chứ không phải một cái bánh, xem {1}. Ảnh cái bánh giòn ước tính bằng {2}.',
+    [
+      { href: TDEE, anchor: 'mức tiêu hao năng lượng hằng ngày' },
+      { href: BMI, anchor: 'chỉ số BMI' },
+      { href: SCAN, anchor: 'scan ảnh món chiên' },
+    ]
+  ),
 };
+
+export const VI_CALORIE_POST_SLUGS: readonly string[] = Object.keys(VI_CALORIE_POSTS);
 
 const VI_EXPLAINER: Record<string, RelatedToolBlockCopy> = {
   'tdee-la-gi': {
@@ -109,9 +281,7 @@ const EN_BLOCKS: Record<string, RelatedToolBlockCopy> = {
 };
 
 export function relatedToolBlock(locale: BlogLocale, slug: string): RelatedToolBlockCopy | undefined {
-  if (locale === 'vi') {
-    return VI_EXPLAINER[slug] ?? (VI_FOOD_SLUGS.includes(slug as (typeof VI_FOOD_SLUGS)[number]) ? VI_FOOD : undefined);
-  }
+  if (locale === 'vi') return VI_EXPLAINER[slug] ?? VI_CALORIE_POSTS[slug];
   if (locale === 'en') return EN_BLOCKS[slug];
   return undefined;
 }

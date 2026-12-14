@@ -18,11 +18,12 @@ export function PostCard({ post, headingLevel: Heading = 'h2', priority = false 
         <div className="relative aspect-[16/9] bg-primary-forest/5">
           <Image
             src={post.image.src}
-            alt={post.image.alt || post.title}
-            fill
+            alt={post.image.alt}
+            width={post.image.width}
+            height={post.image.height}
             priority={priority}
             sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
       )}

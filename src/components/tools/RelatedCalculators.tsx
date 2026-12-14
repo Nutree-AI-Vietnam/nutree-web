@@ -3,19 +3,48 @@ import { calculatorName } from '@/lib/calculator-content';
 import { ALL_TOOLS_LABEL, RELATED_CALCULATORS_TITLE } from '@/lib/calculator-labels';
 import { CALCULATOR_PATHS, CALCULATOR_TOOLS, toolsIndexPath, type CalculatorTool } from '@/lib/calculator-tools';
 import type { HomeLanguage } from '@/lib/intl-languages';
+import {
+  VIETNAMESE_RELATED_TOOLS_HEADING,
+  vietnameseRelatedToolLinks,
+  type VietnameseToolLink,
+} from '@/lib/vietnamese-tool-links';
+
+const pillClass =
+  'inline-flex min-h-11 items-center rounded-full border border-primary-forest/20 bg-white px-5 text-base font-semibold text-primary-forest transition-colors hover:border-primary-forest/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2';
+
+/** A short list of neighbouring tools. Vietnamese pages use two to four links; other languages list the rest. */
+export function RelatedToolLinks({ label, links }: { label: string; links: VietnameseToolLink[] }) {
+  return (
+    <nav aria-label={label} className="mt-10">
+      <h2 className="font-display text-2xl font-bold text-foreground">{label}</h2>
+      <ul className="mt-4 flex flex-wrap gap-3">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className={pillClass}>
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 /** Links from one calculator to the others, each with its own anchor text (seo-process rule 4). */
 export function RelatedCalculators({ current, language }: { current: CalculatorTool; language: HomeLanguage }) {
+  if (language === 'vi') {
+    return (
+      <RelatedToolLinks label={VIETNAMESE_RELATED_TOOLS_HEADING} links={vietnameseRelatedToolLinks(current)} />
+    );
+  }
+
   return (
     <nav aria-label={RELATED_CALCULATORS_TITLE[language]} className="mt-10">
       <h2 className="font-display text-2xl font-bold text-foreground">{RELATED_CALCULATORS_TITLE[language]}</h2>
       <ul className="mt-4 flex flex-wrap gap-3">
         {CALCULATOR_TOOLS.filter((tool) => tool !== current).map((tool) => (
           <li key={tool}>
-            <Link
-              href={CALCULATOR_PATHS[tool][language]}
-              className="inline-flex min-h-11 items-center rounded-full border border-primary-forest/20 bg-white px-5 text-base font-semibold text-primary-forest transition-colors hover:border-primary-forest/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
-            >
+            <Link href={CALCULATOR_PATHS[tool][language]} className={pillClass}>
               {calculatorName(tool, language)}
             </Link>
           </li>

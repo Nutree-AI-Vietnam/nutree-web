@@ -8,6 +8,18 @@ export const CALORIE_SCANNER_PATH: Record<Locale, string> = {
   en: '/en/ai-calorie-scanner',
 };
 
+/** Name and one-line description on the tools index. The name is an existing anchor for this URL. */
+export const CALORIE_SCANNER_HUB: Record<Locale, { name: string; summary: string }> = {
+  vi: {
+    name: 'App scan calo bằng hình ảnh của Nutree',
+    summary: 'Chụp ảnh món ăn, quét mã vạch hoặc nhãn dinh dưỡng để ước tính calo và macro.',
+  },
+  en: {
+    name: 'AI Calorie Scanner',
+    summary: 'Scan a meal photo, a barcode, or a nutrition label to estimate calories and macros.',
+  },
+};
+
 export const CALORIE_SCANNER_ALTERNATES: Record<string, string> = {
   vi: CALORIE_SCANNER_PATH.vi,
   en: CALORIE_SCANNER_PATH.en,
