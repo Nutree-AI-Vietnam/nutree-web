@@ -283,6 +283,8 @@ export const SITEMAP_FILE_DATES: Record<string, string> = {
   "src/lib/locales/zh-tw/tdee.ts": "2026-12-06",
   "src/lib/locales/zh-tw/tools-index.ts": "2026-12-06",
   "src/lib/macro-content.ts": "2026-12-11",
+  "src/lib/meal-plan-content.ts": "2026-12-14",
+  "src/lib/meal-plan.ts": "2026-12-14",
   "src/lib/micronutrient-content.ts": "2026-12-11",
   "src/lib/pay-page-content.ts": "2026-12-06",
   "src/lib/protein-content.ts": "2026-12-11",

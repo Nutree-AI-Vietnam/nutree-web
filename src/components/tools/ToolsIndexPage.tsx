@@ -7,6 +7,8 @@ import { calculatorGroup, CALCULATOR_GROUPS, CALCULATOR_PATHS, CALCULATOR_TOOLS 
 import { COMPARE_LINK_LABEL, COMPARE_TOOLS_PROMPT } from '@/lib/compare/link-labels';
 import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
 import type { HomeLanguage } from '@/lib/intl-languages';
+import { MEAL_PLAN_PATH } from '@/lib/meal-plan';
+import { MEAL_PLAN_COPY, MEAL_PLAN_NAME } from '@/lib/meal-plan-content';
 import { TOOLS_INDEX_COPY } from '@/lib/tools-index-content';
 
 /**
@@ -21,6 +23,16 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
     tools: CALCULATOR_TOOLS.filter((tool) => calculatorGroup(tool) === group),
   })).filter(({ tools }) => tools.length > 0);
   const ordered = groups.flatMap(({ tools }) => tools);
+  const toolItems = ordered.map((tool) => ({ name: calculatorName(tool, language), path: CALCULATOR_PATHS[tool][language] }));
+  const energyCount = groups.find((group) => group.group === 'energy')?.tools.length ?? 0;
+  const listed =
+    language === 'vi'
+      ? [
+          ...toolItems.slice(0, energyCount),
+          { name: MEAL_PLAN_NAME, path: MEAL_PLAN_PATH },
+          ...toolItems.slice(energyCount),
+        ]
+      : toolItems;
 
   return (
     <div className="bg-[#EEF4F0]">
@@ -33,7 +45,7 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
             ...(language === 'vi' || language === 'en'
               ? [{ name: CALORIE_SCANNER_HUB[language].name, path: CALORIE_SCANNER_PATH[language] }]
               : []),
-            ...ordered.map((tool) => ({ name: calculatorName(tool, language), path: CALCULATOR_PATHS[tool][language] })),
+            ...listed,
           ],
         })}
       />
@@ -73,6 +85,17 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
                   </Link>
                 </li>
               ))}
+              {group === 'energy' && language === 'vi' ? (
+                <li>
+                  <Link
+                    href={MEAL_PLAN_PATH}
+                    className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+                  >
+                    <h3 className="font-display text-lg font-bold text-primary-forest">{MEAL_PLAN_NAME}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-muted">{MEAL_PLAN_COPY.intro}</p>
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </section>
         ))}

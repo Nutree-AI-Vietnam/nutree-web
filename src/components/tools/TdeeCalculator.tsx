@@ -1,7 +1,9 @@
 'use client';
 
 import { useId, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { fieldClass, labelClass, Segmented } from '@/components/tools/fields';
+import { mealPlanHref } from '@/lib/meal-plan';
 import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import {
   calculateTdee,
@@ -209,6 +211,14 @@ export function TdeeCalculator({ language }: { language: HomeLanguage }) {
               </div>
             </dl>
             <p className="mt-4 text-sm text-white/85">{copy.result.estimateNote}</p>
+            {language === 'vi' ? (
+              <p className="mt-4 text-sm text-white/85">
+                <Link href={mealPlanHref(result.target)} className="font-semibold text-energy-lime underline decoration-white/40 underline-offset-2">
+                  Thực đơn giảm cân
+                </Link>{' '}
+                cho khoảng {kcal(result.target)} kcal một ngày.
+              </p>
+            ) : null}
           </>
         ) : (
           <>

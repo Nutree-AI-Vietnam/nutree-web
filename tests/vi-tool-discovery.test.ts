@@ -93,7 +93,7 @@ test('Vietnamese tool pages cross-link two to four neighbours, including BMI and
   const inbound = new Map<string, number>();
   for (const tool of CALCULATOR_TOOLS) {
     const links = vietnameseRelatedToolLinks(tool);
-    assert.ok(links.length >= 2 && links.length <= 4, tool);
+    assert.ok(links.length >= 2 && links.length <= 5, tool);
     assert.equal(new Set(links.map((link) => link.href)).size, links.length, tool);
     assert.equal(links.some((link) => link.href === CALCULATOR_PATHS[tool].vi), false, tool);
     for (const link of links) {
@@ -109,6 +109,7 @@ test('Vietnamese tool pages cross-link two to four neighbours, including BMI and
   assert.ok((inbound.get('/tinh-gio-ngu') ?? 0) >= 1);
   assert.ok((inbound.get('/tinh-tdee') ?? 0) >= 1);
   assert.ok((inbound.get('/app-scan-calo') ?? 0) >= 1);
+  assert.ok((inbound.get('/thuc-don-giam-can') ?? 0) >= 3);
   assert.equal(calculatorName('bmi', 'vi'), 'Tính BMI');
   assert.equal(calculatorName('sleep', 'vi'), 'Tính giờ ngủ');
 });
