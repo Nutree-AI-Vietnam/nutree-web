@@ -1,4 +1,4 @@
-import { SITE_CONFIG, STORE_RATING } from './constants';
+import { SITE_CONFIG } from './constants';
 import { HOME_APP_FEATURE_LIST } from './home-faq-content';
 import { ORGANIZATION_ID } from './structured-data';
 import type { Locale } from './translations';
@@ -467,12 +467,6 @@ export function calorieScannerStructuredData(locale: Locale) {
         inLanguage: ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh-Hans'],
         featureList: [...HOME_APP_FEATURE_LIST[locale]],
         downloadUrl: [SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: STORE_RATING.value,
-          ratingCount: STORE_RATING.appStoreRatingCount,
-          bestRating: '5',
-        },
         offers: {
           '@type': 'Offer',
           price: '0',

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
 import { calculatorStructuredData } from '@/lib/calculator-structured-data';
 import type { CalculatorTool } from '@/lib/calculator-tools';
@@ -94,23 +95,7 @@ export function CalculatorPageShell({
 
             {extra}
 
-            <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-foreground">{shared.sourcesTitle}</h2>
-              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
-                {sources.map((source) => (
-                  <li key={source.href} lang={source.lang ?? 'en'}>
-                    <a
-                      href={source.href}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                      className="underline decoration-primary-teal/60 underline-offset-2 hover:text-foreground"
-                    >
-                      {source.label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <CalculatorTrust language={language} sourcesTitle={shared.sourcesTitle} sources={sources} />
 
             <RelatedCalculators current={tool} language={language} />
           </div>

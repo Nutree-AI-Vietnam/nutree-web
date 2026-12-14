@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from './constants';
 
-export const SITE_TITLE = 'Nutree | App Đếm Calo Bằng Hình Ảnh AI, Track Macro & Gợi Ý Bữa Ăn';
+export const SITE_TITLE = 'Nutree | App Đếm Calo Bằng Hình Ảnh AI, Track Macro & Bữa Ăn';
 
 export const SITE_DESCRIPTION =
   'Không phải app đếm calo bình thường. Nutree tự điều chỉnh mục tiêu hằng ngày, gợi ý bữa ăn và track macro cho bạn bằng AI. Tải miễn phí trên iOS và Android.';

@@ -2,8 +2,9 @@
 
 import type { ReactNode } from 'react';
 import { useInView } from '@/hooks/useInView';
-import { STORE_RATING } from '@/lib/constants';
+import { SITE_CONFIG, STORE_RATING } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
+import { appStoreRatingCaption } from '@/lib/store-rating-label';
 
 function Laurel({ side }: { side: 'left' | 'right' }) {
   return (
@@ -54,7 +55,7 @@ function Award({
 
 export function SocialProof() {
   const { ref, isInView } = useInView({ threshold: 0.3 });
-  const { t } = useLocale();
+  const { t, language } = useLocale();
 
   return (
     <section ref={ref} data-inview={isInView} className="relative z-10 bg-[#FAF9F6] py-8 md:py-12">
@@ -76,18 +77,23 @@ export function SocialProof() {
           </Award>
 
           <Award className="order-first w-full md:order-none md:w-auto">
-            <span className="flex h-8 flex-col items-center justify-end">
-              <span className="font-display text-[21px] font-semibold leading-none tracking-[-0.02em] text-[#121212]">
-                {STORE_RATING.value}
+            <a
+              href={SITE_CONFIG.stores.appStore}
+              className="flex flex-col items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+            >
+              <span className="flex h-8 flex-col items-center justify-end">
+                <span className="font-display text-[21px] font-semibold leading-none tracking-[-0.02em] text-[#121212]">
+                  {STORE_RATING.value}
+                </span>
+                <Stars />
               </span>
-              <Stars />
-            </span>
-            <span className="mt-2 text-balance text-[13px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212] md:text-[15px]">
-              {t.socialProof.ratingLabel}
-            </span>
-            <span className="mt-1 text-[11px] leading-[1.25] text-[#6b6b6b] md:text-[12px]">
-              {t.socialProof.ratingDetail}
-            </span>
+              <span className="mt-2 text-balance text-[13px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212] md:text-[15px]">
+                {t.socialProof.ratingLabel}
+              </span>
+              <span className="mt-1 text-[11px] leading-[1.25] text-[#6b6b6b] underline decoration-[#6b6b6b]/40 underline-offset-2 md:text-[12px]">
+                {appStoreRatingCaption(language)}
+              </span>
+            </a>
           </Award>
 
           <Award contentClassName="w-[9.75rem] sm:w-[11rem]">

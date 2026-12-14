@@ -45,7 +45,7 @@ test('raw HTML language for /, /en, /privacy, and /en/privacy', http, async () =
   const home = await load('/');
   assert.equal(home.response.status, 200);
   assert.match(home.html, /<html[^>]*lang="vi"/);
-  assert.match(home.html, /<title>Nutree \| App Đếm Calo Bằng Hình Ảnh AI, Track Macro &amp; Gợi Ý Bữa Ăn<\/title>/);
+  assert.match(home.html, /<title>Nutree \| App Đếm Calo Bằng Hình Ảnh AI, Track Macro &amp; Bữa Ăn<\/title>/);
   assert.match(home.visible, /Tạo kế hoạch cho tôi/);
   assert.equal(home.visible.includes('Build my plan'), false);
   assert.equal(hasAlternate(home.html, 'en', '/en'), true);

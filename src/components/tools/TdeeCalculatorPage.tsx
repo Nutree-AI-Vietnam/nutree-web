@@ -1,4 +1,5 @@
 import { JsonLd } from '@/components/seo/JsonLd';
+import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
 import { TdeeCalculator } from '@/components/tools/TdeeCalculator';
 import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
@@ -75,23 +76,7 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
               <p className="mt-4 text-base leading-relaxed text-muted">{copy.limits.text}</p>
             </section>
 
-            <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-foreground">{copy.sourcesTitle}</h2>
-              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted" lang="en">
-                {TDEE_SOURCES.map((source) => (
-                  <li key={source.href}>
-                    <a
-                      href={source.href}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                      className="underline decoration-primary-teal/60 underline-offset-2 hover:text-foreground"
-                    >
-                      {source.label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <CalculatorTrust language={language} sourcesTitle={copy.sourcesTitle} sources={[...TDEE_SOURCES]} />
 
             <RelatedCalculators current="tdee" language={language} />
           </div>

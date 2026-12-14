@@ -130,7 +130,7 @@ export const COMPARE_LABELS: Record<CompareLanguage, CompareLabels> = {
     readComparison: 'Xem so sánh',
     breadcrumb: 'So sánh ứng dụng',
     index: {
-      metaTitle: 'So sánh Nutree với các ứng dụng khác (2026)',
+      metaTitle: 'So sánh Nutree với các ứng dụng khác (2026) | Nutree',
       metaDescription:
         'Các trang so sánh Nutree với ứng dụng theo dõi dinh dưỡng khác. Mỗi trang nêu rõ điểm đối thủ mạnh hơn, dẫn nguồn chính thức và ngày kiểm tra.',
       h1: 'So sánh Nutree với các ứng dụng khác',

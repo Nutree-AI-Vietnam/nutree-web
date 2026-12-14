@@ -13,9 +13,10 @@ import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { INTL_PAGES_UI } from '@/lib/intl-pages-ui';
 import { INTL_LEGAL_SLUGS } from '@/lib/intl-pages/types';
 import { useLocale } from '@/lib/locale-context';
+import { ABOUT_LINK_LABEL, aboutPath } from '@/lib/about-content';
 import { calculatorName } from '@/lib/calculator-content';
 import { ALL_TOOLS_LABEL } from '@/lib/calculator-labels';
-import { CALCULATOR_PATHS, toolsIndexPath, type CalculatorTool } from '@/lib/calculator-tools';
+import { CALCULATOR_PATHS, CALCULATOR_TOOLS, toolsIndexPath } from '@/lib/calculator-tools';
 import { CALORIE_SCANNER_PATH } from '@/lib/calorie-scanner-content';
 import { COMPARE_LINK_LABEL } from '@/lib/compare/link-labels';
 import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry';
@@ -31,8 +32,6 @@ import { footerGroupTitles as ruFooterGroupTitles } from '@/lib/locales/ru/foote
 import { footerGroupTitles as kmFooterGroupTitles } from '@/lib/locales/km/footer-titles';
 import { footerGroupTitles as myFooterGroupTitles } from '@/lib/locales/my/footer-titles';
 import { footerGroupTitles as arFooterGroupTitles } from '@/lib/locales/ar/footer-titles';
-
-const FOOTER_TOOLS: readonly CalculatorTool[] = ['tdee', 'calorie-deficit', 'bmi', 'protein'];
 
 export const FOOTER_GROUP_TITLES: Record<HomeLanguage, { product: string; tools: string; policies: string }> = {
   vi: { product: 'Khám phá', tools: 'Công cụ sức khỏe', policies: 'Chính sách' },
@@ -158,6 +157,11 @@ export function Footer() {
                   {t.footer.contact}
                 </Link>
               </li>
+              <li>
+                <Link href={aboutPath(language)} className={linkClass}>
+                  {ABOUT_LINK_LABEL[language]}
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -175,7 +179,7 @@ export function Footer() {
                   {ALL_TOOLS_LABEL[language]}
                 </Link>
               </li>
-              {FOOTER_TOOLS.map((tool) => (
+              {CALCULATOR_TOOLS.map((tool) => (
                 <li key={tool}>
                   <Link href={CALCULATOR_PATHS[tool][language]} className={linkClass}>
                     {calculatorName(tool, language)}

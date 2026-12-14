@@ -36,7 +36,9 @@ import {
 import { HOME_LANGUAGE_ALTERNATES, HOME_PATH } from '@/lib/home-language';
 import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl-languages';
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath, type PageFamily } from '@/lib/intl-page-paths';
+import { ABOUT_ALTERNATES, ABOUT_PATH, aboutFromPath } from '@/lib/about-content';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
+import { contentLastModified, sourceFilesForSitemapPath } from '@/lib/sitemap-lastmod';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
@@ -86,6 +88,8 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: '/en/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },
   { path: '/en/contact', changeFrequency: 'yearly', priority: 0.5 },
+  { path: ABOUT_PATH.vi, changeFrequency: 'yearly', priority: 0.5 },
+  { path: ABOUT_PATH.en, changeFrequency: 'yearly', priority: 0.5 },
   { path: PRIVACY_PATH.vi, changeFrequency: 'yearly', priority: 0.3 },
   { path: PRIVACY_PATH.en, changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
@@ -192,6 +196,7 @@ function languagesForSitemapPath(path: string) {
   if (path === CALORIE_SCANNER_PATH.vi || path === CALORIE_SCANNER_PATH.en) {
     return absoluteAll(CALORIE_SCANNER_ALTERNATES);
   }
+  if (aboutFromPath(path)) return absoluteAll(ABOUT_ALTERNATES);
   if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
   return undefined;
 }
@@ -199,8 +204,10 @@ function languagesForSitemapPath(path: string) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ROUTES.map(({ path, changeFrequency, priority }) => {
     const languages = languagesForSitemapPath(path);
+    const lastModified = contentLastModified(sourceFilesForSitemapPath(path));
     return {
       url: `${SITE_CONFIG.url}${path}`,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency,
       priority,
       ...(languages ? { alternates: { languages } } : {}),

@@ -78,18 +78,13 @@ export function ContactPageClient({ copy }: { copy?: TranslationStrings['contact
           )}
         </div>
 
-        <motion.header
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="mb-12 max-w-3xl md:mb-16"
-        >
+        <header className="mb-12 max-w-3xl md:mb-16">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-primary-forest">{c.eyebrow}</p>
           <h1 className="text-balance font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl">
             {c.title}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl">{c.description}</p>
-        </motion.header>
+        </header>
 
         <div className="grid gap-4 md:grid-cols-[1.08fr_0.92fr] md:grid-rows-2 md:gap-5">
           {channels.map((channel, index) => (
