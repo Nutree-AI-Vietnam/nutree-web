@@ -278,3 +278,30 @@ The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per ru
 - Pages in the last 7 days / last page (merged, counting this PR): VI 7 / 12-13; EN 3 / 12-13; JA 3 / 12-13; ES 1 / 12-13; DE 1 / 12-13; ZH 1 / 12-13; FR 1 / 12-06 (12-13 once merged).
 - Open `seo/` drafts: none. Other open PRs: #38, #135 (not this job's).
 - GitHub from the cloud: REST open and squash-merge worked for #146–#150.
+
+## 2026-12-14 (Mon), cloud routine run 12
+- Health, through Cloudflare with the check header (curl): `/`, `/en`, `/blog`, `/en/blog`, newest VI and EN posts, the blog index and newest post of JA, ES, FR, DE and ZH, `/tinh-tdee`, `/en/tdee-calculator` and `/tinh-bmi` all 200. Title, description, canonical (self) and robots in `<head>`, hreflang present, `lang` right (`zh-Hans` on ZH). Sitemap 200, 514 URLs, all 65 posts listed. Robots.txt has origin rules only, with no managed block. PASS.
+- GSC (script, `sc-domain:nutreeai.com`, rows filtered to `https://nutreeai.com`), 12-05..12-11 against 11-28..12-04:
+  - VI 92 / 13,627 (was 86 / 10,677). EN 15 / 2,576 (was 12 / 955). JA 21 / 3,593 (was 2 / 483). ES 16 / 8,837 (was 0 / 107). FR 7 / 887 (was 0 / 11). ZH 2 / 803 (was 0 / 84). DE 1 / 580 (was 0 / 10).
+  - Languages without a blog: id 10 / 3,686, th 7 / 3,523, ru 7 / 3,350, ms 15 / 1,291, ko 2 / 429.
+- Inspected 12-14: all 65 posts plus 16 index and calculator pages. 41 indexed.
+  - Indexed (new): all ten posts in open issue 2 (`xoi`, `bun-dau-mam-tom`, `mi-quang`, `banh-bao`, `cha-gio`, `com-chien`, `ca-phe-sua-da`, `trung-vit-lon`, `banh-canh`, `/en/blog/banh-mi-calories`). Issue 2 closes. Also new: `/en/protein-calculator`, `/fr/blog`, `/es/blog` and the TDEE calculators in en, es, fr, de and zh.
+  - Unknown to Google: `/fr/blog/cafe-apres-quelle-heure`, `/ja/blog/suimin-jikan-6jikan-tarinai`, `/blog/meal-prep-la-gi`, `/blog/di-bo-30-phut-la-bao-nhieu-buoc`, `/en/blog/does-lack-of-sleep-make-you-hungry`.
+  - Discovered, not indexed: every other post from 12-02 on, `tham-hut-calo-la-gi`, `/de/blog`, `/zh/blog`, `/tinh-tdee`, `/tinh-bmi`, `/tinh-protein`.
+- Indexing gate: 1 post older than 14 days not indexed (`tham-hut-calo-la-gi`, 10-15). Under 5.
+- Pace (Monday): VI 10 of 10 posts aged 14–45 days indexed (100%), 28-day impressions on them; already at 7, kept. EN has 1 post in the window, JA/ES/FR/DE/ZH have 0 (fewer than 4), kept. No table change.
+- Monday extras:
+  - Store rating: 4.7 from 4,768 ratings (constant: 4.7 / 4,629, +3.0%), no PR.
+  - PostHog, 28 days, entry pages on nutreeai.com: `/` 99 sessions, 34 reached the quiz or a store link. Every other page had fewer than 30 sessions (`/research` 30, 0 conversions).
+  - `page_speed` skipped: the connector's free monthly quota is used up (resets 2027-01-01).
+  - Sitemap: last downloaded 12-13 02:05 UTC, 0 errors.
+- Step 4d: no rewrite. Every blog post with impressions was changed on or after 12-04, mostly by inbound-link edits, so none clears the 14-day rule.
+- Due today: VI only (its 12-07 page left the window at 01:35 UTC). Not due: EN and JA (3 pages each in 7 days), ES, FR, DE and ZH (1 a week, last 12-13).
+- VI `/blog/buoi-toi-doi-an-gi-khong-map` (pillar 4 `thuc-don`, longest gap), PR #153:
+  - Keyword "buổi tối đói ăn gì không mập". Runners-up "bữa tối giảm cân nên ăn bao nhiêu calo" (Tâm Anh and Long Châu hold exact titles) and "thực đơn eat clean cho người mới bắt đầu" (Long Châu ×4).
+  - Sources: USDA FDC (8 entries), Kinsey 2015, Vujović 2022, Al Khatib 2017.
+  - QA pass round 1, polish applied after. type-check, lint and build passed.
+  - Links in from 6 VI posts. Rows 146–150 added.
+- Images: Workers AI; both regenerated once.
+- Pages in the last 7 days / last page (counting this PR): VI 7 / 12-14; EN 3 / 12-13; JA 3 / 12-13; ES, FR, DE, ZH 1 / 12-13.
+- Open `seo/` drafts: none. Other open PRs: #38, #135 (not this job's). Merge result and live check are in the run's report.
