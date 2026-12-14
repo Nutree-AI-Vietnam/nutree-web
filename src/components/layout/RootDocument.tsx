@@ -11,6 +11,13 @@ import { AI_CATALOG_PATH } from '@/lib/agent-discovery/constants';
 import { LocaleProvider } from '@/lib/locale-context';
 import type { Locale } from '@/lib/translations';
 
+/**
+ * Every file here is a weight the homepage paints above the fold, so each one is preloaded:
+ * 400 the hero subheadline (no weight class, so normal), 500 header nav and the hero trust line
+ * (`font-medium`), 600 the badge and primary button (`font-semibold`), 700 the tagline
+ * (`font-bold`), 800 the display lines (`font-extrabold`). These five files are the whole family;
+ * nothing else is shipped to drop.
+ */
 const beVietnamPro = localFont({
   src: [
     { path: '../../app/fonts/BeVietnamPro-Regular.woff2', weight: '400', style: 'normal' },
@@ -21,6 +28,7 @@ const beVietnamPro = localFont({
   ],
   variable: '--font-be-vietnam',
   display: 'swap',
+  preload: true,
 });
 
 /*

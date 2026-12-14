@@ -44,7 +44,7 @@ function markdownAnchors(dir: string): Map<string, Set<string>> {
   return found;
 }
 
-test('every Vietnamese calorie post links TDEE, the scanner, and at most one of protein or BMI', () => {
+test('every Vietnamese calorie post links TDEE, the scanner, and at most four related tools', () => {
   const files = readdirSync(path.join(ROOT, 'content/blog'))
     .filter((name) => name.endsWith('-bao-nhieu-calo.mdx'))
     .map((name) => name.slice(0, -'.mdx'.length))
@@ -55,18 +55,23 @@ test('every Vietnamese calorie post links TDEE, the scanner, and at most one of 
   const scanAnchors = new Set<string>();
   const existing = markdownAnchors(path.join(ROOT, 'content/blog'));
   const owned = new Map<string, string>();
+  const allowedExtra = new Set(['/tinh-protein', '/tinh-bmi', '/thuc-don-giam-can', '/blog/mon-viet-duoc-log-nhieu-nhat']);
 
   for (const slug of files) {
     const block = relatedToolBlock('vi', slug);
     assert.ok(block, slug);
-    assert.ok(block.links.length >= 2 && block.links.length <= 3, slug);
+    assert.ok(block.links.length >= 2 && block.links.length <= 4, slug);
+    assert.equal(new Set(block.links.map((link) => link.anchor)).size, block.links.length, slug);
     assert.equal(block.links.filter((link) => link.href === '/tinh-tdee').length, 1, slug);
     assert.equal(block.links.filter((link) => link.href === '/app-scan-calo').length, 1, slug);
     const extra = block.links.filter((link) => link.href !== '/tinh-tdee' && link.href !== '/app-scan-calo');
-    assert.ok(extra.length <= 1, slug);
-    if (extra[0]) assert.ok(extra[0].href === '/tinh-protein' || extra[0].href === '/tinh-bmi', slug);
+    for (const link of extra) assert.ok(allowedExtra.has(link.href), `${slug} ${link.href}`);
+    assert.ok(
+      extra.filter((link) => link.href === '/tinh-protein' || link.href === '/tinh-bmi').length <= 1,
+      slug,
+    );
     block.links.forEach((_, index) => assert.ok(block.template.includes(`{${index}}`), slug));
-    assert.equal(block.template.includes('{3}'), false, slug);
+    assert.equal(block.template.includes(`{${block.links.length}}`), false, slug);
     assert.equal(block.links.some((link) => link.href.includes('?') || link.href.includes('_rsc')), false, slug);
 
     for (const link of block.links) {
@@ -86,7 +91,17 @@ test('every Vietnamese calorie post links TDEE, the scanner, and at most one of 
 
   assert.equal(tdeeAnchors.size, files.length);
   assert.equal(scanAnchors.size, files.length);
-  assert.equal(owned.size, files.length * 3);
+
+  const mealPlan = 'thực đơn giảm cân 1 ngày từ món Việt';
+  const logged = 'món Việt được log nhiều nhất';
+  for (const slug of ['bun-cha-bao-nhieu-calo', 'com-ga-bao-nhieu-calo', 'bun-thit-nuong-bao-nhieu-calo']) {
+    const links = relatedToolBlock('vi', slug)?.links ?? [];
+    assert.ok(links.some((link) => link.href === '/thuc-don-giam-can' && link.anchor === mealPlan), slug);
+  }
+  for (const slug of ['bun-cha-bao-nhieu-calo', 'com-ga-bao-nhieu-calo', 'goi-cuon-bao-nhieu-calo']) {
+    const links = relatedToolBlock('vi', slug)?.links ?? [];
+    assert.ok(links.some((link) => link.href === '/blog/mon-viet-duoc-log-nhieu-nhat' && link.anchor === logged), slug);
+  }
 });
 
 test('Vietnamese tool pages cross-link two to four neighbours, including BMI and sleep', () => {
@@ -162,11 +177,14 @@ test('Vietnamese dish images have a descriptive alt, dimensions, and BlogPosting
   assert.ok(posts.length >= 20);
   for (const post of posts) {
     assert.ok(post.image, post.slug);
+    assert.ok(post.image.src.endsWith('.webp'), post.image.src);
+    assert.equal(post.image.width, 736, post.image.src);
+    assert.equal(post.image.height, 414, post.image.src);
     for (const image of post.images) {
       assert.ok(image.alt.length > 15 && image.alt.length <= 150, `${post.slug} ${image.src}`);
       assert.equal(/bao nhiêu calo/i.test(image.alt), false, `${post.slug} ${image.alt}`);
-      assert.ok(image.width >= 1200, image.src);
       assert.ok(image.height > 0, image.src);
+      if (image.src !== post.image.src) assert.ok(image.width >= 1200, image.src);
     }
     const graph = (getPostStructuredData(post) as { '@graph': Array<Record<string, unknown>> })['@graph'];
     const article = graph.find((node) => node['@type'] === 'BlogPosting');

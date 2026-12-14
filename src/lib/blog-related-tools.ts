@@ -38,7 +38,8 @@ function calorieBlock(template: string, links: RelatedToolLink[]): RelatedToolBl
 /**
  * One block per Vietnamese dish-calorie post. Every post links the daily energy tool and the
  * photo scanner. A third link is protein when the dish's protein is part of the article, or BMI
- * when the article is about a drink or a topping-heavy dish and body weight. At most three.
+ * when the article is about a drink or a topping-heavy dish and body weight. A few posts also
+ * link the one-day Vietnamese meal plan or the most-logged dishes roundup. At most four.
  */
 const VI_CALORIE_POSTS: Record<string, RelatedToolBlockCopy> = {
   'pho-bo-bao-nhieu-calo': calorieBlock(
@@ -50,11 +51,12 @@ const VI_CALORIE_POSTS: Record<string, RelatedToolBlockCopy> = {
     ]
   ),
   'bun-cha-bao-nhieu-calo': calorieBlock(
-    'Suất bún chả rõ nghĩa hơn khi so với {0}. Thịt nướng là phần nhiều đạm, nên xem thêm {1}. Nếu bạn đang ở quán và chỉ kịp chụp đĩa, {2} đọc calo từ ảnh.',
+    'Suất bún chả rõ nghĩa hơn khi so với {0}. Nếu bạn đang ở quán và chỉ kịp chụp đĩa, {1} đọc calo từ ảnh. Suất đó có thể vào {2}. Xem thêm {3}.',
     [
       { href: TDEE, anchor: 'mức năng lượng tiêu hao trong ngày' },
-      { href: PROTEIN, anchor: 'tính protein theo cân nặng' },
       { href: SCAN, anchor: 'ước tính calo từ ảnh đĩa ăn' },
+      { href: '/thuc-don-giam-can', anchor: 'thực đơn giảm cân 1 ngày từ món Việt' },
+      { href: '/blog/mon-viet-duoc-log-nhieu-nhat', anchor: 'món Việt được log nhiều nhất' },
     ]
   ),
   'bun-bo-hue-bao-nhieu-calo': calorieBlock(
@@ -74,19 +76,21 @@ const VI_CALORIE_POSTS: Record<string, RelatedToolBlockCopy> = {
     ]
   ),
   'bun-thit-nuong-bao-nhieu-calo': calorieBlock(
-    'Tô bún thịt nướng có thịt nướng và đôi khi cả chả giò. Đặt tô cạnh {0}, rồi xem phần đạm với {1}. Ảnh tô trên bàn ước tính được bằng {2}.',
+    'Tô bún thịt nướng có thịt nướng và đôi khi cả chả giò. Đặt tô cạnh {0}, rồi xem phần đạm với {1}. Ảnh tô trên bàn ước tính được bằng {2}. Tô đó có thể vào {3}.',
     [
       { href: TDEE, anchor: 'ước tính calo cần trong ngày' },
       { href: PROTEIN, anchor: 'lượng protein theo cân nặng' },
       { href: SCAN, anchor: 'app quét calo bằng hình ảnh' },
+      { href: '/thuc-don-giam-can', anchor: 'thực đơn giảm cân 1 ngày từ món Việt' },
     ]
   ),
   'com-ga-bao-nhieu-calo': calorieBlock(
-    'Đĩa cơm gà đổi calo nhiều theo phần da và lượng cơm. So đĩa với {0}, và xem thịt gà đóng góp bao nhiêu đạm bằng {1}. Ảnh đĩa thì {2} ước tính nhanh.',
+    'Đĩa cơm gà đổi calo nhiều theo phần da và lượng cơm. So đĩa với {0}. Ảnh đĩa thì {1} ước tính nhanh. Đĩa đó có thể vào {2}. Xem thêm {3}.',
     [
       { href: TDEE, anchor: 'calo duy trì trong một ngày' },
-      { href: PROTEIN, anchor: 'gam đạm mỗi ngày theo cân nặng' },
       { href: SCAN, anchor: 'nhận diện calo từ ảnh món' },
+      { href: '/thuc-don-giam-can', anchor: 'thực đơn giảm cân 1 ngày từ món Việt' },
+      { href: '/blog/mon-viet-duoc-log-nhieu-nhat', anchor: 'món Việt được log nhiều nhất' },
     ]
   ),
   'banh-mi-thit-bao-nhieu-calo': calorieBlock(
@@ -98,11 +102,12 @@ const VI_CALORIE_POSTS: Record<string, RelatedToolBlockCopy> = {
     ]
   ),
   'goi-cuon-bao-nhieu-calo': calorieBlock(
-    'Gỏi cuốn nhẹ hơn nhiều món cơm, nhưng nước chấm vẫn cộng thêm. So đĩa với {0}. Nhân tôm thịt thì xem {1}. Ảnh đĩa cuốn có thể đưa vào {2}.',
+    'Gỏi cuốn nhẹ hơn nhiều món cơm, nhưng nước chấm vẫn cộng thêm. So đĩa với {0}. Nhân tôm thịt thì xem {1}. Ảnh đĩa cuốn có thể đưa vào {2}. Xem thêm {3}.',
     [
       { href: TDEE, anchor: 'mức calo cơ thể dùng mỗi ngày' },
       { href: PROTEIN, anchor: 'tính đạm theo cân nặng' },
       { href: SCAN, anchor: 'ước lượng calo bằng ảnh món' },
+      { href: '/blog/mon-viet-duoc-log-nhieu-nhat', anchor: 'món Việt được log nhiều nhất' },
     ]
   ),
   'bun-dau-mam-tom-bao-nhieu-calo': calorieBlock(

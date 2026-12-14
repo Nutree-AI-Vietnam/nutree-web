@@ -31,7 +31,9 @@ const ALLOWED_FIELDS = [
 export const POST_COMPONENT_NAMES: readonly string[] = ['Callout', 'AppCta', 'DishCalorieBuilder'];
 /** Largest image file a post may use. Keep in sync with MAX_BYTES in scripts/blog-image.mjs. */
 export const MAX_IMAGE_BYTES = 400 * 1024;
-// Google Discover and large image previews in search want pictures at least 1200 px wide.
+/** Article header slot: `sizes="(min-width: 768px) 736px, 100vw"`. Covers are static WebP at this width. */
+const COVER_MIN_WIDTH = 736;
+/** Body pictures stay large enough for image previews in search. */
 const MIN_IMAGE_WIDTH = 1200;
 const MAX_ALT_LENGTH = 150;
 const IMAGE_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpe?g|png|webp)$/;
@@ -439,7 +441,7 @@ function parsePostFile(
 
   let image: PostImage | undefined;
   if (data.image !== undefined) {
-    const file = readImageFile(imageFolders, data.image, '"image"', errors);
+    const file = readImageFile(imageFolders, data.image, '"image"', errors, COVER_MIN_WIDTH);
     const alt = readAltText(data.imageAlt, '"imageAlt"', errors);
     if (file && Math.abs(file.width / file.height - 16 / 9) > 0.01) {
       errors.push(`"image" is ${file.width}×${file.height}; covers must be 16:9, which npm run blog:image makes by default`);
@@ -651,7 +653,7 @@ function readBodyImages(
  * Checks that an image is a file in one of the post's folders (its own, or its original's when it is a
  * translation), big enough and small enough, and reads its size.
  */
-function readImageFile(folders: string[], src: unknown, label: string, errors: string[]) {
+function readImageFile(folders: string[], src: unknown, label: string, errors: string[], minWidth = MIN_IMAGE_WIDTH) {
   const folder = typeof src === 'string' ? folders.find((candidate) => src.startsWith(candidate)) : undefined;
   if (typeof src !== 'string' || !folder || !IMAGE_NAME_PATTERN.test(src.slice(folder.length))) {
     errors.push(
@@ -670,8 +672,8 @@ function readImageFile(folders: string[], src: unknown, label: string, errors: s
     errors.push(`${label} ${src} is not a readable JPEG, PNG or WebP image`);
     return undefined;
   }
-  if (size.width < MIN_IMAGE_WIDTH) {
-    errors.push(`${label} ${src} is ${size.width} px wide; images must be at least ${MIN_IMAGE_WIDTH} px wide`);
+  if (size.width < minWidth) {
+    errors.push(`${label} ${src} is ${size.width} px wide; images must be at least ${minWidth} px wide`);
   }
   if (data.length > MAX_IMAGE_BYTES) {
     errors.push(
