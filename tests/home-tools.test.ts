@@ -35,7 +35,7 @@ test('the homepage tools block links the right pages in Vietnamese, English and 
 
   assert.deepEqual(
     homeToolLinks('es').map((link) => link.href),
-    [CALCULATOR_PATHS.tdee.es, CALCULATOR_PATHS.protein.es, CALCULATOR_PATHS.macro.es, CALORIE_SCANNER_PATH.en],
+    [CALCULATOR_PATHS.tdee.es, CALCULATOR_PATHS.protein.es, CALCULATOR_PATHS.macro.es, CALORIE_SCANNER_PATH.es],
   );
   assert.deepEqual(
     homeToolLinks('es').map((link) => link.label),

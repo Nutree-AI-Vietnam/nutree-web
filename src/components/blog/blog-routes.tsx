@@ -29,7 +29,7 @@ import {
 } from '@/lib/blog';
 import { BLOG_LOCALES, type BlogLocale } from '@/lib/blog-locales';
 import { getBlogBreadcrumbs, getPostStructuredData } from '@/lib/blog-structured-data';
-import { aboutPath } from '@/lib/about-content';
+import { editorialPath } from '@/lib/editorial-paths';
 import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { blogIndexMetadata, listingMetadata } from '@/lib/blog-metadata';
 import { createPageMetadata, postPageTitle } from '@/lib/seo';
@@ -251,7 +251,7 @@ export function postRoute(locale: BlogLocale) {
                 </h1>
                 <p className="mt-5 text-lg leading-relaxed text-muted md:text-xl">{post.description}</p>
                 <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-                  <Link href={aboutPath(locale === 'vi' ? 'vi' : 'en')} className="font-semibold text-foreground underline decoration-primary-teal/50 underline-offset-2">
+                  <Link href={editorialPath(locale)} className="font-semibold text-foreground underline decoration-primary-teal/50 underline-offset-2">
                     {text.byline}
                   </Link>
                   <span aria-hidden="true">·</span>

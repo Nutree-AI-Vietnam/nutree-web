@@ -3,7 +3,7 @@ import type { BlogCategory } from './blog-categories';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from './blog-locales';
 import { SITE_CONFIG } from './constants';
 import { DEFAULT_OG_IMAGE } from './seo';
-import { ORGANIZATION_ID, WEBSITE_ID, organization, website } from './structured-data';
+import { ORGANIZATION_ID, ORGANIZATION_LOGO, WEBSITE_ID, organization, website } from './structured-data';
 
 export interface Breadcrumb {
   name: string;
@@ -94,7 +94,13 @@ export function getPostStructuredData(post: BlogPost) {
         datePublished: toIsoDateTime(post.date),
         dateModified: toIsoDateTime(post.updated),
         author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_CONFIG.name, url: SITE_CONFIG.url },
-        publisher: { '@id': ORGANIZATION_ID },
+        publisher: {
+          '@type': 'Organization',
+          '@id': ORGANIZATION_ID,
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+          logo: ORGANIZATION_LOGO,
+        },
         inLanguage: BLOG_LOCALES[post.locale].htmlLang,
         articleSection: post.category.label,
         // A word count means words, so a language counted in characters leaves it out.

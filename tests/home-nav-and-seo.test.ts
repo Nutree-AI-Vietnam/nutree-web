@@ -68,8 +68,11 @@ test('AI calorie scanner landing pages route, switch locales, stay compliant, an
   assert.equal(pageLanguageDependsOnCookie(CALORIE_SCANNER_PATH.en), false);
   assert.equal(languageSwitchHref(CALORIE_SCANNER_PATH.vi, 'en'), CALORIE_SCANNER_PATH.en);
   assert.equal(languageSwitchHref(CALORIE_SCANNER_PATH.en, 'vi'), CALORIE_SCANNER_PATH.vi);
+  assert.equal(languageSwitchHref(CALORIE_SCANNER_PATH.es, 'en'), CALORIE_SCANNER_PATH.en);
+  assert.equal(languageSwitchHref(CALORIE_SCANNER_PATH.es, 'vi'), CALORIE_SCANNER_PATH.vi);
+  assert.equal(pageLanguageDependsOnCookie(CALORIE_SCANNER_PATH.es), false);
 
-  for (const locale of ['vi', 'en'] as const) {
+  for (const locale of ['vi', 'en', 'es'] as const) {
     const copy = CALORIE_SCANNER_CONTENT[locale];
     const blob = JSON.stringify(copy);
     for (const banned of BANNED_SUBSTRINGS) {
@@ -93,8 +96,14 @@ test('AI calorie scanner landing pages route, switch locales, stay compliant, an
   const entries = sitemap();
   const viEntry = entries.find((entry) => entry.url === `https://nutreeai.com${CALORIE_SCANNER_PATH.vi}`);
   const enEntry = entries.find((entry) => entry.url === `https://nutreeai.com${CALORIE_SCANNER_PATH.en}`);
+  const esEntry = entries.find((entry) => entry.url === `https://nutreeai.com${CALORIE_SCANNER_PATH.es}`);
   assert.ok(viEntry, 'sitemap missing /app-scan-calo');
   assert.ok(enEntry, 'sitemap missing /en/ai-calorie-scanner');
+  assert.ok(esEntry, 'sitemap missing /es/ai-calorie-scanner');
   assert.equal(viEntry.alternates?.languages?.en, `https://nutreeai.com${CALORIE_SCANNER_PATH.en}`);
+  assert.equal(viEntry.alternates?.languages?.es, `https://nutreeai.com${CALORIE_SCANNER_PATH.es}`);
   assert.equal(enEntry.alternates?.languages?.vi, `https://nutreeai.com${CALORIE_SCANNER_PATH.vi}`);
+  assert.equal(enEntry.alternates?.languages?.es, `https://nutreeai.com${CALORIE_SCANNER_PATH.es}`);
+  assert.equal(esEntry.alternates?.languages?.['x-default'], `https://nutreeai.com${CALORIE_SCANNER_PATH.en}`);
+  assert.equal(entries.some((entry) => entry.url === 'https://nutreeai.com/es/tools'), true);
 });

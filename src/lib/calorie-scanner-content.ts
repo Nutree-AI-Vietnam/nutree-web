@@ -1,15 +1,19 @@
 import { SITE_CONFIG } from './constants';
 import { HOME_APP_FEATURE_LIST } from './home-faq-content';
-import { ORGANIZATION_ID } from './structured-data';
-import type { Locale } from './translations';
+import { CALORIE_SCANNER_ES } from './calorie-scanner-es';
+import { ORGANIZATION_ID, organization } from './structured-data';
 
-export const CALORIE_SCANNER_PATH: Record<Locale, string> = {
+/** The scanner exists in Vietnamese, English and Spanish. It is not a calculator in CALCULATOR_PATHS. */
+export type ScannerLocale = 'vi' | 'en' | 'es';
+
+export const CALORIE_SCANNER_PATH: Record<ScannerLocale, string> = {
   vi: '/app-scan-calo',
   en: '/en/ai-calorie-scanner',
+  es: '/es/ai-calorie-scanner',
 };
 
 /** Name and one-line description on the tools index. The name is an existing anchor for this URL. */
-export const CALORIE_SCANNER_HUB: Record<Locale, { name: string; summary: string }> = {
+export const CALORIE_SCANNER_HUB: Record<ScannerLocale, { name: string; summary: string }> = {
   vi: {
     name: 'App scan calo bằng hình ảnh của Nutree',
     summary: 'Chụp ảnh món ăn, quét mã vạch hoặc nhãn dinh dưỡng để ước tính calo và macro.',
@@ -18,13 +22,31 @@ export const CALORIE_SCANNER_HUB: Record<Locale, { name: string; summary: string
     name: 'AI Calorie Scanner',
     summary: 'Scan a meal photo, a barcode, or a nutrition label to estimate calories and macros.',
   },
+  es: {
+    name: 'Escáner de calorías con IA',
+    summary: 'Haz una foto del plato, escanea un código de barras o una etiqueta para estimar calorías y macros.',
+  },
 };
 
 export const CALORIE_SCANNER_ALTERNATES: Record<string, string> = {
   vi: CALORIE_SCANNER_PATH.vi,
   en: CALORIE_SCANNER_PATH.en,
+  es: CALORIE_SCANNER_PATH.es,
   'x-default': CALORIE_SCANNER_PATH.en,
 };
+
+export function isScannerLocale(language: string): language is ScannerLocale {
+  return language === 'vi' || language === 'en' || language === 'es';
+}
+
+export function calorieScannerFromPath(pathname: string | null | undefined): ScannerLocale | undefined {
+  if (!pathname) return undefined;
+  const path = pathname.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
+  if (path === CALORIE_SCANNER_PATH.vi) return 'vi';
+  if (path === CALORIE_SCANNER_PATH.en) return 'en';
+  if (path === CALORIE_SCANNER_PATH.es) return 'es';
+  return undefined;
+}
 
 export interface ScannerModeCard {
   id: 'photo' | 'barcode' | 'label' | 'voice';
@@ -85,7 +107,7 @@ export interface CalorieScannerContent {
   relatedLinks: readonly { label: string; href: string; kind: 'blog' | 'tools' | 'compare' | 'faq' }[];
 }
 
-export const CALORIE_SCANNER_CONTENT: Record<Locale, CalorieScannerContent> = {
+export const CALORIE_SCANNER_CONTENT: Record<ScannerLocale, CalorieScannerContent> = {
   vi: {
     metaTitle: 'App Đếm Calo Bằng Hình Ảnh AI & Quét Mã Vạch | Nutree',
     metaDescription:
@@ -434,17 +456,19 @@ export const CALORIE_SCANNER_CONTENT: Record<Locale, CalorieScannerContent> = {
       { label: 'Read the full FAQ', href: '/en/faq', kind: 'faq' },
     ],
   },
+  es: CALORIE_SCANNER_ES,
 };
 
-export function calorieScannerStructuredData(locale: Locale) {
+export function calorieScannerStructuredData(locale: ScannerLocale) {
   const content = CALORIE_SCANNER_CONTENT[locale];
   const path = CALORIE_SCANNER_PATH[locale];
   const url = `${SITE_CONFIG.url}${path}`;
-  const homeUrl = locale === 'vi' ? SITE_CONFIG.url : `${SITE_CONFIG.url}/en`;
+  const homeUrl = locale === 'vi' ? SITE_CONFIG.url : `${SITE_CONFIG.url}/${locale}`;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      organization,
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

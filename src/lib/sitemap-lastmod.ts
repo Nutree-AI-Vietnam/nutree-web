@@ -4,6 +4,7 @@ import path from 'node:path';
 import { SITEMAP_FILE_DATES } from './sitemap-lastmod-map';
 import { aboutFromPath } from './about-content';
 import { CALORIE_SCANNER_PATH } from './calorie-scanner-content';
+import { editorialFromPath } from './editorial-paths';
 import { calculatorFromPath, toolsIndexFromPath, type CalculatorLanguage, type CalculatorTool } from './calculator-tools';
 import { compareFromPath, compareIndexFromPath } from './compare/registry';
 import { HOME_PATH } from './home-language';
@@ -97,6 +98,8 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
   const about = aboutFromPath(pathname);
   if (about) return existing(['src/lib/about-content.ts']);
 
+  if (editorialFromPath(pathname)) return existing(['src/lib/editorial-policy-content.ts']);
+
   const calculator = calculatorFromPath(pathname);
   if (calculator) {
     return existing([
@@ -123,8 +126,8 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
 
   if (compareIndexFromPath(pathname)) return existing(['src/lib/compare/labels.ts']);
 
-  if (pathname === CALORIE_SCANNER_PATH.vi || pathname === CALORIE_SCANNER_PATH.en) {
-    return existing(['src/lib/calorie-scanner-content.ts']);
+  if (pathname === CALORIE_SCANNER_PATH.vi || pathname === CALORIE_SCANNER_PATH.en || pathname === CALORIE_SCANNER_PATH.es) {
+    return existing(['src/lib/calorie-scanner-content.ts', 'src/lib/calorie-scanner-es.ts']);
   }
 
   if (pathname === '/mua-goi') return existing(['src/lib/pay-page-content.ts']);

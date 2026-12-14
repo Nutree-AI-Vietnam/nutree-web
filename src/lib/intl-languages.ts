@@ -55,6 +55,14 @@ export function intlLanguageFromPath(pathname: string | null | undefined): IntlL
   const [segment, subpage, ...rest] = segments;
   if (!isIntlLanguage(segment)) return undefined;
   if (subpage === 'blog' && isIntlBlogLanguage(segment)) return segment;
+  // Spanish-only pages. They are not a family under every language, so /fr/ai-calorie-scanner stays unknown.
+  if (
+    segment === 'es' &&
+    rest.length === 0 &&
+    (subpage === 'ai-calorie-scanner' || subpage === 'politica-editorial')
+  ) {
+    return 'es';
+  }
   // The comparison index and the comparison pages that exist in this language.
   if (isIntlComparePath(segments)) return segment;
   if (rest.length > 0) return undefined;

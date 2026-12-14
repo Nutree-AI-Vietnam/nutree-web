@@ -93,16 +93,28 @@ test('the three Japanese posts load with Japanese dates, reading time and an own
   assert.equal(BLOG_LOCALES.ja.text.minutesRead(4), '読了目安 約4分');
 });
 
-test('every Japanese post links to the other two and every post category has a page', () => {
+test('the first three Japanese posts link to each other and every post category has a page', () => {
   const posts = getAllPosts('ja');
-  for (const post of posts) {
-    for (const other of posts.filter((item) => item.slug !== post.slug)) {
+  const firstThree = ['onigiri-calorie', 'pfc-balance-1shoku', 'photo-calorie-keisan'];
+  const originals = posts.filter((post) => firstThree.includes(post.slug));
+  assert.equal(originals.length, 3);
+  for (const post of originals) {
+    for (const other of originals.filter((item) => item.slug !== post.slug)) {
       assert.ok(post.body.includes(`](${other.url})`), `${post.slug} should link to ${other.slug}`);
     }
+  }
+  for (const post of posts) {
     assert.ok(post.body.includes('](/ja/tdee-calculator)'), `${post.slug} should link to the calculator`);
   }
   const slugs = getActiveCategories('ja').map((category) => category.slug);
-  assert.deepEqual(slugs.sort(), ['ai-calorie-tracking', 'food-calories', 'nutrition-basics']);
+  assert.deepEqual(slugs.sort(), [
+    'ai-calorie-tracking',
+    'food-calories',
+    'healthy-living',
+    'meal-plans',
+    'nutrition-basics',
+    'weight-loss',
+  ]);
   assert.equal(getCategoryPath('ja', 'food-calories'), '/ja/blog/topic/food-calories');
 });
 

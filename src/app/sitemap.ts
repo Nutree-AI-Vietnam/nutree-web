@@ -37,6 +37,7 @@ import { HOME_LANGUAGE_ALTERNATES, HOME_PATH } from '@/lib/home-language';
 import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl-languages';
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath, type PageFamily } from '@/lib/intl-page-paths';
 import { ABOUT_ALTERNATES, ABOUT_PATH, aboutFromPath } from '@/lib/about-content';
+import { EDITORIAL_ALTERNATES, EDITORIAL_PATH, editorialFromPath } from '@/lib/editorial-paths';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
 import { isNoindexLocalePath } from '@/lib/noindex-locales';
 import { contentLastModified, sourceFilesForSitemapPath } from '@/lib/sitemap-lastmod';
@@ -65,6 +66,7 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: HOME_PATH.en, changeFrequency: 'weekly', priority: 1 },
   { path: CALORIE_SCANNER_PATH.vi, changeFrequency: 'monthly', priority: 0.9 },
   { path: CALORIE_SCANNER_PATH.en, changeFrequency: 'monthly', priority: 0.9 },
+  { path: CALORIE_SCANNER_PATH.es, changeFrequency: 'monthly', priority: 0.9 },
   ...INTL_LANGUAGES.map((language) => ({ path: INTL_HOME_PATH[language], changeFrequency: 'weekly' as const, priority: 0.9 })),
   ...CALCULATOR_TOOLS.flatMap((tool) =>
     Object.values(CALCULATOR_PATHS[tool]).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 }))
@@ -92,6 +94,9 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: '/en/contact', changeFrequency: 'yearly', priority: 0.5 },
   { path: ABOUT_PATH.vi, changeFrequency: 'yearly', priority: 0.5 },
   { path: ABOUT_PATH.en, changeFrequency: 'yearly', priority: 0.5 },
+  { path: EDITORIAL_PATH.vi, changeFrequency: 'yearly', priority: 0.4 },
+  { path: EDITORIAL_PATH.en, changeFrequency: 'yearly', priority: 0.4 },
+  { path: EDITORIAL_PATH.es, changeFrequency: 'yearly', priority: 0.4 },
   { path: PRIVACY_PATH.vi, changeFrequency: 'yearly', priority: 0.3 },
   { path: PRIVACY_PATH.en, changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
@@ -195,10 +200,11 @@ function languagesForSitemapPath(path: string) {
   if (toolsIndexFromPath(path)) {
     return Object.fromEntries(Object.entries(toolsIndexAlternates()).map(([lang, href]) => [lang, absoluteUrl(href)]));
   }
-  if (path === CALORIE_SCANNER_PATH.vi || path === CALORIE_SCANNER_PATH.en) {
+  if (path === CALORIE_SCANNER_PATH.vi || path === CALORIE_SCANNER_PATH.en || path === CALORIE_SCANNER_PATH.es) {
     return absoluteAll(CALORIE_SCANNER_ALTERNATES);
   }
   if (aboutFromPath(path)) return absoluteAll(ABOUT_ALTERNATES);
+  if (editorialFromPath(path)) return absoluteAll(EDITORIAL_ALTERNATES);
   if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
   return undefined;
 }
