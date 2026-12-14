@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import { Children, isValidElement, type ComponentProps, type ReactNode } from 'react';
 import type { Element, ElementContent, Root, RootContent } from 'hast';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -104,16 +104,27 @@ const components = {
       {...props}
     />
   ),
-  table: (props: ComponentProps<'table'>) => (
-    // Wide tables scroll inside their frame instead of widening the page on phones; the
-    // tabIndex lets keyboard users scroll it too.
-    <div tabIndex={0} className="my-8 overflow-x-auto rounded-2xl border border-border bg-white">
-      <table className="w-full border-collapse text-left text-[0.9375rem] [&_tr:last-child>td]:border-0" {...props} />
-    </div>
-  ),
+  table: ({ children, ...props }: ComponentProps<'table'>) => {
+    // Four or more columns are wider than a phone. Give them a minimum width so the
+    // frame scrolls sideways instead of squeezing every cell into a few words.
+    const wide = tableColumnCount(children) >= 4;
+    return (
+      <div tabIndex={0} className="my-8 overflow-x-auto rounded-2xl border border-border bg-white">
+        <table
+          className={cn(
+            'w-full border-collapse text-left text-[0.9375rem] [&_tr:last-child>td]:border-0',
+            wide && 'min-w-[44rem]'
+          )}
+          {...props}
+        >
+          {children}
+        </table>
+      </div>
+    );
+  },
   thead: (props: ComponentProps<'thead'>) => <thead className="bg-primary-forest/[0.04]" {...props} />,
   th: (props: ComponentProps<'th'>) => (
-    <th className="border-b border-border px-4 py-3 font-semibold text-foreground" {...props} />
+    <th className="whitespace-nowrap border-b border-border px-4 py-3 font-semibold text-foreground" {...props} />
   ),
   td: (props: ComponentProps<'td'>) => (
     <td className="border-b border-border/60 px-4 py-3 align-top text-foreground/85" {...props} />
@@ -148,6 +159,19 @@ const components = {
     />
   ),
 };
+
+/** Columns in the first row, so a wide comparison table can scroll on a phone. */
+function tableColumnCount(children: ReactNode): number {
+  for (const section of Children.toArray(children)) {
+    if (!isValidElement<{ children?: ReactNode }>(section)) continue;
+    for (const row of Children.toArray(section.props.children)) {
+      if (!isValidElement<{ children?: ReactNode }>(row)) continue;
+      const cells = Children.toArray(row.props.children).length;
+      if (cells > 0) return cells;
+    }
+  }
+  return 0;
+}
 
 /** The components with the post's language bound, for link labels and component text. */
 function componentsFor(locale: BlogLocale) {
