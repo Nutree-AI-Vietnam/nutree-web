@@ -179,7 +179,7 @@ test('the Spanish macro page explains the default example with the calculator’
     assert.equal(MACRO_COPY[language].faq.length, 5, `${language} FAQ`);
   }
   assert.equal(MACRO_COPY.en.how.paragraphs.length, 5);
-  assert.equal(MACRO_COPY.es.how.paragraphs.length, MACRO_COPY.en.how.paragraphs.length + 3);
+  assert.equal(MACRO_COPY.es.how.paragraphs.length, MACRO_COPY.en.how.paragraphs.length + 2);
 });
 
 test('invalid input gives no result', () => {
