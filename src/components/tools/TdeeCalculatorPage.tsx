@@ -6,10 +6,10 @@ import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
 import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
 import { TdeeCalculator } from '@/components/tools/TdeeCalculator';
 import { calculatorStructuredData } from '@/lib/calculator-structured-data';
-import { calculatorPath } from '@/lib/calculator-tools';
 import { quizEntryUrl } from '@/lib/constants';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY, TDEE_SOURCES, type TdeeGuide } from '@/lib/tdee-content';
+import { tdeeNextHrefs } from '@/lib/tdee-next';
 
 const linkClass =
   'font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2';
@@ -27,8 +27,8 @@ function structuredData(language: HomeLanguage) {
 
 /**
  * The TDEE calculator page in one language: the tool, then how it is calculated, its limits and
- * its sources as plain text that needs no script to read. English adds an explainer under the
- * calculator; other languages leave that block out.
+ * its sources as plain text that needs no script to read. English and Spanish add an explainer
+ * under the calculator; other languages leave that block out.
  */
 export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
   const copy = TDEE_COPY[language];
@@ -81,7 +81,7 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
             </section>
 
             {guide ? <FaqSection guide={guide} /> : null}
-            {guide ? <NextSteps guide={guide} /> : null}
+            {guide ? <NextSteps guide={guide} language={language} /> : null}
 
             <RelatedCalculators current="tdee" language={language} />
           </div>
@@ -184,22 +184,23 @@ function FaqSection({ guide }: { guide: TdeeGuide }) {
   );
 }
 
-function NextSteps({ guide }: { guide: TdeeGuide }) {
+function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLanguage }) {
   const { next } = guide;
+  const hrefs = tdeeNextHrefs(language);
   return (
     <section className="mt-10">
       <h2 className="font-display text-2xl font-bold text-foreground">{guide.nextTitle}</h2>
       <p className="mt-4 text-base leading-relaxed text-muted">
         {next.before}
-        <Link href={calculatorPath('macro', 'en')} className={linkClass}>
+        <Link href={hrefs.macro} className={linkClass}>
           {next.macro}
         </Link>
         {next.between}
-        <Link href={calculatorPath('protein', 'en')} className={linkClass}>
+        <Link href={hrefs.protein} className={linkClass}>
           {next.protein}
         </Link>
         {next.after}
-        <Link href="/en/blog/calorie-banking" className={linkClass}>
+        <Link href={hrefs.third} className={linkClass}>
           {next.banking}
         </Link>
         {next.end}

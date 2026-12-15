@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { CALCULATOR_LANGUAGES } from '../src/lib/calculator-tools';
+import { MACRO_COPY } from '../src/lib/macro-content';
 import { AMDR, calculateMacros, FAT_SHARE, KCAL_PER_GRAM, proteinPerKgFor, type MacroGoal } from '../src/lib/macro';
 import { PROTEIN_PER_KG } from '../src/lib/protein';
+
+/** Dot for thousands and comma for decimals, as in the Spanish calculator prose. */
+function esProse(value: number, digits = 0): string {
+  const [ints, frac = ''] = value.toFixed(digits).split('.');
+  const grouped = ints.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return digits > 0 ? `${grouped},${frac}` : grouped;
+}
 
 test('energy per gram is 4, 4 and 9 kcal (Atwater general factors)', () => {
   assert.deepEqual(KCAL_PER_GRAM, { protein: 4, carbs: 4, fat: 9 });
@@ -98,6 +107,79 @@ test('when protein for the body weight needs all the calories, fat and carbohydr
 test('the edges of the input ranges are accepted', () => {
   assert.ok(calculateMacros({ calories: 1000, weightKg: 35, goal: 'maintain' }));
   assert.ok(calculateMacros({ calories: 6000, weightKg: 250, goal: 'build' }));
+});
+
+test('the Spanish macro page explains the default example with the calculator’s own numbers', () => {
+  const calories = 2000;
+  const weightKg = 70;
+  const result = calculateMacros({ calories, weightKg, goal: 'maintain' });
+  assert.ok(result);
+  const copy = MACRO_COPY.es;
+  assert.equal(copy.metaTitle, 'Calculadora de macros: proteínas, hidratos y grasas | Nutree');
+  assert.equal(copy.h1, 'Calculadora de macros');
+  assert.match(copy.metaDescription, /calcular macros/);
+  assert.match(copy.metaDescription, /calculadora de macros/i);
+
+  const steps = copy.how.paragraphs.find((paragraph) => paragraph.startsWith('Cómo calcular tus macros'));
+  const example = copy.how.paragraphs.find((paragraph) => paragraph.startsWith('Ejemplo con los datos'));
+  assert.ok(steps);
+  assert.ok(example);
+  for (const href of ['/es/tdee-calculator', '/es/calorie-deficit-calculator', '/es/protein-calculator']) {
+    assert.ok(steps.includes(`](${href})`), href);
+  }
+
+  const proteinGrams = weightKg * proteinPerKgFor('maintain');
+  const proteinKcal = proteinGrams * KCAL_PER_GRAM.protein;
+  const fatKcal = calories * FAT_SHARE;
+  const carbKcal = calories - proteinKcal - fatKcal;
+  assert.equal(proteinGrams.toFixed(1), '58.1');
+  assert.equal(proteinKcal.toFixed(1), '232.4');
+  assert.equal((fatKcal / KCAL_PER_GRAM.fat).toFixed(1), '55.6');
+  assert.equal((carbKcal / KCAL_PER_GRAM.carbs).toFixed(1), '316.9');
+  assert.equal(result.protein.grams, 58);
+  assert.equal(result.protein.kcal, 232);
+  assert.equal(result.protein.percent, 12);
+  assert.equal(result.fat.grams, 56);
+  assert.equal(result.fat.percent, 25);
+  assert.equal(result.carbs.grams, 317);
+  assert.equal(result.carbs.percent, 63);
+
+  for (const piece of [
+    esProse(calories),
+    '58,1',
+    `${result.protein.grams} g`,
+    '232,4',
+    String(result.protein.kcal),
+    `${result.protein.percent} %`,
+    '55,6',
+    `${result.fat.grams} g`,
+    '1.267,6',
+    '316,9',
+    `${result.carbs.grams} g`,
+    `${result.carbs.percent} %`,
+    '0,83',
+  ]) {
+    assert.ok(example.includes(piece), piece);
+  }
+
+  const questions = copy.faq.map((item) => item.question);
+  assert.equal(questions.length, 10);
+  for (const question of [
+    '¿Cómo calcular macros?',
+    '¿Cómo calcular macronutrientes?',
+    '¿Qué es un contador de macros?',
+    '¿Cuántas macros diarias necesito?',
+  ]) {
+    assert.ok(questions.includes(question), question);
+  }
+  assert.doesNotMatch(JSON.stringify(copy), /\b(free|gratis|gratuito)\b/i);
+
+  for (const language of CALCULATOR_LANGUAGES) {
+    if (language === 'es') continue;
+    assert.equal(MACRO_COPY[language].faq.length, 5, `${language} FAQ`);
+  }
+  assert.equal(MACRO_COPY.en.how.paragraphs.length, 5);
+  assert.equal(MACRO_COPY.es.how.paragraphs.length, MACRO_COPY.en.how.paragraphs.length + 2);
 });
 
 test('invalid input gives no result', () => {

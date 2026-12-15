@@ -3,7 +3,7 @@ import type { MacroCopy } from './types';
 export const MACRO_ES: MacroCopy = {
   metaTitle: 'Calculadora de macros: proteínas, hidratos y grasas | Nutree',
   metaDescription:
-    'Reparte tus calorías diarias en gramos de proteínas, hidratos de carbono y grasas según tu objetivo y compáralos con los rangos para adultos, con fuentes.',
+    'Calculadora de macros para calcular macros diarias: gramos de proteínas, carbohidratos y grasas según tu objetivo y los rangos para adultos.',
   h1: 'Calculadora de macros',
   intro:
     'Introduce tus calorías diarias y tu peso y elige un objetivo para ver los gramos y porcentajes de proteínas, hidratos de carbono y grasas, comparados con los rangos fijados para adultos.',
@@ -45,6 +45,8 @@ export const MACRO_ES: MacroCopy = {
       'Las grasas se fijan en el 25 % de las calorías, un valor que esta herramienta eligió dentro del rango de 20–35 % para adultos, y los hidratos reciben lo que queda. El 25 % es una elección hecha para esta página, no una recomendación de una fuente.',
       'Para leer el resultado: para adultos de 19 años o más, las Dietary Guidelines for Americans 2020–2025 recogen los rangos de las Academias Nacionales como 10–35 % de las calorías en proteínas, 45–65 % en hidratos de carbono y 20–35 % en grasas. Cada línea indica si tu cifra está por debajo, dentro o por encima de su rango. Con el objetivo de perder grasa y pocas calorías, por ejemplo, las proteínas pueden superar el 35 % y los hidratos bajar del 45 %. La herramienta lo dice en lugar de ocultarlo.',
       'Los gramos se redondean al gramo y los porcentajes al número entero; los tres porcentajes suman 100.',
+      'Cómo calcular tus macros: parte de las calorías del día y del peso en kilos. Las proteínas salen de los gramos por kilo del objetivo (0,83 en mantener, el nivel de ingesta segura del Informe técnico 935 de la OMS; 2,0 al perder grasa y 1,7 al ganar músculo, dentro del 1,4–2,0 g/kg de la posición de la ISSN de 2017 para quien hace ejercicio). Esas proteínas se cuentan a 4 kcal por gramo. Las grasas se fijan en el 25 % de las calorías, una elección de esta página dentro del 20–35 % para adultos, y se cuentan a 9 kcal por gramo. Los carbohidratos (hidratos de carbono en el resultado) se quedan con las calorías que sobran, a 4 kcal por gramo. Si aún no tienes las calorías, la [calculadora de TDEE](/es/tdee-calculator) estima el gasto diario y la [calculadora de déficit calórico](/es/calorie-deficit-calculator) un objetivo a un ritmo elegido. La [calculadora de proteínas](/es/protein-calculator) usa los mismos gramos por kilo, sin repartir carbohidratos ni grasas.',
+      'Ejemplo con los datos con los que abre el formulario: 2.000 kcal, 70 kg y el objetivo Mantener. Las proteínas son 0,83 g × 70 kg = 58,1 g (58 g al redondear) y 232,4 kcal, redondeadas a 232 kcal, un 12 % de las calorías. La tarjeta muestra 58 g y ese 12 %. Las grasas son el 25 % de 2.000 kcal, es decir 500 kcal; a 9 kcal por gramo son 55,6 g y se muestran como 56 g (25 %). Los carbohidratos reciben el resto, 2.000 − 232,4 − 500 = 1.267,6 kcal, unos 316,9 g que se muestran como 317 g (63 %). Los tres porcentajes suman 100 y, con estos datos, cada uno cae dentro del rango para adultos.',
     ],
   },
   limits: {
@@ -77,6 +79,31 @@ export const MACRO_ES: MacroCopy = {
       question: 'No sé mis calorías diarias. ¿Qué pongo?',
       answer:
         'Estímalas con la calculadora de TDEE para mantenimiento o con la calculadora de déficit calórico para un objetivo a un ritmo elegido; ambas tienen enlace bajo el campo de calorías. Cualquiera de las dos cifras es una estimación, así que los gramos de macros también lo son.',
+    },
+    {
+      question: '¿Cómo calcular macros?',
+      answer:
+        'Parte de las calorías del día y del peso. Esta página fija las proteínas en gramos por kilo según el objetivo, las grasas en el 25 % de las calorías y deja el resto en carbohidratos, con 4 kcal por gramo de proteína y de carbohidrato y 9 kcal por gramo de grasa (factores generales de Atwater, FAO 2003). Con los datos iniciales, 2.000 kcal y 70 kg en Mantener, el resultado es 58 g de proteínas, 317 g de carbohidratos y 56 g de grasas.',
+    },
+    {
+      question: '¿Cómo calcular macronutrientes?',
+      answer:
+        'En esta calculadora, macronutrientes y macros son lo mismo: proteínas, carbohidratos y grasas. Se calculan a partir de las calorías diarias y del peso, y cada porcentaje se compara con el rango para adultos de 19 años o más que recogen las Dietary Guidelines for Americans 2020–2025: 10–35 % de proteínas, 45–65 % de carbohidratos y 20–35 % de grasas.',
+    },
+    {
+      question: '¿Qué es un contador de macros?',
+      answer:
+        'Un contador de macros suma los gramos de proteínas, carbohidratos y grasas de lo que comes y los pone al lado de un objetivo del día. Esta página no anota comidas: calcula ese objetivo en gramos. Los gramos cambian si cambias las calorías, el peso o la meta.',
+    },
+    {
+      question: '¿Cuántas macros diarias necesito?',
+      answer:
+        'No hay una sola cifra. Dependen de tus calorías, de tu peso y del objetivo. En el ejemplo de 2.000 kcal y 70 kg para mantener, la página muestra 58 g de proteínas (0,83 g por kg), 317 g de carbohidratos y 56 g de grasas. Esos rangos en porcentaje son para adultos; no sirven para niños ni para el embarazo, y el resultado es información general, no un consejo médico.',
+    },
+    {
+      question: '¿El objetivo cambia las macros diarias?',
+      answer:
+        'Sí, sobre todo las proteínas. Mantener usa 0,83 g por kg (informe OMS). Perder grasa usa 2,0 g por kg y ganar músculo 1,7 g por kg, los dos dentro del rango 1,4–2,0 g/kg de la ISSN para quien hace ejercicio. Las grasas siguen en el 25 % de las calorías y los carbohidratos se quedan con el resto, así que al subir las proteínas bajan los carbohidratos.',
     },
   ],
 };
