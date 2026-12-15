@@ -1,0 +1,7 @@
+{
+  "objects": [
+    { "src": "../_objects/bowl-avocado-nuts.svg", "x": 0.74, "bottom": 0.58, "height": 0.42 },
+    { "src": "../_objects/bowl-eggs.svg", "x": 0.26, "bottom": 0.6, "height": 0.4 },
+    { "src": "../_objects/bowl-rice.svg", "x": 0.5, "bottom": 0.92, "height": 0.46 }
+  ]
+}

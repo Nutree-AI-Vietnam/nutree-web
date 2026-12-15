@@ -1,0 +1,7 @@
+{
+  "objects": [
+    { "src": "../_objects/glass-sua-dau-nanh.svg", "x": 0.5, "bottom": 0.56, "height": 0.42 },
+    { "src": "../_objects/bowl-eggs.svg", "x": 0.26, "bottom": 0.88, "height": 0.4 },
+    { "src": "../_objects/bowl-rice.svg", "x": 0.74, "bottom": 0.88, "height": 0.42 }
+  ]
+}
