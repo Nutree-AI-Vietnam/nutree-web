@@ -1,4 +1,5 @@
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
+import type { FaqItem } from './calculators/types';
 import type { HomeLanguage } from './intl-languages';
 import type { ActivityLevel, Goal } from './tdee';
 import { tdee as zhTwTdee } from './locales/zh-tw/tdee';
@@ -58,7 +59,112 @@ export interface TdeeCopy {
   limits: { title: string; text: string };
   sourcesTitle: string;
   cta: { title: string; text: string; button: string };
+  /**
+   * Extra explainer under the calculator. Only English is filled in; other languages omit it
+   * so the page does not show untranslated English.
+   */
+  guide?: TdeeGuide;
 }
+
+/** English-only sections under the TDEE calculator. Numbers match `calculateTdee` for the form defaults. */
+export interface TdeeGuide {
+  meaningTitle: string;
+  /** Two sentences answering "what is TDEE". */
+  meaning: string;
+  activityTitle: string;
+  activityIntro: string;
+  activityHeaders: { level: string; band: string; midpoint: string; examples: string };
+  activityRows: Array<{ level: string; band: string; midpoint: string; examples: string }>;
+  activityNote: string;
+  exampleTitle: string;
+  example: string[];
+  useTitle: string;
+  use: string[];
+  faqTitle: string;
+  faq: FaqItem[];
+  nextTitle: string;
+  next: { before: string; macro: string; between: string; protein: string; after: string; banking: string; end: string };
+}
+
+const TDEE_EN_GUIDE: TdeeGuide = {
+  meaningTitle: 'What does TDEE mean?',
+  meaning:
+    'TDEE means total daily energy expenditure: the energy your body uses in a day, at rest and while you move. This page estimates it as BMR from the Mifflin-St Jeor equation, multiplied by the middle of an FAO/WHO/UNU physical activity level (PAL) band.',
+  activityTitle: 'Activity multipliers',
+  activityIntro:
+    'The FAO/WHO/UNU 2004 report groups adult lifestyles into three PAL bands. This calculator uses those bands: it multiplies BMR by the middle of the band you pick, and it also shows the result at both ends.',
+  activityHeaders: {
+    level: 'Activity on this page',
+    band: 'PAL band',
+    midpoint: 'Middle used',
+    examples: 'Examples on the form',
+  },
+  activityRows: [
+    {
+      level: 'Sedentary or lightly active',
+      band: '1.40–1.69',
+      midpoint: '1.55',
+      examples: 'Office work, little exercise',
+    },
+    {
+      level: 'Moderately active',
+      band: '1.70–1.99',
+      midpoint: '1.85',
+      examples: 'Construction work, or running about an hour a day',
+    },
+    {
+      level: 'Vigorously active',
+      band: '2.00–2.40',
+      midpoint: '2.20',
+      examples: 'Farm work without machines, or swimming about two hours a day',
+    },
+  ],
+  activityNote:
+    '1.55, 1.85 and 2.20 are the midpoints of the three bands, rounded to two decimal places: (1.40 + 1.69) / 2 is 1.545, (1.70 + 1.99) / 2 is 1.845, and (2.00 + 2.40) / 2 is 2.20. The page does not use a different set of activity factors.',
+  exampleTitle: 'A worked example',
+  example: [
+    'The form opens on a 30-year-old woman, 160 cm and 58 kg, in the light band (office work, little exercise). For women, Mifflin-St Jeor is 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161. That is 10 × 58 + 6.25 × 160 − 5 × 30 − 161 = 1,269 kcal. The page rounds energy to the nearest 10 kcal, so BMR is shown as 1,270.',
+    'The middle of the light band is 1.55, and 1,269 × 1.55 = 1,966.95, shown as a TDEE of 1,970 kcal. The ends of that band, 1.40 and 1.69, are shown as about 1,780–2,140 kcal. The goal starts on Lose fat, so the large number is the daily target: Nutree’s own rule subtracts 300 kcal from TDEE, and 1,966.95 − 300 rounds to 1,670 kcal a day. The weekly budget is that target times seven, 11,690 kcal. Protein is shown as 81–116 g, which is 1.4–2.0 g per kg of the 58 kg, the ISSN range this page already uses for people who train. The 300 kcal step is Nutree’s convention, not a figure from Mifflin-St Jeor or FAO/WHO/UNU, and it is not medical advice.',
+  ],
+  useTitle: 'What to do with your TDEE',
+  use: [
+    'Read the TDEE as an estimate of maintenance and compare it with the daily calorie target on the same card. Weigh yourself for two to three weeks and follow the trend, not a single morning. If your weight is not moving the way you intended, change what you eat and check again.',
+    'The 300 kcal step between TDEE and the fat-loss or muscle-gain target is Nutree’s own convention, not a medical rule. Maintain or recomp keeps the target at TDEE. These figures are for learning the equation, not medical advice. If you are pregnant, have a medical condition, have a history of disordered eating or take medication that affects weight, ask a doctor.',
+  ],
+  faqTitle: 'Frequently asked questions',
+  faq: [
+    {
+      question: 'What is TDEE?',
+      answer:
+        'TDEE is total daily energy expenditure, the energy your body uses in a day. This calculator estimates it by multiplying a Mifflin-St Jeor BMR by the middle of an FAO/WHO/UNU activity band.',
+    },
+    {
+      question: 'What is the difference between TDEE and BMR?',
+      answer:
+        'BMR is the estimate for rest, before activity is counted. TDEE is BMR times a physical activity level, so on this page it is higher than BMR. The lowest middle factor used here is 1.55.',
+    },
+    {
+      question: 'How accurate is this TDEE calculator?',
+      answer:
+        'It is an estimate, rounded to the nearest 10 kcal. The Mifflin-St Jeor equation and a wide activity band can be off for any one person, and the page does not measure you. If your weight stays steady for a few weeks, the calories you eat in that time are a better guide to your own maintenance.',
+    },
+    {
+      question: 'Do men and women use the same calculation?',
+      answer:
+        'The equation has the same shape. The constant differs: plus 5 for men and minus 161 for women, from Mifflin-St Jeor (1990). Age, height, weight and the activity band then apply in the same way.',
+    },
+  ],
+  nextTitle: 'Next steps',
+  next: {
+    before: 'Split that daily target into protein, carbohydrate and fat with the ',
+    macro: 'macro calculator',
+    between: ', or set a protein range from body weight with the ',
+    protein: 'protein calculator',
+    after: '. To move calories between days, read ',
+    banking: 'calorie banking',
+    end: '.',
+  },
+};
 
 export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   vi: {
@@ -128,7 +234,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   en: {
     metaTitle: 'TDEE calculator: daily calories and a weekly budget | Nutree',
     metaDescription:
-      'Calculate your TDEE and BMR with the Mifflin-St Jeor equation. Enter age, height, weight and activity to get daily calories, a weekly budget and protein.',
+      'TDEE calculator for men and women. Mifflin-St Jeor BMR times your activity level, shown as daily calories and a weekly budget. No sign-up.',
     h1: 'TDEE calculator',
     intro:
       'Enter a few details to estimate your TDEE (the energy your body uses in a day), a calorie target for your goal and a calorie budget for the week.',
@@ -188,6 +294,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
       text: 'Nutree sets targets for your body, logs a meal from a photo and rebalances your weekly budget when a day goes off plan.',
       button: 'Build my plan',
     },
+    guide: TDEE_EN_GUIDE,
   },
   es: {
     metaTitle: 'Calculadora TDEE: calorías diarias y semanales | Nutree',

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { SLEEP_ES } from '../src/lib/calculators/sleep/es';
 import {
   AGE_GROUPS,
   calculateSleepTimes,
@@ -134,4 +135,13 @@ test('invalid input gives no result', () => {
   assert.equal(calculateSleepTimes({ ...adultWake, latencyMinutes: Number.NaN }), null);
   assert.ok(calculateSleepTimes({ ...adultWake, latencyMinutes: 0 }));
   assert.ok(calculateSleepTimes({ ...adultWake, latencyMinutes: 120 }));
+});
+
+test('the Spanish sleep meta description is a snippet and the title and H1 stay put', () => {
+  const length = [...SLEEP_ES.metaDescription].length;
+  assert.ok(length >= 140 && length <= 158, `description is ${length}`);
+  assert.equal(SLEEP_ES.metaTitle, 'Calculadora de sueño: hora de dormir y despertar | Nutree');
+  assert.equal(SLEEP_ES.h1, 'Calculadora de sueño');
+  assert.match(SLEEP_ES.metaDescription, /AASM/);
+  assert.match(SLEEP_ES.metaDescription, /NHLBI/);
 });

@@ -37,7 +37,7 @@ export const CALORIE_DEFICIT_EN: CalorieDeficitCopy = {
   how: {
     title: 'How it is calculated',
     paragraphs: [
-      'Maintenance calories are your resting energy from the Mifflin–St Jeor equation (built from measurements of 498 adults) multiplied by the middle of the FAO/WHO/UNU band for your activity level. It is the same figure as on the TDEE calculator.',
+      'Maintenance calories are your resting energy from the Mifflin–St Jeor equation (built from measurements of 498 adults) multiplied by the middle of the FAO/WHO/UNU band for your activity level. It is the same figure as on the [TDEE calculator](/en/tdee-calculator).',
       'Body fat is taken to hold about 7,700 kcal per kilogram, the metric form of the “3,500 kcal per pound” rule of thumb. The daily deficit is the pace times 7,700, divided by seven days. For example, 0.5 kg a week is 0.5 × 7,700 ÷ 7 = 550 kcal a day.',
       'Harvard Health Publishing says intake should not fall below 1,200 kcal a day for women or 1,500 kcal for men, except under the supervision of a health professional. If the daily target would be lower, the tool shows that floor instead of the target, says the pace is too fast for your body size and suggests a slower one.',
       'To read the result: the daily target is maintenance minus the deficit, and the percentage tells you how far below maintenance that is. The CDC describes about 1 to 2 pounds (0.45–0.9 kg) a week as a gradual, steady pace, and people who lose weight at that pace are more likely to keep it off; the 1 kg option is faster than that range and is flagged.',

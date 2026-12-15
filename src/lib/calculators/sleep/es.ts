@@ -3,7 +3,7 @@ import type { SleepCopy } from './types';
 export const SLEEP_ES: SleepCopy = {
   metaTitle: 'Calculadora de sueño: hora de dormir y despertar | Nutree',
   metaDescription:
-    'Calcula horas de acostarte o despertar que encajen con el sueño que recomienda la AASM para tu edad, con minutos para dormirte y ciclos de 90 minutos.',
+    'Calculadora de sueño: indica a qué hora despiertas o te acuestas. Si eres adulto, verás horarios de 7, 8 o 9 horas y ciclos de 90 min. Fuentes: AASM y NHLBI.',
   h1: 'Calculadora de sueño',
   intro:
     'Elige un grupo de edad, introduce la hora a la que necesitas despertar o a la que piensas acostarte y añade los minutos que tardas en dormirte, para ver horas que encajan con la cantidad de sueño recomendada, con las fuentes y los límites.',
