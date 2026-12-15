@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { TDEE_COPY } from '../src/lib/tdee-content';
 import { calculateTdee, inchesToCm, mifflinStJeor, poundsToKg, type TdeeInput } from '../src/lib/tdee';
 
 const man: TdeeInput = { sex: 'male', age: 30, heightCm: 170, weightKg: 65, activity: 'light', goal: 'recomp' };
@@ -57,6 +58,38 @@ test('inputs outside the adult ranges give no result', () => {
   assert.equal(calculateTdee({ ...man, age: 15 }), null);
   assert.equal(calculateTdee({ ...man, heightCm: 90 }), null);
   assert.equal(calculateTdee({ ...man, weightKg: Number.NaN }), null);
+});
+
+test('the page default matches a 30-year-old woman, 160 cm, 58 kg, light activity, fat loss', () => {
+  assert.equal(mifflinStJeor('female', 58, 160, 30), 1269);
+  const result = calculateTdee({
+    sex: 'female',
+    age: 30,
+    heightCm: 160,
+    weightKg: 58,
+    activity: 'light',
+    goal: 'cut',
+  });
+  assert.ok(result);
+  assert.equal(result.bmr, 1270);
+  assert.equal(result.tdee, 1970);
+  assert.equal(result.tdeeLow, 1780);
+  assert.equal(result.tdeeHigh, 2140);
+  assert.equal(result.target, 1670);
+  assert.equal(result.weeklyBudget, 11690);
+  assert.equal(result.proteinLow, 81);
+  assert.equal(result.proteinHigh, 116);
+
+  const guide = TDEE_COPY.en.guide;
+  assert.ok(guide);
+  assert.equal(guide.faq.length, 4);
+  const text = guide.example.join('\n');
+  for (const figure of ['1,269', '1,270', '1,970', '1,780', '2,140', '1,670', '11,690', '81–116']) {
+    assert.ok(text.includes(figure), figure);
+  }
+  assert.match(TDEE_COPY.en.metaDescription, /TDEE calculator/);
+  assert.equal(TDEE_COPY.es.guide, undefined);
+  assert.equal(TDEE_COPY.vi.guide, undefined);
 });
 
 test('imperial inputs convert before the calculation', () => {

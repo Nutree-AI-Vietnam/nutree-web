@@ -43,6 +43,7 @@ export const PROTEIN_EN: ProteinCopy = {
       'Healthy adults: 0.83 g/kg a day is the safe level of intake in the 2007 FAO/WHO/UNU expert consultation report, enough for 97.5% of healthy adults. The US recommended dietary allowance is 0.8 g/kg, a figure the ISSN paper restates.',
       'Aged 65 or over: the PROT-AGE Study Group recommends an average of at least 1.0–1.2 g/kg a day, and at least 1.2 g/kg for those who exercise and are otherwise active.',
       'Training to build and keep muscle: the ISSN says 1.4–2.0 g/kg a day is sufficient. For each meal, its general recommendation is 0.25 g of high-quality protein per kg of body weight, or 20–40 g, ideally spread evenly every 3–4 hours across the day.',
+      'The grams are easier to place beside a calorie target. The [TDEE calculator](/en/tdee-calculator) estimates maintenance from age, height, weight and activity.',
     ],
   },
   limits: {

@@ -1,49 +1,38 @@
+import Link from 'next/link';
 import { ContentByline } from '@/components/editorial/ContentByline';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
 import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
 import { TdeeCalculator } from '@/components/tools/TdeeCalculator';
-import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
-import { htmlLang, type HomeLanguage } from '@/lib/intl-languages';
-import { ORGANIZATION_ID } from '@/lib/structured-data';
-import { TDEE_COPY, TDEE_PATH, TDEE_SOURCES } from '@/lib/tdee-content';
+import { calculatorStructuredData } from '@/lib/calculator-structured-data';
+import { calculatorPath } from '@/lib/calculator-tools';
+import { quizEntryUrl } from '@/lib/constants';
+import type { HomeLanguage } from '@/lib/intl-languages';
+import { TDEE_COPY, TDEE_SOURCES, type TdeeGuide } from '@/lib/tdee-content';
+
+const linkClass =
+  'font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2';
 
 function structuredData(language: HomeLanguage) {
   const copy = TDEE_COPY[language];
-  const url = `${SITE_CONFIG.url}${TDEE_PATH[language]}`;
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebApplication',
-        '@id': `${url}#calculator`,
-        name: copy.h1,
-        url,
-        description: copy.metaDescription,
-        inLanguage: htmlLang(language),
-        applicationCategory: 'HealthApplication',
-        operatingSystem: 'Any',
-        browserRequirements: 'Requires JavaScript',
-        publisher: { '@id': ORGANIZATION_ID },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Nutree', item: `${SITE_CONFIG.url}${language === 'vi' ? '/' : `/${language}`}` },
-          { '@type': 'ListItem', position: 2, name: copy.h1, item: url },
-        ],
-      },
-    ],
-  };
+  return calculatorStructuredData({
+    tool: 'tdee',
+    language,
+    name: copy.h1,
+    description: copy.metaDescription,
+    faq: copy.guide?.faq ?? [],
+  });
 }
 
 /**
  * The TDEE calculator page in one language: the tool, then how it is calculated, its limits and
- * its sources as plain text that needs no script to read.
+ * its sources as plain text that needs no script to read. English adds an explainer under the
+ * calculator; other languages leave that block out.
  */
 export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
   const copy = TDEE_COPY[language];
+  const guide = copy.guide;
   // The quiz exists in Vietnamese and English; the other languages go to the English one.
   const quizUrl = quizEntryUrl(language === 'vi' ? 'vi' : 'en');
 
@@ -66,25 +55,33 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
           <div className="max-w-2xl">
-            <section>
+            {guide ? <MeaningSection guide={guide} /> : null}
+
+            <section className={guide ? 'mt-10' : undefined}>
               <h2 className="font-display text-2xl font-bold text-foreground">{copy.how.title}</h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
                 {copy.how.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <CalculatorTrust
-                language={language}
-                sourcesTitle={copy.sourcesTitle}
-                sources={[...TDEE_SOURCES]}
-                showDisclaimer={false}
-              />
             </section>
+
+            {guide ? <GuideAfterFormula guide={guide} /> : null}
+
+            <CalculatorTrust
+              language={language}
+              sourcesTitle={copy.sourcesTitle}
+              sources={[...TDEE_SOURCES]}
+              showDisclaimer={false}
+            />
 
             <section className="mt-10">
               <h2 className="font-display text-2xl font-bold text-foreground">{copy.limits.title}</h2>
               <p className="mt-4 text-base leading-relaxed text-muted">{copy.limits.text}</p>
             </section>
+
+            {guide ? <FaqSection guide={guide} /> : null}
+            {guide ? <NextSteps guide={guide} /> : null}
 
             <RelatedCalculators current="tdee" language={language} />
           </div>
@@ -102,5 +99,111 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
         </div>
       </div>
     </div>
+  );
+}
+
+function MeaningSection({ guide }: { guide: TdeeGuide }) {
+  return (
+    <section>
+      <h2 className="font-display text-2xl font-bold text-foreground">{guide.meaningTitle}</h2>
+      <p className="mt-4 text-base leading-relaxed text-muted">{guide.meaning}</p>
+    </section>
+  );
+}
+
+function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
+  return (
+    <>
+      <h2 className="mt-10 font-display text-2xl font-bold text-foreground">{guide.activityTitle}</h2>
+      <p className="mt-4 text-base leading-relaxed text-muted">{guide.activityIntro}</p>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white">
+        <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+          <caption className="sr-only">{guide.activityTitle}</caption>
+          <thead className="bg-primary-forest/[0.04]">
+            <tr>
+              <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+                {guide.activityHeaders.level}
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+                {guide.activityHeaders.band}
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+                {guide.activityHeaders.midpoint}
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+                {guide.activityHeaders.examples}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {guide.activityRows.map((row) => (
+              <tr key={row.level} className="border-t border-primary-forest/10">
+                <th scope="row" className="px-4 py-3 text-left font-semibold text-foreground">
+                  {row.level}
+                </th>
+                <td className="px-4 py-3 text-muted">{row.band}</td>
+                <td className="px-4 py-3 text-muted">{row.midpoint}</td>
+                <td className="px-4 py-3 text-muted">{row.examples}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 text-base leading-relaxed text-muted">{guide.activityNote}</p>
+
+      <h2 className="mt-10 font-display text-2xl font-bold text-foreground">{guide.exampleTitle}</h2>
+      <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
+        {guide.example.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+
+      <h2 className="mt-10 font-display text-2xl font-bold text-foreground">{guide.useTitle}</h2>
+      <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
+        {guide.use.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function FaqSection({ guide }: { guide: TdeeGuide }) {
+  return (
+    <section className="mt-10">
+      <h2 className="font-display text-2xl font-bold text-foreground">{guide.faqTitle}</h2>
+      <div className="mt-4 space-y-6">
+        {guide.faq.map((item) => (
+          <div key={item.question}>
+            <h3 className="text-lg font-semibold text-foreground">{item.question}</h3>
+            <p className="mt-2 text-base leading-relaxed text-muted">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function NextSteps({ guide }: { guide: TdeeGuide }) {
+  const { next } = guide;
+  return (
+    <section className="mt-10">
+      <h2 className="font-display text-2xl font-bold text-foreground">{guide.nextTitle}</h2>
+      <p className="mt-4 text-base leading-relaxed text-muted">
+        {next.before}
+        <Link href={calculatorPath('macro', 'en')} className={linkClass}>
+          {next.macro}
+        </Link>
+        {next.between}
+        <Link href={calculatorPath('protein', 'en')} className={linkClass}>
+          {next.protein}
+        </Link>
+        {next.after}
+        <Link href="/en/blog/calorie-banking" className={linkClass}>
+          {next.banking}
+        </Link>
+        {next.end}
+      </p>
+    </section>
   );
 }
