@@ -35,6 +35,10 @@ export function homeToolLinks(language: HomeToolsLanguage): HomeToolLink[] {
       { href: CALCULATOR_PATHS.protein.vi, label: 'Tính protein theo cân nặng' },
       { href: MEAL_PLAN_PATH, label: 'Thực đơn giảm cân 1 ngày' },
       { href: CALORIE_SCANNER_PATH.vi, label: 'App scan calo bằng hình ảnh' },
+      { href: CALCULATOR_PATHS.bmi.vi, label: calculatorName('bmi', 'vi') },
+      { href: CALCULATOR_PATHS.sleep.vi, label: calculatorName('sleep', 'vi') },
+      { href: CALCULATOR_PATHS['ideal-weight'].vi, label: calculatorName('ideal-weight', 'vi') },
+      { href: CALCULATOR_PATHS.macro.vi, label: calculatorName('macro', 'vi') },
     ];
   }
   if (language === 'en') {
@@ -43,6 +47,11 @@ export function homeToolLinks(language: HomeToolsLanguage): HomeToolLink[] {
       { href: CALCULATOR_PATHS.macro.en, label: 'macro calculator' },
       { href: CALCULATOR_PATHS.protein.en, label: 'protein calculator' },
       { href: CALORIE_SCANNER_PATH.en, label: 'AI Calorie Scanner' },
+      { href: CALCULATOR_PATHS.bmi.en, label: calculatorName('bmi', 'en') },
+      { href: CALCULATOR_PATHS.sleep.en, label: calculatorName('sleep', 'en') },
+      // calculatorName() is "Healthy weight range calculator", not the anchor for this card.
+      { href: CALCULATOR_PATHS['ideal-weight'].en, label: 'ideal weight calculator' },
+      { href: CALCULATOR_PATHS['calorie-deficit'].en, label: calculatorName('calorie-deficit', 'en') },
     ];
   }
   return [
@@ -50,6 +59,11 @@ export function homeToolLinks(language: HomeToolsLanguage): HomeToolLink[] {
     { href: CALCULATOR_PATHS.protein.es, label: 'calculadora de proteínas' },
     { href: CALCULATOR_PATHS.macro.es, label: 'calculadora de macros' },
     { href: CALORIE_SCANNER_PATH.es, label: 'escáner de calorías con IA' },
+    { href: CALCULATOR_PATHS.bmi.es, label: calculatorName('bmi', 'es') },
+    { href: CALCULATOR_PATHS.sleep.es, label: calculatorName('sleep', 'es') },
+    // calculatorName() is "Calculadora de peso saludable", not the anchor for this card.
+    { href: CALCULATOR_PATHS['ideal-weight'].es, label: 'calculadora de peso ideal' },
+    { href: CALCULATOR_PATHS['calorie-deficit'].es, label: calculatorName('calorie-deficit', 'es') },
   ];
 }
 
