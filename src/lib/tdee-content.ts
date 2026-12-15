@@ -60,8 +60,8 @@ export interface TdeeCopy {
   sourcesTitle: string;
   cta: { title: string; text: string; button: string };
   /**
-   * Extra explainer under the calculator. Only English is filled in; other languages omit it
-   * so the page does not show untranslated English.
+   * Extra explainer under the calculator. English and Spanish are filled in; other languages
+   * omit it so the page does not show a guide in the wrong language.
    */
   guide?: TdeeGuide;
 }
@@ -162,6 +162,101 @@ const TDEE_EN_GUIDE: TdeeGuide = {
     protein: 'protein calculator',
     after: '. To move calories between days, read ',
     banking: 'calorie banking',
+    end: '.',
+  },
+};
+
+/**
+ * Spanish explainer. The kcal figures are the form defaults (woman, 30, 160 cm, 58 kg, light, cut)
+ * as `calculateTdee` returns them, written with a dot for thousands and a comma for decimals,
+ * the same way the Spanish prose on this page already writes 1.200 and 6,25.
+ */
+const TDEE_ES_GUIDE: TdeeGuide = {
+  meaningTitle: '¿Qué significa TDEE?',
+  meaning:
+    'TDEE es el gasto energético total diario: la energía que tu cuerpo usa en un día, en reposo y mientras te mueves. Esta página lo estima como el metabolismo basal de la ecuación de Mifflin-St Jeor, multiplicado por el punto medio de un nivel de actividad física (PAL) del informe FAO/OMS/UNU.',
+  activityTitle: 'Factores de actividad',
+  activityIntro:
+    'El informe FAO/OMS/UNU de 2004 agrupa a los adultos en tres niveles de PAL. La calculadora usa esos niveles: multiplica el metabolismo basal por el punto medio del que eliges y también muestra el resultado en los dos extremos.',
+  activityHeaders: {
+    level: 'Actividad en esta página',
+    band: 'Rango de PAL',
+    midpoint: 'Punto medio',
+    examples: 'Ejemplos del formulario',
+  },
+  activityRows: [
+    {
+      level: 'Sedentario o actividad ligera',
+      band: '1,40–1,69',
+      midpoint: '1,55',
+      examples: 'Trabajo de oficina, poco ejercicio',
+    },
+    {
+      level: 'Actividad moderada',
+      band: '1,70–1,99',
+      midpoint: '1,85',
+      examples: 'Trabajo en la construcción, o correr cerca de una hora al día',
+    },
+    {
+      level: 'Actividad intensa',
+      band: '2,00–2,40',
+      midpoint: '2,20',
+      examples: 'Trabajo agrícola sin máquinas, o nadar unas dos horas al día',
+    },
+  ],
+  activityNote:
+    '1,55, 1,85 y 2,20 son los puntos medios de los tres niveles, redondeados a dos decimales: (1,40 + 1,69) / 2 da 1,545, (1,70 + 1,99) / 2 da 1,845 y (2,00 + 2,40) / 2 da 2,20. La página no usa otro conjunto de factores.',
+  exampleTitle: 'Un ejemplo con los datos de partida',
+  example: [
+    'El formulario abre con una mujer de 30 años, 160 cm y 58 kg, en el nivel ligero (trabajo de oficina, poco ejercicio). En mujeres, Mifflin-St Jeor es 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad − 161. Con estos datos: 10 × 58 + 6,25 × 160 − 5 × 30 − 161 = 1.269 kcal. La página redondea la energía a la decena más cercana, así que el metabolismo basal se muestra como 1.270.',
+    'El punto medio del nivel ligero es 1,55, y 1.269 × 1,55 = 1.966,95, que se muestra como un TDEE de 1.970 kcal. Los extremos de ese nivel, 1,40 y 1,69, se muestran como unas 1.780–2.140 kcal. El objetivo empieza en perder grasa, así que la cifra grande es la meta del día: la regla de Nutree resta 300 kcal al TDEE, y 1.966,95 − 300 se redondea a 1.670 kcal al día. El presupuesto de la semana es esa meta por siete, 11.690 kcal. Las proteínas aparecen como 81–116 g, esto es 1,4–2,0 g por kg de los 58 kg, el rango que la Sociedad Internacional de Nutrición Deportiva (ISSN) indica para quien entrena y que esta página ya usa. Esos 300 kcal son una convención de Nutree, no una cifra de Mifflin-St Jeor ni de FAO/OMS/UNU, y no son un consejo médico.',
+  ],
+  useTitle: 'Qué hacer con tu TDEE',
+  use: [
+    'Lee el TDEE como una estimación de mantenimiento y compáralo con las calorías del objetivo, en la misma tarjeta. Pésate dos o tres semanas y mira la tendencia, no una sola mañana. Si el peso no va hacia donde querías, cambia lo que comes y vuelve a comprobarlo.',
+    'Los 300 kcal entre el TDEE y el objetivo de perder grasa o de ganar músculo son una convención de Nutree, no una regla médica. Mantener o recomposición deja el objetivo igual al TDEE. Las cifras sirven para entender la ecuación. Si estás embarazada, tienes una enfermedad, has tenido un trastorno de la conducta alimentaria o tomas medicación que cambia el peso, consulta a un médico.',
+  ],
+  faqTitle: 'Preguntas frecuentes',
+  faq: [
+    {
+      question: '¿Qué es el TDEE?',
+      answer:
+        'El TDEE es el gasto energético total diario, la energía que tu cuerpo usa en un día. Esta calculadora lo estima multiplicando el metabolismo basal de Mifflin-St Jeor por el punto medio de un nivel de actividad de FAO/OMS/UNU.',
+    },
+    {
+      question: '¿Cuál es la diferencia entre TDEE y metabolismo basal (BMR/TMB)?',
+      answer:
+        'El metabolismo basal, también llamado BMR o TMB, es la estimación en reposo, antes de contar la actividad. El TDEE es ese metabolismo basal multiplicado por un nivel de actividad física, así que en esta página queda por encima del BMR. El punto medio más bajo que se usa aquí es 1,55.',
+    },
+    {
+      question: '¿Cómo calcular mi gasto calórico diario?',
+      answer:
+        'Multiplica el metabolismo basal por el punto medio de tu nivel de actividad. Con los datos de partida de la página (mujer de 30 años, 160 cm, 58 kg, actividad ligera) el metabolismo basal es 1.269 kcal, se muestra como 1.270, y el TDEE es 1.269 × 1,55, que se muestra como 1.970 kcal. Elige el nivel que se parezca a tu semana, no a un solo día de entreno.',
+    },
+    {
+      question: '¿Qué factor de actividad usar?',
+      answer:
+        'Usa el nivel de FAO/OMS/UNU que describa tu semana: 1,40–1,69 (punto medio 1,55) si trabajas en una oficina y te mueves poco; 1,70–1,99 (punto medio 1,85) si el trabajo es exigente o corres cerca de una hora al día; 2,00–2,40 (punto medio 2,20) si el trabajo es muy físico o nadas unas dos horas al día. La calculadora aplica el punto medio y muestra los dos extremos.',
+    },
+    {
+      question: '¿Qué tan precisa es?',
+      answer:
+        'Es una estimación, redondeada a 10 kcal. La ecuación de Mifflin-St Jeor y un nivel de actividad amplio pueden desviarse en una persona concreta, y la página no te mide. Si tu peso se mantiene estable durante unas semanas, las calorías que comes en ese tiempo describen mejor tu propio mantenimiento.',
+    },
+    {
+      question: '¿El cálculo es el mismo para hombres y mujeres?',
+      answer:
+        'La ecuación tiene la misma forma. Cambia la constante: más 5 en hombres y menos 161 en mujeres, según Mifflin-St Jeor (1990). La edad, la altura, el peso y el nivel de actividad se aplican igual.',
+    },
+  ],
+  nextTitle: 'Siguientes pasos',
+  next: {
+    before: 'Reparte ese objetivo del día en proteínas, carbohidratos y grasas con la ',
+    macro: 'calculadora de macros',
+    between: ', o consulta un rango de proteínas a partir del peso con la ',
+    protein: 'calculadora de proteínas',
+    after: '. Si quieres bajar desde el mantenimiento a un ritmo que elijas, abre la ',
+    banking: 'calculadora de déficit calórico',
     end: '.',
   },
 };
@@ -359,6 +454,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
       text: 'Nutree fija objetivos para tu cuerpo, registra una comida con una foto y reequilibra tu presupuesto semanal cuando un día se sale del plan.',
       button: 'Crear mi plan',
     },
+    guide: TDEE_ES_GUIDE,
   },
   fr: {
     metaTitle: 'Calculateur TDEE : calories par jour et par semaine | Nutree',

@@ -49,7 +49,8 @@ export const SLEEP_ES: SleepCopy = {
       'Las duraciones salen de dos declaraciones de consenso de la American Academy of Sleep Medicine (AASM). Para adultos, la AASM y la Sleep Research Society recomiendan 7 o más horas por noche de forma habitual, y añaden que más de 9 horas puede ser adecuado en adultos jóvenes, en personas que recuperan deuda de sueño y en personas con enfermedades. Para niños de 6 a 12 años la AASM recomienda de 9 a 12 horas cada 24 horas, y para adolescentes de 13 a 18 años, de 8 a 10 horas. La página muestra horas enteras dentro de esos rangos; para adultos, 7, 8 y 9 horas.',
       'Para adultos la página muestra además las horas como múltiplos de 90 minutos. El NHLBI indica que un ciclo de sueño vuelve a empezar cada 80 a 100 minutos y que suele haber de cuatro a seis ciclos por noche, así que 90 minutos es una cifra redondeada; cinco ciclos son 7 horas y 30 minutos y seis son 9 horas. La mezcla de fases del sueño también cambia a lo largo de la noche, y la duración recomendada es la parte con respaldo científico, así que los ciclos son solo otra forma de leer las mismas horas. No se muestran para niños y adolescentes, porque el NHLBI señala que los patrones de sueño cambian con la edad.',
       'Las declaraciones de la AASM para menores de 6 años cuentan las siestas dentro de las 24 horas, así que a partir de ellas no se puede calcular una hora de acostarse solo para la noche, y esas edades no se incluyen.',
-      'Si quieres estimar la comida del día con otras herramientas, abre la [calculadora de proteínas](/es/protein-calculator) o la [calculadora de TDEE](/es/tdee-calculator).',
+      'La diferencia entre dos horas se cuenta también si cruza la medianoche. De las 22:00 (las 10 de la noche) a las 05:00 (las 5 de la mañana) hay 7 horas. De las 22:00 a las 06:00, de las 00:00 (medianoche, las 12 de la noche) a las 08:00 y de las 23:00 (las 11 de la noche) a las 07:00 hay 8 horas. Esa resta es el tiempo entre las dos horas del reloj. La calculadora hace otra cuenta: parte de la hora de acostarte o de la hora de despertar y suma, aparte, los minutos que tardas en dormirte.',
+      'Si quieres estimar la comida del día con otras herramientas, abre la [calculadora de proteínas](/es/protein-calculator) o la [calculadora de TDEE](/es/tdee-calculator). Para el gasto de una sesión de movimiento está la [calculadora de calorías quemadas](/es/calories-burned-calculator), para el agua del día la [calculadora de ingesta de agua](/es/water-intake-calculator), y para repartir las calorías en proteínas, carbohidratos y grasas la [calculadora de macros](/es/macro-calculator).',
     ],
   },
   limits: {
@@ -82,6 +83,31 @@ export const SLEEP_ES: SleepCopy = {
       question: '¿Puede esta herramienta ayudar con el insomnio o el mal sueño?',
       answer:
         'No. Solo hace cálculos con la duración recomendada y las horas que introduces, y no diagnostica ni trata nada. Si tienes problemas de sueño persistentes, habla con un médico.',
+    },
+    {
+      question: 'Si me duermo a las 22:00 y me despierto a las 05:00, ¿cuántas horas duermo?',
+      answer:
+        'Son 7 horas. Las 22:00 son las 10 de la noche y las 05:00 son las 5 de la mañana: 2 horas hasta medianoche y 5 después. Es el tiempo entre las dos horas si duermes seguido. La calculadora puede partir de la hora de acostarte o de la de despertar, y trata aparte los minutos para dormirte.',
+    },
+    {
+      question: 'Si me duermo a las 22:00 y me despierto a las 06:00, ¿cuántas horas duermo?',
+      answer:
+        'Son 8 horas: 2 hasta medianoche y 6 después. Para un adulto, 8 horas está entre las duraciones que la página muestra (7, 8 o 9), dentro de las 7 o más horas por noche que la AASM y la Sleep Research Society recomiendan de forma habitual.',
+    },
+    {
+      question: 'Si me dormí a las 00:00 y me despierto a las 08:00, ¿cuántas horas dormí?',
+      answer:
+        'Son 8 horas. Las 00:00 son medianoche (las 12 de la noche) y las 08:00 son las 8 de la mañana, así que no hace falta cruzar otro día: de las 00:00 a las 08:00 van 8 horas. Si en la calculadora pones la hora de acostarte a las 00:00, 0 minutos para dormirte y 8 horas de sueño, el despertar cae a las 08:00.',
+    },
+    {
+      question: 'Si me duermo a las 23:00 y me despierto a las 07:00, ¿cuántas horas duermo?',
+      answer:
+        'Son 8 horas: 1 hora de las 23:00 a medianoche y 7 horas hasta las 07:00. Las 23:00 son las 11 de la noche.',
+    },
+    {
+      question: '¿A qué hora debo despertar si me duermo a las 23:00?',
+      answer:
+        'Si ya estás dormido a las 23:00 (las 11 de la noche), 7 horas de sueño terminan a las 06:00, 8 horas a las 07:00 y 9 horas a las 08:00. La AASM y la Sleep Research Society recomiendan 7 o más horas por noche para adultos, de forma habitual, y señalan que más de 9 horas puede ser adecuado en adultos jóvenes, en personas que recuperan deuda de sueño y en personas con enfermedades. En ciclos de 90 minutos (el punto medio de los 80 a 100 minutos que indica el NHLBI, no una duración fija de cada noche), cinco ciclos son 7 h 30 min y terminan a las 06:30, y seis ciclos son 9 horas y terminan a las 08:00. La calculadora no parte del momento en que te duermes: parte de la hora de acostarte o de la hora de despertar y suma los minutos que tardas en dormirte. Con el valor inicial de 15 minutos, que puedes cambiar y que no es un promedio, acostarte a las 23:00 da despertares a las 06:15, 07:15 y 08:15 para 7, 8 y 9 horas, y a las 06:45 y 08:15 para cinco y seis ciclos.',
     },
   ],
 };

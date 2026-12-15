@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { TDEE_COPY } from '../src/lib/tdee-content';
-import { calculateTdee, inchesToCm, mifflinStJeor, poundsToKg, type TdeeInput } from '../src/lib/tdee';
+import { tdeeNextHrefs } from '../src/lib/tdee-next';
+import { PAL, calculateTdee, inchesToCm, mifflinStJeor, poundsToKg, type TdeeInput } from '../src/lib/tdee';
 
 const man: TdeeInput = { sex: 'male', age: 30, heightCm: 170, weightKg: 65, activity: 'light', goal: 'recomp' };
 const woman: TdeeInput = { sex: 'female', age: 30, heightCm: 158, weightKg: 52, activity: 'light', goal: 'recomp' };
@@ -88,8 +89,76 @@ test('the page default matches a 30-year-old woman, 160 cm, 58 kg, light activit
     assert.ok(text.includes(figure), figure);
   }
   assert.match(TDEE_COPY.en.metaDescription, /TDEE calculator/);
-  assert.equal(TDEE_COPY.es.guide, undefined);
+  assert.ok(TDEE_COPY.es.guide);
   assert.equal(TDEE_COPY.vi.guide, undefined);
+});
+
+/** Dot for thousands and comma for decimals, as in the Spanish prose (1.200, 6,25). */
+function esProse(value: number, digits = 0): string {
+  const [ints, frac = ''] = value.toFixed(digits).split('.');
+  const grouped = ints.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return digits > 0 ? `${grouped},${frac}` : grouped;
+}
+
+test('the Spanish TDEE guide matches calculateTdee for the form defaults', () => {
+  const input: TdeeInput = { sex: 'female', age: 30, heightCm: 160, weightKg: 58, activity: 'light', goal: 'cut' };
+  const rawBmr = mifflinStJeor(input.sex, input.weightKg, input.heightCm, input.age);
+  const result = calculateTdee(input);
+  assert.ok(result);
+  const guide = TDEE_COPY.es.guide;
+  assert.ok(guide);
+  assert.ok(guide.faq.length >= 5 && guide.faq.length <= 6);
+  const questions = guide.faq.map((item) => item.question).join('\n');
+  for (const fragment of [
+    '¿Qué es el TDEE?',
+    'metabolismo basal (BMR/TMB)',
+    'gasto calórico diario',
+    'factor de actividad',
+    '¿Qué tan precisa es?',
+  ]) {
+    assert.ok(questions.includes(fragment), fragment);
+  }
+
+  const text = [
+    ...guide.example,
+    ...guide.faq.map((item) => item.answer),
+    guide.activityNote,
+    ...guide.activityRows.flatMap((row) => [row.band, row.midpoint]),
+  ].join('\n');
+  const figures = [
+    esProse(rawBmr),
+    esProse(result.bmr),
+    esProse(rawBmr * PAL.light.mid, 2),
+    esProse(result.tdee),
+    `${esProse(result.tdeeLow)}–${esProse(result.tdeeHigh)}`,
+    esProse(result.target),
+    esProse(result.weeklyBudget),
+    `${result.proteinLow}–${result.proteinHigh}`,
+    `${esProse(PAL.light.low, 2)}–${esProse(PAL.light.high, 2)}`,
+    esProse(PAL.light.mid, 2),
+    `${esProse(PAL.moderate.low, 2)}–${esProse(PAL.moderate.high, 2)}`,
+    esProse(PAL.moderate.mid, 2),
+    `${esProse(PAL.vigorous.low, 2)}–${esProse(PAL.vigorous.high, 2)}`,
+    esProse(PAL.vigorous.mid, 2),
+  ];
+  for (const figure of figures) assert.ok(text.includes(figure), figure);
+
+  assert.equal(tdeeNextHrefs('es').macro, '/es/macro-calculator');
+  assert.equal(tdeeNextHrefs('es').protein, '/es/protein-calculator');
+  assert.equal(tdeeNextHrefs('es').third, '/es/calorie-deficit-calculator');
+  assert.equal(tdeeNextHrefs('en').macro, '/en/macro-calculator');
+  assert.equal(tdeeNextHrefs('en').protein, '/en/protein-calculator');
+  assert.equal(tdeeNextHrefs('en').third, '/en/blog/calorie-banking');
+  assert.doesNotMatch(JSON.stringify(guide), /\b(free|gratis|gratuito)\b/i);
+
+  for (const [language, copy] of Object.entries(TDEE_COPY)) {
+    if (language === 'en' || language === 'es') continue;
+    assert.equal(copy.guide, undefined, language);
+  }
+  assert.equal(TDEE_COPY.en.guide?.faq.length, 4);
+  assert.equal(TDEE_COPY.en.guide?.next.banking, 'calorie banking');
+  assert.equal(TDEE_COPY.es.metaTitle, 'Calculadora TDEE: calorías diarias y semanales | Nutree');
+  assert.equal(TDEE_COPY.es.h1, 'Calculadora de TDEE');
 });
 
 test('imperial inputs convert before the calculation', () => {

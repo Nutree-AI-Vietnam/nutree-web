@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SLEEP_ES } from '../src/lib/calculators/sleep/es';
+import { CALCULATOR_LANGUAGES } from '../src/lib/calculator-tools';
+import { SLEEP_COPY } from '../src/lib/sleep-content';
 import {
   AGE_GROUPS,
   calculateSleepTimes,
@@ -142,6 +144,82 @@ test('the Spanish sleep meta description is a snippet and the title and H1 stay 
   assert.ok(length >= 140 && length <= 158, `description is ${length}`);
   assert.equal(SLEEP_ES.metaTitle, 'Calculadora de sueño: hora de dormir y despertar | Nutree');
   assert.equal(SLEEP_ES.h1, 'Calculadora de sueño');
+  assert.equal(
+    SLEEP_ES.metaDescription,
+    'Calculadora de sueño: indica a qué hora despiertas o te acuestas. Si eres adulto, verás horarios de 7, 8 o 9 horas y ciclos de 90 min. Fuentes: AASM y NHLBI.',
+  );
+  assert.equal(
+    SLEEP_ES.intro,
+    'Elige un grupo de edad, introduce la hora a la que necesitas despertar o a la que piensas acostarte y añade los minutos que tardas en dormirte, para ver horas que encajan con la cantidad de sueño recomendada, con las fuentes y los límites.',
+  );
   assert.match(SLEEP_ES.metaDescription, /AASM/);
   assert.match(SLEEP_ES.metaDescription, /NHLBI/);
+});
+
+function elapsedHours(start: string, end: string): number {
+  const from = parseClock(start);
+  const to = parseClock(end);
+  assert.ok(from !== null && to !== null);
+  return ((to - from + 24 * 60) % (24 * 60)) / 60;
+}
+
+test('Spanish sleep FAQ answers exact hours across midnight and keeps other languages', () => {
+  assert.equal(elapsedHours('22:00', '05:00'), 7);
+  assert.equal(elapsedHours('22:00', '06:00'), 8);
+  assert.equal(elapsedHours('00:00', '08:00'), 8);
+  assert.equal(elapsedHours('23:00', '07:00'), 8);
+
+  const asleep = calculateSleepTimes({ ageGroup: 'adult', mode: 'bed', clock: '23:00', latencyMinutes: 0 });
+  const inBed = calculateSleepTimes({ ageGroup: 'adult', mode: 'bed', clock: '23:00', latencyMinutes: 15 });
+  const midnight = calculateSleepTimes({ ageGroup: 'adult', mode: 'bed', clock: '00:00', latencyMinutes: 0 });
+  assert.ok(asleep && inBed && midnight);
+  assert.equal(formatClock(midnight.durations.find((item) => item.hours === 8)?.time ?? -1, false), '08:00');
+
+  const answerFor = (fragment: string) => {
+    const item = SLEEP_ES.faq.find((entry) => entry.question.includes(fragment));
+    assert.ok(item, fragment);
+    return item.answer;
+  };
+  assert.match(answerFor('22:00 y me despierto a las 05:00'), /7 horas/);
+  assert.match(answerFor('22:00 y me despierto a las 06:00'), /8 horas/);
+  assert.match(answerFor('00:00 y me despierto a las 08:00'), /8 horas/);
+  assert.match(answerFor('00:00 y me despierto a las 08:00'), /08:00/);
+  assert.match(answerFor('23:00 y me despierto a las 07:00'), /8 horas/);
+
+  const wake = answerFor('¿A qué hora debo despertar');
+  for (const option of [...asleep.durations, ...asleep.cycles, ...inBed.durations, ...inBed.cycles]) {
+    const clock = formatClock(option.time, false);
+    assert.ok(wake.includes(clock), clock);
+  }
+  assert.match(wake, /hora de acostarte/);
+  assert.match(wake, /hora de despertar/);
+  assert.match(wake, /AASM/);
+  assert.match(wake, /NHLBI/);
+  assert.match(wake, /15 minutos/);
+
+  const how = SLEEP_ES.how.paragraphs.join('\n');
+  for (const href of [
+    '/es/protein-calculator',
+    '/es/tdee-calculator',
+    '/es/macro-calculator',
+    '/es/calories-burned-calculator',
+    '/es/water-intake-calculator',
+  ]) {
+    assert.ok(how.includes(`](${href})`), href);
+  }
+  assert.match(how, /22:00/);
+  assert.match(how, /7 horas/);
+  assert.match(how, /hora de acostarte/);
+  assert.match(how, /hora de despertar/);
+  assert.equal(SLEEP_ES.faq.length, 10);
+  assert.doesNotMatch(JSON.stringify({ how: SLEEP_ES.how, faq: SLEEP_ES.faq }), /\b(free|gratis|gratuito)\b/i);
+
+  for (const language of CALCULATOR_LANGUAGES) {
+    if (language === 'es') continue;
+    assert.equal(SLEEP_COPY[language].faq.length, 5, `${language} FAQ`);
+    assert.equal(SLEEP_COPY[language].metaTitle.includes('22:00'), false, language);
+  }
+  assert.equal(SLEEP_COPY.en.how.paragraphs.length, 5);
+  assert.equal(SLEEP_COPY.es.how.paragraphs.length, SLEEP_COPY.en.how.paragraphs.length + 1);
+  assert.equal(SLEEP_COPY.en.h1, 'Sleep calculator');
 });

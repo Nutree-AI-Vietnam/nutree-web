@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import sitemap from '../src/app/sitemap';
 import { calculatorName, calculatorSummary, CALCULATOR_CONTENT } from '../src/lib/calculator-content';
+import { MACRO_COPY } from '../src/lib/macro-content';
+import { SLEEP_COPY } from '../src/lib/sleep-content';
+import { TDEE_COPY } from '../src/lib/tdee-content';
+import { tdeeNextHrefs } from '../src/lib/tdee-next';
 import { ALL_TOOLS_LABEL, RELATED_CALCULATORS_TITLE } from '../src/lib/calculator-labels';
 import {
   calculatorGroup,
@@ -71,8 +76,12 @@ test('every tool has a page copy for every language, with a unique title ending 
       assert.ok(copy.metaTitle.endsWith(' | Nutree'), `${tool} ${language} title`);
       assert.ok(copy.metaDescription.length > 40, `${tool} ${language} description length`);
       assert.ok(copy.h1.length > 0, `${tool} ${language} h1`);
-      // TDEE keeps its older page shape, which has no FAQ; every other tool has 4 or 5 questions.
-      if (copy.faq) assert.ok(copy.faq.length >= 4 && copy.faq.length <= 5, `${tool} ${language} FAQ`);
+      // TDEE keeps its older page shape, which has no top-level FAQ. Spanish macro and sleep
+      // add search FAQs on top of the shared five. Every other page stays at 4 or 5.
+      const maxFaq = language === 'es' && (tool === 'macro' || tool === 'sleep') ? 12 : 5;
+      if (copy.faq) {
+        assert.ok(copy.faq.length >= 4 && copy.faq.length <= maxFaq, `${tool} ${language} FAQ has ${copy.faq.length}`);
+      }
       titles.add(copy.metaTitle);
     }
     assert.equal(titles.size, CALCULATOR_LANGUAGES.length, tool);
@@ -143,6 +152,28 @@ test('every source has a label and an https link, in every language', async () =
       }
     }
   }
+});
+
+function markdownHrefs(value: unknown): string[] {
+  return allText(value).flatMap((text) => [...text.matchAll(/\]\((\/[^)\s]+)\)/g)].map((match) => match[1]));
+}
+
+test('new Spanish calculator links point at real sitemap URLs and do not say free', () => {
+  const paths = new Set(sitemap().map((entry) => new URL(entry.url).pathname));
+  const hrefs = [
+    ...markdownHrefs(MACRO_COPY.es.how),
+    ...markdownHrefs(MACRO_COPY.es.faq),
+    ...markdownHrefs(SLEEP_COPY.es.how),
+    ...markdownHrefs(SLEEP_COPY.es.faq),
+    ...markdownHrefs(TDEE_COPY.es.guide),
+    ...Object.values(tdeeNextHrefs('es')),
+    ...Object.values(tdeeNextHrefs('en')),
+  ];
+  assert.ok(hrefs.length >= 8);
+  for (const href of hrefs) assert.equal(paths.has(href), true, href);
+  assert.equal(hrefs.includes('/es/blog/calorie-banking'), false);
+  const fresh = [MACRO_COPY.es, SLEEP_COPY.es, TDEE_COPY.es.guide];
+  assert.doesNotMatch(JSON.stringify(fresh), /\b(free|gratis|gratuito)\b/i);
 });
 
 test('the tools index copy fits the search-result limits in every language and names every group', () => {
