@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import sitemap from '../src/app/sitemap';
 import { calculatorName, calculatorSummary, CALCULATOR_CONTENT } from '../src/lib/calculator-content';
+import { MICRONUTRIENT_EN } from '../src/lib/calculators/micronutrients/en';
+import { PROTEIN_EN } from '../src/lib/calculators/protein/en';
 import { MACRO_COPY } from '../src/lib/macro-content';
 import { SLEEP_COPY } from '../src/lib/sleep-content';
 import { TDEE_COPY } from '../src/lib/tdee-content';
@@ -174,6 +177,52 @@ test('new Spanish calculator links point at real sitemap URLs and do not say fre
   assert.equal(hrefs.includes('/es/blog/calorie-banking'), false);
   const fresh = [MACRO_COPY.es, SLEEP_COPY.es, TDEE_COPY.es.guide];
   assert.doesNotMatch(JSON.stringify(fresh), /\b(free|gratis|gratuito)\b/i);
+});
+
+test('English micronutrient and protein descriptions match the search queries and stay within 160 characters', () => {
+  assert.equal(
+    MICRONUTRIENT_EN.metaDescription,
+    'Micronutrient calculator: see your daily targets for iron, fiber, potassium, vitamins and minerals by age and sex, plus sodium and added-sugar limits.',
+  );
+  assert.equal([...MICRONUTRIENT_EN.metaDescription].length, 150);
+  assert.equal(MICRONUTRIENT_EN.metaTitle, 'Micronutrient calculator: iron, fiber, potassium | Nutree');
+  assert.equal(MICRONUTRIENT_EN.h1, 'Micronutrient calculator');
+
+  assert.equal(
+    PROTEIN_EN.metaDescription,
+    'How much protein do you need? Enter your body weight to get a daily protein range in grams for adults, adults 65 and over, or training, with per-meal amounts.',
+  );
+  assert.equal([...PROTEIN_EN.metaDescription].length, 158);
+  assert.equal(PROTEIN_EN.metaTitle, 'Protein calculator: daily protein by body weight | Nutree');
+  assert.equal(PROTEIN_EN.h1, 'Protein calculator');
+  assert.doesNotMatch(`${MICRONUTRIENT_EN.metaDescription} ${PROTEIN_EN.metaDescription}`, /\b(free|gratis)\b/i);
+});
+
+test('the named English posts link the micronutrient and protein calculators in the body', () => {
+  const read = (file: string) => readFileSync(new URL(`../content/blog/en/${file}`, import.meta.url), 'utf8');
+  const fiber = read('how-to-eat-more-fiber-without-bloating.mdx');
+  assert.match(
+    fiber,
+    /25 grams for women and 38 grams for men[\s\S]{0,900}To see the fiber target for your age and sex next to iron, potassium and other vitamins and minerals, use the \[micronutrient calculator\]\(\/en\/micronutrient-calculator\)\./,
+  );
+  const banking = read('calorie-banking.mdx');
+  assert.match(
+    banking,
+    /\*\*Keep protein steady\.\*\*[\s\S]*?To set a daily protein range from your body weight, use the \[protein calculator\]\(\/en\/protein-calculator\)\./,
+  );
+  const mealPrep = read('how-long-does-meal-prep-last-in-the-fridge.mdx');
+  assert.match(
+    mealPrep,
+    /\[TDEE calculator\]\(\/en\/tdee-calculator\) gives an estimate\. If you have a protein goal, the \[protein calculator\]\(\/en\/protein-calculator\) gives a daily range from your body weight\./,
+  );
+  const sleep = read('does-lack-of-sleep-make-you-hungry.mdx');
+  assert.match(sleep, /\[how much protein to eat to lose fat\]\(\/blog\/an-bao-nhieu-protein-de-giam-mo\)/);
+  assert.match(
+    sleep,
+    /To estimate your own daily amount in grams, use the \[protein calculator\]\(\/en\/protein-calculator\)\./,
+  );
+  const added = [fiber, banking, mealPrep, sleep].join('\n');
+  assert.doesNotMatch(added, /\b(free|gratis)\b/i);
 });
 
 test('the tools index copy fits the search-result limits in every language and names every group', () => {

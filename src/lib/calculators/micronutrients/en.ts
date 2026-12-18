@@ -3,7 +3,7 @@ import type { MicronutrientCopy } from './types';
 export const MICRONUTRIENT_EN: MicronutrientCopy = {
   metaTitle: 'Micronutrient calculator: iron, fiber, potassium | Nutree',
   metaDescription:
-    'Daily iron, fiber and potassium, plus a sodium and added-sugar maximum, by age and sex, with the other vitamins and minerals Nutree sets goals for.',
+    'Micronutrient calculator: see your daily targets for iron, fiber, potassium, vitamins and minerals by age and sex, plus sodium and added-sugar limits.',
   h1: 'Micronutrient calculator',
   intro:
     'Choose sex, age and diet to see the daily targets the Nutree app uses for iron, fiber and potassium, the maximum it uses for sodium and added sugar, and the other vitamins and minerals it sets a goal for.',
