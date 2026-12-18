@@ -204,6 +204,15 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
           {next.banking}
         </Link>
         {next.end}
+        {language === 'en' && next.micronutrient ? (
+          <>
+            {next.micronutrientBefore}
+            <Link href="/en/micronutrient-calculator" className={linkClass}>
+              {next.micronutrient}
+            </Link>
+            {next.micronutrientAfter}
+          </>
+        ) : null}
       </p>
     </section>
   );

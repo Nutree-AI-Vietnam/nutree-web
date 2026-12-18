@@ -83,7 +83,19 @@ export interface TdeeGuide {
   faqTitle: string;
   faq: FaqItem[];
   nextTitle: string;
-  next: { before: string; macro: string; between: string; protein: string; after: string; banking: string; end: string };
+  next: {
+    before: string;
+    macro: string;
+    between: string;
+    protein: string;
+    after: string;
+    banking: string;
+    end: string;
+    /** English only. Other languages leave these out, so their Next steps paragraph stays as it is. */
+    micronutrientBefore?: string;
+    micronutrient?: string;
+    micronutrientAfter?: string;
+  };
 }
 
 const TDEE_EN_GUIDE: TdeeGuide = {
@@ -163,6 +175,10 @@ const TDEE_EN_GUIDE: TdeeGuide = {
     after: '. To move calories between days, read ',
     banking: 'calorie banking',
     end: '.',
+    micronutrientBefore:
+      ' For daily targets for iron, fiber, potassium and other vitamins and minerals, use the ',
+    micronutrient: 'micronutrient calculator',
+    micronutrientAfter: '.',
   },
 };
 

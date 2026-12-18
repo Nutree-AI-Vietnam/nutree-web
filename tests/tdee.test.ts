@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { TDEE_COPY } from '../src/lib/tdee-content';
 import { tdeeNextHrefs } from '../src/lib/tdee-next';
@@ -157,8 +158,21 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
   }
   assert.equal(TDEE_COPY.en.guide?.faq.length, 4);
   assert.equal(TDEE_COPY.en.guide?.next.banking, 'calorie banking');
+  assert.equal(TDEE_COPY.en.guide?.next.micronutrient, 'micronutrient calculator');
+  assert.equal(
+    TDEE_COPY.en.guide?.next.micronutrientBefore,
+    ' For daily targets for iron, fiber, potassium and other vitamins and minerals, use the ',
+  );
+  assert.equal(TDEE_COPY.en.guide?.next.micronutrientAfter, '.');
+  assert.equal(TDEE_COPY.es.guide?.next.micronutrient, undefined);
   assert.equal(TDEE_COPY.es.metaTitle, 'Calculadora TDEE: calorías diarias y semanales | Nutree');
   assert.equal(TDEE_COPY.es.h1, 'Calculadora de TDEE');
+
+  const page = readFileSync(new URL('../src/components/tools/TdeeCalculatorPage.tsx', import.meta.url), 'utf8');
+  assert.match(page, /language === 'en' && next\.micronutrient/);
+  assert.match(page, /href="\/en\/micronutrient-calculator"/);
+  assert.equal((page.match(/\/en\/micronutrient-calculator/g) ?? []).length, 1);
+  assert.equal(page.includes('/en/protein-calculator'), false);
 });
 
 test('imperial inputs convert before the calculation', () => {

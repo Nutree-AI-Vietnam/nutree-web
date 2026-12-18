@@ -3,7 +3,7 @@ import type { ProteinCopy } from '../types';
 export const PROTEIN_EN: ProteinCopy = {
   metaTitle: 'Protein calculator: daily protein by body weight | Nutree',
   metaDescription:
-    'Calculate your daily protein from body weight and group: adult, 65 and over, or training to build and keep muscle, using sourced grams-per-kilogram references.',
+    'How much protein do you need? Enter your body weight to get a daily protein range in grams for adults, adults 65 and over, or training, with per-meal amounts.',
   h1: 'Protein calculator',
   intro:
     'Enter your weight and choose your group to see a daily protein range based on dietary reference values and a scientific position stand, with sources.',
