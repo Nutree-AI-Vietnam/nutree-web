@@ -54,6 +54,18 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
             {copy.h1}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{copy.intro}</p>
+          {language === 'vi' ? (
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              Khi đã có mức calo trong ngày, xem{' '}
+              <Link
+                href="/blog/mon-viet-duoc-log-nhieu-nhat"
+                className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2 hover:text-foreground"
+              >
+                món Việt được log nhiều nhất
+              </Link>{' '}
+              để đối chiếu khẩu phần thường gặp.
+            </p>
+          ) : null}
         </header>
 
         {groups.map(({ group, tools }) => (

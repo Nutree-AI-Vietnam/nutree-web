@@ -3,7 +3,7 @@ import type { CalorieDeficitCopy } from '../types';
 export const CALORIE_DEFICIT_VI: CalorieDeficitCopy = {
   metaTitle: 'Tính thâm hụt calo: calo mỗi ngày theo tốc độ giảm | Nutree',
   metaDescription:
-    'Ước tính calo duy trì và mức thâm hụt calo mỗi ngày cho tốc độ 0,25 đến 1 kg một tuần, kèm mức ăn tối thiểu công cụ hiển thị và nguồn tham khảo.',
+    'Tính thâm hụt calo: nhập tuổi, giới tính, chiều cao, cân nặng và vận động để xem calo duy trì, mức thiếu mỗi ngày theo tốc độ giảm và mục tiêu calo.',
   h1: 'Tính thâm hụt calo mỗi ngày',
   intro:
     'Nhập thông số của bạn và chọn tốc độ để xem calo duy trì ước tính, mức thâm hụt mỗi ngày cho tốc độ đó và mục tiêu calo còn lại, cùng quy tắc ước lượng phía sau và giới hạn của nó.',

@@ -164,7 +164,21 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
     ' For daily targets for iron, fiber, potassium and other vitamins and minerals, use the ',
   );
   assert.equal(TDEE_COPY.en.guide?.next.micronutrientAfter, '.');
+  assert.equal(TDEE_COPY.en.guide?.next.caloriesBurned, 'calories burned calculator');
+  assert.equal(
+    TDEE_COPY.en.guide?.next.caloriesBurnedBefore,
+    ' To estimate calories for one walk, run or other session, use the ',
+  );
+  assert.equal(TDEE_COPY.en.guide?.next.caloriesBurnedAfter, '.');
+  assert.equal(TDEE_COPY.en.guide?.next.calorieDeficit, 'calorie deficit calculator');
+  assert.equal(
+    TDEE_COPY.en.guide?.next.calorieDeficitBefore,
+    ' To turn a weekly pace into a daily calorie target, use the ',
+  );
+  assert.equal(TDEE_COPY.en.guide?.next.calorieDeficitAfter, '.');
   assert.equal(TDEE_COPY.es.guide?.next.micronutrient, undefined);
+  assert.equal(TDEE_COPY.es.guide?.next.caloriesBurned, undefined);
+  assert.equal(TDEE_COPY.es.guide?.next.calorieDeficit, undefined);
   assert.equal(TDEE_COPY.es.metaTitle, 'Calculadora TDEE: calorías diarias y semanales | Nutree');
   assert.equal(TDEE_COPY.es.h1, 'Calculadora de TDEE');
 
@@ -172,6 +186,12 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
   assert.match(page, /language === 'en' && next\.micronutrient/);
   assert.match(page, /href="\/en\/micronutrient-calculator"/);
   assert.equal((page.match(/\/en\/micronutrient-calculator/g) ?? []).length, 1);
+  assert.match(page, /language === 'en' && next\.caloriesBurned/);
+  assert.match(page, /href="\/en\/calories-burned-calculator"/);
+  assert.equal((page.match(/\/en\/calories-burned-calculator/g) ?? []).length, 1);
+  assert.match(page, /language === 'en' && next\.calorieDeficit/);
+  assert.match(page, /href="\/en\/calorie-deficit-calculator"/);
+  assert.equal((page.match(/\/en\/calorie-deficit-calculator/g) ?? []).length, 1);
   assert.equal(page.includes('/en/protein-calculator'), false);
 });
 
