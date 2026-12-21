@@ -1,0 +1,7 @@
+{
+  "objects": [
+    { "src": "../_objects/bowl-rice.svg", "x": 0.22, "bottom": 0.62, "height": 0.34 },
+    { "src": "../_objects/plate-rau-song.svg", "x": 0.78, "bottom": 0.62, "height": 0.32 },
+    { "src": "../_objects/plate-uc-ga.svg", "x": 0.5, "bottom": 0.94, "width": 0.5 }
+  ]
+}
