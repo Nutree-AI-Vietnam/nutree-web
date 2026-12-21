@@ -1,0 +1,7 @@
+{
+  "objects": [
+    { "src": "../_objects/bowl-eggs.svg", "x": 0.24, "bottom": 0.68, "height": 0.36 },
+    { "src": "../_objects/bowl-chicken-egg.svg", "x": 0.74, "bottom": 0.7, "height": 0.38 },
+    { "src": "../_objects/plate-salmon.svg", "x": 0.5, "bottom": 0.96, "width": 0.48 }
+  ]
+}
