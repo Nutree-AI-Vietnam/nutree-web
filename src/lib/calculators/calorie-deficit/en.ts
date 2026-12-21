@@ -3,7 +3,7 @@ import type { CalorieDeficitCopy } from '../types';
 export const CALORIE_DEFICIT_EN: CalorieDeficitCopy = {
   metaTitle: 'Calorie deficit calculator: daily target by pace | Nutree',
   metaDescription:
-    'Estimate your maintenance calories and the daily deficit for a pace of 0.25 to 1 kg a week, with the lowest intake the tool will show and its sources.',
+    'Calorie deficit calculator: pick a pace of 0.25–1 kg a week to see your maintenance calories, the daily deficit for that pace and the daily calorie target.',
   h1: 'Calorie deficit calculator',
   intro:
     'Enter your details and pick a pace to see your estimated maintenance calories, the daily deficit for that pace and the daily target it leaves, with the rule of thumb behind it and its limits.',

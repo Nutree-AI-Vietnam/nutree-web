@@ -213,6 +213,24 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
             {next.micronutrientAfter}
           </>
         ) : null}
+        {language === 'en' && next.caloriesBurned ? (
+          <>
+            {next.caloriesBurnedBefore}
+            <Link href="/en/calories-burned-calculator" className={linkClass}>
+              {next.caloriesBurned}
+            </Link>
+            {next.caloriesBurnedAfter}
+          </>
+        ) : null}
+        {language === 'en' && next.calorieDeficit ? (
+          <>
+            {next.calorieDeficitBefore}
+            <Link href="/en/calorie-deficit-calculator" className={linkClass}>
+              {next.calorieDeficit}
+            </Link>
+            {next.calorieDeficitAfter}
+          </>
+        ) : null}
       </p>
     </section>
   );

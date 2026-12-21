@@ -3,7 +3,7 @@ import type { CaloriesBurnedCopy } from './types';
 export const CALORIES_BURNED_EN: CaloriesBurnedCopy = {
   metaTitle: 'Calories burned calculator: by activity and weight | Nutree',
   metaDescription:
-    'Estimate calories burned walking, running, cycling, swimming and more from your weight and minutes, with MET values from the Compendium of Physical Activities.',
+    'Calories burned calculator: estimate calories for a walk, run, ride or other activity from your weight and minutes, with a session total and an hourly figure.',
   h1: 'Calories burned calculator',
   intro:
     'Enter your weight, choose an activity and the minutes to see the calories for the session and for an hour, worked from the activity’s MET value in the Compendium of Physical Activities.',

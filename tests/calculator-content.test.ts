@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import sitemap from '../src/app/sitemap';
 import { calculatorName, calculatorSummary, CALCULATOR_CONTENT } from '../src/lib/calculator-content';
+import { CALORIE_DEFICIT_EN } from '../src/lib/calculators/calorie-deficit/en';
+import { CALORIE_DEFICIT_VI } from '../src/lib/calculators/calorie-deficit/vi';
+import { CALORIES_BURNED_EN } from '../src/lib/calculators/calories-burned/en';
 import { MICRONUTRIENT_EN } from '../src/lib/calculators/micronutrients/en';
 import { PROTEIN_EN } from '../src/lib/calculators/protein/en';
 import { MACRO_COPY } from '../src/lib/macro-content';
@@ -198,6 +201,64 @@ test('English micronutrient and protein descriptions match the search queries an
   assert.doesNotMatch(`${MICRONUTRIENT_EN.metaDescription} ${PROTEIN_EN.metaDescription}`, /\b(free|gratis)\b/i);
 });
 
+test('deficit and calories-burned descriptions match the calculators and stay within the search-result limits', () => {
+  assert.equal(
+    CALORIE_DEFICIT_VI.metaDescription,
+    'Tính thâm hụt calo: nhập tuổi, giới tính, chiều cao, cân nặng và vận động để xem calo duy trì, mức thiếu mỗi ngày theo tốc độ giảm và mục tiêu calo.',
+  );
+  assert.equal([...CALORIE_DEFICIT_VI.metaDescription].length, 148);
+  assert.equal(CALORIE_DEFICIT_VI.metaTitle, 'Tính thâm hụt calo: calo mỗi ngày theo tốc độ giảm | Nutree');
+  assert.equal(CALORIE_DEFICIT_VI.h1, 'Tính thâm hụt calo mỗi ngày');
+
+  assert.equal(
+    CALORIES_BURNED_EN.metaDescription,
+    'Calories burned calculator: estimate calories for a walk, run, ride or other activity from your weight and minutes, with a session total and an hourly figure.',
+  );
+  assert.equal([...CALORIES_BURNED_EN.metaDescription].length, 158);
+  assert.equal(CALORIES_BURNED_EN.metaTitle, 'Calories burned calculator: by activity and weight | Nutree');
+  assert.equal(CALORIES_BURNED_EN.h1, 'Calories burned calculator');
+
+  assert.equal(
+    CALORIE_DEFICIT_EN.metaDescription,
+    'Calorie deficit calculator: pick a pace of 0.25–1 kg a week to see your maintenance calories, the daily deficit for that pace and the daily calorie target.',
+  );
+  assert.equal([...CALORIE_DEFICIT_EN.metaDescription].length, 155);
+  assert.equal(CALORIE_DEFICIT_EN.metaTitle, 'Calorie deficit calculator: daily target by pace | Nutree');
+  assert.equal(CALORIE_DEFICIT_EN.h1, 'Calorie deficit calculator');
+  assert.doesNotMatch(
+    `${CALORIE_DEFICIT_VI.metaDescription} ${CALORIES_BURNED_EN.metaDescription} ${CALORIE_DEFICIT_EN.metaDescription}`,
+    /\b(free|gratis|miễn phí)\b/i,
+  );
+});
+
+test('the named pages link the meal plan, logged-dish roundup, and rising English calculators', () => {
+  const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const deficitGuide = read('content/blog/tham-hut-calo-la-gi.mdx');
+  assert.match(deficitGuide, /\[thực đơn giảm cân\]\(\/thuc-don-giam-can\)/);
+  assert.match(deficitGuide, /\[món Việt được log nhiều nhất\]\(\/blog\/mon-viet-duoc-log-nhieu-nhat\)/);
+  assert.equal((deficitGuide.match(/\/thuc-don-giam-can/g) ?? []).length, 1);
+  assert.equal((deficitGuide.match(/\/blog\/mon-viet-duoc-log-nhieu-nhat/g) ?? []).length, 1);
+
+  const toolsIndex = read('src/components/tools/ToolsIndexPage.tsx');
+  assert.match(toolsIndex, /language === 'vi'/);
+  assert.match(toolsIndex, /href="\/blog\/mon-viet-duoc-log-nhieu-nhat"/);
+  assert.equal((toolsIndex.match(/\/blog\/mon-viet-duoc-log-nhieu-nhat/g) ?? []).length, 1);
+
+  const cardio = read('content/blog/en/cardio-or-weights-first.mdx');
+  assert.match(cardio, /\[calories burned calculator\]\(\/en\/calories-burned-calculator\)/);
+  assert.equal((cardio.match(/\/en\/calories-burned-calculator/g) ?? []).length, 1);
+
+  const banking = read('content/blog/en/calorie-banking.mdx');
+  assert.match(banking, /\[calorie deficit calculator\]\(\/en\/calorie-deficit-calculator\)/);
+  assert.equal((banking.match(/\/en\/calorie-deficit-calculator/g) ?? []).length, 1);
+
+  const sleepHunger = read('content/blog/en/does-lack-of-sleep-make-you-hungry.mdx');
+  assert.match(sleepHunger, /\[calorie deficit calculator\]\(\/en\/calorie-deficit-calculator\)/);
+
+  const mealPrep = read('content/blog/en/how-long-does-meal-prep-last-in-the-fridge.mdx');
+  assert.match(mealPrep, /\[calorie deficit calculator\]\(\/en\/calorie-deficit-calculator\)/);
+});
+
 test('the named English posts link the micronutrient and protein calculators in the body', () => {
   const read = (file: string) => readFileSync(new URL(`../content/blog/en/${file}`, import.meta.url), 'utf8');
   const fiber = read('how-to-eat-more-fiber-without-bloating.mdx');
@@ -213,7 +274,7 @@ test('the named English posts link the micronutrient and protein calculators in 
   const mealPrep = read('how-long-does-meal-prep-last-in-the-fridge.mdx');
   assert.match(
     mealPrep,
-    /\[TDEE calculator\]\(\/en\/tdee-calculator\) gives an estimate\. If you have a protein goal, the \[protein calculator\]\(\/en\/protein-calculator\) gives a daily range from your body weight\./,
+    /\[TDEE calculator\]\(\/en\/tdee-calculator\) gives an estimate\. If you want that target at a chosen pace of weight loss, the \[calorie deficit calculator\]\(\/en\/calorie-deficit-calculator\) shows the daily deficit and the daily target\. If you have a protein goal, the \[protein calculator\]\(\/en\/protein-calculator\) gives a daily range from your body weight\./,
   );
   const sleep = read('does-lack-of-sleep-make-you-hungry.mdx');
   assert.match(sleep, /\[how much protein to eat to lose fat\]\(\/blog\/an-bao-nhieu-protein-de-giam-mo\)/);

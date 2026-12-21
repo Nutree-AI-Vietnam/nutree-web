@@ -95,6 +95,12 @@ export interface TdeeGuide {
     micronutrientBefore?: string;
     micronutrient?: string;
     micronutrientAfter?: string;
+    caloriesBurnedBefore?: string;
+    caloriesBurned?: string;
+    caloriesBurnedAfter?: string;
+    calorieDeficitBefore?: string;
+    calorieDeficit?: string;
+    calorieDeficitAfter?: string;
   };
 }
 
@@ -179,6 +185,12 @@ const TDEE_EN_GUIDE: TdeeGuide = {
       ' For daily targets for iron, fiber, potassium and other vitamins and minerals, use the ',
     micronutrient: 'micronutrient calculator',
     micronutrientAfter: '.',
+    caloriesBurnedBefore: ' To estimate calories for one walk, run or other session, use the ',
+    caloriesBurned: 'calories burned calculator',
+    caloriesBurnedAfter: '.',
+    calorieDeficitBefore: ' To turn a weekly pace into a daily calorie target, use the ',
+    calorieDeficit: 'calorie deficit calculator',
+    calorieDeficitAfter: '.',
   },
 };
 
