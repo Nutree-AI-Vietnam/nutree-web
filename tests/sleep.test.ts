@@ -143,19 +143,18 @@ test('invalid input gives no result', () => {
 
 test('the Spanish sleep meta description is a snippet and the title and H1 stay put', () => {
   const length = [...SLEEP_ES.metaDescription].length;
-  assert.ok(length >= 140 && length <= 158, `description is ${length}`);
+  assert.ok(length >= 150 && length <= 160, `description is ${length}`);
   assert.equal(SLEEP_ES.metaTitle, 'Calculadora de sueño: hora de dormir y despertar | Nutree');
   assert.equal(SLEEP_ES.h1, 'Calculadora de sueño');
   assert.equal(
     SLEEP_ES.metaDescription,
-    'Calculadora de sueño: indica a qué hora despiertas o te acuestas. Si eres adulto, verás horarios de 7, 8 o 9 horas y ciclos de 90 min. Fuentes: AASM y NHLBI.',
+    'Calculadora de sueño: si te acuestas a las 10, 11 o ahora, calcula a qué hora despertar en ciclos de 90 min (7, 7,5, 8 o 9 h) o cuántas horas duermes por edad.',
   );
   assert.equal(
     SLEEP_ES.intro,
     'Elige un grupo de edad, introduce la hora a la que necesitas despertar o a la que piensas acostarte y añade los minutos que tardas en dormirte, para ver horas que encajan con la cantidad de sueño recomendada, con las fuentes y los límites.',
   );
-  assert.match(SLEEP_ES.metaDescription, /AASM/);
-  assert.match(SLEEP_ES.metaDescription, /NHLBI/);
+  assert.doesNotMatch(SLEEP_ES.metaDescription, /\b(free|gratis|gratuito)\b/i);
 });
 
 function elapsedHours(start: string, end: string): number {
@@ -213,7 +212,23 @@ test('Spanish sleep FAQ answers exact hours across midnight and keeps other lang
   assert.match(how, /7 horas/);
   assert.match(how, /hora de acostarte/);
   assert.match(how, /hora de despertar/);
-  assert.equal(SLEEP_ES.faq.length, 10);
+  assert.equal(SLEEP_ES.faq.length, 15);
+  assert.equal(new Set(SLEEP_ES.faq.map((item) => item.question)).size, SLEEP_ES.faq.length);
+  assert.deepEqual(
+    SLEEP_ES.faq.slice(0, 10).map((item) => item.question),
+    [
+      '¿Cuántas horas de sueño necesito?',
+      'Si despierto a las 06:30, ¿a qué hora debo acostarme?',
+      '¿Un ciclo de sueño dura de verdad 90 minutos?',
+      '¿Por qué no hay horas para bebés y niños pequeños?',
+      '¿Puede esta herramienta ayudar con el insomnio o el mal sueño?',
+      'Si me duermo a las 22:00 y me despierto a las 05:00, ¿cuántas horas duermo?',
+      'Si me duermo a las 22:00 y me despierto a las 06:00, ¿cuántas horas duermo?',
+      'Si me dormí a las 00:00 y me despierto a las 08:00, ¿cuántas horas dormí?',
+      'Si me duermo a las 23:00 y me despierto a las 07:00, ¿cuántas horas duermo?',
+      '¿A qué hora debo despertar si me duermo a las 23:00?',
+    ],
+  );
   assert.doesNotMatch(JSON.stringify({ how: SLEEP_ES.how, faq: SLEEP_ES.faq }), /\b(free|gratis|gratuito)\b/i);
 
   for (const language of CALCULATOR_LANGUAGES) {
@@ -224,6 +239,80 @@ test('Spanish sleep FAQ answers exact hours across midnight and keeps other lang
   assert.equal(SLEEP_COPY.en.how.paragraphs.length, 5);
   assert.equal(SLEEP_COPY.es.how.paragraphs.length, SLEEP_COPY.en.how.paragraphs.length + 1);
   assert.equal(SLEEP_COPY.en.h1, 'Sleep calculator');
+});
+
+function scheduleRow(mode: 'bed' | 'wake', clock: string, latencyMinutes: number): string[] {
+  const result = calculateSleepTimes({ ageGroup: 'adult', mode, clock, latencyMinutes });
+  assert.ok(result, `${mode} ${clock} ${latencyMinutes}`);
+  const hours = Object.fromEntries(result.durations.map((option) => [option.hours, formatClock(option.time, false)]));
+  const cycles = Object.fromEntries(result.cycles.map((option) => [option.cycles, formatClock(option.time, false)]));
+  return [hours[7], cycles[5], hours[8], cycles[6]];
+}
+
+test('Spanish colloquial sleep FAQs match calculateSleepTimes and the 15-minute tables', () => {
+  assert.deepEqual(scheduleRow('bed', '22:00', 15), ['05:15', '05:45', '06:15', '07:15']);
+  assert.deepEqual(scheduleRow('bed', '22:30', 15), ['05:45', '06:15', '06:45', '07:45']);
+  assert.deepEqual(scheduleRow('bed', '23:00', 15), ['06:15', '06:45', '07:15', '08:15']);
+  assert.deepEqual(scheduleRow('bed', '23:30', 15), ['06:45', '07:15', '07:45', '08:45']);
+  assert.deepEqual(scheduleRow('bed', '00:00', 15), ['07:15', '07:45', '08:15', '09:15']);
+  assert.deepEqual(scheduleRow('bed', '01:00', 15), ['08:15', '08:45', '09:15', '10:15']);
+  assert.deepEqual(scheduleRow('wake', '05:00', 15), ['21:45', '21:15', '20:45', '19:45']);
+  assert.deepEqual(scheduleRow('wake', '05:30', 15), ['22:15', '21:45', '21:15', '20:15']);
+  assert.deepEqual(scheduleRow('wake', '06:00', 15), ['22:45', '22:15', '21:45', '20:45']);
+  assert.deepEqual(scheduleRow('wake', '06:30', 15), ['23:15', '22:45', '22:15', '21:15']);
+  assert.deepEqual(scheduleRow('wake', '07:00', 15), ['23:45', '23:15', '22:45', '21:45']);
+  assert.deepEqual(scheduleRow('wake', '08:00', 15), ['00:45', '00:15', '23:45', '22:45']);
+  assert.deepEqual(scheduleRow('bed', '22:00', 0), ['05:00', '05:30', '06:00', '07:00']);
+  assert.equal(elapsedHours('23:00', '06:00'), 7);
+  assert.equal(elapsedHours('00:00', '06:00'), 6);
+  assert.equal(elapsedHours('00:00', '07:00'), 7);
+
+  const answerFor = (question: string) => {
+    const item = SLEEP_ES.faq.find((entry) => entry.question === question);
+    assert.ok(item, question);
+    return item.answer;
+  };
+
+  const now = answerFor('Si me acuesto ahora, ¿a qué hora debo despertarme?');
+  for (const clock of scheduleRow('bed', '22:00', 15)) assert.ok(now.includes(clock), clock);
+  assert.match(now, /15 minutos/);
+  assert.match(now, /22:00/);
+
+  const ten = answerFor('Si me duermo a las 10 de la noche (22:00), ¿a qué hora debo despertar?');
+  for (const clock of [...scheduleRow('bed', '22:00', 0), ...scheduleRow('bed', '22:00', 15)]) {
+    assert.ok(ten.includes(clock), clock);
+  }
+
+  const eleven = answerFor('Si me duermo a las 11 y me levanto a las 6, ¿cuántas horas duermo?');
+  assert.match(eleven, /7 horas/);
+  assert.match(eleven, /AASM/);
+
+  const midnight = answerFor('Si me duermo a las 12 (00:00) y me levanto a las 6 o a las 7, ¿cuántas horas duermo?');
+  assert.match(midnight, /6 horas/);
+  assert.match(midnight, /7 horas/);
+  assert.match(midnight, /AASM/);
+
+  const wake = answerFor('¿A qué hora debo acostarme si me levanto a las 5, a las 6 o a las 7?');
+  for (const clock of ['05:00', '06:00', '07:00'] as const) {
+    for (const time of scheduleRow('wake', clock, 15)) assert.ok(wake.includes(time), `${clock} ${time}`);
+  }
+  assert.match(wake, /15 minutos/);
+  assert.match(wake, /horarios rápidos/);
+
+  const data = calculatorStructuredData({
+    tool: 'sleep',
+    language: 'es',
+    name: SLEEP_ES.h1,
+    description: SLEEP_ES.metaDescription,
+    faq: SLEEP_ES.faq,
+  });
+  const faq = data['@graph'].find((node) => node['@type'] === 'FAQPage');
+  assert.ok(faq && 'mainEntity' in faq && faq.mainEntity);
+  assert.equal(faq.mainEntity.length, SLEEP_ES.faq.length);
+  for (const [index, item] of SLEEP_ES.faq.entries()) {
+    assert.equal(faq.mainEntity[index]?.name, item.question);
+    assert.equal(faq.mainEntity[index]?.acceptedAnswer.text, item.answer);
+  }
 });
 
 test('Vietnamese sleep FAQ answers the clock pairs with the calculator latency and cycles', () => {
