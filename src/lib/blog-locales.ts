@@ -195,7 +195,7 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
       appCtaTitle: 'Muốn biết bữa ăn của bạn có bao nhiêu calo?',
       appCtaBody:
         'Chụp ảnh, scan mã vạch hoặc gõ tên món: Nutree tính calo và macro cho bạn, rồi tự điều chỉnh mục tiêu theo tiến độ.',
-      appCtaButton: 'Tạo kế hoạch cho tôi',
+      appCtaButton: 'Tải ứng dụng Nutree',
       readThisArticle: 'Đọc bài này bằng tiếng Việt',
       disclaimerEnd: '.',
     },
@@ -297,7 +297,7 @@ export const BLOG_LOCALES: Record<BlogLocale, BlogLocaleConfig> = {
       appCtaTitle: 'Want to know how many calories are in your meal?',
       appCtaBody:
         'Snap a photo, scan a barcode or type the dish: Nutree estimates the calories and macros for you, then adjusts your targets as you progress.',
-      appCtaButton: 'Build my plan',
+      appCtaButton: 'Download the Nutree app',
       readThisArticle: 'Read this article in English',
       disclaimerEnd: '.',
       otherBlogNote: {

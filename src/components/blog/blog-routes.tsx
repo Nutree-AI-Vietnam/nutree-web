@@ -340,7 +340,7 @@ export function postRoute(locale: BlogLocale) {
               </section>
             )}
           </div>
-          <BlogCta />
+          <BlogCta locale={locale} placement="blog_end" />
         </>
       );
     },

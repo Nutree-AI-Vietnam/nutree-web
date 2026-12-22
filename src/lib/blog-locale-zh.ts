@@ -99,7 +99,7 @@ export const ZH_BLOG_LOCALE: BlogLocaleConfig = {
     callout: { tip: '提示', note: '注意', warning: '警告' },
     appCtaTitle: '想知道这一餐有多少热量吗？',
     appCtaBody: '拍张照片、扫描条形码或输入菜名：Nutree 会为你估算热量和宏量营养素，并根据你的进度调整目标。',
-    appCtaButton: '创建我的计划',
+    appCtaButton: '下载 Nutree 应用',
     readThisArticle: '阅读本文的简体中文版',
     disclaimerEnd: '。',
   },

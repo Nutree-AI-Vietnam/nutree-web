@@ -29,7 +29,9 @@ const pillClass =
 export function RelatedToolLinks({ label, links }: { label: string; links: VietnameseToolLink[] }) {
   return (
     <nav aria-label={label} className="mt-10">
-      <h2 className="font-display text-2xl font-bold text-foreground">{label}</h2>
+      <h2 id="related-tools" className="scroll-mt-6 font-display text-2xl font-bold text-foreground">
+        {label}
+      </h2>
       <ul className="mt-4 flex flex-wrap gap-3">
         {links.map((link) => (
           <li key={link.href}>
@@ -55,7 +57,9 @@ export function RelatedCalculators({ current, language }: { current: CalculatorT
 
   return (
     <nav aria-label={RELATED_CALCULATORS_TITLE[language]} className="mt-10">
-      <h2 className="font-display text-2xl font-bold text-foreground">{RELATED_CALCULATORS_TITLE[language]}</h2>
+      <h2 id="related-tools" className="scroll-mt-6 font-display text-2xl font-bold text-foreground">
+        {RELATED_CALCULATORS_TITLE[language]}
+      </h2>
       <ul className="mt-4 flex flex-wrap gap-3">
         {CALCULATOR_TOOLS.filter((tool) => tool !== current).map((tool) => (
           <li key={tool}>

@@ -99,7 +99,7 @@ export const JA_BLOG_LOCALE: BlogLocaleConfig = {
     appCtaTitle: '食事のカロリーを、すぐに知りたいですか？',
     appCtaBody:
       '写真を撮る、バーコードを読み取る、料理名を入力する。Nutreeがカロリーと栄養素を推定し、進み具合に合わせて目標を調整します。',
-    appCtaButton: 'プランを作成する',
+    appCtaButton: 'Nutreeアプリをダウンロード',
     readThisArticle: 'この記事を日本語で読む',
     disclaimerEnd: 'でまとめています。',
   },

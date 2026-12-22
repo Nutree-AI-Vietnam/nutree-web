@@ -84,9 +84,9 @@ export const MEAL_PLAN_COPY = {
   ] satisfies FaqItem[],
   sourcesTitle: 'Nguồn',
   cta: {
-    title: 'Để Nutree ghi lại bữa này',
+    title: 'Tải ứng dụng Nutree để ghi lại bữa này',
     text: 'Nutree đặt mục tiêu theo cơ thể bạn, ghi bữa từ ảnh và cân lại ngân sách calo của cả tuần khi một ngày lệch kế hoạch.',
-    button: 'Tạo kế hoạch của tôi',
+    button: 'Tải ứng dụng Nutree',
   },
 } as const;
 

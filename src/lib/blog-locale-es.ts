@@ -103,7 +103,7 @@ export const ES_BLOG_LOCALE: BlogLocaleConfig = {
     appCtaTitle: '¿Quieres saber cuántas calorías tiene tu comida?',
     appCtaBody:
       'Haz una foto, escanea un código de barras o escribe el plato: Nutree estima las calorías y los macros por ti y ajusta tus objetivos según tu progreso.',
-    appCtaButton: 'Crear mi plan',
+    appCtaButton: 'Descarga la app Nutree',
     readThisArticle: 'Leer este artículo en español',
     disclaimerEnd: '.',
   },

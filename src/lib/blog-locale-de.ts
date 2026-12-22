@@ -102,7 +102,7 @@ export const DE_BLOG_LOCALE: BlogLocaleConfig = {
     appCtaTitle: 'Wie viele Kalorien hat deine Mahlzeit?',
     appCtaBody:
       'Foto machen, Barcode scannen oder das Gericht eintippen: Nutree schätzt Kalorien und Makros für dich und passt deine Ziele an deinen Fortschritt an.',
-    appCtaButton: 'Meinen Plan erstellen',
+    appCtaButton: 'Nutree-App herunterladen',
     readThisArticle: 'Diesen Artikel auf Deutsch lesen',
     disclaimerEnd: 'auswählt.',
   },

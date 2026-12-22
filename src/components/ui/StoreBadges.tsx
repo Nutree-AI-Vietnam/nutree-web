@@ -18,15 +18,18 @@ interface StoreBadgesProps {
   className?: string;
   size?: 'md' | 'sm';
   onClick?: () => void;
+  /** Analytics label copied onto each store link as `data-cta-placement`. */
+  placement?: string;
 }
 
-export function StoreBadges({ className, size = 'md', onClick }: StoreBadgesProps) {
+export function StoreBadges({ className, size = 'md', onClick, placement }: StoreBadgesProps) {
   const { locale, t } = useLocale();
   const dims = BADGE_SIZES[size];
+  const placementProps = placement ? { 'data-cta-placement': placement } : {};
 
   return (
     <div className={cn('flex flex-wrap items-center gap-3', className)}>
-      <a href={SITE_CONFIG.stores.appStore} onClick={onClick} className={badgeLinkClass}>
+      <a href={SITE_CONFIG.stores.appStore} onClick={onClick} className={badgeLinkClass} {...placementProps}>
         <Image
           src={`/badges/app-store-${locale}.svg`}
           alt={t.common.appStoreDownloadLabel}
@@ -35,7 +38,7 @@ export function StoreBadges({ className, size = 'md', onClick }: StoreBadgesProp
           unoptimized
         />
       </a>
-      <a href={SITE_CONFIG.stores.googlePlay} onClick={onClick} className={badgeLinkClass}>
+      <a href={SITE_CONFIG.stores.googlePlay} onClick={onClick} className={badgeLinkClass} {...placementProps}>
         <Image
           src={`/badges/google-play-${locale}.webp`}
           alt={t.common.googlePlayDownloadLabel}

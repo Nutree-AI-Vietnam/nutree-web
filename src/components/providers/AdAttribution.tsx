@@ -10,6 +10,12 @@ import {
 } from '@/lib/cookie-consent-store';
 import { armGoogleAds } from '@/lib/optional-analytics';
 import { applyQuizAttribution } from '@/lib/quiz-attribution';
+import {
+  localeFromDocumentLang,
+  pageTypeFromPathname,
+  placementFromAnchor,
+  type StorePlatform,
+} from '@/lib/store-click';
 
 declare global {
   interface Window {
@@ -47,8 +53,6 @@ const QUIZ_HOST = new URL(SITE_CONFIG.quizUrl).host;
 const APP_STORE_HOST = new URL(SITE_CONFIG.stores.appStore).host;
 const GOOGLE_PLAY_HOST = new URL(SITE_CONFIG.stores.googlePlay).host;
 const TAG_DELAY_MS = 1500;
-
-type StorePlatform = 'app_store' | 'google_play';
 
 function storePlatformForHost(host: string): StorePlatform | null {
   if (host === APP_STORE_HOST) return 'app_store';
@@ -103,7 +107,12 @@ function reportQuizClick(attribution: Attribution) {
 }
 
 /** Reports a click to App Store or Google Play only after optional measurement was allowed. */
-function reportStoreClick(store: StorePlatform, href: string, attribution: Attribution) {
+function reportStoreClick(
+  store: StorePlatform,
+  href: string,
+  attribution: Attribution,
+  anchor: HTMLAnchorElement
+) {
   if (readConsentCookie(document.cookie) !== 'accepted') return;
   if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
   void import('posthog-js').then(({ default: posthog }) => {
@@ -112,6 +121,10 @@ function reportStoreClick(store: StorePlatform, href: string, attribution: Attri
         store,
         from_path: window.location.pathname,
         href,
+        placement: placementFromAnchor(anchor),
+        locale: localeFromDocumentLang(document.documentElement.lang),
+        page_type: pageTypeFromPathname(window.location.pathname),
+        cta_target: store,
         ...attribution,
       });
     }
@@ -159,7 +172,7 @@ export function AdAttribution() {
 
       if (event.type === 'click') {
         const store = storePlatformForHost(targetUrl.host);
-        if (store) reportStoreClick(store, targetUrl.href, readAttribution());
+        if (store) reportStoreClick(store, targetUrl.href, readAttribution(), anchor);
       }
     };
 

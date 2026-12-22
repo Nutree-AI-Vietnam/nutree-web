@@ -96,7 +96,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
 
           {/* Store badges */}
           <div className="menu-item-in mt-2 w-full max-w-xs" style={rowDelay(navLinks.length + 1)}>
-            <StoreBadges onClick={onClose} className="justify-center" />
+            <StoreBadges onClick={onClose} className="justify-center" placement="header" />
           </div>
         </nav>
       </div>

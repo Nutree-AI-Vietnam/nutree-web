@@ -1,0 +1,198 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { AppCta } from '../src/components/blog/AppCta';
+import { BlogCta } from '../src/components/blog/BlogCta';
+import { DishCalorieBuilder } from '../src/components/blog/DishCalorieBuilder';
+import { BmiCalculatorPage } from '../src/components/tools/BmiCalculatorPage';
+import { MealPlanPage } from '../src/components/tools/MealPlanPage';
+import { SleepCalculatorPage } from '../src/components/tools/SleepCalculatorPage';
+import { TdeeCalculatorPage } from '../src/components/tools/TdeeCalculatorPage';
+import { CALCULATOR_DOWNLOAD_CTA } from '../src/lib/calculator-download-cta';
+import { CALCULATOR_LANGUAGES } from '../src/lib/calculator-tools';
+import { SITE_CONFIG } from '../src/lib/constants';
+import { MEAL_PLAN_COPY } from '../src/lib/meal-plan-content';
+import {
+  localeFromDocumentLang,
+  pageTypeFromPathname,
+  placementFromAnchor,
+  type PlacementNode,
+} from '../src/lib/store-click';
+
+const APP_STORE = SITE_CONFIG.stores.appStore;
+const GOOGLE_PLAY = SITE_CONFIG.stores.googlePlay;
+const QUIZ_HOST = 'quiz.nutreeai.com';
+
+function idsFromHtml(html: string): string[] {
+  return [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+}
+
+function assertUniqueIds(html: string, label: string) {
+  const ids = idsFromHtml(html);
+  assert.equal(new Set(ids).size, ids.length, `${label} duplicate ids: ${ids.join(', ')}`);
+}
+
+function storeAnchors(html: string): string[] {
+  return [...html.matchAll(/<a\b[^>]*>/g)]
+    .map((match) => match[0])
+    .filter((tag) => tag.includes(APP_STORE) || tag.includes(GOOGLE_PLAY));
+}
+
+function assertStoreCtas(html: string, placement: string, label: string) {
+  const anchors = storeAnchors(html);
+  assert.ok(
+    anchors.some((tag) => tag.includes(APP_STORE)),
+    `${label} missing App Store link`,
+  );
+  assert.ok(
+    anchors.some((tag) => tag.includes(GOOGLE_PLAY)),
+    `${label} missing Google Play link`,
+  );
+  for (const tag of anchors) {
+    assert.match(tag, new RegExp(`data-cta-placement="${placement}"`), `${label} placement`);
+  }
+  assert.equal(html.includes(QUIZ_HOST), false, `${label} still links to the quiz`);
+}
+
+function fakeAnchor(matches: Record<string, string | null>): PlacementNode {
+  return {
+    closest(selector: string) {
+      if (!(selector in matches)) return null;
+      const value = matches[selector];
+      return {
+        getAttribute(name: string) {
+          return name === 'data-cta-placement' ? value : null;
+        },
+      };
+    },
+  };
+}
+
+test('calculator section headings keep stable English ids and no duplicates', () => {
+  const bmiVi = renderToStaticMarkup(createElement(BmiCalculatorPage, { language: 'vi' }));
+  for (const id of ['how-it-works', 'limits', 'faq', 'download-app', 'calculator-sources', 'calculator-disclaimer']) {
+    assert.match(bmiVi, new RegExp(`id="${id}"`), `bmi vi ${id}`);
+  }
+  assert.match(bmiVi, /id="how-it-works"[^>]*scroll-mt-6|scroll-mt-6[^>]*id="how-it-works"/);
+  assertUniqueIds(bmiVi, 'bmi vi');
+
+  const sleepEn = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'en' }));
+  for (const id of ['how-it-works', 'limits', 'faq', 'download-app']) {
+    assert.match(sleepEn, new RegExp(`id="${id}"`), `sleep en ${id}`);
+  }
+  assertUniqueIds(sleepEn, 'sleep en');
+
+  const tdeeVi = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'vi' }));
+  for (const id of ['how-it-works', 'limits', 'download-app', 'calculator-sources']) {
+    assert.match(tdeeVi, new RegExp(`id="${id}"`), `tdee vi ${id}`);
+  }
+  assert.equal(tdeeVi.includes('id="faq"'), false);
+  assertUniqueIds(tdeeVi, 'tdee vi');
+
+  const tdeeEn = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'en' }));
+  for (const id of [
+    'what-it-means',
+    'how-it-works',
+    'activity-levels',
+    'worked-example',
+    'how-to-use',
+    'limits',
+    'faq',
+    'next-steps',
+    'download-app',
+    'calculator-sources',
+  ]) {
+    assert.match(tdeeEn, new RegExp(`id="${id}"`), `tdee en ${id}`);
+  }
+  assertUniqueIds(tdeeEn, 'tdee en');
+
+  const mealPlan = renderToStaticMarkup(createElement(MealPlanPage));
+  for (const id of ['how-it-works', 'limits', 'faq', 'download-app', 'meal-plan-sources', 'related-tools']) {
+    assert.match(mealPlan, new RegExp(`id="${id}"`), `meal plan ${id}`);
+  }
+  assertUniqueIds(mealPlan, 'meal plan');
+});
+
+test('blog and calculator CTAs use store badges with placement and no quiz button', () => {
+  const bmi = renderToStaticMarkup(createElement(BmiCalculatorPage, { language: 'en' }));
+  assertStoreCtas(bmi, 'calculator_sidebar', 'bmi sidebar');
+
+  const tdee = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'vi' }));
+  assertStoreCtas(tdee, 'calculator_sidebar', 'tdee sidebar');
+
+  const mealPlan = renderToStaticMarkup(createElement(MealPlanPage));
+  assertStoreCtas(mealPlan, 'calculator_sidebar', 'meal plan sidebar');
+
+  const appCta = renderToStaticMarkup(createElement(AppCta, { locale: 'en' }));
+  assertStoreCtas(appCta, 'blog_mid', 'AppCta');
+
+  const blogEnd = renderToStaticMarkup(createElement(BlogCta, { locale: 'vi', placement: 'blog_end' }));
+  assertStoreCtas(blogEnd, 'blog_end', 'BlogCta post');
+
+  const blogListing = renderToStaticMarkup(
+    createElement(BlogCta, { locale: 'en', placement: 'blog_listing_end' }),
+  );
+  assertStoreCtas(blogListing, 'blog_listing_end', 'BlogCta listing');
+
+  const dish = renderToStaticMarkup(
+    createElement(DishCalorieBuilder, {
+      dish: 'Phở bò',
+      base: '1 tô',
+      baseKcal: '450',
+      items: 'Thịt bò|80|10,0,4|1',
+      locale: 'vi',
+    }),
+  );
+  assertStoreCtas(dish, 'dish_builder', 'DishCalorieBuilder');
+});
+
+test('calculator download CTA copy invites the app without calling it free', () => {
+  const banned = /free|miễn phí|gratis|gratuit|kostenlos|無料|免费|免費/i;
+  for (const language of CALCULATOR_LANGUAGES) {
+    const copy = CALCULATOR_DOWNLOAD_CTA[language];
+    assert.ok(copy.title && copy.text && copy.button, language);
+    assert.doesNotMatch(`${copy.title} ${copy.text} ${copy.button}`, banned, language);
+  }
+  assert.doesNotMatch(
+    `${MEAL_PLAN_COPY.cta.title} ${MEAL_PLAN_COPY.cta.text} ${MEAL_PLAN_COPY.cta.button}`,
+    banned,
+  );
+});
+
+test('store click helpers derive page_type, placement and locale', () => {
+  assert.equal(pageTypeFromPathname('/blog'), 'blog');
+  assert.equal(pageTypeFromPathname('/blog/macro-la-gi'), 'blog');
+  assert.equal(pageTypeFromPathname('/en/blog'), 'blog');
+  assert.equal(pageTypeFromPathname('/ja/blog/protein'), 'blog');
+  assert.equal(pageTypeFromPathname('/zh-tw/blog'), 'other');
+
+  assert.equal(pageTypeFromPathname('/tinh-tdee'), 'calculator');
+  assert.equal(pageTypeFromPathname('/en/tdee-calculator'), 'calculator');
+  assert.equal(pageTypeFromPathname('/ja/bmi-calculator/'), 'calculator');
+  assert.equal(pageTypeFromPathname('/cong-cu'), 'calculator');
+  assert.equal(pageTypeFromPathname('/en/tools'), 'calculator');
+  assert.equal(pageTypeFromPathname('/tools'), 'calculator');
+  assert.equal(pageTypeFromPathname('/thuc-don-giam-can'), 'calculator');
+
+  assert.equal(pageTypeFromPathname('/'), 'other');
+  assert.equal(pageTypeFromPathname('/en'), 'other');
+  assert.equal(pageTypeFromPathname('/faq'), 'other');
+
+  assert.equal(
+    placementFromAnchor(
+      fakeAnchor({
+        '[data-cta-placement]': 'calculator_sidebar',
+        header: 'header',
+      }),
+    ),
+    'calculator_sidebar',
+  );
+  assert.equal(placementFromAnchor(fakeAnchor({ header: null })), 'header');
+  assert.equal(placementFromAnchor(fakeAnchor({ footer: null })), 'footer');
+  assert.equal(placementFromAnchor(fakeAnchor({})), 'unknown');
+
+  assert.equal(localeFromDocumentLang('en'), 'en');
+  assert.equal(localeFromDocumentLang(''), 'vi');
+  assert.equal(localeFromDocumentLang(undefined), 'vi');
+});
