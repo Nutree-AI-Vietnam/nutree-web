@@ -3,7 +3,7 @@ import type { SleepCopy } from './types';
 export const SLEEP_ES: SleepCopy = {
   metaTitle: 'Calculadora de sueño: hora de dormir y despertar | Nutree',
   metaDescription:
-    'Calculadora de sueño: indica a qué hora despiertas o te acuestas. Si eres adulto, verás horarios de 7, 8 o 9 horas y ciclos de 90 min. Fuentes: AASM y NHLBI.',
+    'Calculadora de sueño: si te acuestas a las 10, 11 o ahora, calcula a qué hora despertar en ciclos de 90 min (7, 7,5, 8 o 9 h) o cuántas horas duermes por edad.',
   h1: 'Calculadora de sueño',
   intro:
     'Elige un grupo de edad, introduce la hora a la que necesitas despertar o a la que piensas acostarte y añade los minutos que tardas en dormirte, para ver horas que encajan con la cantidad de sueño recomendada, con las fuentes y los límites.',
@@ -108,6 +108,31 @@ export const SLEEP_ES: SleepCopy = {
       question: '¿A qué hora debo despertar si me duermo a las 23:00?',
       answer:
         'Si ya estás dormido a las 23:00 (las 11 de la noche), 7 horas de sueño terminan a las 06:00, 8 horas a las 07:00 y 9 horas a las 08:00. La AASM y la Sleep Research Society recomiendan 7 o más horas por noche para adultos, de forma habitual, y señalan que más de 9 horas puede ser adecuado en adultos jóvenes, en personas que recuperan deuda de sueño y en personas con enfermedades. En ciclos de 90 minutos (el punto medio de los 80 a 100 minutos que indica el NHLBI, no una duración fija de cada noche), cinco ciclos son 7 h 30 min y terminan a las 06:30, y seis ciclos son 9 horas y terminan a las 08:00. La calculadora no parte del momento en que te duermes: parte de la hora de acostarte o de la hora de despertar y suma los minutos que tardas en dormirte. Con el valor inicial de 15 minutos, que puedes cambiar y que no es un promedio, acostarte a las 23:00 da despertares a las 06:15, 07:15 y 08:15 para 7, 8 y 9 horas, y a las 06:45 y 08:15 para cinco y seis ciclos.',
+    },
+    {
+      question: 'Si me acuesto ahora, ¿a qué hora debo despertarme?',
+      answer:
+        'Suma 15 minutos para dormirte (el valor inicial de la calculadora, que puedes cambiar y que no es un promedio) y después 7 horas, 7 h 30 (5 ciclos de 90 minutos), 8 horas o 9 horas (6 ciclos). Ejemplo: si ahora son las 22:00 y te acuestas en este momento, despertarías a las 05:15, 05:45, 06:15 o 07:15. Si tu hora actual es otra, o tardas 0 minutos u otro número, introdúcela en la calculadora de arriba. Las horas son un cálculo, no una promesa de cómo te sentirás.',
+    },
+    {
+      question: 'Si me duermo a las 10 de la noche (22:00), ¿a qué hora debo despertar?',
+      answer:
+        'Si ya estás dormido a las 22:00 (las 10 de la noche), 7 horas terminan a las 05:00, 5 ciclos (7 h 30) a las 05:30, 8 horas a las 06:00 y 6 ciclos (9 horas) a las 07:00. Si te acuestas a las 22:00 y tardas 15 minutos en dormirte, los despertares pasan a las 05:15, 05:45, 06:15 y 07:15. La calculadora parte de la hora de acostarte y suma los minutos para dormirte. Esas horas con 15 minutos también están en la tabla de horarios rápidos.',
+    },
+    {
+      question: 'Si me duermo a las 11 y me levanto a las 6, ¿cuántas horas duermo?',
+      answer:
+        'Son 7 horas: 1 hora de las 23:00 (las 11 de la noche) a medianoche y 6 horas hasta las 06:00 (las 6 de la mañana). Para un adulto, 7 horas alcanza el mínimo de 7 o más horas por noche que la AASM y la Sleep Research Society recomiendan de forma habitual. Esa resta es el tiempo entre las dos horas del reloj; la calculadora trata aparte los minutos para dormirte.',
+    },
+    {
+      question: 'Si me duermo a las 12 (00:00) y me levanto a las 6 o a las 7, ¿cuántas horas duermo?',
+      answer:
+        'De las 00:00 (las 12 de la noche) a las 06:00 hay 6 horas, por debajo del mínimo de 7 o más horas por noche que la AASM y la Sleep Research Society recomiendan para adultos de forma habitual. De las 00:00 a las 07:00 hay 7 horas, justo en ese mínimo. Esa resta es el tiempo entre las dos horas del reloj.',
+    },
+    {
+      question: '¿A qué hora debo acostarme si me levanto a las 5, a las 6 o a las 7?',
+      answer:
+        'Con 15 minutos para dormirte (valor inicial, no un promedio): si te levantas a las 05:00, acuéstate a las 21:45 para 7 horas, 21:15 para 5 ciclos (7 h 30), 20:45 para 8 horas o 19:45 para 6 ciclos (9 horas). Si te levantas a las 06:00: 22:45, 22:15, 21:45 o 20:45. Si te levantas a las 07:00: 23:45, 23:15, 22:45 o 21:45. Las mismas horas están en la tabla de horarios rápidos. Si tu hora o tus minutos son otros, usa la calculadora de arriba.',
     },
   ],
 };

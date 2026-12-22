@@ -74,7 +74,7 @@ export function CalculatorPageShell({
         {isEmbedTool(tool) ? <EmbedToolButton tool={tool} language={language} /> : null}
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
-          <div className="max-w-2xl">
+          <div className="min-w-0 max-w-2xl">
             <section>
               <h2 id="how-it-works" className={sectionHeadingClass}>
                 {copy.how.title}
