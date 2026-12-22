@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SLEEP_ES } from '../src/lib/calculators/sleep/es';
+import { SLEEP_VI } from '../src/lib/calculators/sleep/vi';
+import { calculatorStructuredData } from '../src/lib/calculator-structured-data';
 import { CALCULATOR_LANGUAGES } from '../src/lib/calculator-tools';
 import { SLEEP_COPY } from '../src/lib/sleep-content';
 import {
@@ -215,11 +217,72 @@ test('Spanish sleep FAQ answers exact hours across midnight and keeps other lang
   assert.doesNotMatch(JSON.stringify({ how: SLEEP_ES.how, faq: SLEEP_ES.faq }), /\b(free|gratis|gratuito)\b/i);
 
   for (const language of CALCULATOR_LANGUAGES) {
-    if (language === 'es') continue;
+    if (language === 'es' || language === 'vi') continue;
     assert.equal(SLEEP_COPY[language].faq.length, 5, `${language} FAQ`);
     assert.equal(SLEEP_COPY[language].metaTitle.includes('22:00'), false, language);
   }
   assert.equal(SLEEP_COPY.en.how.paragraphs.length, 5);
   assert.equal(SLEEP_COPY.es.how.paragraphs.length, SLEEP_COPY.en.how.paragraphs.length + 1);
   assert.equal(SLEEP_COPY.en.h1, 'Sleep calculator');
+});
+
+test('Vietnamese sleep FAQ answers the clock pairs with the calculator latency and cycles', () => {
+  assert.equal(SLEEP_VI.metaTitle, 'Tính giờ ngủ: giờ đi ngủ, giờ thức dậy theo tuổi | Nutree');
+  assert.equal(SLEEP_VI.h1, 'Tính giờ ngủ');
+  assert.equal(SLEEP_VI.faq.length, 13);
+  assert.doesNotMatch(JSON.stringify(SLEEP_VI.faq), /miễn phí|\b(free|gratis)\b/i);
+
+  const answerFor = (fragment: string) => {
+    const item = SLEEP_VI.faq.find((entry) => entry.question.includes(fragment));
+    assert.ok(item, fragment);
+    return item.answer;
+  };
+
+  const cases: Array<{ fragment: string; mode: 'bed' | 'wake'; clock: string }> = [
+    { fragment: '22h ngủ', mode: 'bed', clock: '22:00' },
+    { fragment: '23h ngủ', mode: 'bed', clock: '23:00' },
+    { fragment: '11h30 ngủ', mode: 'bed', clock: '23:30' },
+    { fragment: '0h ngủ', mode: 'bed', clock: '00:00' },
+    { fragment: '5h30 dậy', mode: 'wake', clock: '05:30' },
+    { fragment: '5h45 dậy', mode: 'wake', clock: '05:45' },
+    { fragment: '6h dậy', mode: 'wake', clock: '06:00' },
+    { fragment: '7h dậy', mode: 'wake', clock: '07:00' },
+  ];
+
+  for (const item of cases) {
+    const answer = answerFor(item.fragment);
+    for (const latencyMinutes of [0, 15]) {
+      const result = calculateSleepTimes({
+        ageGroup: 'adult',
+        mode: item.mode,
+        clock: item.clock,
+        latencyMinutes,
+      });
+      assert.ok(result, `${item.clock} ${latencyMinutes}`);
+      for (const option of [...result.durations, ...result.cycles]) {
+        const clock = formatClock(option.time, false);
+        assert.ok(answer.includes(clock), `${item.fragment} ${latencyMinutes} ${clock}`);
+      }
+    }
+    assert.match(answer, /15 phút/);
+    assert.match(answer, /chu kỳ/);
+  }
+  assert.match(answerFor('11h30 ngủ'), /23:30/);
+  assert.match(answerFor('0h ngủ'), /00:00/);
+  assert.match(answerFor('12h'), /00:00/);
+
+  const data = calculatorStructuredData({
+    tool: 'sleep',
+    language: 'vi',
+    name: SLEEP_VI.h1,
+    description: SLEEP_VI.metaDescription,
+    faq: SLEEP_VI.faq,
+  });
+  const faq = data['@graph'].find((node) => node['@type'] === 'FAQPage');
+  assert.ok(faq && 'mainEntity' in faq && faq.mainEntity);
+  assert.equal(faq.mainEntity.length, SLEEP_VI.faq.length);
+  for (const [index, item] of SLEEP_VI.faq.entries()) {
+    assert.equal(faq.mainEntity[index]?.name, item.question);
+    assert.equal(faq.mainEntity[index]?.acceptedAnswer.text, item.answer);
+  }
 });

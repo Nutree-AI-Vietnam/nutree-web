@@ -3,7 +3,7 @@ import type { BodyFatCopy } from './types';
 export const BODY_FAT_ES: BodyFatCopy = {
   metaTitle: 'Calculadora de grasa corporal: método de la Marina | Nutree',
   metaDescription:
-    'Estima la grasa corporal con altura, cuello y cintura (y cadera en mujeres) según el método de la Marina de EE. UU., con cómo medir y el error esperable.',
+    'Calculadora de grasa corporal: calcula el porcentaje (Marina de EE. UU.) con altura, cuello y cintura, cadera en mujeres, y masa grasa y magra si das el peso.',
   h1: 'Calculadora de grasa corporal',
   intro:
     'Introduce tu altura, cuello y cintura (y cadera, si eres mujer) para obtener una estimación de la grasa corporal con el método de circunferencias de la Marina de Estados Unidos. Es una estimación con un error de varios puntos porcentuales, no una medición.',

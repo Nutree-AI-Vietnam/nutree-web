@@ -3,7 +3,7 @@ import type { CalorieDeficitCopy } from '../types';
 export const CALORIE_DEFICIT_ES: CalorieDeficitCopy = {
   metaTitle: 'Calculadora de déficit calórico: objetivo diario | Nutree',
   metaDescription:
-    'Estima tus calorías de mantenimiento y el déficit diario para un ritmo de 0,25 a 1 kg por semana, con la ingesta mínima que se muestra y las fuentes.',
+    'Calculadora de déficit calórico: para un ritmo de 0,25 a 1 kg por semana calcula las calorías de mantenimiento, el déficit diario y el objetivo de calorías.',
   h1: 'Calculadora de déficit calórico',
   intro:
     'Introduce tus datos y elige un ritmo para ver tus calorías de mantenimiento estimadas, el déficit diario de ese ritmo y el objetivo diario que resulta, con la regla práctica en que se basa y sus límites.',

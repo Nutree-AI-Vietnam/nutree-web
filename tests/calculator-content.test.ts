@@ -3,8 +3,11 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import sitemap from '../src/app/sitemap';
 import { calculatorName, calculatorSummary, CALCULATOR_CONTENT } from '../src/lib/calculator-content';
+import { BODY_FAT_ES } from '../src/lib/calculators/body-fat/es';
 import { CALORIE_DEFICIT_EN } from '../src/lib/calculators/calorie-deficit/en';
+import { CALORIE_DEFICIT_ES } from '../src/lib/calculators/calorie-deficit/es';
 import { CALORIE_DEFICIT_VI } from '../src/lib/calculators/calorie-deficit/vi';
+import { SLEEP_VI } from '../src/lib/calculators/sleep/vi';
 import { CALORIES_BURNED_EN } from '../src/lib/calculators/calories-burned/en';
 import { MICRONUTRIENT_EN } from '../src/lib/calculators/micronutrients/en';
 import { PROTEIN_EN } from '../src/lib/calculators/protein/en';
@@ -84,7 +87,10 @@ test('every tool has a page copy for every language, with a unique title ending 
       assert.ok(copy.h1.length > 0, `${tool} ${language} h1`);
       // TDEE keeps its older page shape, which has no top-level FAQ. Spanish macro and sleep
       // add search FAQs on top of the shared five. Every other page stays at 4 or 5.
-      const maxFaq = language === 'es' && (tool === 'macro' || tool === 'sleep') ? 12 : 5;
+      const maxFaq =
+        (language === 'es' && (tool === 'macro' || tool === 'sleep')) || (language === 'vi' && tool === 'sleep')
+          ? 13
+          : 5;
       if (copy.faq) {
         assert.ok(copy.faq.length >= 4 && copy.faq.length <= maxFaq, `${tool} ${language} FAQ has ${copy.faq.length}`);
       }
@@ -284,6 +290,68 @@ test('the named English posts link the micronutrient and protein calculators in 
   );
   const added = [fiber, banking, mealPrep, sleep].join('\n');
   assert.doesNotMatch(added, /\b(free|gratis)\b/i);
+});
+
+test('Vietnamese sleep and Spanish body-fat and deficit descriptions match the search queries', () => {
+  assert.equal(SLEEP_VI.metaTitle, 'Tính giờ ngủ: giờ đi ngủ, giờ thức dậy theo tuổi | Nutree');
+  assert.equal(SLEEP_VI.h1, 'Tính giờ ngủ');
+  assert.equal(
+    SLEEP_VI.metaDescription,
+    'Tính giờ ngủ: nhập giờ đi ngủ (22h, 23h, 0h) để xem mấy giờ dậy, hoặc nhập giờ dậy (5h30, 6h, 7h) để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
+  );
+  assert.equal([...SLEEP_VI.metaDescription].length, 157);
+
+  assert.equal(BODY_FAT_ES.metaTitle, 'Calculadora de grasa corporal: método de la Marina | Nutree');
+  assert.equal(BODY_FAT_ES.h1, 'Calculadora de grasa corporal');
+  assert.equal(
+    BODY_FAT_ES.metaDescription,
+    'Calculadora de grasa corporal: calcula el porcentaje (Marina de EE. UU.) con altura, cuello y cintura, cadera en mujeres, y masa grasa y magra si das el peso.',
+  );
+  assert.equal([...BODY_FAT_ES.metaDescription].length, 158);
+  assert.match(BODY_FAT_ES.metaDescription, /^Calculadora de grasa corporal:/);
+
+  assert.equal(CALORIE_DEFICIT_ES.metaTitle, 'Calculadora de déficit calórico: objetivo diario | Nutree');
+  assert.equal(CALORIE_DEFICIT_ES.h1, 'Calculadora de déficit calórico');
+  assert.equal(
+    CALORIE_DEFICIT_ES.metaDescription,
+    'Calculadora de déficit calórico: para un ritmo de 0,25 a 1 kg por semana calcula las calorías de mantenimiento, el déficit diario y el objetivo de calorías.',
+  );
+  assert.equal([...CALORIE_DEFICIT_ES.metaDescription].length, 156);
+  assert.match(CALORIE_DEFICIT_ES.metaDescription, /^Calculadora de déficit calórico:/);
+  assert.doesNotMatch(
+    `${SLEEP_VI.metaDescription} ${BODY_FAT_ES.metaDescription} ${CALORIE_DEFICIT_ES.metaDescription}`,
+    /miễn phí|\b(free|gratis)\b/i,
+  );
+});
+
+test('Spanish posts and the Spanish TDEE next step link the rising calculators once', () => {
+  const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const deficit = read('content/blog/es/como-calcular-deficit-calorico.mdx');
+  assert.equal((deficit.match(/\/es\/calorie-deficit-calculator/g) ?? []).length, 4);
+  assert.match(deficit, /\[calculadora de grasa corporal\]\(\/es\/body-fat-calculator\)/);
+  assert.equal((deficit.match(/\/es\/body-fat-calculator/g) ?? []).length, 1);
+
+  const fat = read('content/blog/es/perder-grasa-y-perder-peso-es-lo-mismo.mdx');
+  assert.equal((fat.match(/\/es\/body-fat-calculator/g) ?? []).length, 1);
+  assert.match(fat, /\[calculadora de déficit calórico\]\(\/es\/calorie-deficit-calculator\)/);
+  assert.equal((fat.match(/\/es\/calorie-deficit-calculator/g) ?? []).length, 1);
+
+  const rice = read('content/blog/es/cuantas-calorias-tiene-una-taza-de-arroz-cocido.mdx');
+  assert.match(rice, /\[calculadora de grasa corporal\]\(\/es\/body-fat-calculator\)/);
+  assert.equal((rice.match(/\/es\/body-fat-calculator/g) ?? []).length, 1);
+  assert.match(rice, /\[calculadora de déficit calórico\]\(\/es\/calorie-deficit-calculator\)/);
+  assert.equal((rice.match(/\/es\/calorie-deficit-calculator/g) ?? []).length, 1);
+
+  const fries = read('content/blog/es/cuanto-aceite-absorben-las-papas-fritas.mdx');
+  assert.match(fries, /\[calculadora de grasa corporal\]\(\/es\/body-fat-calculator\)/);
+  assert.equal((fries.match(/\/es\/body-fat-calculator/g) ?? []).length, 1);
+  assert.match(fries, /\[calculadora de déficit calórico\]\(\/es\/calorie-deficit-calculator\)/);
+  assert.equal((fries.match(/\/es\/calorie-deficit-calculator/g) ?? []).length, 1);
+
+  const coffee = read('content/blog/uong-ca-phe-buoi-chieu-co-sao-khong.mdx');
+  const nap = read('content/blog/ngu-trua-co-map-khong.mdx');
+  assert.equal((coffee.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
+  assert.equal((nap.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
 });
 
 test('the tools index copy fits the search-result limits in every language and names every group', () => {
