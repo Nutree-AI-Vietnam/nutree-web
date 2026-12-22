@@ -179,6 +179,13 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
   assert.equal(TDEE_COPY.es.guide?.next.micronutrient, undefined);
   assert.equal(TDEE_COPY.es.guide?.next.caloriesBurned, undefined);
   assert.equal(TDEE_COPY.es.guide?.next.calorieDeficit, undefined);
+  assert.equal(TDEE_COPY.es.guide?.next.bodyFat, 'calculadora de grasa corporal');
+  assert.equal(
+    TDEE_COPY.es.guide?.next.bodyFatBefore,
+    ' Si quieres una estimación del porcentaje de grasa a partir de las medidas, abre la ',
+  );
+  assert.equal(TDEE_COPY.es.guide?.next.bodyFatAfter, '.');
+  assert.equal(TDEE_COPY.en.guide?.next.bodyFat, undefined);
   assert.equal(TDEE_COPY.es.metaTitle, 'Calculadora TDEE: calorías diarias y semanales | Nutree');
   assert.equal(TDEE_COPY.es.h1, 'Calculadora de TDEE');
 
@@ -192,6 +199,9 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
   assert.match(page, /language === 'en' && next\.calorieDeficit/);
   assert.match(page, /href="\/en\/calorie-deficit-calculator"/);
   assert.equal((page.match(/\/en\/calorie-deficit-calculator/g) ?? []).length, 1);
+  assert.match(page, /language === 'es' && next\.bodyFat/);
+  assert.match(page, /href="\/es\/body-fat-calculator"/);
+  assert.equal((page.match(/\/es\/body-fat-calculator/g) ?? []).length, 1);
   assert.equal(page.includes('/en/protein-calculator'), false);
 });
 

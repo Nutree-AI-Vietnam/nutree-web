@@ -101,6 +101,10 @@ export interface TdeeGuide {
     calorieDeficitBefore?: string;
     calorieDeficit?: string;
     calorieDeficitAfter?: string;
+    /** Spanish only. Other languages leave these out, so their Next steps paragraph stays as it is. */
+    bodyFatBefore?: string;
+    bodyFat?: string;
+    bodyFatAfter?: string;
   };
 }
 
@@ -286,6 +290,9 @@ const TDEE_ES_GUIDE: TdeeGuide = {
     after: '. Si quieres bajar desde el mantenimiento a un ritmo que elijas, abre la ',
     banking: 'calculadora de déficit calórico',
     end: '.',
+    bodyFatBefore: ' Si quieres una estimación del porcentaje de grasa a partir de las medidas, abre la ',
+    bodyFat: 'calculadora de grasa corporal',
+    bodyFatAfter: '.',
   },
 };
 

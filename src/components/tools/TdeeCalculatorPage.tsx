@@ -231,6 +231,15 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
             {next.calorieDeficitAfter}
           </>
         ) : null}
+        {language === 'es' && next.bodyFat ? (
+          <>
+            {next.bodyFatBefore}
+            <Link href="/es/body-fat-calculator" className={linkClass}>
+              {next.bodyFat}
+            </Link>
+            {next.bodyFatAfter}
+          </>
+        ) : null}
       </p>
     </section>
   );
