@@ -5,11 +5,14 @@ import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
 import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
 import { TdeeCalculator } from '@/components/tools/TdeeCalculator';
+import { StoreBadges } from '@/components/ui/StoreBadges';
+import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
 import { calculatorStructuredData } from '@/lib/calculator-structured-data';
-import { quizEntryUrl } from '@/lib/constants';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY, TDEE_SOURCES, type TdeeGuide } from '@/lib/tdee-content';
 import { tdeeNextHrefs } from '@/lib/tdee-next';
+
+const sectionHeadingClass = 'scroll-mt-6 font-display text-2xl font-bold text-foreground';
 
 const linkClass =
   'font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2';
@@ -32,9 +35,8 @@ function structuredData(language: HomeLanguage) {
  */
 export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
   const copy = TDEE_COPY[language];
+  const downloadCta = CALCULATOR_DOWNLOAD_CTA[language];
   const guide = copy.guide;
-  // The quiz exists in Vietnamese and English; the other languages go to the English one.
-  const quizUrl = quizEntryUrl(language === 'vi' ? 'vi' : 'en');
 
   return (
     <div className="bg-[#EEF4F0]">
@@ -58,7 +60,9 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
             {guide ? <MeaningSection guide={guide} /> : null}
 
             <section className={guide ? 'mt-10' : undefined}>
-              <h2 className="font-display text-2xl font-bold text-foreground">{copy.how.title}</h2>
+              <h2 id="how-it-works" className={sectionHeadingClass}>
+                {copy.how.title}
+              </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
                 {copy.how.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -76,7 +80,9 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
             />
 
             <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-foreground">{copy.limits.title}</h2>
+              <h2 id="limits" className={sectionHeadingClass}>
+                {copy.limits.title}
+              </h2>
               <p className="mt-4 text-base leading-relaxed text-muted">{copy.limits.text}</p>
             </section>
 
@@ -87,14 +93,14 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
           </div>
 
           <aside className="h-fit rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 sm:p-8">
-            <h2 className="font-display text-xl font-bold text-foreground">{copy.cta.title}</h2>
-            <p className="mt-3 text-base leading-relaxed text-muted">{copy.cta.text}</p>
-            <a
-              href={quizUrl}
-              className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-primary-forest px-6 text-base font-semibold text-white transition-colors hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
-            >
-              {copy.cta.button}
-            </a>
+            <h2 id="download-app" className="scroll-mt-6 font-display text-xl font-bold text-foreground">
+              {downloadCta.title}
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-muted">{downloadCta.text}</p>
+            <p className="mt-6 text-sm font-medium text-foreground">{downloadCta.button}</p>
+            <div className="mt-3">
+              <StoreBadges size="sm" placement="calculator_sidebar" />
+            </div>
           </aside>
         </div>
       </div>
@@ -105,7 +111,9 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
 function MeaningSection({ guide }: { guide: TdeeGuide }) {
   return (
     <section>
-      <h2 className="font-display text-2xl font-bold text-foreground">{guide.meaningTitle}</h2>
+      <h2 id="what-it-means" className={sectionHeadingClass}>
+        {guide.meaningTitle}
+      </h2>
       <p className="mt-4 text-base leading-relaxed text-muted">{guide.meaning}</p>
     </section>
   );
@@ -114,7 +122,9 @@ function MeaningSection({ guide }: { guide: TdeeGuide }) {
 function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
   return (
     <>
-      <h2 className="mt-10 font-display text-2xl font-bold text-foreground">{guide.activityTitle}</h2>
+      <h2 id="activity-levels" className="mt-10 scroll-mt-6 font-display text-2xl font-bold text-foreground">
+        {guide.activityTitle}
+      </h2>
       <p className="mt-4 text-base leading-relaxed text-muted">{guide.activityIntro}</p>
       <div className="mt-4 overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white">
         <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
@@ -151,14 +161,18 @@ function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
       </div>
       <p className="mt-4 text-base leading-relaxed text-muted">{guide.activityNote}</p>
 
-      <h2 className="mt-10 font-display text-2xl font-bold text-foreground">{guide.exampleTitle}</h2>
+      <h2 id="worked-example" className="mt-10 scroll-mt-6 font-display text-2xl font-bold text-foreground">
+        {guide.exampleTitle}
+      </h2>
       <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
         {guide.example.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
 
-      <h2 className="mt-10 font-display text-2xl font-bold text-foreground">{guide.useTitle}</h2>
+      <h2 id="how-to-use" className="mt-10 scroll-mt-6 font-display text-2xl font-bold text-foreground">
+        {guide.useTitle}
+      </h2>
       <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
         {guide.use.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -171,7 +185,9 @@ function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
 function FaqSection({ guide }: { guide: TdeeGuide }) {
   return (
     <section className="mt-10">
-      <h2 className="font-display text-2xl font-bold text-foreground">{guide.faqTitle}</h2>
+      <h2 id="faq" className={sectionHeadingClass}>
+        {guide.faqTitle}
+      </h2>
       <div className="mt-4 space-y-6">
         {guide.faq.map((item) => (
           <div key={item.question}>
@@ -189,7 +205,9 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
   const hrefs = tdeeNextHrefs(language);
   return (
     <section className="mt-10">
-      <h2 className="font-display text-2xl font-bold text-foreground">{guide.nextTitle}</h2>
+      <h2 id="next-steps" className={sectionHeadingClass}>
+        {guide.nextTitle}
+      </h2>
       <p className="mt-4 text-base leading-relaxed text-muted">
         {next.before}
         <Link href={hrefs.macro} className={linkClass}>

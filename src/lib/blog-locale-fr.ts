@@ -104,7 +104,7 @@ export const FR_BLOG_LOCALE: BlogLocaleConfig = {
     appCtaTitle: 'Envie de savoir combien de calories contient votre repas ?',
     appCtaBody:
       'Prenez une photo, scannez un code-barres ou saisissez le plat : Nutree estime les calories et les macros, puis ajuste vos objectifs selon vos progrès.',
-    appCtaButton: 'Créer mon programme',
+    appCtaButton: 'Télécharger l’app Nutree',
     readThisArticle: 'Lire cet article en français',
     disclaimerEnd: '.',
   },

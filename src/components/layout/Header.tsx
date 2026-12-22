@@ -87,6 +87,7 @@ export function Header() {
                 href={SITE_CONFIG.stores.appStore}
                 aria-label={t.common.appStoreDownloadLabel}
                 className={pillClass}
+                data-cta-placement="header"
               >
                 <AppleIcon className="h-4 w-4" />
                 <span className="hidden xl:inline">App Store</span>
@@ -95,6 +96,7 @@ export function Header() {
                 href={SITE_CONFIG.stores.googlePlay}
                 aria-label={t.common.googlePlayDownloadLabel}
                 className={pillClass}
+                data-cta-placement="header"
               >
                 <AndroidIcon className="h-4 w-4" />
                 <span className="hidden xl:inline">Google Play</span>

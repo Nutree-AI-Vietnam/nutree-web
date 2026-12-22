@@ -106,7 +106,7 @@ export function Footer() {
               <span>{LEGAL_COMPANY.email}</span>
             </a>
             <div className="pt-1">
-              <StoreBadges size="sm" />
+              <StoreBadges size="sm" placement="footer" />
             </div>
           </div>
 

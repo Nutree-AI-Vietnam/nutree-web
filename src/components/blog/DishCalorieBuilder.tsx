@@ -1,9 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { StoreBadges } from '@/components/ui/StoreBadges';
 import type { BlogLocale } from '@/lib/blog-locales';
 import { cn } from '@/lib/cn';
-import { SITE_CONFIG } from '@/lib/constants';
 
 export interface DishCalorieBuilderProps {
   /** Dish name shown in the widget heading, e.g. "Cơm tấm" or "Beef pho". */
@@ -67,7 +67,7 @@ const COPY: Record<BlogLocale, LocaleCopy> = {
     carbs: 'Carb',
     fat: 'Chất béo',
     reset: 'Đặt lại',
-    cta: 'Chụp ảnh bữa thật để Nutree tính chính xác hơn →',
+    cta: 'Tải ứng dụng Nutree để ghi bữa thật từ ảnh',
     defaultNote: 'Số liệu ước tính theo bảng thành phần trong bài; khẩu phần thực tế thay đổi theo từng quán.',
     numberLocale: 'vi-VN',
   },
@@ -82,7 +82,7 @@ const COPY: Record<BlogLocale, LocaleCopy> = {
     carbs: 'Carbs',
     fat: 'Fat',
     reset: 'Reset',
-    cta: 'Snap your real meal with Nutree for a closer estimate →',
+    cta: 'Download the Nutree app to log your real meal from a photo',
     defaultNote: 'Estimates follow the sourced figures in this article; real portions vary by shop.',
     numberLocale: 'en-US',
   },
@@ -97,7 +97,7 @@ const COPY: Record<BlogLocale, LocaleCopy> = {
     carbs: '炭水化物',
     fat: '脂質',
     reset: 'リセット',
-    cta: 'Nutreeで実物の写真を撮影して記録する →',
+    cta: 'Nutreeアプリをダウンロードして、実際の食事を写真で記録する',
     defaultNote: '記事内の出典データに基づく目安です。実際の量は店舗や調理法で変わります。',
     numberLocale: 'ja-JP',
   },
@@ -112,7 +112,7 @@ const COPY: Record<BlogLocale, LocaleCopy> = {
     carbs: 'Carbohidratos',
     fat: 'Grasa',
     reset: 'Restablecer',
-    cta: 'Escanea tu plato real con Nutree →',
+    cta: 'Descarga la app Nutree para registrar tu plato real',
     defaultNote: 'Estimación basada en las fuentes del artículo; las porciones reales varían según la receta.',
     numberLocale: 'es-ES',
   },
@@ -127,7 +127,7 @@ const COPY: Record<BlogLocale, LocaleCopy> = {
     carbs: 'Glucides',
     fat: 'Lipides',
     reset: 'Réinitialiser',
-    cta: 'Photographiez votre vrai plat avec Nutree →',
+    cta: 'Téléchargez l’app Nutree pour photographier votre vrai plat',
     defaultNote: 'Estimation issue des sources de l’article ; les portions réelles varient selon la préparation.',
     numberLocale: 'fr-FR',
   },
@@ -142,7 +142,7 @@ const COPY: Record<BlogLocale, LocaleCopy> = {
     carbs: 'Kohlenhydrate',
     fat: 'Fett',
     reset: 'Zurücksetzen',
-    cta: 'Eigene Mahlzeit mit Nutree per Foto erfassen →',
+    cta: 'Nutree-App herunterladen und die echte Mahlzeit per Foto erfassen',
     defaultNote: 'Schätzung auf Basis der Quellen im Artikel; tatsächliche Portionen variieren je nach Zubereitung.',
     numberLocale: 'de-DE',
   },
@@ -157,7 +157,7 @@ const COPY: Record<BlogLocale, LocaleCopy> = {
     carbs: '碳水',
     fat: '脂肪',
     reset: '重置',
-    cta: '用 Nutree 拍下真实餐食估算热量 →',
+    cta: '下载 Nutree 应用，拍下真实餐食来记录热量',
     defaultNote: '基于文中来源数据估算，实际热量会因餐厅配方与份量而异。',
     numberLocale: 'zh-Hans-CN',
   },
@@ -404,14 +404,10 @@ export function DishCalorieBuilder({
         </div>
       )}
 
-      <div className="mt-5 flex flex-col gap-2 border-t border-border/80 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 flex flex-col gap-3 border-t border-border/80 pt-4">
         <p className="text-xs leading-relaxed text-muted">{note || copy.defaultNote}</p>
-        <a
-          href={SITE_CONFIG.quizUrl}
-          className="inline-flex shrink-0 items-center text-xs font-semibold text-primary-forest underline decoration-primary-teal decoration-2 underline-offset-4 transition-colors hover:text-primary-emerald sm:text-sm"
-        >
-          {copy.cta}
-        </a>
+        <p className="text-xs font-semibold text-primary-forest sm:text-sm">{copy.cta}</p>
+        <StoreBadges size="sm" placement="dish_builder" />
       </div>
     </section>
   );

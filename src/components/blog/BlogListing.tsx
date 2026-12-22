@@ -99,7 +99,7 @@ export function BlogListing({ locale, posts, page, category, getPagePath }: Blog
           />
         </div>
       </div>
-      <BlogCta />
+      <BlogCta locale={locale} placement="blog_listing_end" />
     </>
   );
 }

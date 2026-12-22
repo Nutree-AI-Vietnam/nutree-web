@@ -5,13 +5,16 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
 import { RelatedCalculators } from '@/components/tools/RelatedCalculators';
+import { StoreBadges } from '@/components/ui/StoreBadges';
+import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
 import { calculatorStructuredData } from '@/lib/calculator-structured-data';
 import type { CalculatorTool } from '@/lib/calculator-tools';
 import type { CalculatorSource, FaqItem } from '@/lib/calculators/types';
-import { quizEntryUrl } from '@/lib/constants';
 import { isEmbedTool } from '@/lib/embed-snippet';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY } from '@/lib/tdee-content';
+
+const sectionHeadingClass = 'scroll-mt-6 font-display text-2xl font-bold text-foreground';
 
 interface ShellCopy {
   metaDescription: string;
@@ -45,8 +48,7 @@ export function CalculatorPageShell({
   extra?: ReactNode;
 }) {
   const shared = TDEE_COPY[language];
-  // The quiz exists in Vietnamese and English; the other languages go to the English one.
-  const quizUrl = quizEntryUrl(language === 'vi' ? 'vi' : 'en');
+  const downloadCta = CALCULATOR_DOWNLOAD_CTA[language];
 
   return (
     <div className="bg-[#EEF4F0]">
@@ -74,7 +76,9 @@ export function CalculatorPageShell({
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
           <div className="max-w-2xl">
             <section>
-              <h2 className="font-display text-2xl font-bold text-foreground">{copy.how.title}</h2>
+              <h2 id="how-it-works" className={sectionHeadingClass}>
+                {copy.how.title}
+              </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
                 {copy.how.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{renderLinkedText(paragraph)}</p>
@@ -89,12 +93,16 @@ export function CalculatorPageShell({
             </section>
 
             <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-foreground">{copy.limits.title}</h2>
+              <h2 id="limits" className={sectionHeadingClass}>
+                {copy.limits.title}
+              </h2>
               <p className="mt-4 text-base leading-relaxed text-muted">{copy.limits.text}</p>
             </section>
 
             <section className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-foreground">{copy.faqTitle}</h2>
+              <h2 id="faq" className={sectionHeadingClass}>
+                {copy.faqTitle}
+              </h2>
               <div className="mt-4 space-y-6">
                 {copy.faq.map((item) => (
                   <div key={item.question}>
@@ -113,14 +121,14 @@ export function CalculatorPageShell({
           </div>
 
           <aside className="h-fit rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 sm:p-8">
-            <h2 className="font-display text-xl font-bold text-foreground">{shared.cta.title}</h2>
-            <p className="mt-3 text-base leading-relaxed text-muted">{shared.cta.text}</p>
-            <a
-              href={quizUrl}
-              className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-primary-forest px-6 text-base font-semibold text-white transition-colors hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
-            >
-              {shared.cta.button}
-            </a>
+            <h2 id="download-app" className="scroll-mt-6 font-display text-xl font-bold text-foreground">
+              {downloadCta.title}
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-muted">{downloadCta.text}</p>
+            <p className="mt-6 text-sm font-medium text-foreground">{downloadCta.button}</p>
+            <div className="mt-3">
+              <StoreBadges size="sm" placement="calculator_sidebar" />
+            </div>
           </aside>
         </div>
       </div>
