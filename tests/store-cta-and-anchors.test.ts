@@ -5,6 +5,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { AppCta } from '../src/components/blog/AppCta';
 import { BlogCta } from '../src/components/blog/BlogCta';
 import { DishCalorieBuilder } from '../src/components/blog/DishCalorieBuilder';
+import { HomePage } from '../src/components/home/HomePage';
+import { FinalCTA } from '../src/components/sections/FinalCTA';
+import { HeroV2 } from '../src/components/sections/Hero';
 import { BmiCalculatorPage } from '../src/components/tools/BmiCalculatorPage';
 import { MealPlanPage } from '../src/components/tools/MealPlanPage';
 import { SleepCalculatorPage } from '../src/components/tools/SleepCalculatorPage';
@@ -53,6 +56,21 @@ function assertStoreCtas(html: string, placement: string, label: string) {
     assert.match(tag, new RegExp(`data-cta-placement="${placement}"`), `${label} placement`);
   }
   assert.equal(html.includes(QUIZ_HOST), false, `${label} still links to the quiz`);
+}
+
+function assertStorePlacements(html: string, placement: string, label: string) {
+  const anchors = storeAnchors(html);
+  assert.ok(
+    anchors.some((tag) => tag.includes(APP_STORE)),
+    `${label} missing App Store link`,
+  );
+  assert.ok(
+    anchors.some((tag) => tag.includes(GOOGLE_PLAY)),
+    `${label} missing Google Play link`,
+  );
+  for (const tag of anchors) {
+    assert.match(tag, new RegExp(`data-cta-placement="${placement}"`), `${label} placement`);
+  }
 }
 
 function fakeAnchor(matches: Record<string, string | null>): PlacementNode {
@@ -175,9 +193,14 @@ test('store click helpers derive page_type, placement and locale', () => {
   assert.equal(pageTypeFromPathname('/tools'), 'calculator');
   assert.equal(pageTypeFromPathname('/thuc-don-giam-can'), 'calculator');
 
-  assert.equal(pageTypeFromPathname('/'), 'other');
-  assert.equal(pageTypeFromPathname('/en'), 'other');
+  assert.equal(pageTypeFromPathname('/'), 'home');
+  assert.equal(pageTypeFromPathname('/en'), 'home');
+  assert.equal(pageTypeFromPathname('/es'), 'home');
+  assert.equal(pageTypeFromPathname('/ja/'), 'home');
+  assert.equal(pageTypeFromPathname('/zh-tw'), 'home');
   assert.equal(pageTypeFromPathname('/faq'), 'other');
+  assert.equal(pageTypeFromPathname('/es/tdee-calculator'), 'calculator');
+  assert.equal(pageTypeFromPathname('/es/blog'), 'blog');
 
   assert.equal(
     placementFromAnchor(
@@ -195,4 +218,40 @@ test('store click helpers derive page_type, placement and locale', () => {
   assert.equal(localeFromDocumentLang('en'), 'en');
   assert.equal(localeFromDocumentLang(''), 'vi');
   assert.equal(localeFromDocumentLang(undefined), 'vi');
+});
+
+test('homepage store badges use home placements and keep quiz CTAs', () => {
+  const hero = renderToStaticMarkup(createElement(HeroV2));
+  assertStorePlacements(hero, 'home_hero', 'home hero');
+  assert.equal(hero.includes(QUIZ_HOST), true, 'home hero still links to the quiz');
+
+  const bottom = renderToStaticMarkup(createElement(FinalCTA, { storePlacement: 'home_bottom' }));
+  assertStorePlacements(bottom, 'home_bottom', 'home bottom');
+  assert.equal(bottom.includes(QUIZ_HOST), true, 'home bottom still links to the quiz');
+
+  const home = renderToStaticMarkup(createElement(HomePage, { language: 'vi' }));
+  const homeEs = renderToStaticMarkup(createElement(HomePage, { language: 'es' }));
+  for (const [html, label] of [
+    [home, 'vi home'],
+    [homeEs, 'es home'],
+  ] as const) {
+    const anchors = storeAnchors(html);
+    assert.ok(anchors.some((tag) => tag.includes('data-cta-placement="home_hero"')), `${label} hero placement`);
+    assert.ok(anchors.some((tag) => tag.includes('data-cta-placement="home_bottom"')), `${label} bottom placement`);
+    assert.ok(anchors.some((tag) => tag.includes('data-cta-placement="home_social"')), `${label} social placement`);
+    assert.equal(
+      anchors.some((tag) => !/data-cta-placement="(home_hero|home_bottom|home_social)"/.test(tag)),
+      false,
+      `${label} unexpected store placement`,
+    );
+    assert.equal(html.includes(QUIZ_HOST), true, `${label} still links to the quiz`);
+    assertUniqueIds(html, label);
+  }
+
+  const scannerBottom = renderToStaticMarkup(createElement(FinalCTA));
+  const scannerAnchors = storeAnchors(scannerBottom);
+  assert.ok(scannerAnchors.length >= 2, 'scanner FinalCTA still shows store badges');
+  for (const tag of scannerAnchors) {
+    assert.equal(tag.includes('data-cta-placement="home_bottom"'), false, 'scanner FinalCTA is not tagged as home');
+  }
 });
