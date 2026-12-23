@@ -145,6 +145,30 @@ export const EMAIL_QUIZZES: EmailQuiz[] = [
     readMore: { href: '/blog/mon-viet-duoc-log-nhieu-nhat', label: 'Xem calo của 30 món Việt được ghi nhiều nhất' },
     defaultSource: 'email_edu_noel',
   },
+  {
+    slug: 'to-pho-bang-may-qua-trung',
+    question: 'Một tô phở bò có lượng đạm bằng mấy quả trứng gà?',
+    answers: {
+      q2: '2 quả',
+      q3: '3 quả',
+      q4: '4 quả',
+    },
+    verdict: 'Hơn 4 quả',
+    description: 'Đáp án câu đố trong email Nutree: một tô phở bò có lượng đạm bằng mấy quả trứng gà.',
+    paragraphs: [
+      'Một tô phở bò có chừng 28 đến 32 g đạm. Một quả trứng gà luộc có hơn 6 g. Vậy là hơn 4 quả.',
+      'Phần lớn đạm đến từ thịt bò, còn bánh phở chủ yếu là tinh bột.',
+      'Quán cho nhiều thịt hay ít thịt thì số này cũng đổi theo.',
+    ],
+    tryThis: {
+      title: 'Lần tới đi ăn phở',
+      body: 'Gọi phở tái, xin thêm chút thịt, ăn kèm rau với giá. Hôm nào bận thì 2 quả trứng luộc với ly sữa đậu nành cũng được khoảng 20 g đạm.',
+    },
+    appNote: 'Muốn biết bữa khác có bao nhiêu đạm thì chụp một tấm, Nutree tính giúp. Phần này nằm trong gói trả phí.',
+    healthNote: 'Đang có bệnh thận, bệnh gan, tiểu đường, mang bầu, cho con bú hay đang điều trị bệnh thì hỏi bác sĩ trước khi ăn nhiều đạm nha.',
+    readMore: { href: '/blog/mon-an-sang-giau-protein', label: 'Xem 10 món sáng nhiều đạm kiểu Việt' },
+    defaultSource: 'email_edu_photrung',
+  },
 ];
 
 export function emailQuizPath(slug: string): string {
