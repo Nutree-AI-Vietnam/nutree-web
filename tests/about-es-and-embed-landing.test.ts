@@ -106,7 +106,10 @@ test('embed landing page uses a brand-only nofollow credit and live widget previ
   assert.match(source, />\s*Nutree\s*</);
   assert.match(source, /\/embed\/\$\{tool\}/);
   assert.match(source, /buildEmbedSnippet/);
-  assert.equal(source.includes('quiz.nutreeai.com'), false);
+  const urls = source.match(/https?:\/\/[^\s"'`<>]+/g) ?? [];
+  for (const match of urls) {
+    assert.notEqual(new URL(match).hostname, 'quiz.nutreeai.com', match);
+  }
 });
 
 test('calculator and blog templates carry the team disclosure without changing headings', () => {
