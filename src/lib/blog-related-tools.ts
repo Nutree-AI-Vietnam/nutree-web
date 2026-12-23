@@ -145,19 +145,21 @@ const VI_CALORIE_POSTS: Record<string, RelatedToolBlockCopy> = {
     ]
   ),
   'trung-vit-lon-bao-nhieu-calo': calorieBlock(
-    'Một quả trứng vịt lộn có cả calo và đạm. Đặt quả trứng vào {0} và phần đạm vào {1}. Ảnh đĩa trứng thì {2} đọc giúp.',
+    'Một quả trứng vịt lộn có cả calo và đạm. Đặt quả trứng vào {0} và phần đạm vào {1}. Ảnh đĩa trứng thì {2} đọc giúp. So trứng với các món sáng khác ở {3}.',
     [
       { href: TDEE, anchor: 'nhu cầu calo theo vận động' },
       { href: PROTEIN, anchor: 'protein mỗi ký cân nặng' },
       { href: SCAN, anchor: 'app ước tính calo từ hình món' },
+      BREAKFAST_VI,
     ]
   ),
   'banh-bao-bao-nhieu-calo': calorieBlock(
-    'Chiếc bánh bao nhân thịt gói cả vỏ bột và phần nhân. So chiếc bánh với {0}, nhân thịt với {1}, và ảnh chiếc bánh với {2}.',
+    'Chiếc bánh bao nhân thịt gói cả vỏ bột và phần nhân. So chiếc bánh với {0}, nhân thịt với {1}, và ảnh chiếc bánh với {2}. So bánh với các món sáng khác ở {3}.',
     [
       { href: TDEE, anchor: 'mục tiêu năng lượng mỗi ngày' },
       { href: PROTEIN, anchor: 'tính protein theo nhóm và cân nặng' },
       { href: SCAN, anchor: 'ước tính calo từ ảnh bánh' },
+      BREAKFAST_VI,
     ]
   ),
   'banh-cuon-bao-nhieu-calo': calorieBlock(
@@ -213,27 +215,30 @@ const VI_CALORIE_POSTS: Record<string, RelatedToolBlockCopy> = {
     ]
   ),
   'tra-sua-tran-chau-bao-nhieu-calo': calorieBlock(
-    'Ly trà sữa dễ uống ngoài bữa, nên cộng vào {0} chứ đừng để nó đứng riêng. Nếu bạn đang theo dõi cân nặng, {1} là một số đo khác với calo của ly. Ảnh ly trên tay ước tính bằng {2}.',
+    'Ly trà sữa dễ uống ngoài bữa, nên cộng vào {0} chứ đừng để nó đứng riêng. Nếu bạn đang theo dõi cân nặng, {1} là một số đo khác với calo của ly. Ảnh ly trên tay ước tính bằng {2}. So ly với các món sáng khác ở {3}.',
     [
       { href: TDEE, anchor: 'ngân sách năng lượng mỗi ngày' },
       { href: BMI, anchor: 'chỉ số khối cơ thể' },
       { href: SCAN, anchor: 'ước tính calo từ ảnh đồ uống' },
+      BREAKFAST_VI,
     ]
   ),
   'ca-phe-sua-da-bao-nhieu-calo': calorieBlock(
-    'Phần lớn calo của ly cà phê sữa nằm ở sữa đặc. Đặt ly đó vào {0}. Cân nặng là chuyện khác, xem {1}. Ảnh ly chưa khuấy vẫn ước tính được với {2}.',
+    'Phần lớn calo của ly cà phê sữa nằm ở sữa đặc. Đặt ly đó vào {0}. Cân nặng là chuyện khác, xem {1}. Ảnh ly chưa khuấy vẫn ước tính được với {2}. So ly với các món sáng khác ở {3}.',
     [
       { href: TDEE, anchor: 'công cụ tính năng lượng tiêu hao mỗi ngày' },
       { href: BMI, anchor: 'tính chỉ số BMI' },
       { href: SCAN, anchor: 'quét ảnh thức ăn và đồ uống' },
+      BREAKFAST_VI,
     ]
   ),
   'xoi-bao-nhieu-calo': calorieBlock(
-    'Gói xôi đổi calo theo topping hơn là theo nếp. So gói với {0}. Nếu bạn đang xem cân nặng chứ không chỉ một bữa, {1} tính từ chiều cao và cân. Ảnh gói xôi ước tính bằng {2}.',
+    'Gói xôi đổi calo theo topping hơn là theo nếp. So gói với {0}. Nếu bạn đang xem cân nặng chứ không chỉ một bữa, {1} tính từ chiều cao và cân. Ảnh gói xôi ước tính bằng {2}. So gói với các món sáng khác ở {3}.',
     [
       { href: TDEE, anchor: 'calo bạn đốt trong ngày' },
       { href: BMI, anchor: 'công cụ tính BMI' },
       { href: SCAN, anchor: 'quét calo của món ăn từ ảnh' },
+      BREAKFAST_VI,
     ]
   ),
   'com-chien-bao-nhieu-calo': calorieBlock(

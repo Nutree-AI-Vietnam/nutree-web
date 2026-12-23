@@ -29,7 +29,11 @@ test('related tool blocks stay within four unique links and only target indexabl
       block.links.forEach((_, index) => assert.ok(block.template.includes(`{${index}}`), `${locale}:${post.slug}`));
       assert.equal(block.template.includes(`{${block.links.length}}`), false, `${locale}:${post.slug}`);
       for (const link of block.links) {
-        assert.equal(link.href.includes('quiz.nutreeai.com'), false, link.href);
+        assert.equal(
+          new URL(link.href, 'https://nutreeai.com').hostname !== 'quiz.nutreeai.com',
+          true,
+          link.href
+        );
         assert.equal(/\b(free|gratis|miễn phí)\b/i.test(`${link.anchor} ${block.template} ${block.heading}`), false);
         assert.ok(urls.has(link.href), `${locale}:${post.slug} missing sitemap ${link.href}`);
         const first = link.href.split('/')[1];

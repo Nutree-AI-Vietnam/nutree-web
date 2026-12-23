@@ -115,6 +115,11 @@ test('every Vietnamese calorie post links TDEE, the scanner, and at most four re
     'banh-cuon-bao-nhieu-calo',
     'hu-tieu-bao-nhieu-calo',
     'bun-bo-hue-bao-nhieu-calo',
+    'ca-phe-sua-da-bao-nhieu-calo',
+    'xoi-bao-nhieu-calo',
+    'banh-bao-bao-nhieu-calo',
+    'trung-vit-lon-bao-nhieu-calo',
+    'tra-sua-tran-chau-bao-nhieu-calo',
   ]) {
     const links = relatedToolBlock('vi', slug)?.links ?? [];
     assert.ok(links.some((link) => link.href === '/blog/mon-an-sang-it-calo' && link.anchor === breakfast), slug);
