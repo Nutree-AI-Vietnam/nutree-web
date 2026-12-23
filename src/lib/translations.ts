@@ -389,7 +389,7 @@ export const translations: Record<Locale, TranslationStrings> = {
     },
     cookies: {
       title: 'Cookies',
-      body: 'We use cookies from TikTok, PostHog and Google to measure visits and improve our ads. They stay off unless you allow them.',
+      body: 'PostHog measures visits by default so we can improve the site. TikTok and Google cookies for ads stay off unless you allow them. Reject turns visit measurement off.',
       privacy: 'Privacy Policy',
       reject: 'Reject',
       accept: 'Allow cookies',
@@ -785,7 +785,7 @@ export const translations: Record<Locale, TranslationStrings> = {
     },
     cookies: {
       title: 'Cookie',
-      body: 'Nutree dùng cookie của TikTok, PostHog và Google để đo lượt truy cập và cải thiện quảng cáo. Cookie chỉ bật khi bạn cho phép.',
+      body: 'PostHog đo lượt truy cập theo mặc định để Nutree cải thiện trang. Cookie TikTok và Google cho quảng cáo chỉ bật khi bạn cho phép. Từ chối sẽ tắt đo lượt truy cập.',
       privacy: 'Chính sách bảo mật',
       reject: 'Từ chối',
       accept: 'Cho phép cookie',

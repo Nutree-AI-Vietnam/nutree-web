@@ -50,14 +50,33 @@ function run(calls: AnalyticsCall[]) {
 
 const user = { id: 'person-1' };
 
-test('mocked analytics stay idle before a choice and on reject when nothing is loaded', () => {
-  assert.deepEqual(optionalAnalyticsCalls(null, { posthogLoaded: false, googleLoaded: false }, user), []);
-  assert.deepEqual(run([]).log, []);
+test('mocked PostHog starts before a choice; Google Ads and reject stay idle when nothing is loaded', () => {
+  const undecided = optionalAnalyticsCalls(null, { posthogLoaded: false, googleLoaded: false }, user);
+  const started = run(undecided);
+  assert.deepEqual(started.log, [
+    'posthog.init',
+    'posthog.startSessionRecording',
+    'posthog.identify',
+  ]);
+  assert.equal(started.log.includes('google.config'), false);
+
   const denied = optionalAnalyticsCalls('denied', { posthogLoaded: false, googleLoaded: false }, user);
   assert.deepEqual(denied, []);
   assert.equal(run(denied).log.includes('posthog.identify'), false);
   assert.equal(run(denied).log.includes('posthog.init'), false);
   assert.equal(run(denied).log.includes('google.config'), false);
+});
+
+test('mocked reject after the default PostHog start opts out without identifying', () => {
+  const started = run(optionalAnalyticsCalls(null, { posthogLoaded: false, googleLoaded: false }, user));
+  const withdrawn = optionalAnalyticsCalls('denied', {
+    posthogLoaded: started.posthog.loaded,
+    googleLoaded: started.google.loaded,
+  }, user);
+  const stopped = run(withdrawn);
+  assert.deepEqual(stopped.log, ['posthog.stopSessionRecording', 'posthog.optOut']);
+  assert.equal(stopped.log.includes('posthog.identify'), false);
+  assert.equal(stopped.log.includes('google.deny'), false);
 });
 
 test('mocked allow starts recording and identify, and withdraw stops them without identifying', () => {
