@@ -2,7 +2,12 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import { SITE_CONFIG } from '@/lib/constants';
-import { readConsentCookie } from '@/lib/cookie-consent';
+import {
+  COOKIE_CONSENT_NAME,
+  posthogCaptureAllowed,
+  readConsentCookie,
+  resolveStoredConsent,
+} from '@/lib/cookie-consent';
 import {
   getCookieConsentServerSnapshot,
   getCookieConsentSnapshot,
@@ -88,17 +93,28 @@ function captureLandingAttribution() {
   }
 }
 
-/** Reports a click through to the quiz only after optional measurement was allowed. */
+function currentConsent() {
+  try {
+    return resolveStoredConsent(
+      document.cookie,
+      window.localStorage.getItem(COOKIE_CONSENT_NAME)
+    );
+  } catch {
+    return resolveStoredConsent(document.cookie, null);
+  }
+}
+
+/** Reports a quiz click to PostHog unless the visitor rejected cookies. Google Ads still waits for Allow. */
 function reportQuizClick(attribution: Attribution) {
-  if (readConsentCookie(document.cookie) !== 'accepted') return;
-  if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
+  const choice = currentConsent();
+  if (posthogCaptureAllowed(choice) && process.env.NEXT_PUBLIC_POSTHOG_KEY) {
     void import('posthog-js').then(({ default: posthog }) => {
       if (posthog.__loaded) {
         posthog.capture('quiz_cta_click', { from_path: window.location.pathname, ...attribution });
       }
     });
   }
-  if (GOOGLE_ADS_ID && GOOGLE_ADS_QUIZ_LABEL) {
+  if (readConsentCookie(document.cookie) === 'accepted' && GOOGLE_ADS_ID && GOOGLE_ADS_QUIZ_LABEL) {
     window.gtag?.('event', 'conversion', {
       send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_QUIZ_LABEL}`,
       transport_type: 'beacon',
@@ -106,14 +122,14 @@ function reportQuizClick(attribution: Attribution) {
   }
 }
 
-/** Reports a click to App Store or Google Play only after optional measurement was allowed. */
+/** Reports a click to App Store or Google Play unless the visitor rejected cookies. */
 function reportStoreClick(
   store: StorePlatform,
   href: string,
   attribution: Attribution,
   anchor: HTMLAnchorElement
 ) {
-  if (readConsentCookie(document.cookie) !== 'accepted') return;
+  if (!posthogCaptureAllowed(currentConsent())) return;
   if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
   void import('posthog-js').then(({ default: posthog }) => {
     if (posthog.__loaded) {

@@ -123,7 +123,7 @@ export const home: HomeOverrides = {
   },
   cookies: {
     title: 'Kuki',
-    body: 'Kami menggunakan kuki daripada TikTok, PostHog dan Google untuk mengukur lawatan dan menambah baik iklan kami. Kuki ini kekal dimatikan melainkan anda membenarkannya.',
+    body: 'PostHog mengukur lawatan secara lalai untuk menambah baik laman. Kuki TikTok dan Google untuk iklan kekal dimatikan melainkan anda membenarkannya. Tolak akan mematikan ukuran lawatan.',
     privacy: 'Dasar Privasi',
     reject: 'Tolak',
     accept: 'Benarkan kuki',

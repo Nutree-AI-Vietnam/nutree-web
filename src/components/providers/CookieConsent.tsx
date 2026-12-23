@@ -30,7 +30,7 @@ export function CookieConsent() {
   if (isAdmin || !hydrated || !bannerOpen) return null;
 
   // A small card in the bottom-left corner on wider screens and a slim bar on phones, so it does
-  // not cover the page. Reject and Allow carry the same weight; nothing loads until one is chosen.
+  // not cover the page. PostHog starts by default; Reject opts out. TikTok and Google stay off until Allow.
   return (
     <section
       aria-label={t.cookies.title}
