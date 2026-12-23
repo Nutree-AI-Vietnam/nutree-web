@@ -16,6 +16,7 @@ import { CALCULATOR_DOWNLOAD_CTA } from '../src/lib/calculator-download-cta';
 import { CALCULATOR_LANGUAGES } from '../src/lib/calculator-tools';
 import { SITE_CONFIG } from '../src/lib/constants';
 import { MEAL_PLAN_COPY } from '../src/lib/meal-plan-content';
+import { hrefsFromHtml, parseLink } from './quiz-link';
 import {
   localeFromDocumentLang,
   pageTypeFromPathname,
@@ -25,7 +26,11 @@ import {
 
 const APP_STORE = SITE_CONFIG.stores.appStore;
 const GOOGLE_PLAY = SITE_CONFIG.stores.googlePlay;
-const QUIZ_HOST = 'quiz.nutreeai.com';
+const QUIZ_HOST = new URL(SITE_CONFIG.quizUrl).hostname;
+
+function htmlHasQuizHost(html: string): boolean {
+  return hrefsFromHtml(html).some((href) => parseLink(href.replace(/&amp;/g, '&'))?.hostname === QUIZ_HOST);
+}
 
 function idsFromHtml(html: string): string[] {
   return [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
@@ -55,7 +60,7 @@ function assertStoreCtas(html: string, placement: string, label: string) {
   for (const tag of anchors) {
     assert.match(tag, new RegExp(`data-cta-placement="${placement}"`), `${label} placement`);
   }
-  assert.equal(html.includes(QUIZ_HOST), false, `${label} still links to the quiz`);
+  assert.equal(htmlHasQuizHost(html), false, `${label} still links to the quiz`);
 }
 
 function assertStorePlacements(html: string, placement: string, label: string) {
@@ -223,11 +228,11 @@ test('store click helpers derive page_type, placement and locale', () => {
 test('homepage store badges use home placements and keep quiz CTAs', () => {
   const hero = renderToStaticMarkup(createElement(HeroV2));
   assertStorePlacements(hero, 'home_hero', 'home hero');
-  assert.equal(hero.includes(QUIZ_HOST), true, 'home hero still links to the quiz');
+  assert.equal(htmlHasQuizHost(hero), true, 'home hero still links to the quiz');
 
   const bottom = renderToStaticMarkup(createElement(FinalCTA, { storePlacement: 'home_bottom' }));
   assertStorePlacements(bottom, 'home_bottom', 'home bottom');
-  assert.equal(bottom.includes(QUIZ_HOST), true, 'home bottom still links to the quiz');
+  assert.equal(htmlHasQuizHost(bottom), true, 'home bottom still links to the quiz');
 
   const home = renderToStaticMarkup(createElement(HomePage, { language: 'vi' }));
   const homeEs = renderToStaticMarkup(createElement(HomePage, { language: 'es' }));
@@ -244,7 +249,7 @@ test('homepage store badges use home placements and keep quiz CTAs', () => {
       false,
       `${label} unexpected store placement`,
     );
-    assert.equal(html.includes(QUIZ_HOST), true, `${label} still links to the quiz`);
+    assert.equal(htmlHasQuizHost(html), true, `${label} still links to the quiz`);
     assertUniqueIds(html, label);
   }
 
