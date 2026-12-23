@@ -3,24 +3,34 @@ import type { HomeLanguage } from './intl-languages';
 import { LEGAL_COMPANY } from './legal-company';
 import { ORGANIZATION_ID, organization } from './structured-data';
 
-/** Vietnamese and English only. Other locales link here rather than to an untranslated page. */
-export const ABOUT_PATH = { vi: '/about', en: '/en/about' } as const;
+/** Vietnamese, English and Spanish. Other locales link to the English page. */
+export const ABOUT_PATH = { vi: '/about', en: '/en/about', es: '/es/about' } as const;
+
+export type AboutLanguage = keyof typeof ABOUT_PATH;
 
 export const ABOUT_ALTERNATES: Record<string, string> = {
   vi: ABOUT_PATH.vi,
   en: ABOUT_PATH.en,
+  es: ABOUT_PATH.es,
   'x-default': ABOUT_PATH.vi,
 };
 
-export function aboutPath(language: HomeLanguage): string {
-  return language === 'vi' ? ABOUT_PATH.vi : ABOUT_PATH.en;
+export function isAboutLanguage(language: string): language is AboutLanguage {
+  return language === 'vi' || language === 'en' || language === 'es';
 }
 
-export function aboutFromPath(pathname: string | null | undefined): 'vi' | 'en' | undefined {
+export function aboutPath(language: HomeLanguage): string {
+  if (language === 'vi') return ABOUT_PATH.vi;
+  if (language === 'es') return ABOUT_PATH.es;
+  return ABOUT_PATH.en;
+}
+
+export function aboutFromPath(pathname: string | null | undefined): AboutLanguage | undefined {
   if (!pathname) return undefined;
   const path = pathname.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
   if (path === ABOUT_PATH.vi) return 'vi';
   if (path === ABOUT_PATH.en) return 'en';
+  if (path === ABOUT_PATH.es) return 'es';
   return undefined;
 }
 
@@ -84,7 +94,15 @@ const COMPANY_LINES_EN = [
   `Support email: ${LEGAL_COMPANY.email}.`,
 ];
 
-export const ABOUT_COPY: Record<'vi' | 'en', AboutCopy> = {
+const COMPANY_LINES_ES = [
+  `${LEGAL_COMPANY.legalNameEn} (nombre comercial ${LEGAL_COMPANY.tradeName}).`,
+  `Número de identificación fiscal ${LEGAL_COMPANY.taxId}, expedido el ${LEGAL_COMPANY.taxIssuedDate} por ${LEGAL_COMPANY.taxIssuedPlaceEn}.`,
+  `Dirección: ${LEGAL_COMPANY.addressEn}.`,
+  `Representante en el registro mercantil: ${LEGAL_COMPANY.representative}.`,
+  `Correo de soporte: ${LEGAL_COMPANY.email}.`,
+];
+
+export const ABOUT_COPY: Record<AboutLanguage, AboutCopy> = {
   vi: {
     metaTitle: 'Về Nutree | Nutree',
     metaDescription:
@@ -139,9 +157,36 @@ export const ABOUT_COPY: Record<'vi' | 'en', AboutCopy> = {
     authorGap:
       'No individual author or specialist reviewer is named on this page. When a real person and role are confirmed, the name will be added. This page states no degree or credential.',
   },
+  es: {
+    metaTitle: 'Sobre Nutree | Nutree',
+    metaDescription:
+      'Nutree AI Vietnam desarrolla la app de nutrición Nutree. Esta página dice quién es la empresa, cómo se firman los artículos y de dónde salen las cifras de cada calculadora.',
+    h1: 'Sobre Nutree',
+    intro:
+      'Nutree es una aplicación de nutrición para iOS y Android, de la empresa que figura abajo. Esta página recoge lo ya publicado: la entidad jurídica, cómo se firman los artículos y cómo cada calculadora cita sus fuentes.',
+    companyTitle: 'Empresa',
+    company: COMPANY_LINES_ES,
+    productTitle: 'Producto',
+    product: [
+      'La app Nutree registra comidas, estima la energía y los macros, y ajusta los objetivos con las reglas de producto descritas en la página Ciencia y fuentes.',
+      'Las cifras de la app y de las calculadoras de esta web son estimaciones. No miden el metabolismo, no son un diagnóstico y no constituyen un plan de tratamiento.',
+    ],
+    calculatorsTitle: 'De dónde salen las cifras de las calculadoras',
+    calculators: [
+      'Cada calculadora de esta web indica su fórmula, sus límites y su lista de fuentes en la propia página. Las fuentes son documentos de salud pública o artículos publicados, abiertos en la página del organismo o de la editorial.',
+      'La página Ciencia y fuentes reúne cómo la app estima los objetivos y distingue qué parte es una regla de producto y qué parte es contexto de la literatura.',
+    ],
+    editorialTitle: 'Cómo se firman los artículos',
+    editorial: [
+      'Los artículos del blog se firman El equipo de Nutree. Es una firma compartida, no el nombre de un médico ni de un dietista-nutricionista.',
+      'Los textos de salud no prometen un resultado de tratamiento. Toda cifra de un artículo necesita una fuente. Las páginas de las calculadoras recuerdan que el resultado no es consejo médico.',
+    ],
+    authorGap:
+      'En esta página no figura el nombre de un autor ni de un revisor especialista. Cuando haya una persona real y un cargo confirmados, se añadirá el nombre. Esta página no indica ningún título ni credencial.',
+  },
 };
 
-export function aboutStructuredData(language: 'vi' | 'en') {
+export function aboutStructuredData(language: AboutLanguage) {
   const copy = ABOUT_COPY[language];
   const url = `${SITE_CONFIG.url}${ABOUT_PATH[language]}`;
   return {
