@@ -6,6 +6,7 @@ import {
   TOOLS_INDEX_PATHS,
 } from './calculator-tools';
 import { CALORIE_SCANNER_PATH, calorieScannerFromPath } from './calorie-scanner-content';
+import { EMAIL_QUIZ_BASE_PATH } from './email-quiz-content';
 import { EDITORIAL_PATH, editorialFromPath } from './editorial-paths';
 import { compareFromPath, compareIndexFromPath, compareSwitchTarget } from './compare/registry';
 import { HOME_PATH } from './home-language';
@@ -36,6 +37,7 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (pathname === '/delete-account') return 'vi';
   if (pathname === CALORIE_SCANNER_PATH.vi) return 'vi';
   if (pathname === '/thuc-don-giam-can') return 'vi';
+  if (pathname.startsWith(`${EMAIL_QUIZ_BASE_PATH}/`)) return 'vi';
   if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
   if (toolsIndexFromPath(pathname) === 'vi') return 'vi';
   if (compareFromPath(pathname)?.language === 'vi' || compareIndexFromPath(pathname) === 'vi') return 'vi';
