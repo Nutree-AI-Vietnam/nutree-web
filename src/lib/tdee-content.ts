@@ -1,7 +1,7 @@
 import { calculatorAlternates, CALCULATOR_PATHS } from './calculator-tools';
 import type { FaqItem } from './calculators/types';
 import type { HomeLanguage } from './intl-languages';
-import type { ActivityLevel, Goal } from './tdee';
+import { calculateTdee, type ActivityLevel, type Goal, type Sex } from './tdee';
 import { tdee as zhTwTdee } from './locales/zh-tw/tdee';
 import { tdee as koTdee } from './locales/ko/tdee';
 import { tdee as thTdee } from './locales/th/tdee';
@@ -60,13 +60,46 @@ export interface TdeeCopy {
   sourcesTitle: string;
   cta: { title: string; text: string; button: string };
   /**
-   * Extra explainer under the calculator. English and Spanish are filled in; other languages
-   * omit it so the page does not show a guide in the wrong language.
+   * Extra explainer under the calculator. English, Spanish and Vietnamese are filled in; other
+   * languages omit it so the page does not show a guide in the wrong language.
    */
   guide?: TdeeGuide;
 }
 
-/** English-only sections under the TDEE calculator. Numbers match `calculateTdee` for the form defaults. */
+/** One weight row in the Vietnamese TDEE reference tables. Figures come from `calculateTdee`. */
+export interface TdeeReferenceRow {
+  weightKg: number;
+  bmr: number;
+  tdeeLight: number;
+  cut: number;
+  tdeeModerate: number;
+  proteinLow: number;
+  proteinHigh: number;
+}
+
+/** Vietnamese-only weight tables under the TDEE explainer. */
+export interface TdeeReferenceTables {
+  title: string;
+  intro: string;
+  note: string;
+  headers: {
+    weight: string;
+    bmr: string;
+    tdeeLight: string;
+    cut: string;
+    tdeeModerate: string;
+    protein: string;
+  };
+  tables: Array<{
+    caption: string;
+    sex: Sex;
+    age: number;
+    heightCm: number;
+    rows: TdeeReferenceRow[];
+  }>;
+}
+
+/** Extra sections under the TDEE calculator. Numbers match `calculateTdee` for the worked examples. */
 export interface TdeeGuide {
   meaningTitle: string;
   /** Two sentences answering "what is TDEE". */
@@ -78,9 +111,13 @@ export interface TdeeGuide {
   activityNote: string;
   exampleTitle: string;
   example: string[];
+  /** Vietnamese only. Other languages leave this out, so their explainer stays as it is. */
+  referenceTables?: TdeeReferenceTables;
   useTitle: string;
   use: string[];
   faqTitle: string;
+  /** Optional lead under the FAQ heading. English and Spanish leave this out. */
+  faqIntro?: string;
   faq: FaqItem[];
   nextTitle: string;
   next: {
@@ -105,6 +142,13 @@ export interface TdeeGuide {
     bodyFatBefore?: string;
     bodyFat?: string;
     bodyFatAfter?: string;
+    /** Vietnamese only. Other languages leave these out, so their Next steps paragraph stays as it is. */
+    mealPlanBefore?: string;
+    mealPlan?: string;
+    mealPlanAfter?: string;
+    articleBefore?: string;
+    article?: string;
+    articleAfter?: string;
   };
 }
 
@@ -296,11 +340,180 @@ const TDEE_ES_GUIDE: TdeeGuide = {
   },
 };
 
+function viReferenceRow(sex: Sex, heightCm: number, weightKg: number): TdeeReferenceRow {
+  const light = calculateTdee({
+    sex,
+    age: 30,
+    heightCm,
+    weightKg,
+    activity: 'light',
+    goal: 'cut',
+  });
+  const moderate = calculateTdee({
+    sex,
+    age: 30,
+    heightCm,
+    weightKg,
+    activity: 'moderate',
+    goal: 'recomp',
+  });
+  if (!light || !moderate) {
+    throw new Error(`TDEE reference row out of range: ${sex} ${weightKg} kg`);
+  }
+  return {
+    weightKg,
+    bmr: light.bmr,
+    tdeeLight: light.tdee,
+    cut: light.target,
+    tdeeModerate: moderate.tdee,
+    proteinLow: light.proteinLow,
+    proteinHigh: light.proteinHigh,
+  };
+}
+
+/**
+ * Vietnamese explainer. Worked-example figures and every reference-table cell come from
+ * `calculateTdee` (nearest 10 kcal), written with a dot for thousands and a comma for decimals.
+ */
+export const TDEE_VI_GUIDE: TdeeGuide = {
+  meaningTitle: 'TDEE là gì?',
+  meaning:
+    'TDEE là tổng năng lượng cơ thể dùng trong một ngày, gồm lúc nghỉ và khi vận động. Trang này ước tính TDEE bằng BMR theo công thức Mifflin-St Jeor, nhân với mức giữa của nhóm PAL theo FAO/WHO/UNU. Kết quả làm tròn đến 10 kcal và chỉ mang tính tham khảo khi bạn lên kế hoạch ăn.',
+  activityTitle: 'Bảng hệ số vận động (PAL)',
+  activityIntro:
+    'Hệ số vận động PAL cho biết TDEE cao hơn BMR bao nhiêu lần. Nutree dùng ba nhóm FAO/WHO/UNU: lấy mức giữa 1,55, 1,85 hoặc 2,20 rồi nhân với BMR, đồng thời hiện khoảng từ hai đầu nhóm. Hãy chọn nhóm gần với cả tuần của bạn, không chỉ một buổi tập.',
+  activityHeaders: {
+    level: 'Mức trên trang này',
+    band: 'Nhóm PAL',
+    midpoint: 'Mức giữa dùng để tính',
+    examples: 'Ví dụ đời sống',
+  },
+  activityRows: [
+    {
+      level: 'Ít vận động hoặc vận động nhẹ',
+      band: '1,40–1,69',
+      midpoint: '1,55',
+      examples: 'Làm văn phòng, đi lại ít, tập nhẹ hoặc không tập trong tuần',
+    },
+    {
+      level: 'Vận động vừa',
+      band: '1,70–1,99',
+      midpoint: '1,85',
+      examples: 'Làm xây dựng, đứng nhiều, hoặc chạy bộ khoảng một giờ mỗi ngày',
+    },
+    {
+      level: 'Vận động nặng',
+      band: '2,00–2,40',
+      midpoint: '2,20',
+      examples: 'Làm nông không dùng máy, lao động chân tay cả ngày, hoặc bơi khoảng hai giờ mỗi ngày',
+    },
+  ],
+  activityNote:
+    '1,55, 1,85 và 2,20 là mức giữa của ba nhóm, làm tròn hai chữ số thập phân: (1,40 + 1,69) / 2 = 1,545, (1,70 + 1,99) / 2 = 1,845 và (2,00 + 2,40) / 2 = 2,20. Trang không dùng bộ hệ số vận động khác.',
+  exampleTitle: 'Ví dụ tính TDEE giảm cân cho nữ và nam',
+  example: [
+    'Hai ví dụ dưới đây dùng đúng phép tính của công cụ, làm tròn đến 10 kcal. Nữ 30 tuổi, 160 cm, 58 kg và nam 30 tuổi, 170 cm, 70 kg, cùng vận động nhẹ PAL 1,55 và mục tiêu giảm mỡ, lần lượt có TDEE khoảng 1.970 và 2.510 kcal. Trừ 300 kcal thì mục tiêu còn 1.670 và 2.210 kcal mỗi ngày.',
+    'Nữ 30 tuổi, 160 cm, 58 kg, vận động nhẹ (PAL 1,55, mục tiêu giảm mỡ): với nữ, Mifflin-St Jeor là 10 × cân nặng (kg) + 6,25 × chiều cao (cm) − 5 × tuổi − 161, tức 10 × 58 + 6,25 × 160 − 5 × 30 − 161 = 1.269 kcal. Trang làm tròn năng lượng đến 10 kcal nên BMR hiện 1.270 kcal. Mức giữa nhóm nhẹ là 1,55, và 1.269 × 1,55 = 1.966,95, hiện TDEE 1.970 kcal (khoảng 1.780–2.140 kcal). Mục tiêu giảm mỡ (−300 kcal) = 1.670 kcal/ngày; ngân sách tuần = 11.690 kcal/tuần; đạm = 81–116 g/ngày.',
+    'Nam 30 tuổi, 170 cm, 70 kg, vận động nhẹ (PAL 1,55, mục tiêu giảm mỡ): với nam, Mifflin-St Jeor cộng 5 thay vì trừ 161, tức 10 × 70 + 6,25 × 170 − 5 × 30 + 5 = 1.617,5 kcal. BMR hiện 1.620 kcal. 1.617,5 × 1,55 = 2.507,125, hiện TDEE 2.510 kcal (khoảng 2.260–2.730 kcal). Mục tiêu giảm mỡ (−300 kcal) = 2.210 kcal/ngày; ngân sách tuần = 15.470 kcal/tuần; đạm = 98–140 g/ngày. Bước 300 kcal là quy ước của Nutree, không phải số từ Mifflin-St Jeor hay FAO/WHO/UNU, và không phải tư vấn y khoa.',
+  ],
+  referenceTables: {
+    title: 'Bảng TDEE tham khảo',
+    intro:
+      'Bảng dưới đây giữ tuổi 30 và vận động nhẹ PAL 1,55, rồi đổi cân nặng. Nữ cao 160 cm từ 45 đến 65 kg; nam cao 170 cm từ 55 đến 90 kg. Mỗi ô lấy từ cùng phép tính của công cụ: BMR, TDEE nhẹ, mục tiêu giảm mỡ trừ 300 kcal, TDEE vừa PAL 1,85 và khoảng đạm gợi ý.',
+    note: 'Các ô là ước tính, làm tròn đến 10 kcal. Đạm là 1,4–2,0 g cho mỗi kg cân nặng. Hãy nhập số đo của bạn vào công cụ phía trên để có kết quả riêng.',
+    headers: {
+      weight: 'Cân nặng',
+      bmr: 'BMR',
+      tdeeLight: 'TDEE nhẹ (PAL 1,55)',
+      cut: 'Giảm mỡ (−300 kcal)',
+      tdeeModerate: 'TDEE vừa (PAL 1,85)',
+      protein: 'Đạm gợi ý (g/ngày)',
+    },
+    tables: [
+      {
+        caption: 'Nữ (30 tuổi, 160 cm)',
+        sex: 'female',
+        age: 30,
+        heightCm: 160,
+        rows: [45, 50, 55, 60, 65].map((weightKg) => viReferenceRow('female', 160, weightKg)),
+      },
+      {
+        caption: 'Nam (30 tuổi, 170 cm)',
+        sex: 'male',
+        age: 30,
+        heightCm: 170,
+        rows: [55, 60, 70, 80, 90].map((weightKg) => viReferenceRow('male', 170, weightKg)),
+      },
+    ],
+  },
+  useTitle: 'Cách dùng TDEE để giảm cân, giữ cân và tăng cơ',
+  use: [
+    'Muốn giảm mỡ thì lấy TDEE trừ 300 kcal, nhưng không xuống dưới BMR hoặc 1.200 kcal với nữ và 1.500 kcal với nam. Giữ cân hoặc recomp thì ăn bằng TDEE. Tăng cơ thì cộng 300 kcal. Hãy theo dõi cân nặng 2–3 tuần rồi chỉnh theo xu hướng, không theo một buổi sáng.',
+    'Bước 300 kcal giữa TDEE và mục tiêu giảm mỡ hoặc tăng cơ là quy ước của Nutree, không phải quy tắc y khoa. Giữ cân hoặc recomp giữ mục tiêu bằng TDEE. Các con số dùng để hiểu phép tính. Nếu bạn đang mang thai, có bệnh lý, có tiền sử rối loạn ăn uống hoặc đang dùng thuốc ảnh hưởng đến cân nặng, hãy hỏi bác sĩ.',
+  ],
+  faqTitle: 'Câu hỏi thường gặp về tính TDEE',
+  faqIntro:
+    'Các câu trả lời dưới đây giải thích TDEE khác BMR thế nào, vì sao giảm mỡ trừ 300 kcal, vì sao không ăn dưới sàn calo, vì sao trang dùng ba nhóm PAL và vì sao cân nặng dao động theo ngày. Mọi con số khớp với công cụ trên trang này và chỉ mang tính giáo dục.',
+  faq: [
+    {
+      question: 'TDEE và BMR khác nhau thế nào?',
+      answer:
+        'BMR là năng lượng ước tính lúc nghỉ, trước khi tính vận động. TDEE bằng BMR nhân hệ số PAL, nên trên trang này TDEE luôn cao hơn BMR. Mức giữa thấp nhất đang dùng là 1,55.',
+    },
+    {
+      question: 'Muốn giảm cân nên ăn ít hơn TDEE bao nhiêu calo mỗi ngày?',
+      answer:
+        'Nutree dùng bước 300 kcal: mục tiêu giảm mỡ bằng TDEE trừ 300 kcal. Đây là quy ước của Nutree, không phải con số từ Mifflin-St Jeor hay FAO/WHO/UNU. Nếu mức đó xuống dưới BMR hoặc dưới 1.200 kcal với nữ và 1.500 kcal với nam, công cụ giữ mục tiêu ở sàn đó.',
+    },
+    {
+      question: 'Có nên ăn dưới mức BMR để giảm cân nhanh hơn không?',
+      answer:
+        'Không. Công cụ không đặt mục tiêu dưới BMR, cũng không dưới 1.200 kcal với nữ và 1.500 kcal với nam. Ăn thấp hơn mức nghỉ thì kết quả trên trang không còn khớp quy tắc đang dùng. Nếu bạn muốn giảm nhanh hơn, hãy hỏi bác sĩ thay vì tự hạ calo dưới sàn.',
+    },
+    {
+      question: 'Vì sao Nutree dùng 3 nhóm PAL (1,55 / 1,85 / 2,20) thay vì 5 mức 1,2–1,9?',
+      answer:
+        'Báo cáo FAO/WHO/UNU năm 2004 chia người trưởng thành thành ba nhóm PAL: 1,40–1,69, 1,70–1,99 và 2,00–2,40. Công cụ lấy mức giữa 1,55, 1,85 và 2,20, làm tròn hai chữ số thập phân. Năm mức 1,2–1,9 là thang khác; trang này không dùng thang đó.',
+    },
+    {
+      question: 'Nam và nữ tính TDEE khác nhau ở điểm nào?',
+      answer:
+        'Công thức cùng dạng. Hằng số khác: cộng 5 với nam và trừ 161 với nữ, theo Mifflin-St Jeor (1990). Tuổi, chiều cao, cân nặng và nhóm vận động áp dụng giống nhau. Sàn calo khi giảm mỡ cũng khác: 1.200 kcal với nữ và 1.500 kcal với nam.',
+    },
+    {
+      question: 'Bao lâu nên tính lại TDEE một lần?',
+      answer:
+        'Tính lại khi cân nặng, mức vận động hoặc mục tiêu đổi rõ, hoặc sau khoảng 2–3 tuần theo dõi cân. Một lần cân buổi sáng chưa đủ để kết luận. Nếu xu hướng không đi đúng hướng bạn muốn, chỉnh lượng ăn rồi tính lại với số đo mới.',
+    },
+    {
+      question: 'Vì sao ăn đúng mức TDEE mà cân nặng vẫn dao động theo ngày?',
+      answer:
+        'Cân nặng đổi theo nước, muối, glycogen và tiêu hoá, không chỉ theo calo trong một ngày. TDEE trên trang là ước tính làm tròn 10 kcal, có thể lệch với từng người. Hãy nhìn xu hướng 2–3 tuần, không nhìn một buổi sáng.',
+    },
+  ],
+  nextTitle: 'Bước tiếp theo',
+  next: {
+    before: 'Chia mục tiêu calo thành đạm, tinh bột và chất béo với ',
+    macro: 'công cụ tính macro',
+    between: ', hoặc lấy khoảng đạm theo cân nặng với ',
+    protein: 'công cụ tính protein',
+    after: '. Muốn xem mức thiếu calo theo tốc độ giảm, mở ',
+    banking: 'công cụ tính thâm hụt calo',
+    end: '.',
+    mealPlanBefore: ' Xem một ngày ăn mẫu ở ',
+    mealPlan: 'thực đơn giảm cân',
+    mealPlanAfter: '.',
+    articleBefore: ' Giải thích từng bước nằm ở bài ',
+    article: 'TDEE là gì',
+    articleAfter: '.',
+  },
+};
+
 export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   vi: {
     metaTitle: 'Tính TDEE: công cụ tính calo cần nạp mỗi ngày | Nutree',
     metaDescription:
-      'Tính TDEE và BMR theo công thức Mifflin-St Jeor: nhập tuổi, chiều cao, cân nặng và mức vận động để có lượng calo mỗi ngày, ngân sách calo tuần và lượng đạm.',
+      'Tính TDEE giảm cân cho nam và nữ theo công thức Mifflin-St Jeor: xem BMR, lượng calo mỗi ngày để giảm mỡ hoặc giữ cân, ngân sách tuần và mức đạm.',
     h1: 'Tính TDEE và lượng calo mỗi ngày',
     intro:
       'Nhập vài thông số để ước tính TDEE (tổng năng lượng cơ thể tiêu hao mỗi ngày), mức calo cho mục tiêu của bạn và ngân sách calo cho cả tuần.',
@@ -360,6 +573,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
       text: 'Nutree đặt mục tiêu theo cơ thể bạn, ghi bữa ăn từ một tấm ảnh và tự cân bằng lại ngân sách tuần khi có ngày ăn lệch.',
       button: 'Tạo kế hoạch cho tôi',
     },
+    guide: TDEE_VI_GUIDE,
   },
   en: {
     metaTitle: 'TDEE calculator: daily calories and a weekly budget | Nutree',

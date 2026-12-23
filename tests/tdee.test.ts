@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { TDEE_COPY } from '../src/lib/tdee-content';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { TdeeCalculatorPage } from '../src/components/tools/TdeeCalculatorPage';
+import { TDEE_COPY, TDEE_VI_GUIDE } from '../src/lib/tdee-content';
 import { tdeeNextHrefs } from '../src/lib/tdee-next';
 import { PAL, calculateTdee, inchesToCm, mifflinStJeor, poundsToKg, type TdeeInput } from '../src/lib/tdee';
+import { hrefsFromHtml } from './quiz-link';
 
 const man: TdeeInput = { sex: 'male', age: 30, heightCm: 170, weightKg: 65, activity: 'light', goal: 'recomp' };
 const woman: TdeeInput = { sex: 'female', age: 30, heightCm: 158, weightKg: 52, activity: 'light', goal: 'recomp' };
@@ -91,7 +95,7 @@ test('the page default matches a 30-year-old woman, 160 cm, 58 kg, light activit
   }
   assert.match(TDEE_COPY.en.metaDescription, /TDEE calculator/);
   assert.ok(TDEE_COPY.es.guide);
-  assert.equal(TDEE_COPY.vi.guide, undefined);
+  assert.ok(TDEE_COPY.vi.guide);
 });
 
 /** Dot for thousands and comma for decimals, as in the Spanish prose (1.200, 6,25). */
@@ -153,7 +157,7 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
   assert.doesNotMatch(JSON.stringify(guide), /\b(free|gratis|gratuito)\b/i);
 
   for (const [language, copy] of Object.entries(TDEE_COPY)) {
-    if (language === 'en' || language === 'es') continue;
+    if (language === 'en' || language === 'es' || language === 'vi') continue;
     assert.equal(copy.guide, undefined, language);
   }
   assert.equal(TDEE_COPY.en.guide?.faq.length, 4);
@@ -214,4 +218,233 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
 test('imperial inputs convert before the calculation', () => {
   assert.ok(Math.abs(poundsToKg(150) - 68.04) < 0.01);
   assert.ok(Math.abs(inchesToCm(70) - 177.8) < 0.001);
+});
+
+/** Dot for thousands and comma for decimals, as in the Vietnamese prose (1.270, 1,55). */
+function viProse(value: number, digits = 0): string {
+  const [ints, frac = ''] = value.toFixed(digits).split('.');
+  const grouped = ints.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return digits > 0 ? `${grouped},${frac}` : grouped;
+}
+
+function wordCount(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function h2Ids(html: string): string[] {
+  return [...html.matchAll(/<h2\b[^>]*\sid="([^"]+)"/g)].map((match) => match[1]);
+}
+
+function jsonLdFaqCount(html: string): number {
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  for (const match of scripts) {
+    const data = JSON.parse(match[1].replace(/\\u003c/g, '<')) as {
+      '@graph'?: Array<{ '@type'?: string; mainEntity?: unknown[] }>;
+    };
+    const faq = data['@graph']?.find((node) => node['@type'] === 'FAQPage');
+    if (faq?.mainEntity) return faq.mainEntity.length;
+  }
+  return 0;
+}
+
+function isQuizHost(href: string): boolean {
+  try {
+    return new URL(href.replace(/&amp;/g, '&'), 'https://nutreeai.com').hostname === 'quiz.nutreeai.com';
+  } catch {
+    return false;
+  }
+}
+
+test('the Vietnamese TDEE guide matches calculateTdee and fills the live SERP gaps', () => {
+  const guide = TDEE_COPY.vi.guide;
+  assert.ok(guide);
+  assert.equal(guide, TDEE_VI_GUIDE);
+  assert.equal(TDEE_COPY.vi.metaTitle, 'Tính TDEE: công cụ tính calo cần nạp mỗi ngày | Nutree');
+  assert.equal(TDEE_COPY.vi.h1, 'Tính TDEE và lượng calo mỗi ngày');
+  assert.equal(
+    TDEE_COPY.vi.metaDescription,
+    'Tính TDEE giảm cân cho nam và nữ theo công thức Mifflin-St Jeor: xem BMR, lượng calo mỗi ngày để giảm mỡ hoặc giữ cân, ngân sách tuần và mức đạm.',
+  );
+  assert.equal([...TDEE_COPY.vi.metaDescription].length, 145);
+  assert.equal(guide.meaningTitle, 'TDEE là gì?');
+  assert.equal(guide.activityTitle, 'Bảng hệ số vận động (PAL)');
+  assert.equal(guide.exampleTitle, 'Ví dụ tính TDEE giảm cân cho nữ và nam');
+  assert.equal(guide.useTitle, 'Cách dùng TDEE để giảm cân, giữ cân và tăng cơ');
+  assert.equal(guide.faqTitle, 'Câu hỏi thường gặp về tính TDEE');
+  assert.equal(guide.nextTitle, 'Bước tiếp theo');
+  assert.equal(guide.referenceTables?.title, 'Bảng TDEE tham khảo');
+
+  const leads = [
+    guide.meaning,
+    guide.activityIntro,
+    guide.example[0],
+    guide.referenceTables?.intro ?? '',
+    guide.use[0],
+    guide.faqIntro ?? '',
+    [
+      guide.next.before,
+      guide.next.macro,
+      guide.next.between,
+      guide.next.protein,
+      guide.next.after,
+      guide.next.banking,
+      guide.next.end,
+      guide.next.mealPlanBefore,
+      guide.next.mealPlan,
+      guide.next.mealPlanAfter,
+      guide.next.articleBefore,
+      guide.next.article,
+      guide.next.articleAfter,
+    ].join(''),
+  ];
+  for (const lead of leads) {
+    const count = wordCount(lead);
+    assert.ok(count >= 40 && count <= 65, `${count}: ${lead}`);
+  }
+
+  assert.deepEqual(
+    guide.activityRows.map((row) => [row.band, row.midpoint]),
+    [
+      ['1,40–1,69', '1,55'],
+      ['1,70–1,99', '1,85'],
+      ['2,00–2,40', '2,20'],
+    ],
+  );
+
+  const woman: TdeeInput = { sex: 'female', age: 30, heightCm: 160, weightKg: 58, activity: 'light', goal: 'cut' };
+  const man: TdeeInput = { sex: 'male', age: 30, heightCm: 170, weightKg: 70, activity: 'light', goal: 'cut' };
+  const womanResult = calculateTdee(woman);
+  const manResult = calculateTdee(man);
+  assert.ok(womanResult && manResult);
+  const exampleText = guide.example.join('\n');
+  for (const figure of [
+    viProse(mifflinStJeor(woman.sex, woman.weightKg, woman.heightCm, woman.age)),
+    viProse(womanResult.bmr),
+    viProse(womanResult.tdee),
+    `${viProse(womanResult.tdeeLow)}–${viProse(womanResult.tdeeHigh)}`,
+    viProse(womanResult.target),
+    viProse(womanResult.weeklyBudget),
+    `${womanResult.proteinLow}–${womanResult.proteinHigh}`,
+    viProse(mifflinStJeor(man.sex, man.weightKg, man.heightCm, man.age), 1),
+    viProse(manResult.bmr),
+    viProse(manResult.tdee),
+    `${viProse(manResult.tdeeLow)}–${viProse(manResult.tdeeHigh)}`,
+    viProse(manResult.target),
+    viProse(manResult.weeklyBudget),
+    `${manResult.proteinLow}–${manResult.proteinHigh}`,
+  ]) {
+    assert.ok(exampleText.includes(figure), figure);
+  }
+  assert.equal(womanResult.bmr, 1270);
+  assert.equal(womanResult.tdee, 1970);
+  assert.equal(womanResult.target, 1670);
+  assert.equal(womanResult.weeklyBudget, 11690);
+  assert.equal(manResult.bmr, 1620);
+  assert.equal(manResult.tdee, 2510);
+  assert.equal(manResult.target, 2210);
+  assert.equal(manResult.weeklyBudget, 15470);
+
+  const tables = guide.referenceTables;
+  assert.ok(tables);
+  assert.equal(tables.tables.length, 2);
+  assert.deepEqual(
+    tables.tables[0]?.rows.map((row) => row.weightKg),
+    [45, 50, 55, 60, 65],
+  );
+  assert.deepEqual(
+    tables.tables[1]?.rows.map((row) => row.weightKg),
+    [55, 60, 70, 80, 90],
+  );
+  for (const table of tables.tables) {
+    for (const row of table.rows) {
+      const light = calculateTdee({
+        sex: table.sex,
+        age: table.age,
+        heightCm: table.heightCm,
+        weightKg: row.weightKg,
+        activity: 'light',
+        goal: 'cut',
+      });
+      const moderate = calculateTdee({
+        sex: table.sex,
+        age: table.age,
+        heightCm: table.heightCm,
+        weightKg: row.weightKg,
+        activity: 'moderate',
+        goal: 'recomp',
+      });
+      assert.ok(light && moderate, `${table.caption} ${row.weightKg}`);
+      assert.equal(row.bmr, light.bmr);
+      assert.equal(row.tdeeLight, light.tdee);
+      assert.equal(row.cut, light.target);
+      assert.equal(row.tdeeModerate, moderate.tdee);
+      assert.equal(row.proteinLow, light.proteinLow);
+      assert.equal(row.proteinHigh, light.proteinHigh);
+    }
+  }
+
+  assert.ok(guide.faq.length >= 7 && guide.faq.length <= 8);
+  assert.deepEqual(
+    guide.faq.map((item) => item.question),
+    [
+      'TDEE và BMR khác nhau thế nào?',
+      'Muốn giảm cân nên ăn ít hơn TDEE bao nhiêu calo mỗi ngày?',
+      'Có nên ăn dưới mức BMR để giảm cân nhanh hơn không?',
+      'Vì sao Nutree dùng 3 nhóm PAL (1,55 / 1,85 / 2,20) thay vì 5 mức 1,2–1,9?',
+      'Nam và nữ tính TDEE khác nhau ở điểm nào?',
+      'Bao lâu nên tính lại TDEE một lần?',
+      'Vì sao ăn đúng mức TDEE mà cân nặng vẫn dao động theo ngày?',
+    ],
+  );
+
+  assert.equal(tdeeNextHrefs('vi').macro, '/tinh-macro');
+  assert.equal(tdeeNextHrefs('vi').protein, '/tinh-protein');
+  assert.equal(tdeeNextHrefs('vi').third, '/tinh-tham-hut-calo');
+
+  const html = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'vi' }));
+  const faqCount = jsonLdFaqCount(html);
+  assert.ok(faqCount >= 7 && faqCount <= 8, `FAQPage items: ${faqCount}`);
+  assert.equal(faqCount, guide.faq.length);
+  const ids = h2Ids(html);
+  assert.equal(new Set(ids).size, ids.length, ids.join(', '));
+  for (const id of [
+    'what-it-means',
+    'activity-levels',
+    'worked-example',
+    'bang-tdee-tham-khao',
+    'how-to-use',
+    'faq',
+    'next-steps',
+  ]) {
+    assert.ok(ids.includes(id), id);
+  }
+  assert.match(html, /id="bang-tdee-tham-khao"[^>]*scroll-mt-6|scroll-mt-6[^>]*id="bang-tdee-tham-khao"/);
+  assert.match(html, /class="min-w-0 max-w-2xl"/);
+  assert.match(html, /href="\/tinh-macro"/);
+  assert.match(html, /href="\/tinh-protein"/);
+  assert.match(html, /href="\/tinh-tham-hut-calo"/);
+  assert.match(html, /href="\/thuc-don-giam-can"/);
+  assert.match(html, /href="\/blog\/tdee-la-gi"/);
+  for (const figure of ['1.140', '1.770', '1.470', '2.110', '63–90', '1.820', '2.820', '2.520', '3.360', '126–180']) {
+    assert.ok(html.includes(figure), figure);
+  }
+
+  const banned = /miễn phí|\b(free|gratis)\b/i;
+  assert.doesNotMatch(JSON.stringify(guide), banned);
+  assert.doesNotMatch(TDEE_COPY.vi.metaDescription, banned);
+  assert.doesNotMatch(html, banned);
+  assert.equal(hrefsFromHtml(html).some(isQuizHost), false);
+
+  const english = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'en' }));
+  const spanish = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'es' }));
+  assert.equal(english.includes('bang-tdee-tham-khao'), false);
+  assert.equal(spanish.includes('bang-tdee-tham-khao'), false);
+  assert.equal(english.includes('/thuc-don-giam-can'), false);
+  assert.equal(spanish.includes('/thuc-don-giam-can'), false);
+  assert.equal(english.includes('/blog/tdee-la-gi'), false);
+  assert.equal(spanish.includes('/blog/tdee-la-gi'), false);
+  assert.equal(TDEE_COPY.en.guide?.referenceTables, undefined);
+  assert.equal(TDEE_COPY.es.guide?.referenceTables, undefined);
+  assert.equal(TDEE_COPY.en.guide?.next.mealPlan, undefined);
+  assert.equal(TDEE_COPY.es.guide?.next.article, undefined);
 });

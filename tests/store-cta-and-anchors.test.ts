@@ -107,10 +107,22 @@ test('calculator section headings keep stable English ids and no duplicates', ()
   assertUniqueIds(sleepEn, 'sleep en');
 
   const tdeeVi = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'vi' }));
-  for (const id of ['how-it-works', 'limits', 'download-app', 'calculator-sources']) {
+  for (const id of [
+    'what-it-means',
+    'how-it-works',
+    'activity-levels',
+    'worked-example',
+    'bang-tdee-tham-khao',
+    'how-to-use',
+    'limits',
+    'faq',
+    'next-steps',
+    'download-app',
+    'calculator-sources',
+  ]) {
     assert.match(tdeeVi, new RegExp(`id="${id}"`), `tdee vi ${id}`);
   }
-  assert.equal(tdeeVi.includes('id="faq"'), false);
+  assert.match(tdeeVi, /id="bang-tdee-tham-khao"[^>]*scroll-mt-6|scroll-mt-6[^>]*id="bang-tdee-tham-khao"/);
   assertUniqueIds(tdeeVi, 'tdee vi');
 
   const tdeeEn = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'en' }));

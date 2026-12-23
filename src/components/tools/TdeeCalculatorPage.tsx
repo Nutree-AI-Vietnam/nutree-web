@@ -9,13 +9,19 @@ import { StoreBadges } from '@/components/ui/StoreBadges';
 import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
 import { calculatorStructuredData } from '@/lib/calculator-structured-data';
 import type { HomeLanguage } from '@/lib/intl-languages';
-import { TDEE_COPY, TDEE_SOURCES, type TdeeGuide } from '@/lib/tdee-content';
+import { TDEE_COPY, TDEE_SOURCES, type TdeeGuide, type TdeeReferenceTables } from '@/lib/tdee-content';
 import { tdeeNextHrefs } from '@/lib/tdee-next';
 
 const sectionHeadingClass = 'scroll-mt-6 font-display text-2xl font-bold text-foreground';
 
 const linkClass =
   'font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2';
+
+const tableWrapClass = 'mt-4 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white';
+
+function formatViNumber(value: number): string {
+  return value.toLocaleString('vi-VN');
+}
 
 function structuredData(language: HomeLanguage) {
   const copy = TDEE_COPY[language];
@@ -30,8 +36,8 @@ function structuredData(language: HomeLanguage) {
 
 /**
  * The TDEE calculator page in one language: the tool, then how it is calculated, its limits and
- * its sources as plain text that needs no script to read. English and Spanish add an explainer
- * under the calculator; other languages leave that block out.
+ * its sources as plain text that needs no script to read. English, Spanish and Vietnamese add an
+ * explainer under the calculator; other languages leave that block out.
  */
 export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
   const copy = TDEE_COPY[language];
@@ -56,7 +62,7 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
         <EmbedToolButton tool="tdee" language={language} />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
-          <div className="max-w-2xl">
+          <div className="min-w-0 max-w-2xl">
             {guide ? <MeaningSection guide={guide} /> : null}
 
             <section className={guide ? 'mt-10' : undefined}>
@@ -126,7 +132,7 @@ function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
         {guide.activityTitle}
       </h2>
       <p className="mt-4 text-base leading-relaxed text-muted">{guide.activityIntro}</p>
-      <div className="mt-4 overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white">
+      <div className={tableWrapClass}>
         <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
           <caption className="sr-only">{guide.activityTitle}</caption>
           <thead className="bg-primary-forest/[0.04]">
@@ -170,6 +176,8 @@ function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
         ))}
       </div>
 
+      {guide.referenceTables ? <ReferenceTables tables={guide.referenceTables} /> : null}
+
       <h2 id="how-to-use" className="mt-10 scroll-mt-6 font-display text-2xl font-bold text-foreground">
         {guide.useTitle}
       </h2>
@@ -182,12 +190,66 @@ function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
   );
 }
 
+function ReferenceTables({ tables }: { tables: TdeeReferenceTables }) {
+  const headers = [
+    tables.headers.weight,
+    tables.headers.bmr,
+    tables.headers.tdeeLight,
+    tables.headers.cut,
+    tables.headers.tdeeModerate,
+    tables.headers.protein,
+  ];
+
+  return (
+    <section className="mt-10 min-w-0">
+      <h2 id="bang-tdee-tham-khao" className={sectionHeadingClass}>
+        {tables.title}
+      </h2>
+      <p className="mt-4 text-base leading-relaxed text-muted">{tables.intro}</p>
+      {tables.tables.map((table) => (
+        <div key={table.caption} className={tableWrapClass}>
+          <table className="w-full min-w-[42rem] border-collapse text-left text-sm">
+            <caption className="px-4 py-3 text-left text-base font-semibold text-foreground">{table.caption}</caption>
+            <thead className="bg-primary-forest/[0.04]">
+              <tr>
+                {headers.map((header) => (
+                  <th key={header} scope="col" className="px-4 py-3 font-semibold text-foreground">
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr key={`${table.caption}-${row.weightKg}`} className="border-t border-primary-forest/10">
+                  <th scope="row" className="px-4 py-3 text-left font-semibold text-foreground">
+                    {row.weightKg} kg
+                  </th>
+                  <td className="px-4 py-3 tabular-nums text-muted">{formatViNumber(row.bmr)}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted">{formatViNumber(row.tdeeLight)}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted">{formatViNumber(row.cut)}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted">{formatViNumber(row.tdeeModerate)}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted">
+                    {row.proteinLow}–{row.proteinHigh}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+      <p className="mt-4 text-base leading-relaxed text-muted">{tables.note}</p>
+    </section>
+  );
+}
+
 function FaqSection({ guide }: { guide: TdeeGuide }) {
   return (
     <section className="mt-10">
       <h2 id="faq" className={sectionHeadingClass}>
         {guide.faqTitle}
       </h2>
+      {guide.faqIntro ? <p className="mt-4 text-base leading-relaxed text-muted">{guide.faqIntro}</p> : null}
       <div className="mt-4 space-y-6">
         {guide.faq.map((item) => (
           <div key={item.question}>
@@ -256,6 +318,24 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
               {next.bodyFat}
             </Link>
             {next.bodyFatAfter}
+          </>
+        ) : null}
+        {language === 'vi' && next.mealPlan ? (
+          <>
+            {next.mealPlanBefore}
+            <Link href="/thuc-don-giam-can" className={linkClass}>
+              {next.mealPlan}
+            </Link>
+            {next.mealPlanAfter}
+          </>
+        ) : null}
+        {language === 'vi' && next.article ? (
+          <>
+            {next.articleBefore}
+            <Link href="/blog/tdee-la-gi" className={linkClass}>
+              {next.article}
+            </Link>
+            {next.articleAfter}
           </>
         ) : null}
       </p>
