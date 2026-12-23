@@ -188,6 +188,12 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
   assert.equal(TDEE_COPY.en.guide?.next.bodyFat, undefined);
   assert.equal(TDEE_COPY.es.metaTitle, 'Calculadora TDEE: calorías diarias y semanales | Nutree');
   assert.equal(TDEE_COPY.es.h1, 'Calculadora de TDEE');
+  assert.equal(
+    TDEE_COPY.es.metaDescription,
+    'Gasto calórico diario total con la fórmula Mifflin-St Jeor: calorías de mantenimiento, déficit y volumen según tu edad, altura, peso y actividad física.',
+  );
+  assert.equal([...TDEE_COPY.es.metaDescription].length, 152);
+  assert.doesNotMatch(TDEE_COPY.es.metaDescription, /\b(free|gratis|gratuito)\b/i);
 
   const page = readFileSync(new URL('../src/components/tools/TdeeCalculatorPage.tsx', import.meta.url), 'utf8');
   assert.match(page, /language === 'en' && next\.micronutrient/);

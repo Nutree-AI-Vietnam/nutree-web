@@ -429,7 +429,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   es: {
     metaTitle: 'Calculadora TDEE: calorías diarias y semanales | Nutree',
     metaDescription:
-      'Calcula tu TDEE y tu metabolismo basal con la ecuación de Mifflin-St Jeor: edad, altura, peso y actividad para obtener calorías diarias y proteína.',
+      'Gasto calórico diario total con la fórmula Mifflin-St Jeor: calorías de mantenimiento, déficit y volumen según tu edad, altura, peso y actividad física.',
     h1: 'Calculadora de TDEE',
     intro:
       'Introduce unos datos para estimar tu TDEE (la energía que tu cuerpo gasta al día), un objetivo de calorías para tu meta y un presupuesto de calorías para la semana.',

@@ -39,7 +39,7 @@ export function HomePage({ language }: { language: HomeLanguage }) {
         {/* Only a language whose blog has posts shows its latest posts. */}
         {isBlogLocale(language) && blogHasPosts(language) && <LatestPosts language={language} />}
         <HomeFaq language={language} />
-        <FinalCTA />
+        <FinalCTA storePlacement="home_bottom" />
       </AuroraBackground>
     </>
   );

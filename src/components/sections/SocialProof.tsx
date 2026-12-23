@@ -79,6 +79,7 @@ export function SocialProof() {
           <Award className="order-first w-full md:order-none md:w-auto">
             <a
               href={SITE_CONFIG.stores.appStore}
+              data-cta-placement="home_social"
               className="flex flex-col items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
             >
               <span className="flex h-8 flex-col items-center justify-end">

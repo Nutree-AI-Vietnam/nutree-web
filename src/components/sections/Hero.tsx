@@ -73,7 +73,7 @@ export function HeroV2() {
             {/* Quiet direct-install store route */}
             <div className="hero-fade-up mt-5" style={{ animationDelay: '580ms' }}>
               <p className="mb-2 text-xs font-medium text-[#6B655F]">{t.hero.orDownload}</p>
-              <StoreBadges size="sm" className="justify-start" />
+              <StoreBadges size="sm" className="justify-start" placement="home_hero" />
             </div>
 
             {/* Quiet product scope anchors */}

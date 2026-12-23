@@ -18,7 +18,11 @@ const CTA_SNAPSHOT: MacroDaySnapshot = {
   fat: { consumed: 44, target: 62 },
 };
 
-export function FinalCTA() {
+interface FinalCTAProps {
+  storePlacement?: string;
+}
+
+export function FinalCTA({ storePlacement }: FinalCTAProps) {
   const { locale, language, t } = useLocale();
   const copy = DART_UI_COPY[language];
 
@@ -65,7 +69,7 @@ export function FinalCTA() {
 
               <div className="mt-7">
                 <p className="mb-2.5 text-xs font-medium text-white/75">{t.finalCta.orDownload}</p>
-                <StoreBadges size="sm" className="justify-start" />
+                <StoreBadges size="sm" className="justify-start" placement={storePlacement} />
               </div>
 
               <p className="mt-6 text-sm text-white/75">{t.finalCta.trustMessage}</p>

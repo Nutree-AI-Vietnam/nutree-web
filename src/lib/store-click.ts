@@ -1,8 +1,10 @@
 import { BLOG_LOCALE_LIST, BLOG_LOCALES } from './blog-locales';
 import { calculatorFromPath, toolsIndexFromPath } from './calculator-tools';
+import { HOME_PATH } from './home-language';
+import { INTL_HOME_PATH, INTL_LANGUAGES } from './intl-languages';
 import { MEAL_PLAN_PATH } from './meal-plan';
 
-export type StorePageType = 'blog' | 'calculator' | 'other';
+export type StorePageType = 'home' | 'blog' | 'calculator' | 'other';
 
 export type StorePlatform = 'app_store' | 'google_play';
 
@@ -31,9 +33,15 @@ function isCalculatorPath(path: string): boolean {
   return path.endsWith('/tools');
 }
 
+function isHomePath(path: string): boolean {
+  if (path === HOME_PATH.vi || path === HOME_PATH.en) return true;
+  return INTL_LANGUAGES.some((language) => path === INTL_HOME_PATH[language]);
+}
+
 /** Page family for a `store_link_click` event, from the current pathname. */
 export function pageTypeFromPathname(pathname: string): StorePageType {
   const path = cleanPathname(pathname);
+  if (isHomePath(path)) return 'home';
   if (isBlogPath(path)) return 'blog';
   if (isCalculatorPath(path)) return 'calculator';
   return 'other';
