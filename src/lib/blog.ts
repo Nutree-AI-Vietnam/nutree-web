@@ -248,12 +248,45 @@ export function getActiveCategories(locale: BlogLocale): BlogCategory[] {
   return BLOG_CATEGORIES[locale].filter((category) => used.has(category.slug));
 }
 
-/** Same-category posts first, then the newest others, so short categories still fill the row. */
+/**
+ * Walk `items` in order, starting at `start` and wrapping, skipping `skip` and anything already
+ * chosen. Used so related-post rows rotate instead of always taking the newest siblings.
+ */
+function takeRotated<T extends { slug: string }>(
+  items: T[],
+  start: number,
+  limit: number,
+  skip: Set<string>
+): T[] {
+  if (items.length === 0 || limit <= 0) return [];
+  const taken: T[] = [];
+  const origin = ((start % items.length) + items.length) % items.length;
+  for (let offset = 0; offset < items.length && taken.length < limit; offset += 1) {
+    const candidate = items[(origin + offset) % items.length];
+    if (skip.has(candidate.slug)) continue;
+    skip.add(candidate.slug);
+    taken.push(candidate);
+  }
+  return taken;
+}
+
+/**
+ * Same-category posts first, then others, so short categories still fill the row. Siblings are
+ * rotated from the post after `post.slug` in the date-sorted category list, wrapping around, so
+ * older posts also receive inbound related links. Remaining slots rotate the other posts around
+ * `post.slug` in the locale list.
+ */
 export function getRelatedPosts(post: BlogPost, limit = 3): BlogPost[] {
-  const others = getAllPosts(post.locale).filter((candidate) => candidate.slug !== post.slug);
-  const sameCategory = others.filter((candidate) => candidate.category.slug === post.category.slug);
-  const rest = others.filter((candidate) => candidate.category.slug !== post.category.slug);
-  return [...sameCategory, ...rest].slice(0, limit);
+  const allLocalePosts = getAllPosts(post.locale);
+  const categoryPosts = allLocalePosts.filter((candidate) => candidate.category.slug === post.category.slug);
+  const categoryIndex = categoryPosts.findIndex((candidate) => candidate.slug === post.slug);
+  const skip = new Set<string>([post.slug]);
+  const related = takeRotated(categoryPosts, categoryIndex + 1, limit, skip);
+  if (related.length >= limit) return related;
+
+  const localeIndex = allLocalePosts.findIndex((candidate) => candidate.slug === post.slug);
+  related.push(...takeRotated(allLocalePosts, localeIndex + 1, limit - related.length, skip));
+  return related;
 }
 
 /**

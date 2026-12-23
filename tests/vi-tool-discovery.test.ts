@@ -55,7 +55,13 @@ test('every Vietnamese calorie post links TDEE, the scanner, and at most four re
   const scanAnchors = new Set<string>();
   const existing = markdownAnchors(path.join(ROOT, 'content/blog'));
   const owned = new Map<string, string>();
-  const allowedExtra = new Set(['/tinh-protein', '/tinh-bmi', '/thuc-don-giam-can', '/blog/mon-viet-duoc-log-nhieu-nhat']);
+  const allowedExtra = new Set([
+    '/tinh-protein',
+    '/tinh-bmi',
+    '/thuc-don-giam-can',
+    '/blog/mon-viet-duoc-log-nhieu-nhat',
+    '/blog/mon-an-sang-it-calo',
+  ]);
 
   for (const slug of files) {
     const block = relatedToolBlock('vi', slug);
@@ -101,6 +107,21 @@ test('every Vietnamese calorie post links TDEE, the scanner, and at most four re
   for (const slug of ['bun-cha-bao-nhieu-calo', 'com-ga-bao-nhieu-calo', 'goi-cuon-bao-nhieu-calo']) {
     const links = relatedToolBlock('vi', slug)?.links ?? [];
     assert.ok(links.some((link) => link.href === '/blog/mon-viet-duoc-log-nhieu-nhat' && link.anchor === logged), slug);
+  }
+  const breakfast = 'món ăn sáng ít calo';
+  for (const slug of [
+    'banh-mi-thit-bao-nhieu-calo',
+    'pho-bo-bao-nhieu-calo',
+    'banh-cuon-bao-nhieu-calo',
+    'hu-tieu-bao-nhieu-calo',
+    'bun-bo-hue-bao-nhieu-calo',
+  ]) {
+    const links = relatedToolBlock('vi', slug)?.links ?? [];
+    assert.ok(links.some((link) => link.href === '/blog/mon-an-sang-it-calo' && link.anchor === breakfast), slug);
+  }
+  for (const slug of ['com-tam-bao-nhieu-calo', 'bun-rieu-bao-nhieu-calo', 'banh-canh-bao-nhieu-calo']) {
+    const links = relatedToolBlock('vi', slug)?.links ?? [];
+    assert.ok(links.some((link) => link.href === '/thuc-don-giam-can' && link.anchor === mealPlan), slug);
   }
 });
 
