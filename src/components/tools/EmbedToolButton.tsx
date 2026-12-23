@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
+import Link from 'next/link';
 import {
   buildEmbedSnippet,
   EMBED_BUTTON_LABEL,
@@ -8,6 +9,7 @@ import {
   EMBED_FALLBACK_HINT,
   type EmbedTool,
 } from '@/lib/embed-snippet';
+import { EMBED_LANDING_COPY, embedLandingPath, isEmbedLandingLanguage } from '@/lib/embed-landing-content';
 import type { CalculatorLanguage } from '@/lib/calculator-tools';
 import { cn } from '@/lib/cn';
 
@@ -27,6 +29,9 @@ export function EmbedToolButton({
   const snippetId = useId();
   const [status, setStatus] = useState<'idle' | 'copied' | 'fallback'>('idle');
   const snippet = buildEmbedSnippet(tool, language);
+  const landingLanguage = isEmbedLandingLanguage(language) ? language : 'en';
+  const landingHref = embedLandingPath(language);
+  const landingLabel = EMBED_LANDING_COPY[landingLanguage].landingLinkLabel;
 
   const copy = async () => {
     try {
@@ -48,6 +53,14 @@ export function EmbedToolButton({
       >
         {status === 'copied' ? EMBED_COPIED_LABEL[language] : EMBED_BUTTON_LABEL[language]}
       </button>
+      <p className="mt-2 text-sm text-muted">
+        <Link
+          href={landingHref}
+          className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2 hover:text-foreground"
+        >
+          {landingLabel}
+        </Link>
+      </p>
 
       {status === 'fallback' ? (
         <div className="mt-3 max-w-2xl">

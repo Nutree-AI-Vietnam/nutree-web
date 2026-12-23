@@ -30,6 +30,7 @@ import {
 import { BLOG_LOCALES, type BlogLocale } from '@/lib/blog-locales';
 import { getBlogBreadcrumbs, getPostStructuredData } from '@/lib/blog-structured-data';
 import { editorialPath } from '@/lib/editorial-paths';
+import { EditorialDisclosure } from '@/components/editorial/EditorialDisclosure';
 import { pageFamilyPath } from '@/lib/intl-page-paths';
 import { blogIndexMetadata, listingMetadata } from '@/lib/blog-metadata';
 import { createPageMetadata, postPageTitle } from '@/lib/seo';
@@ -269,6 +270,7 @@ export function postRoute(locale: BlogLocale) {
                   <span aria-hidden="true">·</span>
                   <span>{text.minutesRead(post.readingMinutes)}</span>
                 </p>
+                <EditorialDisclosure language={locale} className="mt-3" />
                 {translations.length > 0 && (
                   <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     {/* Each link text is in the language it leads to, so it is marked as such. */}

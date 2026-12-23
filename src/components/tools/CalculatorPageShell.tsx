@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ContentByline } from '@/components/editorial/ContentByline';
+import { EditorialDisclosure } from '@/components/editorial/EditorialDisclosure';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
@@ -68,6 +69,7 @@ export function CalculatorPageShell({
           </h1>
           <p className="mt-2 text-base leading-snug text-muted">{copy.intro}</p>
           <ContentByline language={language} />
+          <EditorialDisclosure language={language} />
         </header>
 
         <div className="mt-4">{children}</div>
