@@ -122,7 +122,7 @@ export const home: HomeOverrides = {
   },
   cookies: {
     title: '쿠키',
-    body: '방문을 측정하고 광고를 개선하기 위해 TikTok, PostHog, Google의 쿠키를 사용합니다. 허용하기 전까지는 꺼져 있습니다.',
+    body: 'PostHog는 사이트를 개선하기 위해 기본적으로 방문을 측정합니다. 광고용 TikTok 및 Google 쿠키는 허용하기 전까지 꺼져 있습니다. 거부하면 방문 측정이 꺼집니다.',
     privacy: '개인정보 처리방침',
     reject: '거부',
     accept: '쿠키 허용',

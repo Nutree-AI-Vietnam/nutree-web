@@ -53,32 +53,33 @@ export type AnalyticsCall =
   | { provider: 'google'; method: 'config' | 'deny' };
 
 /**
- * What optional analytics may do for a consent state. Null means no decision yet:
- * do not start, identify, or record. Denied never identifies and never starts a
- * library that is not already loaded.
+ * What optional analytics may do for a consent state.
+ * PostHog starts unless the visitor denied. Google Ads still waits for Allow.
+ * Denied never identifies and never starts a library that is not already loaded.
  */
 export function optionalAnalyticsCalls(
   choice: CookieConsentChoice | null,
   state: { posthogLoaded: boolean; googleLoaded: boolean },
   user?: { id: string }
 ): AnalyticsCall[] {
-  if (choice === 'accepted') {
-    const calls: AnalyticsCall[] = [
-      state.posthogLoaded
-        ? { provider: 'posthog', method: 'optIn' }
-        : { provider: 'posthog', method: 'init' },
-      { provider: 'posthog', method: 'startSessionRecording' },
-    ];
-    if (user) calls.push({ provider: 'posthog', method: 'identify' });
-    if (!state.googleLoaded) calls.push({ provider: 'google', method: 'config' });
+  if (choice === 'denied') {
+    const calls: AnalyticsCall[] = [];
+    if (state.posthogLoaded) {
+      calls.push({ provider: 'posthog', method: 'stopSessionRecording' });
+      calls.push({ provider: 'posthog', method: 'optOut' });
+    }
+    if (state.googleLoaded) calls.push({ provider: 'google', method: 'deny' });
     return calls;
   }
-  if (choice !== 'denied') return [];
-  const calls: AnalyticsCall[] = [];
-  if (state.posthogLoaded) {
-    calls.push({ provider: 'posthog', method: 'stopSessionRecording' });
-    calls.push({ provider: 'posthog', method: 'optOut' });
+  const calls: AnalyticsCall[] = [
+    state.posthogLoaded
+      ? { provider: 'posthog', method: 'optIn' }
+      : { provider: 'posthog', method: 'init' },
+    { provider: 'posthog', method: 'startSessionRecording' },
+  ];
+  if (user) calls.push({ provider: 'posthog', method: 'identify' });
+  if (choice === 'accepted' && !state.googleLoaded) {
+    calls.push({ provider: 'google', method: 'config' });
   }
-  if (state.googleLoaded) calls.push({ provider: 'google', method: 'deny' });
   return calls;
 }

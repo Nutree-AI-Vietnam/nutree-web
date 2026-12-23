@@ -40,11 +40,13 @@ function buildHeaderEntries({ agentDiscoveryLinkHeader }) {
     {
       // Intentionally allow third-party framing. Do NOT send X-Frame-Options here —
       // that header would still block embeds even with a permissive CSP.
-      source: '/embed/:path*',
+      // Widget documents only. `/embed` itself is an indexable landing page.
+      source: '/embed/:tool(tdee|bmi|macro)',
       headers: EMBED_ALLOW,
     },
     {
-      // Everything except /_next/* and /embed/* gets frame-blocking.
+      // Everything except /_next/* and widget embeds (/embed/tdee, /embed/bmi, /embed/macro)
+      // gets frame-blocking. The /embed landing page is a normal document.
       source: '/:path((?!_next/|embed/).*)',
       headers: FRAME_BLOCKING,
     },

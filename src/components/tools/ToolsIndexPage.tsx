@@ -10,6 +10,11 @@ import type { HomeLanguage } from '@/lib/intl-languages';
 import { MEAL_PLAN_PATH } from '@/lib/meal-plan';
 import { MEAL_PLAN_COPY, MEAL_PLAN_NAME } from '@/lib/meal-plan-content';
 import { TOOLS_INDEX_COPY } from '@/lib/tools-index-content';
+import {
+  EMBED_LANDING_TOOLS_HUB_LINK,
+  EMBED_LANDING_TOOLS_HUB_PROMPT,
+  embedLandingPath,
+} from '@/lib/embed-landing-content';
 
 /**
  * The tools index in one language: every calculator in the registry as a card (its name and
@@ -122,6 +127,16 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
             </Link>
           </p>
         )}
+
+        <p className="mt-12 max-w-2xl text-base leading-relaxed text-muted">
+          {EMBED_LANDING_TOOLS_HUB_PROMPT[language]}{' '}
+          <Link
+            href={embedLandingPath(language)}
+            className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2 hover:text-foreground"
+          >
+            {EMBED_LANDING_TOOLS_HUB_LINK[language]}
+          </Link>
+        </p>
 
         <p className="mt-12 max-w-2xl text-sm leading-relaxed text-muted">{copy.note}</p>
       </div>

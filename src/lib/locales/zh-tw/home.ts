@@ -120,7 +120,7 @@ export const home: HomeOverrides = {
   },
   cookies: {
     title: 'Cookie',
-    body: '我們使用 TikTok、PostHog 和 Google 的 Cookie 來統計造訪次數並改善廣告。除非你允許，否則它們會保持關閉。',
+    body: 'PostHog 預設統計造訪次數，以便改善網站。用於廣告的 TikTok 和 Google Cookie 在你允許之前保持關閉。拒絕後將停止造訪統計。',
     privacy: '隱私權政策',
     reject: '拒絕',
     accept: '允許 Cookie',

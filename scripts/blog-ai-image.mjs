@@ -1,8 +1,8 @@
-// Generate a Nutree blog food photo via Cloudflare Workers AI (Flux), then crop/compress with blog:image.
+// Generate a Nutree blog food photo with OpenAI (GPT-Image-2.5), then crop/compress with blog:image.
 //
 //   npm run blog:ai-image -- --subject "One bowl of phở bò…" --out /blog/<slug>/<name>.jpg
 //
-// Requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (Workers AI Edit) in the Nutree cloud env.
+// Requires OPENAI_API_KEY, or a Nutree cloud env whose proxy signs api.openai.com requests.
 
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -11,7 +11,9 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
-const MODEL = '@cf/black-forest-labs/flux-1-schnell';
+const MODEL = 'gpt-image-2.5-flare';
+// The closest size the model draws; blog:image crops it to the exact aspect.
+const SIZE = '1536x1024';
 const ASPECTS = ['16:9', '3:2', '4:3'];
 const OUT_PATTERN = /^\/(?:[a-z]{2}\/)?blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/;
 const MAX_SUBJECT_CHARS = 500;
@@ -27,9 +29,8 @@ const USAGE = `Usage:
   --aspect   ${ASPECTS.join(', ')} (default 16:9; covers must use 16:9)
   --width    Passed through to blog:image (optional)
 
-Environment (Nutree cloud only — never print or commit):
-  CLOUDFLARE_ACCOUNT_ID   Cloudflare account id
-  CLOUDFLARE_API_TOKEN    API token with Workers AI Edit (and Read)`;
+Environment (never print or commit):
+  OPENAI_API_KEY   OpenAI key; optional where the cloud proxy adds it`;
 
 class UsageError extends Error {}
 
@@ -61,30 +62,26 @@ async function main() {
     throw new UsageError(`--aspect must be one of ${ASPECTS.join(', ')}`);
   }
 
-  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
-  const token = process.env.CLOUDFLARE_API_TOKEN?.trim();
-  if (!accountId) throw new UsageError('Set CLOUDFLARE_ACCOUNT_ID');
-  if (!token) throw new UsageError('Set CLOUDFLARE_API_TOKEN');
-
-  const prompt = `${PROMPT_PREFIX}${subject}${PROMPT_SUFFIX}`;
-  if (prompt.length > 2000) {
-    throw new UsageError('Subject makes the Flux prompt too long');
-  }
-
-  const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${MODEL}`;
-  const response = await fetch(url, {
+  const response = await fetch('https://api.openai.com/v1/images/generations', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${token}`,
+      // The Nutree cloud proxy replaces this header, so a placeholder is enough there.
+      Authorization: `Bearer ${process.env.OPENAI_API_KEY?.trim() || 'set-by-proxy'}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ prompt, steps: 8 }),
+    body: JSON.stringify({
+      model: MODEL,
+      prompt: `${PROMPT_PREFIX}${subject}${PROMPT_SUFFIX}`,
+      size: SIZE,
+      quality: 'medium',
+      output_format: 'jpeg',
+    }),
   });
 
   const rawText = await response.text();
   if (!response.ok) {
     throw new Error(
-      `Workers AI ${response.status} ${response.statusText}: ${rawText.slice(0, 400)}`,
+      `OpenAI ${response.status} ${response.statusText}: ${rawText.slice(0, 400)}`,
     );
   }
 
@@ -92,17 +89,17 @@ async function main() {
   try {
     payload = JSON.parse(rawText);
   } catch {
-    throw new Error(`Workers AI returned non-JSON: ${rawText.slice(0, 400)}`);
+    throw new Error(`OpenAI returned non-JSON: ${rawText.slice(0, 400)}`);
   }
 
-  const imageB64 = extractImageBase64(payload);
+  const imageB64 = payload?.data?.[0]?.b64_json;
   if (!imageB64) {
-    throw new Error(`Workers AI returned no image field: ${rawText.slice(0, 400)}`);
+    throw new Error(`OpenAI returned no image field: ${rawText.slice(0, 400)}`);
   }
 
   const buffer = Buffer.from(imageB64, 'base64');
   if (buffer.byteLength < 1024) {
-    throw new Error(`Workers AI returned a suspiciously small image (${buffer.byteLength} bytes)`);
+    throw new Error(`OpenAI returned a suspiciously small image (${buffer.byteLength} bytes)`);
   }
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nutree-blog-ai-'));
@@ -139,21 +136,6 @@ async function main() {
   if (run.status !== 0) {
     process.exit(run.status ?? 1);
   }
-}
-
-function extractImageBase64(payload) {
-  const candidates = [
-    payload?.result?.image,
-    payload?.result?.b64_json,
-    payload?.image,
-    payload?.b64_json,
-  ];
-  for (const value of candidates) {
-    if (typeof value === 'string' && value.length > 0) {
-      return value.includes(',') ? value.split(',').pop() : value;
-    }
-  }
-  return null;
 }
 
 main().catch((error) => {

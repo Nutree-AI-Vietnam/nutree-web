@@ -147,7 +147,7 @@ const es: HomeOverrides = {
   },
   cookies: {
     title: 'Cookies',
-    body: 'Usamos cookies de TikTok, PostHog y Google para medir las visitas y mejorar nuestros anuncios. Solo se activan si las permites.',
+    body: 'PostHog mide las visitas por defecto para mejorar el sitio. Las cookies de TikTok y Google para anuncios solo se activan si las permites. Rechazar desactiva la medición de visitas.',
     privacy: 'Política de privacidad',
     reject: 'Rechazar',
     accept: 'Permitir cookies',
@@ -278,7 +278,7 @@ const fr: HomeOverrides = {
   },
   cookies: {
     title: 'Cookies',
-    body: 'Nous utilisons des cookies TikTok, PostHog et Google pour mesurer les visites et améliorer nos publicités. Ils restent désactivés tant que vous ne les autorisez pas.',
+    body: 'PostHog mesure les visites par défaut pour améliorer le site. Les cookies TikTok et Google pour les publicités restent désactivés tant que vous ne les autorisez pas. Refuser désactive la mesure des visites.',
     privacy: 'Politique de confidentialité',
     reject: 'Refuser',
     accept: 'Accepter',
@@ -409,7 +409,7 @@ const de: HomeOverrides = {
   },
   cookies: {
     title: 'Cookies',
-    body: 'Wir nutzen Cookies von TikTok, PostHog und Google, um Besuche zu messen und unsere Anzeigen zu verbessern. Sie bleiben aus, bis du sie erlaubst.',
+    body: 'PostHog misst Besuche standardmäßig, damit wir die Seite verbessern können. TikTok- und Google-Cookies für Anzeigen bleiben aus, bis du sie erlaubst. Ablehnen schaltet die Besuchsmessung aus.',
     privacy: 'Datenschutzerklärung',
     reject: 'Ablehnen',
     accept: 'Cookies erlauben',
@@ -537,7 +537,7 @@ const ja: HomeOverrides = {
   },
   cookies: {
     title: 'Cookie',
-    body: '訪問の計測と広告の改善のため、TikTok、PostHog、GoogleのCookieを使用しています。許可するまでオフのままです。',
+    body: 'PostHogはサイト改善のため、初期状態で訪問を計測します。広告用のTikTokとGoogleのCookieは許可するまでオフです。拒否すると訪問の計測を止めます。',
     privacy: 'プライバシーポリシー',
     reject: '拒否',
     accept: '許可',
@@ -663,7 +663,7 @@ const zh: HomeOverrides = {
   },
   cookies: {
     title: 'Cookie',
-    body: '我们使用 TikTok、PostHog 和 Google 的 Cookie 来统计访问并改进广告。在你允许之前，它们保持关闭。',
+    body: 'PostHog 默认统计访问，以便改进网站。用于广告的 TikTok 和 Google Cookie 在你允许之前保持关闭。拒绝后将停止访问统计。',
     privacy: '隐私政策',
     reject: '拒绝',
     accept: '允许',
