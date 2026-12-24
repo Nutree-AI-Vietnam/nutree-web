@@ -62,7 +62,8 @@ export function intlLanguageFromPath(pathname: string | null | undefined): IntlL
     (subpage === 'ai-calorie-scanner' ||
       subpage === 'politica-editorial' ||
       subpage === 'about' ||
-      subpage === 'embed')
+      subpage === 'embed' ||
+      subpage === 'affiliate')
   ) {
     return 'es';
   }
