@@ -98,6 +98,34 @@ test('affiliate routes are indexable, self-canonical, and paired by hreflang', (
   }
 });
 
+test('affiliate copy states the 30% recurring commission in every locale', () => {
+  const required: Record<'vi' | 'en' | 'es', string[]> = {
+    vi: ['30%', '30% doanh thu định kỳ (recurring rev-share)'],
+    en: ['30%', '30% recurring revenue share'],
+    es: ['30%', '30% de comisión recurrente', '30% de ingresos recurrentes'],
+  };
+
+  for (const language of ['vi', 'en', 'es'] as const) {
+    const copy = AFFILIATE_COPY[language];
+    const blob = JSON.stringify(copy);
+    for (const phrase of required[language]) {
+      assert.equal(blob.includes(phrase), true, `${language} missing ${phrase}`);
+    }
+    assert.equal(copy.intro.includes('30%'), true, `${language} intro`);
+    assert.equal(
+      copy.pitch.some((paragraph) => paragraph.includes('30%')),
+      true,
+      `${language} pitch`
+    );
+    assert.equal(copy.metaDescription.includes('30%'), true, `${language} meta`);
+    assert.equal(
+      copy.faq.some((item) => item.answer.includes('30%')),
+      true,
+      `${language} faq`
+    );
+  }
+});
+
 test('affiliate copy stays commission-only, with no quiz links or invented payout figures', () => {
   const sources = [
     '../src/lib/affiliate-content.ts',
@@ -118,9 +146,13 @@ test('affiliate copy stays commission-only, with no quiz links or invented payou
   for (const language of ['vi', 'en', 'es'] as const) {
     const copy = AFFILIATE_COPY[language];
     const blob = JSON.stringify(copy);
-    assert.equal(/\d+\s*%/.test(blob), false, `${language} invented percent`);
+    const percents = blob.match(/\d+\s*%/g) ?? [];
+    assert.equal(percents.length > 0, true, `${language} missing percent`);
+    for (const percent of percents) {
+      assert.equal(percent.replace(/\s+/g, ''), '30%', `${language} unexpected percent ${percent}`);
+    }
     assert.equal(/\$\d+/.test(blob), false, `${language} invented dollar amount`);
-    assert.equal(copy.faq.length >= 4 && copy.faq.length <= 5, true);
+    assert.equal(copy.faq.length >= 4 && copy.faq.length <= 6, true);
     assert.match(copy.intro, /hoa hồng|commission|comisión/i);
   }
 
