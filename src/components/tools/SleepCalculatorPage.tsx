@@ -1,6 +1,7 @@
 import { CalculatorPageShell } from '@/components/tools/CalculatorPageShell';
 import { EsSleepQuickTables } from '@/components/tools/EsSleepQuickTables';
 import { SleepCalculator } from '@/components/tools/SleepCalculator';
+import { ViSleepQuickTables } from '@/components/tools/ViSleepQuickTables';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { SLEEP_COPY, sleepSources } from '@/lib/sleep-content';
 
@@ -12,7 +13,13 @@ export function SleepCalculatorPage({ language }: { language: HomeLanguage }) {
       language={language}
       copy={SLEEP_COPY[language]}
       sources={sleepSources()}
-      extra={language === 'es' ? <EsSleepQuickTables /> : undefined}
+      extra={
+        language === 'es' ? (
+          <EsSleepQuickTables />
+        ) : language === 'vi' ? (
+          <ViSleepQuickTables />
+        ) : undefined
+      }
     >
       <SleepCalculator language={language} />
     </CalculatorPageShell>
