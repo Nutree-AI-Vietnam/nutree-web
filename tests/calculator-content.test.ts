@@ -182,6 +182,9 @@ test('new Spanish calculator links point at real sitemap URLs and do not say fre
     ...markdownHrefs(TDEE_COPY.es.guide),
     ...Object.values(tdeeNextHrefs('es')),
     ...Object.values(tdeeNextHrefs('en')),
+    '/es/blog/que-es-el-tdee-y-como-calcularlo',
+    '/en/compare/myfitnesspal-alternative',
+    '/en/blog/how-much-protein-per-day-to-lose-weight',
   ];
   assert.ok(hrefs.length >= 8);
   for (const href of hrefs) assert.equal(paths.has(href), true, href);
@@ -201,9 +204,10 @@ test('English micronutrient and protein descriptions match the search queries an
 
   assert.equal(
     PROTEIN_EN.metaDescription,
-    'How much protein do you need? Enter your body weight to get a daily protein range in grams for adults, adults 65 and over, or training, with per-meal amounts.',
+    'Protein calculator: enter weight and goal to see a daily protein target in grams, g/kg and g/lb for adults, adults 65+ or training, with sources.',
   );
-  assert.equal([...PROTEIN_EN.metaDescription].length, 158);
+  assert.equal([...PROTEIN_EN.metaDescription].length, 145);
+  assert.ok([...PROTEIN_EN.metaDescription].length >= 140 && [...PROTEIN_EN.metaDescription].length <= 155);
   assert.equal(PROTEIN_EN.metaTitle, 'Protein calculator: daily protein by body weight | Nutree');
   assert.equal(PROTEIN_EN.h1, 'Protein calculator');
   assert.doesNotMatch(`${MICRONUTRIENT_EN.metaDescription} ${PROTEIN_EN.metaDescription}`, /\b(free|gratis)\b/i);
@@ -265,6 +269,57 @@ test('the named pages link the meal plan, logged-dish roundup, and rising Englis
 
   const mealPrep = read('content/blog/en/how-long-does-meal-prep-last-in-the-fridge.mdx');
   assert.match(mealPrep, /\[calorie deficit calculator\]\(\/en\/calorie-deficit-calculator\)/);
+});
+
+test('high-impression English pages link the MyFitnessPal alternative once, and the protein guide still links the calculator', () => {
+  const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const deficitPage = read('src/components/tools/CalorieDeficitCalculatorPage.tsx');
+  assert.match(deficitPage, /href="\/en\/compare\/myfitnesspal-alternative"/);
+  assert.equal((deficitPage.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  assert.match(deficitPage, /side-by-side calorie app comparison/);
+  assert.doesNotMatch(CALORIE_DEFICIT_EN.how.paragraphs.join('\n'), /myfitnesspal/i);
+
+  const banking = read('content/blog/en/calorie-banking.mdx');
+  assert.match(banking, /\[MyFitnessPal alternative\]\(\/en\/compare\/myfitnesspal-alternative\)/);
+  assert.equal((banking.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  for (const heading of [
+    '## What is calorie banking?',
+    '## Does calorie banking work for weight loss?',
+    '## How do you work out a weekly calorie budget?',
+    '## How much should you bank?',
+    '## How do you plan for a big meal out?',
+    '## When does calorie banking go wrong?',
+    '## How does Nutree handle a weekly budget?',
+    '## Frequently asked questions',
+    '## References',
+  ]) {
+    assert.equal(banking.includes(heading), true, heading);
+  }
+
+  const proteinGuide = read('content/blog/en/how-much-protein-per-day-to-lose-weight.mdx');
+  assert.match(proteinGuide, /\[MyFitnessPal alternative\]\(\/en\/compare\/myfitnesspal-alternative\)/);
+  assert.equal((proteinGuide.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  assert.equal((proteinGuide.match(/\/en\/protein-calculator/g) ?? []).length, 2);
+  for (const heading of [
+    '## How much protein per day to lose weight, by body weight?',
+    '## Why do protein needs rise in a calorie deficit?',
+    '## How should you spread protein across meals?',
+    '## What mistakes throw the daily protein target off?',
+    '## Frequently asked questions',
+    '## References',
+  ]) {
+    assert.equal(proteinGuide.includes(heading), true, heading);
+  }
+
+  const added = [
+    'If you are weighing another tracker, the [MyFitnessPal alternative](/en/compare/myfitnesspal-alternative) page compares photo logging, macros and a weekly budget, and says where MyFitnessPal is stronger.',
+    'If you are choosing a logging app, the [MyFitnessPal alternative](/en/compare/myfitnesspal-alternative) page sets Nutree next to MyFitnessPal on photo logging and macros.',
+    deficitPage,
+  ].join('\n');
+  assert.doesNotMatch(added, /\b(free|gratis)\b/i);
+  for (const href of [...added.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((match) => match[1])) {
+    assert.notEqual(new URL(href, 'https://nutreeai.com').hostname, 'quiz.nutreeai.com', href);
+  }
 });
 
 test('the named English posts link the micronutrient and protein calculators in the body', () => {

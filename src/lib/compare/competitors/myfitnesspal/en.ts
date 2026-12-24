@@ -3,7 +3,7 @@ import type { ComparePageCopy } from '../../types';
 export const MYFITNESSPAL_EN: ComparePageCopy = {
   metaTitle: 'MyFitnessPal alternative: how Nutree compares (2026)',
   metaDescription:
-    'Looking for a MyFitnessPal alternative? See how Nutree compares on logging, nutrients, device connections and plans, and where MyFitnessPal is stronger.',
+    'MyFitnessPal alternative: compare photo logging, macro tracking, weekly budget and plans with Nutree, and see where MyFitnessPal is stronger.',
   h1: 'MyFitnessPal alternative: how Nutree compares',
   intro:
     'Looking for a MyFitnessPal alternative, or just weighing it against another app? This page sets MyFitnessPal next to Nutree, an AI nutrition app, using each app’s own pages, and says plainly where MyFitnessPal is the stronger choice.',

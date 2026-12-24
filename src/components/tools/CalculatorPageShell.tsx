@@ -40,6 +40,7 @@ export function CalculatorPageShell({
   sources,
   children,
   extra,
+  afterTool,
 }: {
   tool: CalculatorTool;
   language: HomeLanguage;
@@ -47,6 +48,8 @@ export function CalculatorPageShell({
   sources: CalculatorSource[];
   children: ReactNode;
   extra?: ReactNode;
+  /** Optional block directly under the tool, before the how-it-works section. */
+  afterTool?: ReactNode;
 }) {
   const shared = TDEE_COPY[language];
   const downloadCta = CALCULATOR_DOWNLOAD_CTA[language];
@@ -74,6 +77,7 @@ export function CalculatorPageShell({
 
         <div className="mt-4">{children}</div>
         {isEmbedTool(tool) ? <EmbedToolButton tool={tool} language={language} /> : null}
+        {afterTool}
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
           <div className="min-w-0 max-w-2xl">

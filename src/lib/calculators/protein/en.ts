@@ -3,7 +3,7 @@ import type { ProteinCopy } from '../types';
 export const PROTEIN_EN: ProteinCopy = {
   metaTitle: 'Protein calculator: daily protein by body weight | Nutree',
   metaDescription:
-    'How much protein do you need? Enter your body weight to get a daily protein range in grams for adults, adults 65 and over, or training, with per-meal amounts.',
+    'Protein calculator: enter weight and goal to see a daily protein target in grams, g/kg and g/lb for adults, adults 65+ or training, with sources.',
   h1: 'Protein calculator',
   intro:
     'Enter your weight and choose your group to see a daily protein range based on dietary reference values and a scientific position stand, with sources.',
@@ -43,7 +43,7 @@ export const PROTEIN_EN: ProteinCopy = {
       'Healthy adults: 0.83 g/kg a day is the safe level of intake in the 2007 FAO/WHO/UNU expert consultation report, enough for 97.5% of healthy adults. The US recommended dietary allowance is 0.8 g/kg, a figure the ISSN paper restates.',
       'Aged 65 or over: the PROT-AGE Study Group recommends an average of at least 1.0–1.2 g/kg a day, and at least 1.2 g/kg for those who exercise and are otherwise active.',
       'Training to build and keep muscle: the ISSN says 1.4–2.0 g/kg a day is sufficient. For each meal, its general recommendation is 0.25 g of high-quality protein per kg of body weight, or 20–40 g, ideally spread evenly every 3–4 hours across the day.',
-      'The grams are easier to place beside a calorie target. The [TDEE calculator](/en/tdee-calculator) estimates maintenance from age, height, weight and activity.',
+      'The grams are easier to place beside a calorie target. The [TDEE calculator](/en/tdee-calculator) estimates maintenance from age, height, weight and activity. For a table by body weight while eating less, see [how much protein per day to lose weight](/en/blog/how-much-protein-per-day-to-lose-weight).',
     ],
   },
   limits: {
