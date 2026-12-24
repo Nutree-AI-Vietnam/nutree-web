@@ -188,7 +188,14 @@ test('a rendered page has one h1, links competitors only in the sources with rel
           return false;
         }
       });
-      assert.ok(quizLinks.length > 0, `${id} ${language} quiz link`);
+      if (id === 'myfitnesspal' && language === 'en') {
+        assert.equal(quizLinks.length, 0, `${id} ${language} quiz link`);
+        assert.match(html, /apps\.apple\.com/);
+        assert.match(html, /play\.google\.com/);
+        assert.match(html, /data-cta-placement="compare_cta"/);
+      } else {
+        assert.ok(quizLinks.length > 0, `${id} ${language} quiz link`);
+      }
       assert.ok(!/[$€£¥₫]\s?\d|\d\s?[$€£¥₫]/.test(html.replace(/<[^>]*>/g, ' ')), `${id} ${language} price in markup`);
     }
   }

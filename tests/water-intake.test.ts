@@ -9,6 +9,7 @@ import {
   WATER_GROUPS,
   type WaterGroup,
 } from '../src/lib/water-intake';
+import { WATER_INTAKE_EN } from '../src/lib/calculators/water-intake/en';
 
 test('EFSA totals: 2.0 L women, 2.5 L men, 2.3 L pregnancy, 2.7 L lactation', () => {
   assert.deepEqual(EFSA_TOTAL_WATER_L, { woman: 2.0, man: 2.5, pregnant: 2.3, breastfeeding: 2.7 });
@@ -69,4 +70,20 @@ test('there is no body-weight or exercise input: the result depends on the group
 test('an unknown group gives no result', () => {
   assert.equal(calculateWater('child' as WaterGroup), null);
   assert.equal(calculateWater('' as WaterGroup), null);
+});
+
+test('the English water description names the real inputs and outputs and stays within 140–155 characters', () => {
+  assert.equal(WATER_INTAKE_EN.metaTitle, 'Water intake calculator: EFSA and US values | Nutree');
+  assert.equal(WATER_INTAKE_EN.h1, 'Water intake calculator');
+  assert.equal(
+    WATER_INTAKE_EN.metaDescription,
+    'Water intake calculator: pick woman, man, pregnancy or breastfeeding to see EFSA and US daily totals in litres, plus drinks in litres and glasses.',
+  );
+  const length = [...WATER_INTAKE_EN.metaDescription].length;
+  assert.equal(length, 146);
+  assert.ok(length >= 140 && length <= 155);
+  assert.match(WATER_INTAKE_EN.metaDescription, /litres/);
+  assert.doesNotMatch(WATER_INTAKE_EN.metaDescription, /\b(free|gratis)\b/i);
+  assert.doesNotMatch(WATER_INTAKE_EN.metaDescription, /weight|activity|climate|ounces/i);
+  assert.match(WATER_INTAKE_EN.how.paragraphs[0], /does not calculate from your body weight or your activity/);
 });

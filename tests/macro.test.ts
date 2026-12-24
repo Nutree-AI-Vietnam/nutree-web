@@ -117,16 +117,30 @@ test('the Spanish macro page explains the default example with the calculator’
   const copy = MACRO_COPY.es;
   assert.equal(copy.metaTitle, 'Calculadora de macros: proteínas, hidratos y grasas | Nutree');
   assert.equal(copy.h1, 'Calculadora de macros');
-  assert.match(copy.metaDescription, /calcular macros/);
+  assert.equal(
+    copy.metaDescription,
+    'Calculadora de macros: introduce calorías diarias, peso y objetivo para ver gramos de proteínas, carbohidratos y grasas según tu meta diaria.',
+  );
+  assert.equal([...copy.metaDescription].length, 141);
+  assert.ok([...copy.metaDescription].length >= 140 && [...copy.metaDescription].length <= 155);
   assert.match(copy.metaDescription, /calculadora de macros/i);
+  assert.match(copy.metaDescription, /proteínas, carbohidratos y grasas/);
+  assert.doesNotMatch(copy.metaDescription, /\b(gratis|gratuito|free)\b/i);
 
   const steps = copy.how.paragraphs.find((paragraph) => paragraph.startsWith('Cómo calcular tus macros'));
   const example = copy.how.paragraphs.find((paragraph) => paragraph.startsWith('Ejemplo con los datos'));
   assert.ok(steps);
   assert.ok(example);
-  for (const href of ['/es/tdee-calculator', '/es/calorie-deficit-calculator', '/es/protein-calculator']) {
+  for (const href of [
+    '/es/tdee-calculator',
+    '/es/calorie-deficit-calculator',
+    '/es/protein-calculator',
+    '/es/blog/que-es-el-tdee-y-como-calcularlo',
+  ]) {
     assert.ok(steps.includes(`](${href})`), href);
   }
+  assert.equal((steps.match(/\/es\/tdee-calculator/g) ?? []).length, 1);
+  assert.equal((steps.match(/\/es\/blog\/que-es-el-tdee-y-como-calcularlo/g) ?? []).length, 1);
 
   const proteinGrams = weightKg * proteinPerKgFor('maintain');
   const proteinKcal = proteinGrams * KCAL_PER_GRAM.protein;

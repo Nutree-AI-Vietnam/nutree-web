@@ -313,6 +313,15 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
             {next.calorieDeficitAfter}
           </>
         ) : null}
+        {language === 'en' && next.compare ? (
+          <>
+            {next.compareBefore}
+            <Link href="/en/compare/myfitnesspal-alternative" className={linkClass}>
+              {next.compare}
+            </Link>
+            {next.compareAfter}
+          </>
+        ) : null}
         {language === 'es' && next.bodyFat ? (
           <>
             {next.bodyFatBefore}
@@ -335,6 +344,15 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
           <>
             {next.articleBefore}
             <Link href="/blog/tdee-la-gi" className={linkClass}>
+              {next.article}
+            </Link>
+            {next.articleAfter}
+          </>
+        ) : null}
+        {language === 'es' && next.article ? (
+          <>
+            {next.articleBefore}
+            <Link href="/es/blog/que-es-el-tdee-y-como-calcularlo" className={linkClass}>
               {next.article}
             </Link>
             {next.articleAfter}
