@@ -117,15 +117,15 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
   vi: {
     metaTitle: 'Chương trình Affiliate Nutree | Nutree',
     metaDescription:
-      'Hợp tác chỉ hoa hồng với Nutree: không phí tham gia. Nhận chia sẻ doanh thu khi người theo dõi mua gói trả phí qua mã hoặc liên kết của bạn.',
+      'Hợp tác chỉ hoa hồng Nutree: 30% doanh thu định kỳ (recurring rev-share), không phí cứng. Nhận chia sẻ khi người theo dõi mua gói trả phí qua mã của bạn.',
     h1: 'Chương trình đối tác Affiliate Nutree',
     intro:
-      'Nutree mời creator hợp tác theo hình thức chỉ nhận hoa hồng. Bạn không trả phí để tham gia. Khi người theo dõi đăng ký gói trả phí của Nutree qua mã khuyến mãi hoặc liên kết riêng, bạn nhận phần chia sẻ doanh thu trên các đăng ký đó.',
+      'Nutree mời creator hợp tác theo hình thức chỉ chia hoa hồng, không phí cứng. Bạn không trả phí để tham gia. Khi người theo dõi đăng ký gói trả phí của Nutree qua mã khuyến mãi hoặc liên kết riêng, bạn nhận 30% doanh thu định kỳ (recurring rev-share) trên các đăng ký đó.',
     pitchTitle: 'Hợp tác chỉ hoa hồng',
     pitch: [
-      'Không có phí tham gia và không có khoản trả trước. Nutree không thu tiền của creator để vào chương trình.',
-      'Hoa hồng là phần chia sẻ doanh thu định kỳ trên gói Nutree trả phí được ghi nhận qua mã khuyến mãi hoặc liên kết giới thiệu riêng của bạn.',
-      'Mức hoa hồng và lịch chi trả được xác nhận khi onboard. Trang này không công bố tỷ lệ hay số tiền.',
+      'Không có phí tham gia và không có khoản trả trước. Nutree không thu tiền của creator để vào chương trình. Đây là hợp tác chỉ chia hoa hồng, không phí cứng.',
+      'Hoa hồng là 30% doanh thu định kỳ (recurring rev-share) trên gói Nutree trả phí được ghi nhận qua mã khuyến mãi hoặc liên kết giới thiệu riêng của bạn.',
+      'Lịch và phương thức chi trả được xác nhận khi onboard. Trang này không nêu ngày chuyển tiền, mức tối thiểu hay số tiền mẫu.',
     ],
     whoTitle: 'Dành cho ai',
     who: 'Chương trình dành cho người làm nội dung về dinh dưỡng, tập luyện và sức khỏe hằng ngày, trên kênh của chính họ.',
@@ -140,14 +140,19 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
     how: [
       'Gửi đơn đăng ký ở form bên dưới, kèm kênh hoặc website chính của bạn.',
       'Nếu đơn được nhận, bạn nhận mã khuyến mãi và liên kết giới thiệu riêng.',
-      'Bạn nhận hoa hồng trên mỗi người đăng ký gói trả phí được ghi nhận qua mã hoặc liên kết đó.',
+      'Bạn nhận 30% doanh thu định kỳ (recurring rev-share) trên mỗi người đăng ký gói trả phí được ghi nhận qua mã hoặc liên kết đó.',
     ],
     faqTitle: 'Câu hỏi thường gặp',
     faq: [
       {
         question: 'Có phải trả phí để tham gia không?',
         answer:
-          'Không. Đây là hợp tác chỉ hoa hồng: không phí tham gia, không khoản trả trước. Bạn nhận phần chia sẻ doanh thu khi có đăng ký gói trả phí được ghi nhận cho bạn.',
+          'Không. Đây là hợp tác chỉ chia hoa hồng, không phí cứng: không phí tham gia, không khoản trả trước. Bạn nhận 30% doanh thu định kỳ (recurring rev-share) khi có đăng ký gói trả phí được ghi nhận cho bạn.',
+      },
+      {
+        question: 'Mức hoa hồng là bao nhiêu?',
+        answer:
+          'Creator nhận 30% doanh thu định kỳ (recurring rev-share) trên các gói Nutree trả phí được ghi nhận qua mã khuyến mãi hoặc liên kết giới thiệu riêng. Đây là hợp tác chỉ chia hoa hồng, không phí cứng. Lịch và phương thức chi trả được xác nhận khi onboard.',
       },
       {
         question: 'Có yêu cầu số người theo dõi tối thiểu không?',
@@ -167,7 +172,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       {
         question: 'Khi nào nhận hoa hồng?',
         answer:
-          'Lịch chi trả được xác nhận khi onboard. Trang này không nêu ngày chuyển tiền, mức tối thiểu hay số tiền mẫu.',
+          'Lịch và phương thức chi trả được xác nhận khi onboard. Trang này không nêu ngày chuyển tiền, mức tối thiểu hay số tiền mẫu.',
       },
     ],
     form: {
@@ -220,15 +225,15 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
   en: {
     metaTitle: 'Nutree Creator Affiliate Program | Nutree',
     metaDescription:
-      'Commission-only Nutree creator partnership: no upfront fee. Earn a recurring revenue share when referred followers buy a paid Nutree subscription.',
+      'Commission-only Nutree creator partnership: 30% recurring revenue share, no upfront fee. Earn when followers buy a paid Nutree subscription.',
     h1: 'Nutree Creator Affiliate Program',
     intro:
-      'Nutree invites creators into a commission-only partnership. There is no fee to apply and no upfront payment. When a follower starts a paid Nutree subscription through your promo code or referral link, you earn a recurring revenue share on that subscription.',
+      'Nutree invites creators into a commission-only partnership. There is no fee to apply and no upfront cash fee. When a follower starts a paid Nutree subscription through your promo code or referral link, you earn a 30% recurring revenue share on that subscription.',
     pitchTitle: 'Commission-only partnership',
     pitch: [
-      'There is no joining fee and no upfront cash payment. Nutree does not charge creators to take part.',
-      'Commission is a recurring revenue share on paid Nutree subscriptions attributed to your unique promo code or referral link.',
-      'The commission rate and payout schedule are confirmed during onboarding. This page does not publish a rate or an amount.',
+      'There is no joining fee and no upfront cash fee. Nutree does not charge creators to take part. This is a commission-only partnership.',
+      'Commission is a 30% recurring revenue share on paid Nutree subscriptions attributed to your unique promo code or referral link.',
+      'The payout schedule and method are confirmed upon onboarding. This page does not state a transfer day, a minimum balance, or a sample amount.',
     ],
     whoTitle: 'Who it is for',
     who: 'The program is for people who already publish about nutrition, training, and everyday health on their own channels.',
@@ -243,14 +248,19 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
     how: [
       'Apply with the form below, including your main channel or website.',
       'If the application is accepted, you receive your own promo code and referral link.',
-      'You earn commission on each paid subscriber attributed to that code or link.',
+      'You earn a 30% recurring revenue share on each paid subscriber attributed to that code or link.',
     ],
     faqTitle: 'Frequently asked questions',
     faq: [
       {
         question: 'Is there a fee to join?',
         answer:
-          'No. This is a commission-only partnership: no joining fee and no upfront payment. You earn a revenue share when a paid subscription is attributed to you.',
+          'No. This is a commission-only partnership: no joining fee and no upfront cash fee. You earn a 30% recurring revenue share when a paid subscription is attributed to you.',
+      },
+      {
+        question: 'What is the commission rate?',
+        answer:
+          'Creators earn a 30% recurring revenue share on paid Nutree subscriptions attributed through their unique promo code or referral link. The partnership is commission-only, with no upfront cash fee. Payout schedule and method are confirmed upon onboarding.',
       },
       {
         question: 'Is there a minimum follower count?',
@@ -270,7 +280,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       {
         question: 'When are commissions paid?',
         answer:
-          'Payout cadence is confirmed upon onboarding. This page does not state a transfer day, a minimum balance, or a sample amount.',
+          'Payout schedule and method are confirmed upon onboarding. This page does not state a transfer day, a minimum balance, or a sample amount.',
       },
     ],
     form: {
@@ -323,15 +333,15 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
   es: {
     metaTitle: 'Programa de afiliados Nutree | Nutree',
     metaDescription:
-      'Colaboración de afiliados Nutree solo a comisión: sin cuota inicial. Recibe una parte recurrente cuando tus seguidores pagan una suscripción.',
+      'Afiliados Nutree solo a comisión: 30% de comisión recurrente, sin pago fijo. Recibe ingresos cuando tus seguidores pagan una suscripción.',
     h1: 'Programa de afiliados para creadores de Nutree',
     intro:
-      'Nutree invita a creadores a una colaboración solo a comisión. No hay cuota para solicitar plaza ni pago por adelantado. Cuando un seguidor contrata una suscripción de pago de Nutree con tu código o enlace, recibes una parte recurrente de esos ingresos.',
+      'Nutree invita a creadores a una colaboración solo a comisión, sin pago fijo. No hay cuota para solicitar plaza ni pago por adelantado. Cuando un seguidor contrata una suscripción de pago de Nutree con tu código o enlace, recibes un 30% de comisión recurrente (30% de ingresos recurrentes) sobre esas suscripciones.',
     pitchTitle: 'Colaboración solo a comisión',
     pitch: [
-      'No hay cuota de alta ni pago en efectivo por adelantado. Nutree no cobra a los creadores por participar.',
-      'La comisión es una parte recurrente de los ingresos de las suscripciones de pago de Nutree atribuidas a tu código promocional o enlace de referido.',
-      'El porcentaje y el calendario de pago se confirman al incorporarte. Esta página no publica una tarifa ni una cantidad.',
+      'No hay cuota de alta ni pago en efectivo por adelantado. Nutree no cobra a los creadores por participar. Es una colaboración solo a comisión, sin pago fijo.',
+      'La comisión es un 30% de comisión recurrente (30% de ingresos recurrentes) de las suscripciones de pago de Nutree atribuidas a tu código promocional o enlace de referido.',
+      'El calendario y el método de pago se confirman al incorporarte. Esta página no indica un día de transferencia, un saldo mínimo ni una cantidad de ejemplo.',
     ],
     whoTitle: 'Para quién es',
     who: 'El programa es para quienes ya publican sobre nutrición, entrenamiento y salud cotidiana en sus propios canales.',
@@ -346,14 +356,19 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
     how: [
       'Envía la solicitud con el formulario de abajo, con tu canal o sitio principal.',
       'Si la solicitud se acepta, recibes tu código promocional y tu enlace de referido.',
-      'Cobras comisión por cada suscriptor de pago atribuido a ese código o enlace.',
+      'Cobras un 30% de comisión recurrente por cada suscriptor de pago atribuido a ese código o enlace.',
     ],
     faqTitle: 'Preguntas frecuentes',
     faq: [
       {
         question: '¿Hay que pagar para participar?',
         answer:
-          'No. Es una colaboración solo a comisión: sin cuota de alta y sin pago por adelantado. Recibes una parte de los ingresos cuando una suscripción de pago se atribuye a ti.',
+          'No. Es una colaboración solo a comisión, sin pago fijo: sin cuota de alta y sin pago por adelantado. Recibes un 30% de comisión recurrente cuando una suscripción de pago se atribuye a ti.',
+      },
+      {
+        question: '¿Cuál es el porcentaje de comisión?',
+        answer:
+          'Los creadores reciben un 30% de comisión recurrente (30% de ingresos recurrentes) sobre las suscripciones de pago de Nutree atribuidas a su código promocional o enlace de referido. Es una colaboración solo a comisión, sin pago fijo. El calendario y el método de pago se confirman al incorporarte.',
       },
       {
         question: '¿Hay un mínimo de seguidores?',
@@ -373,7 +388,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       {
         question: '¿Cuándo se pagan las comisiones?',
         answer:
-          'El calendario de pago se confirma al incorporarte. Esta página no indica un día de transferencia, un saldo mínimo ni una cantidad de ejemplo.',
+          'El calendario y el método de pago se confirman al incorporarte. Esta página no indica un día de transferencia, un saldo mínimo ni una cantidad de ejemplo.',
       },
     ],
     form: {
