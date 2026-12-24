@@ -9,6 +9,7 @@ import { CALORIE_SCANNER_PATH, calorieScannerFromPath } from './calorie-scanner-
 import { EMAIL_QUIZ_BASE_PATH } from './email-quiz-content';
 import { EDITORIAL_PATH, editorialFromPath } from './editorial-paths';
 import { aboutFromPath, ABOUT_PATH } from './about-content';
+import { affiliateFromPath, AFFILIATE_PATH } from './affiliate-content';
 import { embedLandingFromPath, EMBED_LANDING_PATH } from './embed-landing-content';
 import { compareFromPath, compareIndexFromPath, compareSwitchTarget } from './compare/registry';
 import { HOME_PATH } from './home-language';
@@ -28,6 +29,7 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (
     pathname === HOME_PATH.en ||
     pathname === ABOUT_PATH.en ||
+    pathname === AFFILIATE_PATH.en ||
     pathname === EDITORIAL_PATH.en ||
     pathname === EMBED_LANDING_PATH.en
   ) {
@@ -44,6 +46,7 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (
     pathname === HOME_PATH.vi ||
     pathname === ABOUT_PATH.vi ||
+    pathname === AFFILIATE_PATH.vi ||
     pathname === EDITORIAL_PATH.vi ||
     pathname === EMBED_LANDING_PATH.vi
   ) {
@@ -77,6 +80,7 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/research', '/en/research'],
   ['/contact', '/en/contact'],
   [ABOUT_PATH.vi, ABOUT_PATH.en],
+  [AFFILIATE_PATH.vi, AFFILIATE_PATH.en],
   [EMBED_LANDING_PATH.vi, EMBED_LANDING_PATH.en],
   [EDITORIAL_PATH.vi, EDITORIAL_PATH.en],
   [CALORIE_SCANNER_PATH.vi, CALORIE_SCANNER_PATH.en],
@@ -107,6 +111,8 @@ export function languageSwitchHref(pathname: string, target: Locale): string {
     if (editorialFromPath(path)) return EDITORIAL_PATH[target];
     const about = aboutFromPath(path);
     if (about) return ABOUT_PATH[target];
+    const affiliate = affiliateFromPath(path);
+    if (affiliate) return AFFILIATE_PATH[target];
     const embedLanding = embedLandingFromPath(path);
     if (embedLanding) return EMBED_LANDING_PATH[target];
     const calculator = calculatorFromPath(path);
