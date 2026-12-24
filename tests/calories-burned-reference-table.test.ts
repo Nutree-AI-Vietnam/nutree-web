@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createElement } from 'react';
+import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CaloriesBurnedCalculatorPage } from '../src/components/tools/CaloriesBurnedCalculatorPage';
 import {
@@ -17,90 +17,54 @@ const LANGUAGES = ['en', 'es'] as const;
 const BANNED = /\b(free|gratis|miễn phí)\b/i;
 
 function htmlHasQuizHost(html: string): boolean {
-  return hrefsFromHtml(html).some(
-    (href) => new URL(href.replace(/&amp;/g, '&'), 'https://nutreeai.com').hostname === 'quiz.nutreeai.com',
-  );
-}
-
-function tableHtml(html: string): string {
-  const match = html.match(/<table[\s\S]*?<\/table>/);
-  assert.ok(match, 'reference table is missing');
-  return match[0];
-}
-
-/** Drop React SSR comments without treating the fragment as HTML to sanitize. */
-function withoutComments(fragment: string): string {
-  let out = '';
-  let cursor = 0;
-  while (cursor < fragment.length) {
-    const start = fragment.indexOf('<!--', cursor);
-    if (start === -1) {
-      out += fragment.slice(cursor);
-      break;
+  return hrefsFromHtml(html).some((href) => {
+    try {
+      return new URL(href, 'https://nutreeai.com').hostname === 'quiz.nutreeai.com';
+    } catch {
+      return false;
     }
-    out += fragment.slice(cursor, start);
-    const end = fragment.indexOf('-->', start + 4);
-    if (end === -1) break;
-    cursor = end + 3;
+  });
+}
+
+function flatten(node: ReactNode): ReactNode[] {
+  if (node == null || typeof node === 'boolean') return [];
+  if (Array.isArray(node)) return node.flatMap(flatten);
+  return [node];
+}
+
+function childNodes(node: ReactNode): ReactNode[] {
+  if (!isValidElement(node)) return flatten(node);
+  return flatten((node as ReactElement<{ children?: ReactNode }>).props.children);
+}
+
+function childElements(node: ReactNode): ReactElement<{ children?: ReactNode; id?: string; className?: string }>[] {
+  return childNodes(node).filter(isValidElement) as ReactElement<{
+    children?: ReactNode;
+    id?: string;
+    className?: string;
+  }>[];
+}
+
+function textContent(node: ReactNode): string {
+  if (node == null || typeof node === 'boolean') return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textContent).join('');
+  if (isValidElement(node)) return textContent((node as ReactElement<{ children?: ReactNode }>).props.children);
+  return '';
+}
+
+function findFirst(
+  node: ReactNode,
+  type: string,
+): ReactElement<{ children?: ReactNode; id?: string; className?: string }> | undefined {
+  if (isValidElement(node) && node.type === type) {
+    return node as ReactElement<{ children?: ReactNode; id?: string; className?: string }>;
   }
-  return out;
-}
-
-function visibleText(fragment: string): string {
-  const text = withoutComments(fragment).trim();
-  assert.equal(text.includes('<'), false, `unexpected markup in text: ${text}`);
-  return text;
-}
-
-function cellsIn(rowHtml: string): string[] {
-  const cells: string[] = [];
-  let cursor = 0;
-  while (cursor < rowHtml.length) {
-    const th = rowHtml.indexOf('<th', cursor);
-    const td = rowHtml.indexOf('<td', cursor);
-    const start = th === -1 ? td : td === -1 ? th : Math.min(th, td);
-    if (start === -1) break;
-    const tag = rowHtml.startsWith('<th', start) ? 'th' : 'td';
-    const openEnd = rowHtml.indexOf('>', start);
-    assert.ok(openEnd !== -1, 'unclosed table cell tag');
-    const close = `</${tag}>`;
-    const closeAt = rowHtml.indexOf(close, openEnd + 1);
-    assert.ok(closeAt !== -1, `missing ${close}`);
-    cells.push(visibleText(rowHtml.slice(openEnd + 1, closeAt)));
-    cursor = closeAt + close.length;
+  for (const child of childElements(node)) {
+    const found = findFirst(child, type);
+    if (found) return found;
   }
-  return cells;
-}
-
-function bodyRows(table: string): string[][] {
-  const bodyStart = table.indexOf('<tbody');
-  const bodyEnd = table.indexOf('</tbody>');
-  assert.ok(bodyStart !== -1 && bodyEnd !== -1, 'table body is missing');
-  const body = table.slice(bodyStart, bodyEnd);
-  const rows: string[][] = [];
-  let cursor = 0;
-  while (cursor < body.length) {
-    const start = body.indexOf('<tr', cursor);
-    if (start === -1) break;
-    const end = body.indexOf('</tr>', start);
-    assert.ok(end !== -1, 'unclosed table row');
-    rows.push(cellsIn(body.slice(start, end)));
-    cursor = end + 5;
-  }
-  return rows;
-}
-
-function openerAfterHeading(html: string, headingId: string): string {
-  const headingAt = html.indexOf(`id="${headingId}"`);
-  assert.ok(headingAt !== -1, `heading #${headingId} is missing`);
-  const headingClose = html.indexOf('</h2>', headingAt);
-  assert.ok(headingClose !== -1, `heading #${headingId} is unclosed`);
-  const paragraphOpen = html.indexOf('<p', headingClose);
-  assert.ok(paragraphOpen !== -1, `opener after #${headingId} is missing`);
-  const paragraphInner = html.indexOf('>', paragraphOpen);
-  const paragraphClose = html.indexOf('</p>', paragraphInner);
-  assert.ok(paragraphInner !== -1 && paragraphClose !== -1, `opener after #${headingId} is unclosed`);
-  return visibleText(html.slice(paragraphInner + 1, paragraphClose));
+  return undefined;
 }
 
 function wordCount(text: string): number {
@@ -130,16 +94,22 @@ test('the 30-minute reference table lists all 16 activities and every cell match
   );
 
   for (const language of LANGUAGES) {
-    const html = renderToStaticMarkup(createElement(CaloriesBurnedReferenceTable, { language }));
+    const tree = CaloriesBurnedReferenceTable({ language });
     const headingId = language === 'en' ? 'calories-burned-30-min-table' : 'tabla-calorias-quemadas-30-min';
     const heading =
       language === 'en'
         ? 'Calories burned in 30 minutes by activity and weight'
         : 'Calorías quemadas en 30 minutos por actividad y peso';
-    assert.match(html, new RegExp(`<h2[^>]*id="${headingId}"`));
-    assert.equal(html.includes(heading), true, heading);
 
-    const opener = openerAfterHeading(html, headingId);
+    const h2 = findFirst(tree, 'h2');
+    assert.ok(h2, `${language} h2`);
+    assert.equal(h2.props.id, headingId);
+    assert.equal(textContent(h2), heading);
+
+    const sectionChildren = childElements(tree);
+    const openerNode = sectionChildren.find((child) => child.type === 'p');
+    assert.ok(openerNode, `${language} opener`);
+    const opener = textContent(openerNode);
     const words = wordCount(opener);
     assert.ok(words >= 45 && words <= 60, `${language} opener is ${words} words: ${opener}`);
     assert.match(opener, /kcal = MET × /);
@@ -151,12 +121,22 @@ test('the 30-minute reference table lists all 16 activities and every cell match
     assert.equal(opener.includes(String(brisk.session)), true, `${language} brisk ${brisk.session}`);
     assert.equal(opener.includes(String(running.session)), true, `${language} running ${running.session}`);
     assert.equal(opener.includes(String(yoga.session)), true, `${language} yoga ${yoga.session}`);
-    assert.match(html, /Herrmann et al\., 2024/);
-    assert.match(html, /overflow-x-auto/);
 
-    const table = tableHtml(html);
-    const rows = bodyRows(table);
+    const source = sectionChildren.filter((child) => child.type === 'p').at(-1);
+    assert.ok(source, `${language} source note`);
+    assert.equal(textContent(source).includes('Herrmann et al., 2024'), true);
+
+    const wrap = findFirst(tree, 'div');
+    assert.ok(wrap, `${language} table wrap`);
+    assert.equal(String(wrap.props.className).includes('overflow-x-auto'), true);
+
+    const table = findFirst(tree, 'table');
+    assert.ok(table, `${language} table`);
+    const body = findFirst(table, 'tbody');
+    assert.ok(body, `${language} tbody`);
+    const rows = childElements(body).filter((child) => child.type === 'tr');
     assert.equal(rows.length, 16, `${language} activity rows`);
+
     const names = CALORIES_BURNED_COPY[language].activities;
     const metFormat = new Intl.NumberFormat(language === 'es' ? 'es' : 'en', {
       minimumFractionDigits: 1,
@@ -165,9 +145,9 @@ test('the 30-minute reference table lists all 16 activities and every cell match
     const kcalFormat = new Intl.NumberFormat(language === 'es' ? 'es' : 'en');
 
     for (const [index, activity] of ACTIVITIES.entries()) {
-      const row = rows[index];
-      assert.equal(row[0], names[activity.id], `${language} ${activity.id} name`);
-      assert.equal(row[1], metFormat.format(activity.met), `${language} ${activity.id} MET`);
+      const cells = childElements(rows[index]).filter((child) => child.type === 'th' || child.type === 'td');
+      assert.equal(textContent(cells[0]), names[activity.id], `${language} ${activity.id} name`);
+      assert.equal(textContent(cells[1]), metFormat.format(activity.met), `${language} ${activity.id} MET`);
       for (const [weightIndex, weight] of CALORIES_BURNED_REFERENCE_WEIGHTS.entries()) {
         const result = calculateCaloriesBurned({
           weightKg: weight.kg,
@@ -176,15 +156,16 @@ test('the 30-minute reference table lists all 16 activities and every cell match
         });
         assert.ok(result, `${activity.id} ${weight.kg}`);
         assert.equal(
-          row[weightIndex + 2],
+          textContent(cells[weightIndex + 2]),
           kcalFormat.format(result.session),
           `${language} ${activity.id} ${weight.kg} kg`,
         );
       }
     }
 
-    assert.doesNotMatch(html, BANNED);
-    assert.equal(htmlHasQuizHost(html), false);
+    const rendered = renderToStaticMarkup(tree);
+    assert.doesNotMatch(rendered, BANNED);
+    assert.equal(htmlHasQuizHost(rendered), false);
   }
 });
 
