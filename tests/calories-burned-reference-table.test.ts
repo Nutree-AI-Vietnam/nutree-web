@@ -28,27 +28,79 @@ function tableHtml(html: string): string {
   return match[0];
 }
 
-function textOf(fragment: string): string {
-  return fragment
-    .replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&#x27;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    .trim();
+/** Drop React SSR comments without treating the fragment as HTML to sanitize. */
+function withoutComments(fragment: string): string {
+  let out = '';
+  let cursor = 0;
+  while (cursor < fragment.length) {
+    const start = fragment.indexOf('<!--', cursor);
+    if (start === -1) {
+      out += fragment.slice(cursor);
+      break;
+    }
+    out += fragment.slice(cursor, start);
+    const end = fragment.indexOf('-->', start + 4);
+    if (end === -1) break;
+    cursor = end + 3;
+  }
+  return out;
+}
+
+function visibleText(fragment: string): string {
+  const text = withoutComments(fragment).trim();
+  assert.equal(text.includes('<'), false, `unexpected markup in text: ${text}`);
+  return text;
+}
+
+function cellsIn(rowHtml: string): string[] {
+  const cells: string[] = [];
+  let cursor = 0;
+  while (cursor < rowHtml.length) {
+    const th = rowHtml.indexOf('<th', cursor);
+    const td = rowHtml.indexOf('<td', cursor);
+    const start = th === -1 ? td : td === -1 ? th : Math.min(th, td);
+    if (start === -1) break;
+    const tag = rowHtml.startsWith('<th', start) ? 'th' : 'td';
+    const openEnd = rowHtml.indexOf('>', start);
+    assert.ok(openEnd !== -1, 'unclosed table cell tag');
+    const close = `</${tag}>`;
+    const closeAt = rowHtml.indexOf(close, openEnd + 1);
+    assert.ok(closeAt !== -1, `missing ${close}`);
+    cells.push(visibleText(rowHtml.slice(openEnd + 1, closeAt)));
+    cursor = closeAt + close.length;
+  }
+  return cells;
 }
 
 function bodyRows(table: string): string[][] {
-  const body = table.match(/<tbody[\s\S]*?<\/tbody>/)?.[0];
-  assert.ok(body, 'table body is missing');
-  return [...body.matchAll(/<tr[\s\S]*?<\/tr>/g)].map((row) =>
-    [...row[0].matchAll(/<(?:th|td)[^>]*>([\s\S]*?)<\/(?:th|td)>/g)].map((cell) => textOf(cell[1])),
-  );
+  const bodyStart = table.indexOf('<tbody');
+  const bodyEnd = table.indexOf('</tbody>');
+  assert.ok(bodyStart !== -1 && bodyEnd !== -1, 'table body is missing');
+  const body = table.slice(bodyStart, bodyEnd);
+  const rows: string[][] = [];
+  let cursor = 0;
+  while (cursor < body.length) {
+    const start = body.indexOf('<tr', cursor);
+    if (start === -1) break;
+    const end = body.indexOf('</tr>', start);
+    assert.ok(end !== -1, 'unclosed table row');
+    rows.push(cellsIn(body.slice(start, end)));
+    cursor = end + 5;
+  }
+  return rows;
 }
 
 function openerAfterHeading(html: string, headingId: string): string {
-  const match = html.match(new RegExp(`<h2[^>]*id="${headingId}"[^>]*>[\\s\\S]*?</h2>\\s*<p[^>]*>([\\s\\S]*?)</p>`));
-  assert.ok(match, `opener after #${headingId} is missing`);
-  return textOf(match[1]);
+  const headingAt = html.indexOf(`id="${headingId}"`);
+  assert.ok(headingAt !== -1, `heading #${headingId} is missing`);
+  const headingClose = html.indexOf('</h2>', headingAt);
+  assert.ok(headingClose !== -1, `heading #${headingId} is unclosed`);
+  const paragraphOpen = html.indexOf('<p', headingClose);
+  assert.ok(paragraphOpen !== -1, `opener after #${headingId} is missing`);
+  const paragraphInner = html.indexOf('>', paragraphOpen);
+  const paragraphClose = html.indexOf('</p>', paragraphInner);
+  assert.ok(paragraphInner !== -1 && paragraphClose !== -1, `opener after #${headingId} is unclosed`);
+  return visibleText(html.slice(paragraphInner + 1, paragraphClose));
 }
 
 function wordCount(text: string): number {
