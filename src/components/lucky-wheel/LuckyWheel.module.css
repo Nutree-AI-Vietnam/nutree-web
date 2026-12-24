@@ -8,7 +8,8 @@
   min-height: 100svh;
   flex-direction: column;
   align-items: center;
-  overflow: hidden;
+  /* Not "hidden": focus and links could still scroll a hidden box and move the voucher. */
+  overflow: clip;
   padding: max(28px, env(safe-area-inset-top)) 16px 28px;
   background: var(--night);
   color: var(--cream);
