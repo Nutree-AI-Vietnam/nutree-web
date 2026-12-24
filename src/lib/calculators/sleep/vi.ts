@@ -3,7 +3,7 @@ import type { SleepCopy } from './types';
 export const SLEEP_VI: SleepCopy = {
   metaTitle: 'Tính giờ ngủ: giờ đi ngủ, giờ thức dậy theo tuổi | Nutree',
   metaDescription:
-    'Tính giờ ngủ: nhập giờ đi ngủ (22h, 23h, 0h) để xem mấy giờ dậy, hoặc nhập giờ dậy (5h30, 6h, 7h) để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
+    'Tính giờ ngủ: bảng tra nhanh 10h30, 11h, 11h30, 12h30 để xem mấy giờ dậy, hoặc nhập giờ dậy để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
   h1: 'Tính giờ ngủ',
   intro:
     'Chọn nhóm tuổi, nhập giờ bạn cần thức dậy hoặc giờ bạn định đi ngủ, rồi thêm số phút bạn cần để chìm vào giấc, để xem các mốc giờ khớp với lượng ngủ được khuyến nghị, kèm nguồn và giới hạn.',
@@ -121,6 +121,21 @@ export const SLEEP_VI: SleepCopy = {
       question: '7h dậy thì mấy giờ ngủ?',
       answer:
         '7h là 07:00. Nếu bạn mất 15 phút để chìm vào giấc (giá trị khởi đầu, không phải mức trung bình), dậy lúc 07:00 thì đi ngủ lúc 23:45 cho 7 giờ, 22:45 cho 8 giờ và 21:45 cho 9 giờ; năm chu kỳ 90 phút (7 giờ 30) là 23:15 và sáu chu kỳ (9 giờ) là 21:45. Nếu bạn ngủ ngay khi lên giường (0 phút), các mốc là 00:00, 23:00, 22:00, 23:30 và 22:00. Hãy nhập giờ thức dậy và số phút của bạn ở trên. Các mốc là phép tính, không phải lời hứa về cảm giác.',
+    },
+    {
+      question: '10h30 (22h30) ngủ thì mấy giờ dậy?',
+      answer:
+        '10h30 tối là 22:30. Nếu bạn đã ngủ lúc 22:30, ngủ 7 giờ thì dậy lúc 05:30, 8 giờ lúc 06:30 và 9 giờ lúc 07:30; năm chu kỳ 90 phút (7 giờ 30) là 06:00 và sáu chu kỳ (9 giờ) là 07:30. Công cụ tính từ giờ đi ngủ và cộng số phút để chìm vào giấc. Với 15 phút (giá trị khởi đầu, không phải mức trung bình), đi ngủ lúc 22:30 cho 05:45, 06:45 và 07:45, cùng 06:15 và 07:45 cho năm và sáu chu kỳ. AASM khuyến nghị người lớn ngủ từ 7 giờ trở lên; các mốc là phép tính, không phải lời hứa về cảm giác.',
+    },
+    {
+      question: '12h30 (0h30) ngủ thì mấy giờ dậy?',
+      answer:
+        '12h30 đêm là 0h30, tức 00:30. Nếu bạn đã ngủ lúc 00:30, ngủ 7 giờ thì dậy lúc 07:30, 8 giờ lúc 08:30 và 9 giờ lúc 09:30; năm chu kỳ 90 phút (7 giờ 30) là 08:00 và sáu chu kỳ (9 giờ) là 09:30. Công cụ tính từ giờ đi ngủ và cộng số phút để chìm vào giấc. Với 15 phút (giá trị khởi đầu, không phải mức trung bình), đi ngủ lúc 00:30 cho 07:45, 08:45 và 09:45, cùng 08:15 và 09:45 cho năm và sáu chu kỳ. AASM khuyến nghị người lớn ngủ từ 7 giờ trở lên; các mốc là phép tính, không phải lời hứa về cảm giác.',
+    },
+    {
+      question: '1h sáng ngủ thì mấy giờ dậy?',
+      answer:
+        '1h sáng là 01:00. Nếu bạn đã ngủ lúc 01:00, ngủ 7 giờ thì dậy lúc 08:00, 8 giờ lúc 09:00 và 9 giờ lúc 10:00; năm chu kỳ 90 phút (7 giờ 30) là 08:30 và sáu chu kỳ (9 giờ) là 10:00. Công cụ tính từ giờ đi ngủ và cộng số phút để chìm vào giấc. Với 15 phút (giá trị khởi đầu, không phải mức trung bình), đi ngủ lúc 01:00 cho 08:15, 09:15 và 10:15, cùng 08:45 và 10:15 cho năm và sáu chu kỳ. AASM khuyến nghị người lớn ngủ từ 7 giờ trở lên; các mốc là phép tính, không phải lời hứa về cảm giác.',
     },
   ],
 };

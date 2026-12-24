@@ -90,9 +90,11 @@ test('every tool has a page copy for every language, with a unique title ending 
       const maxFaq =
         language === 'es' && tool === 'sleep'
           ? 15
-          : (language === 'es' && tool === 'macro') || (language === 'vi' && tool === 'sleep')
+          : language === 'es' && tool === 'macro'
             ? 13
-            : 5;
+            : language === 'vi' && tool === 'sleep'
+              ? 16
+              : 5;
       if (copy.faq) {
         assert.ok(copy.faq.length >= 4 && copy.faq.length <= maxFaq, `${tool} ${language} FAQ has ${copy.faq.length}`);
       }
@@ -354,9 +356,12 @@ test('Vietnamese sleep and Spanish body-fat and deficit descriptions match the s
   assert.equal(SLEEP_VI.h1, 'Tính giờ ngủ');
   assert.equal(
     SLEEP_VI.metaDescription,
-    'Tính giờ ngủ: nhập giờ đi ngủ (22h, 23h, 0h) để xem mấy giờ dậy, hoặc nhập giờ dậy (5h30, 6h, 7h) để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
+    'Tính giờ ngủ: bảng tra nhanh 10h30, 11h, 11h30, 12h30 để xem mấy giờ dậy, hoặc nhập giờ dậy để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
   );
-  assert.equal([...SLEEP_VI.metaDescription].length, 157);
+  assert.equal([...SLEEP_VI.metaDescription].length, 151);
+  assert.match(SLEEP_VI.metaDescription, /bảng tra nhanh 10h30, 11h, 11h30, 12h30/);
+  assert.match(SLEEP_VI.metaDescription, /chu kỳ 90 phút/);
+  assert.match(SLEEP_VI.metaDescription, /AASM/);
 
   assert.equal(BODY_FAT_ES.metaTitle, 'Calculadora de grasa corporal: método de la Marina | Nutree');
   assert.equal(BODY_FAT_ES.h1, 'Calculadora de grasa corporal');
@@ -409,6 +414,13 @@ test('Spanish posts and the Spanish TDEE next step link the rising calculators o
   const nap = read('content/blog/ngu-trua-co-map-khong.mdx');
   assert.equal((coffee.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
   assert.equal((nap.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
+
+  const calorieDeficitVi = read('content/blog/tham-hut-calo-la-gi.mdx');
+  const evening = read('content/blog/buoi-toi-doi-an-gi-khong-map.mdx');
+  assert.equal((calorieDeficitVi.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
+  assert.equal((evening.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
+  assert.match(calorieDeficitVi, /\[tính giờ ngủ\]\(\/tinh-gio-ngu\)/);
+  assert.match(evening, /\[tính giờ ngủ\]\(\/tinh-gio-ngu\)/);
 });
 
 test('the tools index copy fits the search-result limits in every language and names every group', () => {

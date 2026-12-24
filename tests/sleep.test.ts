@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { SleepCalculatorPage } from '../src/components/tools/SleepCalculatorPage';
+import { ViSleepQuickTables } from '../src/components/tools/ViSleepQuickTables';
 import { SLEEP_ES } from '../src/lib/calculators/sleep/es';
 import { SLEEP_VI } from '../src/lib/calculators/sleep/vi';
 import { calculatorStructuredData } from '../src/lib/calculator-structured-data';
@@ -14,6 +18,7 @@ import {
   RECOMMENDATIONS,
   type SleepInput,
 } from '../src/lib/sleep';
+import { hrefsFromHtml } from './quiz-link';
 
 const adultWake: SleepInput = { ageGroup: 'adult', mode: 'wake', clock: '07:00', latencyMinutes: 15 };
 const times = (options: Array<{ time: number }> | undefined) => options?.map((option) => formatClock(option.time, false));
@@ -318,8 +323,13 @@ test('Spanish colloquial sleep FAQs match calculateSleepTimes and the 15-minute 
 test('Vietnamese sleep FAQ answers the clock pairs with the calculator latency and cycles', () => {
   assert.equal(SLEEP_VI.metaTitle, 'Tính giờ ngủ: giờ đi ngủ, giờ thức dậy theo tuổi | Nutree');
   assert.equal(SLEEP_VI.h1, 'Tính giờ ngủ');
-  assert.equal(SLEEP_VI.faq.length, 13);
+  assert.equal(SLEEP_VI.faq.length, 16);
   assert.doesNotMatch(JSON.stringify(SLEEP_VI.faq), /miễn phí|\b(free|gratis)\b/i);
+  assert.doesNotMatch(SLEEP_VI.metaDescription, /miễn phí|\b(free|gratis)\b/i);
+  assert.ok([...SLEEP_VI.metaDescription].length <= 160);
+  assert.match(SLEEP_VI.metaDescription, /bảng tra nhanh 10h30, 11h, 11h30, 12h30/);
+  assert.match(SLEEP_VI.metaDescription, /chu kỳ 90 phút/);
+  assert.match(SLEEP_VI.metaDescription, /AASM/);
 
   const answerFor = (fragment: string) => {
     const item = SLEEP_VI.faq.find((entry) => entry.question.includes(fragment));
@@ -336,6 +346,9 @@ test('Vietnamese sleep FAQ answers the clock pairs with the calculator latency a
     { fragment: '5h45 dậy', mode: 'wake', clock: '05:45' },
     { fragment: '6h dậy', mode: 'wake', clock: '06:00' },
     { fragment: '7h dậy', mode: 'wake', clock: '07:00' },
+    { fragment: '10h30 (22h30) ngủ', mode: 'bed', clock: '22:30' },
+    { fragment: '12h30 (0h30) ngủ', mode: 'bed', clock: '00:30' },
+    { fragment: '1h sáng ngủ', mode: 'bed', clock: '01:00' },
   ];
 
   for (const item of cases) {
@@ -359,6 +372,20 @@ test('Vietnamese sleep FAQ answers the clock pairs with the calculator latency a
   assert.match(answerFor('11h30 ngủ'), /23:30/);
   assert.match(answerFor('0h ngủ'), /00:00/);
   assert.match(answerFor('12h'), /00:00/);
+  assert.match(answerFor('10h30 (22h30) ngủ'), /22:30/);
+  assert.match(answerFor('12h30 (0h30) ngủ'), /00:30/);
+  assert.match(answerFor('1h sáng ngủ'), /01:00/);
+  for (const question of [
+    '10h30 (22h30) ngủ thì mấy giờ dậy?',
+    '12h30 (0h30) ngủ thì mấy giờ dậy?',
+    '1h sáng ngủ thì mấy giờ dậy?',
+  ]) {
+    assert.ok(
+      SLEEP_VI.faq.some((item) => item.question === question),
+      question,
+    );
+  }
+  assert.equal(new Set(SLEEP_VI.faq.map((item) => item.question)).size, SLEEP_VI.faq.length);
 
   const data = calculatorStructuredData({
     tool: 'sleep',
@@ -374,4 +401,167 @@ test('Vietnamese sleep FAQ answers the clock pairs with the calculator latency a
     assert.equal(faq.mainEntity[index]?.name, item.question);
     assert.equal(faq.mainEntity[index]?.acceptedAnswer.text, item.answer);
   }
+});
+
+const BED_LABELS = [
+  '21:00 (9h tối)',
+  '22:00 (10h tối)',
+  '22:30 (10h30 tối)',
+  '23:00 (11h tối)',
+  '23:30 (11h30 tối)',
+  '00:00 (12h đêm)',
+  '00:30 (12h30 đêm)',
+  '01:00 (1h sáng)',
+] as const;
+
+const WAKE_LABELS = [
+  '05:00 (5h sáng)',
+  '05:30 (5h30 sáng)',
+  '06:00 (6h sáng)',
+  '06:30 (6h30 sáng)',
+  '07:00 (7h sáng)',
+  '08:00 (8h sáng)',
+] as const;
+
+const AGE_ROWS = [
+  ['Trẻ em (6–12 tuổi)', '9–12 giờ'],
+  ['Thanh thiếu niên (13–17 tuổi)', '8–10 giờ'],
+  ['Người trưởng thành (từ 18 tuổi)', 'từ 7 giờ trở lên'],
+] as const;
+
+function htmlHasQuizHost(html: string): boolean {
+  return hrefsFromHtml(html).some((href) => {
+    try {
+      return new URL(href, 'https://nutreeai.com').hostname === 'quiz.nutreeai.com';
+    } catch {
+      return false;
+    }
+  });
+}
+
+function flatten(node: ReactNode): ReactNode[] {
+  if (node == null || typeof node === 'boolean') return [];
+  if (Array.isArray(node)) return node.flatMap(flatten);
+  return [node];
+}
+
+function expand(node: ReactNode): ReactNode {
+  if (!isValidElement(node)) return node;
+  if (typeof node.type === 'function') {
+    const rendered = (node.type as (props: unknown) => ReactNode)(node.props);
+    return expand(rendered);
+  }
+  return node;
+}
+
+function childNodes(node: ReactNode): ReactNode[] {
+  const resolved = expand(node);
+  if (!isValidElement(resolved)) return flatten(resolved).map(expand);
+  return flatten((resolved as ReactElement<{ children?: ReactNode }>).props.children).map(expand);
+}
+
+function childElements(node: ReactNode): ReactElement<{ children?: ReactNode; id?: string; className?: string }>[] {
+  return childNodes(node).filter(isValidElement) as ReactElement<{
+    children?: ReactNode;
+    id?: string;
+    className?: string;
+  }>[];
+}
+
+function textContent(node: ReactNode): string {
+  const resolved = expand(node);
+  if (resolved == null || typeof resolved === 'boolean') return '';
+  if (typeof resolved === 'string' || typeof resolved === 'number') return String(resolved);
+  if (Array.isArray(resolved)) return resolved.map(textContent).join('');
+  if (isValidElement(resolved)) return textContent((resolved as ReactElement<{ children?: ReactNode }>).props.children);
+  return '';
+}
+
+function findAll(
+  node: ReactNode,
+  type: string,
+): ReactElement<{ children?: ReactNode; id?: string; className?: string }>[] {
+  const resolved = expand(node);
+  const found: ReactElement<{ children?: ReactNode; id?: string; className?: string }>[] = [];
+  if (isValidElement(resolved) && resolved.type === type) {
+    found.push(resolved as ReactElement<{ children?: ReactNode; id?: string; className?: string }>);
+  }
+  for (const child of childElements(resolved)) found.push(...findAll(child, type));
+  return found;
+}
+
+function tableRows(table: ReactElement<{ children?: ReactNode }>): ReactElement<{ children?: ReactNode }>[] {
+  const body = findAll(table, 'tbody')[0];
+  assert.ok(body, 'tbody');
+  return childElements(body).filter((child) => child.type === 'tr');
+}
+
+function rowCells(row: ReactElement<{ children?: ReactNode }>): string[] {
+  return childElements(row)
+    .filter((child) => child.type === 'th' || child.type === 'td')
+    .map((cell) => textContent(cell));
+}
+
+test('ViSleepQuickTables renders computed bedtime, wake, and AASM rows', () => {
+  assert.equal(SLEEP_VI.metaTitle, 'Tính giờ ngủ: giờ đi ngủ, giờ thức dậy theo tuổi | Nutree');
+  assert.equal(SLEEP_VI.h1, 'Tính giờ ngủ');
+
+  const tree = ViSleepQuickTables();
+  const headings = findAll(tree, 'h2');
+  assert.equal(headings.length, 1);
+  assert.equal(headings[0]?.props.id, 'bang-tra-nhanh-gio-ngu');
+  assert.equal(textContent(headings[0]!), 'Bảng tra nhanh giờ đi ngủ và giờ thức dậy');
+
+  const intro = childElements(tree).find((child) => child.type === 'p');
+  assert.ok(intro, 'intro');
+  const introText = textContent(intro);
+  const words = introText.split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 40 && words <= 65, `intro is ${words} words: ${introText}`);
+  assert.match(introText, /15 phút/);
+  assert.match(introText, /7 giờ/);
+  assert.match(introText, /5 chu kỳ/);
+  assert.match(introText, /8 giờ/);
+  assert.match(introText, /6 chu kỳ/);
+
+  const tables = findAll(tree, 'table');
+  assert.equal(tables.length, 3);
+
+  const bedRows = tableRows(tables[0]!);
+  assert.equal(bedRows.length, 8);
+  for (const [index, label] of BED_LABELS.entries()) {
+    const cells = rowCells(bedRows[index]!);
+    assert.equal(cells[0], label);
+    const clock = label.slice(0, 5);
+    assert.deepEqual(cells.slice(1), scheduleRow('bed', clock, 15), label);
+  }
+
+  const wakeRows = tableRows(tables[1]!);
+  assert.equal(wakeRows.length, 6);
+  for (const [index, label] of WAKE_LABELS.entries()) {
+    const cells = rowCells(wakeRows[index]!);
+    assert.equal(cells[0], label);
+    const clock = label.slice(0, 5);
+    assert.deepEqual(cells.slice(1), scheduleRow('wake', clock, 15), label);
+  }
+
+  const ageRows = tableRows(tables[2]!);
+  assert.equal(ageRows.length, 3);
+  for (const [index, expected] of AGE_ROWS.entries()) {
+    assert.deepEqual(rowCells(ageRows[index]!), [...expected]);
+  }
+
+  const rendered = renderToStaticMarkup(tree);
+  assert.equal(rendered.includes('id="bang-tra-nhanh-gio-ngu"'), true);
+  assert.doesNotMatch(rendered, /miễn phí|\b(free|gratis)\b/i);
+  assert.equal(htmlHasQuizHost(rendered), false);
+
+  const vietnamese = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'vi' }));
+  const english = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'en' }));
+  const spanish = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'es' }));
+  assert.equal(vietnamese.includes('id="bang-tra-nhanh-gio-ngu"'), true);
+  assert.match(vietnamese, /<h1[^>]*>Tính giờ ngủ<\/h1>/);
+  assert.equal(english.includes('id="bang-tra-nhanh-gio-ngu"'), false);
+  assert.equal(spanish.includes('id="bang-tra-nhanh-gio-ngu"'), false);
+  assert.equal(spanish.includes('id="horarios-rapidos"'), true);
+  assert.equal(htmlHasQuizHost(vietnamese), false);
 });
