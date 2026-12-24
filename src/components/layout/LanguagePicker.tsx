@@ -6,6 +6,7 @@ import { calculatorFromPath, CALCULATOR_PATHS, toolsIndexFromPath, TOOLS_INDEX_P
 import { CALORIE_SCANNER_PATH, calorieScannerFromPath, type ScannerLocale } from '@/lib/calorie-scanner-content';
 import { EDITORIAL_PATH, editorialFromPath, type EditorialLanguage } from '@/lib/editorial-paths';
 import { ABOUT_PATH, aboutFromPath, isAboutLanguage } from '@/lib/about-content';
+import { AFFILIATE_PATH, affiliateFromPath, isAffiliateLanguage } from '@/lib/affiliate-content';
 import {
   EMBED_LANDING_PATH,
   embedLandingFromPath,
@@ -62,6 +63,7 @@ function useLanguageOptions() {
   const scanner = calorieScannerFromPath(pathname);
   const editorial = editorialFromPath(pathname);
   const about = aboutFromPath(pathname);
+  const affiliate = affiliateFromPath(pathname);
   const embedLanding = embedLandingFromPath(pathname);
   const onBlog = Object.values(BLOG_LOCALES).some(({ path }) => pathname === path || pathname.startsWith(`${path}/`));
   return HOME_LANGUAGE_LINKS.map(({ code, href, name }) => {
@@ -71,6 +73,7 @@ function useLanguageOptions() {
     const editorialHref =
       editorial && (code === 'vi' || code === 'en' || code === 'es') ? EDITORIAL_PATH[code as EditorialLanguage] : undefined;
     const aboutHref = about && isAboutLanguage(code) ? ABOUT_PATH[code] : undefined;
+    const affiliateHref = affiliate && isAffiliateLanguage(code) ? AFFILIATE_PATH[code] : undefined;
     const embedHref = embedLanding && isEmbedLandingLanguage(code) ? EMBED_LANDING_PATH[code] : undefined;
     const intlTarget =
       blogIndex ??
@@ -78,6 +81,7 @@ function useLanguageOptions() {
       scannerHref ??
       editorialHref ??
       aboutHref ??
+      affiliateHref ??
       embedHref ??
       (calculator
         ? CALCULATOR_PATHS[calculator][code]
