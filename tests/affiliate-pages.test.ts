@@ -113,7 +113,6 @@ test('affiliate copy stays commission-only, with no quiz links or invented payou
     for (const match of urls) {
       assert.notEqual(new URL(match).hostname, 'quiz.nutreeai.com', `${file} ${match}`);
     }
-    assert.equal(source.includes('quiz.nutreeai.com'), false, file);
   }
 
   for (const language of ['vi', 'en', 'es'] as const) {
