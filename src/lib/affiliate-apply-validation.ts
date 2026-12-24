@@ -9,6 +9,11 @@ const NAME_MAX = 120;
 const EMAIL_MAX = 254;
 const URL_MAX = 500;
 const NOTE_MAX = 1000;
+export const AFFILIATE_UTM_MAX = 100;
+
+export const AFFILIATE_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const;
+export type AffiliateUtmKey = (typeof AFFILIATE_UTM_KEYS)[number];
+export type AffiliateUtmParams = Partial<Record<AffiliateUtmKey, string>>;
 
 const PLATFORM_SET: ReadonlySet<string> = new Set(AFFILIATE_PLATFORMS);
 const MARKET_SET: ReadonlySet<string> = new Set(AFFILIATE_MARKETS);
@@ -22,6 +27,9 @@ export interface AffiliateApplication {
   audienceNote: string;
   market: AffiliateMarket;
   locale: 'vi' | 'en' | 'es';
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
 }
 
 export type AffiliateApplyField =
@@ -31,7 +39,8 @@ export type AffiliateApplyField =
   | 'channelUrl'
   | 'audienceNote'
   | 'market'
-  | 'locale';
+  | 'locale'
+  | AffiliateUtmKey;
 
 export interface AffiliateApplyFailure {
   ok: false;
@@ -108,6 +117,45 @@ function isPageLocale(value: string): value is AffiliateApplication['locale'] {
   return PAGE_LOCALES.has(value);
 }
 
+function hasControlChar(value: string): boolean {
+  for (const char of value) {
+    const code = char.charCodeAt(0);
+    if (code < 32 || code === 127) return true;
+  }
+  return false;
+}
+
+/** Optional campaign tag: trimmed string, 1–100 chars, no control characters. */
+export function parseOptionalUtm(
+  value: unknown,
+  field: AffiliateUtmKey
+): { ok: true; value?: string } | { ok: false; error: string; field: AffiliateUtmKey } {
+  if (value === undefined || value === null) return { ok: true };
+  if (typeof value !== 'string') {
+    return { ok: false, error: `${field} must be a string.`, field };
+  }
+  const trimmed = value.trim();
+  if (!trimmed) return { ok: true };
+  if (trimmed.length > AFFILIATE_UTM_MAX) {
+    return { ok: false, error: `${field} must be at most ${AFFILIATE_UTM_MAX} characters.`, field };
+  }
+  if (hasControlChar(trimmed)) {
+    return { ok: false, error: `${field} contains invalid characters.`, field };
+  }
+  return { ok: true, value: trimmed };
+}
+
+/** Read optional UTM tags from a page query string. Invalid or empty values are dropped. */
+export function readAffiliateUtmFromSearch(search: string): AffiliateUtmParams {
+  const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+  const utm: AffiliateUtmParams = {};
+  for (const key of AFFILIATE_UTM_KEYS) {
+    const parsed = parseOptionalUtm(params.get(key), key);
+    if (parsed.ok && parsed.value) utm[key] = parsed.value;
+  }
+  return utm;
+}
+
 export function parseAffiliateApplication(body: unknown): AffiliateApplyParseResult {
   if (body === null || typeof body !== 'object' || Array.isArray(body)) {
     return { ok: false, status: 400, error: 'Invalid JSON body.' };
@@ -164,6 +212,15 @@ export function parseAffiliateApplication(body: unknown): AffiliateApplyParseRes
     return { ok: false, status: 400, error: 'Unsupported page language.', field: 'locale' };
   }
 
+  const utm: AffiliateUtmParams = {};
+  for (const key of AFFILIATE_UTM_KEYS) {
+    const parsed = parseOptionalUtm(input[key], key);
+    if (!parsed.ok) {
+      return { ok: false, status: 400, error: parsed.error, field: parsed.field };
+    }
+    if (parsed.value) utm[key] = parsed.value;
+  }
+
   return {
     ok: true,
     status: 201,
@@ -175,6 +232,7 @@ export function parseAffiliateApplication(body: unknown): AffiliateApplyParseRes
       audienceNote,
       market,
       locale: localeRaw,
+      ...utm,
     },
   };
 }

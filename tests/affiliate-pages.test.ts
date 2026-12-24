@@ -7,6 +7,7 @@ import {
   handleAffiliateApplyRequest,
   isHttpUrl,
   parseAffiliateApplication,
+  readAffiliateUtmFromSearch,
 } from '../src/lib/affiliate-apply';
 import {
   AFFILIATE_ALTERNATES,
@@ -125,7 +126,16 @@ test('affiliate copy stays commission-only, with no quiz links or invented payou
   }
 
   const footer = readFileSync(new URL('../src/components/layout/Footer.tsx', import.meta.url), 'utf8');
+  const picker = readFileSync(new URL('../src/components/layout/LanguagePicker.tsx', import.meta.url), 'utf8');
+  const form = readFileSync(new URL('../src/components/affiliate/AffiliateApplyForm.tsx', import.meta.url), 'utf8');
   assert.match(footer, /AFFILIATE_LINK_LABEL/);
+  assert.match(picker, /affiliateFromPath/);
+  assert.match(picker, /AFFILIATE_PATH\[code\]/);
+  assert.match(form, /scrollIntoView/);
+  assert.match(form, /mailto:\$\{AFFILIATE_CONTACT_EMAIL\}/);
+  assert.match(form, /readAffiliateUtmFromSearch/);
+  assert.match(form, /utm_source/);
+  assert.match(form, /affiliate_application_submitted/);
   assert.equal(AFFILIATE_LINK_LABEL.vi, 'Đối tác Affiliate');
   assert.equal(AFFILIATE_LINK_LABEL.en, 'Affiliate');
   assert.equal(AFFILIATE_LINK_LABEL.es, 'Afiliados');
@@ -166,7 +176,35 @@ test('affiliate application validation rejects bad input and treats a filled hon
   if (ok.ok && !('honeypot' in ok)) {
     assert.equal(ok.application.email, 'lan@example.com');
     assert.equal(ok.application.platform, 'threads');
+    assert.equal(ok.application.utm_source, undefined);
   }
+
+  const withUtm = parseAffiliateApplication({
+    ...VALID,
+    utm_source: ' threads ',
+    utm_medium: 'social',
+    utm_campaign: 'creator-directory',
+  });
+  assert.equal(withUtm.ok, true);
+  if (withUtm.ok && !('honeypot' in withUtm)) {
+    assert.equal(withUtm.application.utm_source, 'threads');
+    assert.equal(withUtm.application.utm_medium, 'social');
+    assert.equal(withUtm.application.utm_campaign, 'creator-directory');
+  }
+
+  const tooLong = parseAffiliateApplication({ ...VALID, utm_campaign: 'x'.repeat(101) });
+  assert.equal(tooLong.ok, false);
+  if (!tooLong.ok) assert.equal(tooLong.field, 'utm_campaign');
+
+  const fromSearch = readAffiliateUtmFromSearch(
+    '?utm_source=threads&utm_medium=social&utm_campaign=launch&utm_content=ignored'
+  );
+  assert.deepEqual(fromSearch, {
+    utm_source: 'threads',
+    utm_medium: 'social',
+    utm_campaign: 'launch',
+  });
+  assert.deepEqual(readAffiliateUtmFromSearch('?utm_source=' + 'y'.repeat(101)), {});
 });
 
 test('POST /api/affiliate-apply validates, logs, and returns the matching status', async () => {
@@ -194,6 +232,25 @@ test('POST /api/affiliate-apply validates, logs, and returns the matching status
     assert.ok(logged);
     assert.equal(logged.includes('lan@example.com'), true);
     assert.equal(logged.includes(AFFILIATE_CONTACT_EMAIL), true);
+
+    logs.length = 0;
+    const createdWithUtm = await POST(
+      jsonRequest({
+        ...VALID,
+        utm_source: 'threads',
+        utm_medium: 'social',
+        utm_campaign: 'creator-directory',
+      })
+    );
+    assert.equal(createdWithUtm.status, 201);
+    const loggedUtm = logs.find((line) => line.includes('"event":"affiliate_application"'));
+    assert.ok(loggedUtm);
+    assert.equal(loggedUtm.includes('"utm_source":"threads"'), true);
+    assert.equal(loggedUtm.includes('"utm_medium":"social"'), true);
+    assert.equal(loggedUtm.includes('"utm_campaign":"creator-directory"'), true);
+
+    const overlongUtm = await POST(jsonRequest({ ...VALID, utm_source: 'z'.repeat(101) }));
+    assert.equal(overlongUtm.status, 400);
 
     const wrongType = await handleAffiliateApplyRequest(jsonRequest(VALID, 'text/plain'));
     assert.equal(wrongType.status, 415);

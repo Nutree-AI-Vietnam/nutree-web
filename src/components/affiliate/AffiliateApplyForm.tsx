@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useId, useState } from 'react';
+import { FormEvent, useEffect, useId, useRef, useState } from 'react';
 import {
   AFFILIATE_CONTACT_EMAIL,
   AFFILIATE_MARKETS,
@@ -10,7 +10,12 @@ import {
   type AffiliateMarket,
   type AffiliatePlatform,
 } from '@/lib/affiliate-content';
-import { isHttpUrl, isValidAffiliateEmail } from '@/lib/affiliate-apply-validation';
+import {
+  isHttpUrl,
+  isValidAffiliateEmail,
+  readAffiliateUtmFromSearch,
+  type AffiliateUtmParams,
+} from '@/lib/affiliate-apply-validation';
 import { COOKIE_CONSENT_NAME, posthogCaptureAllowed, resolveStoredConsent } from '@/lib/cookie-consent';
 
 const fieldClass =
@@ -46,7 +51,12 @@ function currentConsent() {
   }
 }
 
-function reportAffiliateSubmit(platform: AffiliatePlatform, locale: AffiliateLanguage, market: AffiliateMarket) {
+function reportAffiliateSubmit(
+  platform: AffiliatePlatform,
+  locale: AffiliateLanguage,
+  market: AffiliateMarket,
+  utm: AffiliateUtmParams
+) {
   if (!posthogCaptureAllowed(currentConsent())) return;
   if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
   void import('posthog-js').then(({ default: posthog }) => {
@@ -56,17 +66,34 @@ function reportAffiliateSubmit(platform: AffiliatePlatform, locale: AffiliateLan
       locale,
       market,
       has_url: true,
+      ...(utm.utm_source ? { utm_source: utm.utm_source } : {}),
+      ...(utm.utm_medium ? { utm_medium: utm.utm_medium } : {}),
+      ...(utm.utm_campaign ? { utm_campaign: utm.utm_campaign } : {}),
     });
   });
 }
 
 export function AffiliateApplyForm({ language, copy }: { language: AffiliateLanguage; copy: AffiliateCopy['form'] }) {
   const formId = useId();
+  const successRef = useRef<HTMLDivElement>(null);
   const [values, setValues] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [utm, setUtm] = useState<AffiliateUtmParams>({});
+
+  useEffect(() => {
+    setUtm(readAffiliateUtmFromSearch(window.location.search));
+  }, []);
+
+  useEffect(() => {
+    if (!submitted) return;
+    const node = successRef.current;
+    if (!node) return;
+    node.focus();
+    node.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [submitted]);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -93,6 +120,7 @@ export function AffiliateApplyForm({ language, copy }: { language: AffiliateLang
 
     setSubmitting(true);
     try {
+      const utmNow = readAffiliateUtmFromSearch(window.location.search);
       const response = await fetch('/api/affiliate-apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -105,6 +133,7 @@ export function AffiliateApplyForm({ language, copy }: { language: AffiliateLang
           market: values.market,
           locale: language,
           company: values.company,
+          ...utmNow,
         }),
       });
       if (!response.ok) {
@@ -112,7 +141,7 @@ export function AffiliateApplyForm({ language, copy }: { language: AffiliateLang
         return;
       }
       if (values.platform && values.market) {
-        reportAffiliateSubmit(values.platform, language, values.market);
+        reportAffiliateSubmit(values.platform, language, values.market, utmNow);
       }
       setSubmitted(true);
     } catch {
@@ -125,8 +154,10 @@ export function AffiliateApplyForm({ language, copy }: { language: AffiliateLang
   if (submitted) {
     return (
       <div
+        ref={successRef}
         role="status"
-        className="rounded-[28px] border border-primary-forest/10 bg-white p-6 shadow-sm sm:p-8"
+        tabIndex={-1}
+        className="rounded-[28px] border border-primary-forest/10 bg-white p-6 shadow-sm outline-none sm:p-8"
       >
         <h2 className="font-display text-2xl font-bold text-primary-forest">{copy.successTitle}</h2>
         <p className="mt-3 text-base leading-relaxed text-muted">{copy.successBody}</p>

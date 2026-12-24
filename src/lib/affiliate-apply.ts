@@ -9,6 +9,7 @@ export {
   isHttpUrl,
   isValidAffiliateEmail,
   parseAffiliateApplication,
+  readAffiliateUtmFromSearch,
   type AffiliateApplication,
 } from './affiliate-apply-validation';
 
@@ -45,6 +46,9 @@ function applicationLogPayload(application: AffiliateApplication) {
     audienceNote: application.audienceNote,
     market: application.market,
     locale: application.locale,
+    ...(application.utm_source ? { utm_source: application.utm_source } : {}),
+    ...(application.utm_medium ? { utm_medium: application.utm_medium } : {}),
+    ...(application.utm_campaign ? { utm_campaign: application.utm_campaign } : {}),
     destination: affiliateApplyDestinationEmail(),
   };
 }
@@ -89,6 +93,9 @@ async function deliverEmail(application: AffiliateApplication): Promise<'skipped
     `Channel URL: ${application.channelUrl}`,
     `Market: ${application.market}`,
     `Page locale: ${application.locale}`,
+    `UTM source: ${application.utm_source || '(none)'}`,
+    `UTM medium: ${application.utm_medium || '(none)'}`,
+    `UTM campaign: ${application.utm_campaign || '(none)'}`,
     `Note: ${application.audienceNote || '(none)'}`,
   ].join('\n');
 
