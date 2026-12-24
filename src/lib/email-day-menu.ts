@@ -47,7 +47,7 @@ export const EMAIL_DAY_MENU_DISHES: Readonly<Record<string, { serving: string; i
   'hu-tieu-heo': { serving: '1 tô', image: 'hu-tieu' },
   'bun-cha': { serving: '1 tô', image: 'bun-cha' },
   'hu-tieu-nv': { serving: '1 tô', image: 'hu-tieu' },
-  'com-ga-uc': { serving: '200 g cơm trắng, 100 g ức gà bỏ da', image: 'com-ga' },
+  'com-ga-uc': { serving: '200 g cơm trắng, 100 g ức gà bỏ da', image: 'com-ga-uc' },
   'bun-rieu-cua': { serving: '1 tô', image: 'bun-rieu' },
   'bun-thit-mang-di': { serving: '1 phần mang đi', image: 'bun-thit' },
   'mi-quang': { serving: '1 tô cỡ vừa', image: 'mi-quang' },
