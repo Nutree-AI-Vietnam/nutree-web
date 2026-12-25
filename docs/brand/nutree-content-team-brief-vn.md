@@ -1,6 +1,7 @@
 # Nutree Vietnam — Brand & TikTok Content Team Playbook
 
 > **Tài liệu bàn giao chính thức cho Team Content.**  
+> **Vai trò của kênh TikTok Nutree Vietnam:** **100% Brand Awareness & Mindshare (ATL)** — làm cho người Việt **thích, nhớ tên, hay share và cãi nhau về Nutree**. **KHÔNG chạy KPI chuyển đổi / không bán hàng / không kêu gọi tải app** trên TikTok (khâu chuyển đổi đã có Google SEO, Web Tools và App Store lo).  
 > Mọi nội dung đăng tải trên kênh chính chủ **Nutree / Nutree Vietnam** (TikTok Carousel, Instagram, Facebook) bắt buộc tuân thủ tài liệu này.
 
 ---
@@ -71,11 +72,11 @@
   3. *Mâm cơm gia đình Việt: Gắp kiểu A (`850 kcal`, ít đạm) vs Gắp kiểu B (`520 kcal`, giàu đạm giữ cơ).*
   4. *Đi bộ 30 phút không cứu được 1 ly trà sữa — nhưng bạn vẫn nên đi bộ vì lý do khác.*
 
-### Pillar 4 (10% — Chốt Uy tín & Tải App): **"Khoảnh khắc Nutree ngoài đời thật" (Product & Culture Moments)**
-*Không nhai đi nhai lại 1 bộ dữ liệu cũ — Pillar này xoay vòng 3 định dạng luôn mới theo mùa & trend, vừa giải trí vừa chứng minh sản phẩm mượt thật:*
-- **Định dạng 4A — "Thử thách món khó" (Scan Challenge):** Đem những món Việt cực khó đoán calo (1 mẹt bún đậu mắm tôm, 1 mâm cơm cỗ, 1 nồi lẩu, 1 ly matcha/trà sữa full topping, hoặc món đang hot trend tháng đó) → quét trực tiếp trên Nutree xem máy bóc tách ra bao nhiêu calo & đạm.
-- **Định dạng 4B — "Khoe Tuần Cân Bằng" (Weekly Recap Spotlight):** Kể chuyện bằng chính **Thẻ Weekly Recap** của Nutree cho các tuần đời thật (*"Tuần đi nhậu 2 buổi vẫn về đích đúng hạn"*, *"Tuần ăn cơm quán 100% vẫn đủ đạm giữ cơ"*) → tạo FOMO để người xem muốn có thẻ của riêng mình.
-- **Định dạng 4C — "Bản tin theo Mùa / Trend" (Seasonal Data Drop — tối đa 1 lần/tháng):** Chỉ tung số liệu mới theo đúng thời điểm (Mùa Tết: bánh chưng/bia · Mùa hè: trà sữa/đá xay · Món đang viral trên TikTok), tuyệt đối không lặp lại số cũ.
+### Pillar 4 (10% — Văn hóa & Bắt nhịp đời sống): **"Món Hot Trend & Góc Nhìn Theo Mùa" (Culture & Seasonal Drops)**
+*100% thuần giải trí & bắt nhịp đời sống (không quảng cáo app, không nhai lại số liệu cũ) để kênh luôn mới và gắn chặt với văn hóa ăn uống Việt Nam:*
+- **Định dạng 4A — "Bóc tách món đang hot trend":** Món nào đang viral trên TikTok tháng đó (trà mãng cầu, matcha latte, bánh đồng xu, lẩu mới nổi, combo đồ uống mới...) → bóc tách nhanh calo/đạm bằng giọng sắc sảo, duyên dáng.
+- **Định dạng 4B — "Thử thách món khó đoán":** Đem những món Việt cực khó ước lượng (1 mẹt bún đậu mắm tôm, 1 mâm cơm cỗ, 1 nồi lẩu thái, 1 ly trà sữa full 4 topping) ra mổ xẻ từng thành phần xem thứ gì mới là "thủ phạm" chính.
+- **Định dạng 4C — "Bản tin theo Mùa / Dịp lễ" (1 lần/tháng):** Chạy đúng thời điểm (Mùa Tết: bánh chưng/thịt kho/bia · Mùa hè: đồ uống giải khát · Mùa mưa: lẩu nướng).
 
 ---
 
@@ -126,9 +127,7 @@
 
 ---
 
-## 7. Nhịp xuất bản & Link tài nguyên
+## 7. Nhịp xuất bản & KPI của Team Content
 - **Tần suất:** `3–4 bộ Carousel / tuần` (Thứ 2: Pillar 1 · Thứ 4: Pillar 2 · Thứ 6: Pillar 3 · Chủ nhật: Pillar 1 hoặc Pillar 4).
-- **Link web tham khảo / kéo traffic (chỉ gắn ở Bio hoặc trả lời comment khi có người hỏi):**
-  - Báo cáo 2026: `https://nutreeai.com/bao-cao-an-uong-2026`
-  - Công cụ Ngân sách Calo Tuần: `https://nutreeai.com/ngan-sach-calo-tuan`
-  - Bảng Calo 50+ Món Việt: `https://nutreeai.com/bang-calo-mon-viet`
+- **KPI duy nhất trên TikTok (Thuần ATL):** **Views · Swipe-through Rate · Shares · Comments · Saves.** Không ép gắn link, không chèo kéo tải app — chỉ để nhận diện thương hiệu **Nutree** sạch đẹp ở Slide cuối để người xem tự nhớ và tự tìm khi có nhu cầu.
+- **Nguồn tra cứu số liệu nội bộ cho team:** `https://nutreeai.com/bao-cao-an-uong-2026` · `https://nutreeai.com/bang-calo-mon-viet` · `https://nutreeai.com/ngan-sach-calo-tuan`

@@ -1,7 +1,7 @@
 # Nutree Vietnam — TikTok Carousel Content Pillars (Witty Big-Corp System)
 
+> **Vai trò kênh:** **100% Brand Awareness & Mindshare (ATL)** — tối ưu Views, Shares, Comments, Saves để người Việt nhớ tên **Nutree**. **Không bán hàng / không chạy KPI chuyển đổi tải app trên TikTok.**  
 > **Vibe chuẩn:** **Big Corp có gu & thú vị** (*Spotify Wrapped · Oatly · Grab bản thông minh*).  
-> Không khô như thông cáo báo chí, không lố/rẻ tiền kiểu câu view rác, không bao giờ dùng giọng indie (*"mình vừa làm..."*).  
 > **Định dạng chính:** TikTok Photo Carousel (5–6 slides, tỉ lệ `4:5` — `1080×1350px`), đăng chéo thẳng sang **Instagram Carousel** và **Facebook Album**.
 
 ---
@@ -44,11 +44,11 @@
   3. *Mâm cơm gia đình Việt: Gắp kiểu A (`850 kcal`, ít đạm) vs Gắp kiểu B (`520 kcal`, giàu đạm giữ cơ).*
   4. *Vì sao đi bộ 30 phút không cứu được 1 ly trà sữa — và bạn vẫn nên đi bộ vì lý do khác.*
 
-### Pillar 4 (10% — Khẳng định vị thế Brand & Kéo tải App): **"Khoảnh khắc Nutree ngoài đời thật" (Product & Culture Moments)**
-*Không lặp lại mãi 1 bộ dữ liệu cũ — xoay vòng 3 định dạng luôn mới theo mùa và trend đời thật:*
-- **Thử thách món khó (Scan Challenge):** Đem những món cực khó đoán calo (mẹt bún đậu mắm tôm, mâm cỗ, nồi lẩu, món đang hot trend trên TikTok) quét trực tiếp trên Nutree để xem calo & đạm tách từng món.
-- **Khoe Tuần Cân Bằng (Weekly Recap Spotlight):** Dùng chính **Thẻ Weekly Recap** của Nutree kể các tuần đời thật (*"Đi tiệc 2 buổi vẫn đúng ngân sách"*, *"Ăn quán cả tuần vẫn đủ đạm"*).
-- **Bản tin theo Mùa (Seasonal Data Drop — tối đa 1 lần/tháng):** Tung số liệu mới theo đúng mùa/dịp lễ (Tết, hè, mùa lẩu, đồ uống đang trend).
+### Pillar 4 (10% — Văn hóa & Bắt nhịp đời sống): **"Món Hot Trend & Góc Nhìn Theo Mùa" (Culture & Seasonal Drops)**
+*100% thuần giải trí & văn hóa ăn uống (không quảng cáo app, không lặp lại số liệu cũ):*
+- **Bóc tách món đang hot trend:** Món/đồ uống đang viral trên TikTok tháng đó (matcha latte, trà mãng cầu, combo đồ uống mới...) — mổ xẻ nhanh bằng giọng sắc sảo, duyên dáng.
+- **Thử thách món khó đoán:** Mẹt bún đậu mắm tôm, mâm cơm cỗ, nồi lẩu thái, ly trà sữa full 4 topping — chỉ ra thành phần nào mới là "thủ phạm" chính.
+- **Bản tin theo Mùa / Dịp lễ (1 lần/tháng):** Chạy đúng thời điểm (Tết, hè, mùa lẩu nướng).
 
 ---
 
