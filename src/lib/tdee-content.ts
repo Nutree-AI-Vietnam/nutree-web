@@ -11,6 +11,7 @@ import { tdee as ruTdee } from './locales/ru/tdee';
 import { tdee as kmTdee } from './locales/km/tdee';
 import { tdee as myTdee } from './locales/my/tdee';
 import { tdee as arTdee } from './locales/ar/tdee';
+import { TDEE_ID_GUIDE, TDEE_MS_GUIDE, TDEE_TH_GUIDE } from './tdee-guides-sea';
 
 /** The calculator's URL in each language. */
 export const TDEE_PATH: Record<HomeLanguage, string> = CALCULATOR_PATHS.tdee;
@@ -60,13 +61,13 @@ export interface TdeeCopy {
   sourcesTitle: string;
   cta: { title: string; text: string; button: string };
   /**
-   * Extra explainer under the calculator. English, Spanish and Vietnamese are filled in; other
-   * languages omit it so the page does not show a guide in the wrong language.
+   * Extra explainer under the calculator. English, Spanish, Vietnamese, Indonesian, Malay and Thai
+   * are filled in; other languages omit it so the page does not show a guide in the wrong language.
    */
   guide?: TdeeGuide;
 }
 
-/** One weight row in the Vietnamese TDEE reference tables. Figures come from `calculateTdee`. */
+/** One weight row in the TDEE reference tables. Figures come from `calculateTdee`. */
 export interface TdeeReferenceRow {
   weightKg: number;
   bmr: number;
@@ -77,8 +78,10 @@ export interface TdeeReferenceRow {
   proteinHigh: number;
 }
 
-/** Vietnamese-only weight tables under the TDEE explainer. */
+/** Weight tables under the TDEE explainer. Vietnamese, Indonesian, Malay and Thai fill these in. */
 export interface TdeeReferenceTables {
+  /** Stable ASCII id for the table heading. Vietnamese defaults to `bang-tdee-tham-khao`. */
+  headingId?: string;
   title: string;
   intro: string;
   note: string;
@@ -111,7 +114,7 @@ export interface TdeeGuide {
   activityNote: string;
   exampleTitle: string;
   example: string[];
-  /** Vietnamese only. Other languages leave this out, so their explainer stays as it is. */
+  /** Vietnamese, Indonesian, Malay and Thai. Other languages leave this out. */
   referenceTables?: TdeeReferenceTables;
   useTitle: string;
   use: string[];
@@ -154,6 +157,10 @@ export interface TdeeGuide {
     articleBefore?: string;
     article?: string;
     articleAfter?: string;
+    /** Indonesian, Malay and Thai. Other languages leave these out. */
+    bmiBefore?: string;
+    bmi?: string;
+    bmiAfter?: string;
   };
 }
 
@@ -519,6 +526,8 @@ export const TDEE_VI_GUIDE: TdeeGuide = {
     articleAfter: '.',
   },
 };
+
+export { TDEE_ID_GUIDE, TDEE_MS_GUIDE, TDEE_TH_GUIDE };
 
 export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   vi: {
@@ -971,9 +980,24 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   },
   'zh-tw': zhTwTdee,
   ko: koTdee,
-  th: thTdee,
-  id: idTdee,
-  ms: msTdee,
+  th: {
+    ...thTdee,
+    metaDescription:
+      'หาค่า TDEE และคำนวณ TDEE ลดน้ำหนักด้วยสมการ Mifflin-St Jeor ดูแคลอรี่ต่อวัน งบรายสัปดาห์ และโปรตีนตามระดับกิจกรรมของคุณ',
+    guide: TDEE_TH_GUIDE,
+  },
+  id: {
+    ...idTdee,
+    metaDescription:
+      'Kalkulator TDEE Indonesia: cara menghitung TDEE dan BMR dengan Mifflin-St Jeor. Lihat kalori harian, anggaran mingguan, dan protein.',
+    guide: TDEE_ID_GUIDE,
+  },
+  ms: {
+    ...msTdee,
+    metaDescription:
+      'Kalkulator TDEE Malaysia: cara kira TDEE dan BMR dengan Mifflin-St Jeor. Lihat kalori harian, bajet mingguan dan protein mengikut aktiviti anda.',
+    guide: TDEE_MS_GUIDE,
+  },
   ru: ruTdee,
   km: kmTdee,
   my: myTdee,

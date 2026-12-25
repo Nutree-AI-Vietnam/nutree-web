@@ -651,6 +651,8 @@ test('EnSleepQuickTables renders computed bedtime, wake, and AASM rows', () => {
   assert.match(SLEEP_EN.faq[5]?.answer ?? '', /8 to 10 hours/);
   assert.match(SLEEP_EN.faq[5]?.answer ?? '', /7 or more hours/);
   assert.match(SLEEP_EN.faq[5]?.answer ?? '', /AASM/);
+  assert.match(SLEEP_EN.faq[5]?.answer ?? '', /13 to 17/);
+  assert.equal((SLEEP_EN.faq[5]?.answer ?? '').includes('13 to 18'), false);
   assert.equal(new Set(SLEEP_EN.faq.map((item) => item.question)).size, SLEEP_EN.faq.length);
 
   const tree = EnSleepQuickTables();
@@ -968,6 +970,8 @@ test('Indonesian, Malay, and Thai sleep FAQs keep existing questions and add col
   }
   assert.match(msAnswer('Berapa jam tidur yang cukup?'), /7 jam atau lebih/);
   assert.match(msAnswer('Berapa jam tidur yang cukup?'), /AASM/);
+  assert.match(msAnswer('Berapa jam tidur yang cukup?'), /13 hingga 17/);
+  assert.equal(msAnswer('Berapa jam tidur yang cukup?').includes('13 hingga 18'), false);
   assert.equal(elapsedHours('23:00', '06:00'), 7);
   assert.equal(elapsedHours('23:00', '07:00'), 8);
   assert.match(thAnswer('นอน 5 ทุ่ม ตื่น 6 โมง กี่ชั่วโมง?'), /7 ชั่วโมง/);

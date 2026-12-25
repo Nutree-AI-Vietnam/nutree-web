@@ -61,7 +61,7 @@ function localizedIntro(language: Exclude<ProteinReferenceLanguage, 'en'>): stri
     return `โปรตีนต่อวันเป็นกรัม คือน้ำหนักตัวเป็นกิโลกรัมคูณช่วง g/kg ของกลุ่มนั้น ที่น้ำหนัก 70 kg ผู้ใหญ่ทั่วไปได้ ${general} (${generalPerKg} g/kg) อายุ 65 ปีขึ้นไปได้ ${older} (${olderLow}–${olderHigh} g/kg) และผู้ออกกำลังกายได้ ${active} (${activeLow}–${activeHigh} g/kg) ตัวเลขนี้มาจากเครื่องคำนวณ ไม่ใช่คำแนะนำเฉพาะบุคคล`;
   }
   if (language === 'id') {
-    return `Protein harian dalam gram adalah berat badan dalam kilogram dikali rentang g/kg untuk kelompok itu. Pada 70 kg, hasilnya ${general} untuk orang dewasa umum (${generalPerKg} g/kg), ${older} pada usia 65 tahun ke atas (${olderLow}–${olderHigh} g/kg) dan ${active} saat berlatih (${activeLow}–${activeHigh} g/kg). Angka ini berasal dari kalkulator, bukan resep pribadi.`;
+    return `Protein harian dalam gram adalah berat badan dalam kilogram dikali rentang g/kg untuk kelompok itu. Pada 70 kg, hasilnya ${general} untuk orang dewasa umum (${generalPerKg} g/kg), ${older} pada usia 65 tahun ke atas (${olderLow}–${olderHigh} g/kg) dan ${active} saat berlatih (${activeLow}–${activeHigh} g/kg). Angka ini berasal dari kalkulator, bukan anjuran pribadi.`;
   }
   return `Protein harian dalam gram ialah berat badan dalam kilogram didarab julat g/kg bagi kumpulan itu. Pada 70 kg, hasilnya ${general} untuk orang dewasa umum (${generalPerKg} g/kg), ${older} pada umur 65 tahun ke atas (${olderLow}–${olderHigh} g/kg) dan ${active} semasa berlatih (${activeLow}–${activeHigh} g/kg). Angka ini datang daripada kalkulator, bukan preskripsi peribadi.`;
 }
