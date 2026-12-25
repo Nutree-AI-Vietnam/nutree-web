@@ -563,3 +563,90 @@ as that day's post.
   - **90-day holding list (do not edit yet):** `bun-cha`, `goi-cuon`, `banh-xeo`,
     `tra-sua-tran-chau`, `com-tam`, `bun-bo-hue`, `hu-tieu` — high impressions / striking
     distance in Nov 2026 GSC; leave alone until each post's `date` + 90 days.
+
+## Status 2026-12-25
+
+Shipped on `origin/main` since 2026-12-14, from `git log --oneline origin/main`. Titles only.
+PRs #180 and #182 were still open on 2026-12-25 and are not listed. Direct commits after #204
+had no PR number in the log.
+
+### Calculators/tables
+
+- #154 feat(seo): surface calculators, titles, and an About page
+- #135 feat(seo): Phase 1 embeddable calculator widgets (TDEE/BMI/macro)
+- #157 fix(seo): date the sitemap from content and lead with the calculator
+- #159 feat(seo): add a Vietnamese one-day meal plan
+- #161 feat(seo): add the Spanish calorie scanner and an editorial policy
+- #162 seo: es sleep meta description + en tdee-calculator content and internal links
+- #164 seo: Spanish TDEE and macro guides, sleep hours FAQ
+- #166 seo: tighten EN micronutrient/protein calculator descriptions and add internal links
+- #167 seo: VI indexing links + EN calculator CTR descriptions
+- #169 SEO: Vietnamese sleep FAQ and Spanish calculator snippets
+- #171 SEO: calculator H2 anchors, app-store CTAs on blog/calculators, store_link_click placement
+- #172 SEO: Spanish sleep calculator CTR snippet, schedule tables, and FAQs
+- #173 SEO: Spanish TDEE cluster and homepage store_link_click attribution
+- #177 SEO: Vietnamese TDEE guide, PAL table, examples, and FAQs
+- #183 Add Spanish about, E-E-A-T disclosures, and embed landing pages
+- #187 Add 30-minute calories-burned tables for EN and ES calculators
+- #188 SEO: Vietnamese sleep calculator quick tables, FAQs, and blog links
+- #192 Add English sleep quick tables and noindex email menu pages
+- 405b68e feat(seo): add Vietnamese calorie hub, 7 meal-plan pSEO pages, and 3 satellite articles
+
+### SEA locales
+
+- #155 feat(seo): noindex ar, km, my, zh, and de
+- #195 Localize calories-burned and protein reference tables for th, id, and ms
+- #196 Add Indonesian, Malay, and Thai sleep quick tables and FAQs
+- #198 Native TDEE guides for /id, /ms, and /th
+- #201 Add Thai BMI tables, align sleep teen ages, and retarget one EN blog CTA
+
+### Compare pages
+
+- #199 Align compare pages with 16 languages and store CTAs
+
+### Affiliate pages
+
+- #190 Add creator affiliate landing pages and application form
+- #191 State the 30% recurring affiliate commission on creator pages
+- #194 Add affiliate commission visual and Indonesian/Thai pages
+- #197 Show the affiliate commission example in USD outside Vietnam
+
+### Tracking/PostHog
+
+- #185 Auto-allow PostHog by default and capture visits immediately
+- 9f47a69 feat(seo): add FAQPage schema, multilingual breadcrumbs, GA4 support, and 6 pillar blog posts
+
+### CTA cleanup
+
+- #203 Point scanner and listed blog CTAs at the app stores
+
+### Other shipped work
+
+- #156 feat(blog): món Việt được log nhiều nhất (VI)
+- #158 feat(seo): link Vietnamese calorie posts to the tool pages
+- #160 feat(seo): shrink cover images and link homepage tools
+- #163 seo: more contextual internal links to unindexed tool pages
+- #165 seo: add vi breakfast kcal comparison post (mon-an-sang-it-calo)
+- #168 SEO: ES calorie-deficit guide and EN protein-for-weight-loss post
+- #170 SEO: answer-first H2 openers on 11 top non-Nov blog posts
+- #174 SEO: rotate related posts and add contextual tool links
+- #175 Add answer page for the "Nutree 1 phút" email quiz
+- #176 Add four quiz answer pages for the knowledge emails
+- #178 Add the phở and egg protein quiz answer page
+- #179 Thêm bài blog: Ăn ít mà không giảm cân
+- #181 Thêm bài blog: Trưa ăn gì cho nhanh
+- #184 Generate blog food photos with OpenAI instead of Workers AI
+- #186 Improve CTR copy and cluster links for rising EN/ES pages
+- #189 Short menu page for visitors from email
+- #193 Add spin wheel page at /vong-quay
+- #200 Give /vong-quay tiered 399k then 299k spin prizes
+- #202 Fill in the two spin wheel codes: QUAY399, then QUAY299
+- #204 Remove the prices from the spin wheel's slices
+- b938401 docs(seo): add 6-pillar content strategy & writing craft playbook for all agents
+
+### Current priorities
+
+- Push positions 6-10 pages into top 3.
+- Deepen th/id/ms calculators.
+- Earned links via outreach and affiliate.
+- Recheck pages that dropped during the January 2027 core update after rollout ends.

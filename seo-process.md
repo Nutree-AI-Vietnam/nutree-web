@@ -21,7 +21,24 @@ strategy, the 6 Content Pillars, weekly pillar rotation and writing-craft standa
 8. **Never rank Nutree first in a list of tools or providers.**
 9. **Every change is a pull request that shows the diff.** Since 2026-12-02 the daily task merges
    its own blog pull requests once the checks in "Automated publishing" below pass; nobody has to
-   approve them first. Changes to anything other than blog content still wait for a person.
+   approve them first. Since 2026-12-14 the site owner (Nutree) delegated nutreeai.com SEO changes
+   to the SEO agent, which may merge non-blog SEO PRs itself after CI (build, lint, type-check,
+   tests, CodeQL, GitGuardian, Vercel) passes and canonicals/sitemap/robots are verified. Backend,
+   payments, auth and infra changes still need the owning engineer.
+
+## Standing rules (owner decisions, Dec 2026)
+
+- **2026-12-22:** Do not add or route nutreeai.com CTAs to quiz.nutreeai.com; use App Store / Google Play store badges with `store_link_click` attribution. Exception: existing homepage hero/bottom quiz CTAs and `/mua-goi` stay as they are.
+- **2026-12-22:** Answer-first format for new and refreshed posts and guides: a direct 40-65 word answer under each H2, stable H2 anchor ids.
+- **Dec 2026:** Never change the title, H1 or meta title of any sleep-calculator page in any locale without strong evidence (meta description, body, tables, FAQ allowed).
+- **Dec 2026:** Keep existing blog H2 strings verbatim when refreshing (rehypeSlug anchors are ranked as fragment URLs in Search Console).
+- **Dec 2026:** Bylines stay team-only ("Đội ngũ Nutree" / "The Nutree team" / "El equipo de Nutree"); never add a fake reviewer, expert, doctor or badge. No medical claims.
+- **Dec 2026:** No "free" / "gratis" / "miễn phí" in calculator copy.
+- **Dec 2026:** Content limits: no scaled AI, glossary, city or programmatic pages; no machine-translated copies; no bought, swapped or requested links; max 10 dish-calorie pages; no English posts about Vietnamese food; no blog explainer that cannibalizes a calculator (e.g. EN TDEE explainer vs `/en/tdee-calculator`, `/es/blog/como-calcular-macros` vs `/es/macro-calculator`).
+- **Dec 2026:** Published Nutree data uses anonymous aggregates only, every bucket at least 50 logs and 20 distinct users; never user ids or PII.
+- **2026-12-24:** Focus locales: vi (`/`), en, es, plus th, id, ms. Locales ar, km, my, zh, de stay noindex.
+- **Dec 2026:** Tests must be CodeQL-safe: parse URLs with `new URL(href, 'https://nutreeai.com').hostname` (never `.includes('quiz.nutreeai.com')`), no regex HTML stripping or manual entity unescaping.
+- **Dec 2026:** Keep all 5 font weights preloaded.
 
 ## Campaign rules (from Paul Vengeons' guide, adopted 2026-10-18)
 
