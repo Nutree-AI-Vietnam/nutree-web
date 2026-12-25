@@ -4,13 +4,21 @@ import { numberLocale } from '@/lib/intl-languages';
 
 const tableWrapClass = 'mt-4 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white';
 
-export type ProteinReferenceLanguage = 'en' | 'id' | 'ms' | 'th';
+export type ProteinReferenceLanguage = 'en' | 'es' | 'id' | 'ms' | 'th';
 
 export function showsProteinReferenceTable(language: string): language is ProteinReferenceLanguage {
-  return language === 'en' || language === 'id' || language === 'ms' || language === 'th';
+  return language === 'en' || language === 'es' || language === 'id' || language === 'ms' || language === 'th';
 }
 
 const LOCALIZED_COPY = {
+  es: {
+    heading: 'Proteína diaria según el peso corporal',
+    caption: 'Proteína diaria según el peso corporal y el grupo',
+    weight: 'Peso',
+    general: 'Adulto general',
+    older: '65 años o más',
+    active: 'Entrenamiento',
+  },
   th: {
     heading: 'โปรตีนต่อวันตามน้ำหนักตัว',
     caption: 'โปรตีนต่อวันตามน้ำหนักตัวและกลุ่ม',
@@ -57,6 +65,9 @@ function localizedIntro(language: Exclude<ProteinReferenceLanguage, 'en'>): stri
   const activeLow = perKg.format(PROTEIN_PER_KG.active.low);
   const activeHigh = perKg.format(PROTEIN_PER_KG.active.high);
 
+  if (language === 'es') {
+    return `La proteína diaria en gramos es el peso corporal en kilogramos multiplicado por el rango de g/kg de ese grupo. Con 70 kg, un adulto general obtiene ${general} (${generalPerKg} g/kg), a los 65 años o más ${older} (${olderLow}–${olderHigh} g/kg) y en entrenamiento ${active} (${activeLow}–${activeHigh} g/kg). Son estimaciones de la calculadora, no una prescripción médica personal.`;
+  }
   if (language === 'th') {
     return `โปรตีนต่อวันเป็นกรัม คือน้ำหนักตัวเป็นกิโลกรัมคูณช่วง g/kg ของกลุ่มนั้น ที่น้ำหนัก 70 kg ผู้ใหญ่ทั่วไปได้ ${general} (${generalPerKg} g/kg) อายุ 65 ปีขึ้นไปได้ ${older} (${olderLow}–${olderHigh} g/kg) และผู้ออกกำลังกายได้ ${active} (${activeLow}–${activeHigh} g/kg) ตัวเลขนี้มาจากเครื่องคำนวณ ไม่ใช่คำแนะนำเฉพาะบุคคล`;
   }
@@ -105,7 +116,10 @@ function localizedProteinReferenceTable({ language }: { language: Exclude<Protei
           <tbody>
             {rows.map((row) => (
               <tr key={row.weightKg} className="border-t border-primary-forest/10">
-                <th scope="row" className="px-4 py-3 text-left font-semibold text-foreground">
+                <th
+                  scope="row"
+                  className={`px-4 py-3 text-left font-semibold text-foreground${language === 'es' ? ' whitespace-nowrap' : ''}`}
+                >
                   {row.weightKg} kg
                 </th>
                 <td className="px-4 py-3 tabular-nums text-muted">{row.general}</td>
