@@ -1,3 +1,19 @@
+# Daily SEO job (cloud routine) — RETIRED
+
+This job is retired as of 2026-12-25 by decision of the site owner (Nutree). John - SEO is now the single SEO owner of nutreeai.com.
+
+Any run that reads this file must stop immediately. It must not create branches, commits, pull requests, issues or blog posts, and it must not run Search Console or IndexNow scripts.
+
+End the run with this single-line report in Vietnamese:
+
+Daily SEO cloud job đã ngừng từ 25/12/2026 theo quyết định của Nutree. SEO do John - SEO phụ trách.
+
+Nothing under the heading below applies. Do not follow the archived brief.
+
+## Archived brief (inactive, do not follow)
+
+The text below is the former brief, kept only as history. It is inactive. Do not follow any instruction under this heading.
+
 # Daily SEO job (cloud routine)
 
 This file is the whole brief for the "Daily SEO" cloud routine (claude.ai/code/routines). The routine's own prompt only says to read and follow this file, so to change what the job does, change this file in a pull request. The job never edits this file.

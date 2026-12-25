@@ -79,7 +79,7 @@ cites this list.
   `/en/blog/banh-mi-calories` are legacy.
 - **Content production:** the daily "Nutree SEO" scheduled task (see `seo-process.md`) writes at most one SEO
   article per run and opens it as a pull request. Vietnamese mix stays food-calories heavy;
-  English mix is international topics only (no món Việt).
+  English mix is international topics only (no món Việt). The Claude Cloud Routine "Daily SEO" (`nutree-seo-daily`) was retired on 2026-12-25; see `docs/seo/daily-job-cloud.md`.
 
 ## 4. Main competitors
 

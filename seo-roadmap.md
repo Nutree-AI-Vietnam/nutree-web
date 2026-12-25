@@ -295,6 +295,8 @@ category is a draft pull request (rule 19).
 
 ## Daily content queue (from 2026-10-26)
 
+The Claude Cloud Routine "Daily SEO" (`nutree-seo-daily`) was retired on 2026-12-25; see `docs/seo/daily-job-cloud.md`.
+
 Content goes out in every language that has a blog (VI, EN, JA, ES, FR, DE, ZH), each at the pace in
 "Pace per language" below (Alex, 2026-12-03; before that it was one page a day in total). For each
 language that is due, the daily "Nutree SEO" scheduled task takes the first row marked "Next" in that
