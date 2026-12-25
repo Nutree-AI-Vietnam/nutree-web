@@ -20,7 +20,6 @@ import { createWheelSounds, type WheelSounds } from './sounds';
 import styles from './LuckyWheel.module.css';
 
 const FILLS = ['#fff6e3', '#d8342b', '#ffc53d', '#1f8a6d'];
-const INKS = ['#1c2b24', '#fff', '#3b1d00', '#fff'];
 /** How long the stopped wheel stays in view before the voucher covers its lower half. */
 const REVEAL_MS = 900;
 
@@ -184,7 +183,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
         >
           <defs>
             <clipPath id="wheel-photo">
-              <circle cy={-104} r={37} />
+              <circle cy={-118} r={43} />
             </clipPath>
           </defs>
           <circle cy={8} r={200} fill="#06211a" />
@@ -192,20 +191,16 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
           <circle r={184} fill="#ffc53d" />
           <g ref={face} transform={`rotate(${sweep / 2})`}>
             {slices.map((slice, index) => {
-              const tone = index % FILLS.length;
               return (
                 <g key={slice.id} transform={`rotate(${index * sweep})`}>
-                  <path d={slicePath(count)} fill={FILLS[tone]} />
-                  <text className={styles.dishName} y={-152} textAnchor="middle" fill={INKS[tone]}>
-                    {slice.label}
-                  </text>
-                  <circle cy={-104} r={40} fill="#fff" />
+                  <path d={slicePath(count)} fill={FILLS[index % FILLS.length]} />
+                  <circle cy={-118} r={46} fill="#fff" />
                   <image
                     href={slice.image}
-                    x={-37}
-                    y={-141}
-                    width={74}
-                    height={74}
+                    x={-43}
+                    y={-161}
+                    width={86}
+                    height={86}
                     clipPath="url(#wheel-photo)"
                   />
                 </g>
