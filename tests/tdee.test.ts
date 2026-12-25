@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TdeeCalculatorPage } from '../src/components/tools/TdeeCalculatorPage';
-import { TDEE_COPY, TDEE_ID_GUIDE, TDEE_MS_GUIDE, TDEE_TH_GUIDE, TDEE_VI_GUIDE } from '../src/lib/tdee-content';
+import { getPostBySlug } from '../src/lib/blog';
+import { TDEE_COPY, TDEE_ID_GUIDE, TDEE_JA_GUIDE, TDEE_MS_GUIDE, TDEE_TH_GUIDE, TDEE_VI_GUIDE } from '../src/lib/tdee-content';
 import { tdeeNextHrefs } from '../src/lib/tdee-next';
 import { PAL, calculateTdee, inchesToCm, mifflinStJeor, poundsToKg, type TdeeInput } from '../src/lib/tdee';
 import { hrefsFromHtml } from './quiz-link';
@@ -157,7 +158,15 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
   assert.doesNotMatch(JSON.stringify(guide), /\b(free|gratis|gratuito)\b/i);
 
   for (const [language, copy] of Object.entries(TDEE_COPY)) {
-    if (language === 'en' || language === 'es' || language === 'vi' || language === 'id' || language === 'ms' || language === 'th') {
+    if (
+      language === 'en' ||
+      language === 'es' ||
+      language === 'vi' ||
+      language === 'id' ||
+      language === 'ms' ||
+      language === 'th' ||
+      language === 'ja'
+    ) {
       continue;
     }
     assert.equal(copy.guide, undefined, language);
@@ -711,4 +720,177 @@ test('Indonesian, Malay and Thai TDEE guides match calculateTdee and keep titles
   assert.equal(french.includes('tabel-tdee-rujukan'), false);
   assert.equal(french.includes('jadual-tdee-rujukan'), false);
   assert.equal(french.includes('tarang-tdee'), false);
+  assert.equal(french.includes('tdee-sanko'), false);
+});
+
+function japaneseWordCount(text: string): number {
+  const segmenter = new Intl.Segmenter('ja', { granularity: 'word' });
+  return [...segmenter.segment(text)].filter((part) => part.isWordLike).length;
+}
+
+test('Japanese TDEE guide matches calculateTdee, keeps title and H1, and links in-locale pages', () => {
+  const copy = TDEE_COPY.ja;
+  const guide = copy.guide;
+  assert.ok(guide);
+  assert.equal(guide, TDEE_JA_GUIDE);
+  assert.equal(copy.metaTitle, 'TDEE計算ツール：1日の消費カロリーと週間予算 | Nutree');
+  assert.equal(copy.h1, 'TDEE計算ツール');
+  assert.ok([...copy.metaDescription].length <= 160);
+  assert.doesNotMatch(copy.metaDescription, /無料|\bfree\b/i);
+
+  const leads = [
+    guide.meaning,
+    guide.activityIntro,
+    guide.example[0] ?? '',
+    guide.referenceTables?.intro ?? '',
+    guide.use[0] ?? '',
+    guide.faqIntro ?? '',
+    [
+      guide.next.before,
+      guide.next.macro,
+      guide.next.between,
+      guide.next.protein,
+      guide.next.after,
+      guide.next.banking,
+      guide.next.end,
+      guide.next.bmiBefore,
+      guide.next.bmi,
+      guide.next.bmiAfter,
+      guide.next.articleBefore,
+      guide.next.article,
+      guide.next.articleAfter,
+    ].join(''),
+  ];
+  for (const lead of leads) {
+    const n = japaneseWordCount(lead);
+    assert.ok(n >= 40 && n <= 65, `ja ${n}: ${lead}`);
+  }
+
+  assert.deepEqual(
+    guide.activityRows.map((row) => [row.band, row.midpoint]),
+    [
+      ['1.40〜1.69', '1.55'],
+      ['1.70〜1.99', '1.85'],
+      ['2.00〜2.40', '2.20'],
+    ],
+  );
+  assert.equal(guide.activityRows[0]?.midpoint, PAL.light.mid.toFixed(2));
+  assert.equal(guide.activityRows[1]?.midpoint, PAL.moderate.mid.toFixed(2));
+  assert.equal(guide.activityRows[2]?.midpoint, PAL.vigorous.mid.toFixed(2));
+
+  const woman: TdeeInput = { sex: 'female', age: 30, heightCm: 160, weightKg: 58, activity: 'light', goal: 'cut' };
+  const man: TdeeInput = { sex: 'male', age: 30, heightCm: 170, weightKg: 70, activity: 'light', goal: 'cut' };
+  const womanResult = calculateTdee(woman);
+  const manResult = calculateTdee(man);
+  assert.ok(womanResult && manResult);
+  const exampleText = guide.example.join('\n');
+  for (const figure of [
+    mifflinStJeor(woman.sex, woman.weightKg, woman.heightCm, woman.age).toLocaleString('ja'),
+    womanResult.bmr.toLocaleString('ja'),
+    womanResult.tdee.toLocaleString('ja'),
+    `${womanResult.tdeeLow.toLocaleString('ja')}〜${womanResult.tdeeHigh.toLocaleString('ja')}`,
+    womanResult.target.toLocaleString('ja'),
+    womanResult.weeklyBudget.toLocaleString('ja'),
+    `${womanResult.proteinLow}〜${womanResult.proteinHigh}`,
+    mifflinStJeor(man.sex, man.weightKg, man.heightCm, man.age).toLocaleString('ja', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }),
+    manResult.bmr.toLocaleString('ja'),
+    manResult.tdee.toLocaleString('ja'),
+    `${manResult.tdeeLow.toLocaleString('ja')}〜${manResult.tdeeHigh.toLocaleString('ja')}`,
+    manResult.target.toLocaleString('ja'),
+    manResult.weeklyBudget.toLocaleString('ja'),
+    `${manResult.proteinLow}〜${manResult.proteinHigh}`,
+  ]) {
+    assert.ok(exampleText.includes(figure), figure);
+  }
+
+  const tables = guide.referenceTables;
+  assert.ok(tables);
+  assert.equal(tables.headingId, 'tdee-sanko');
+  assert.equal(tables.tables.length, 2);
+  for (const table of tables.tables) {
+    for (const row of table.rows) {
+      const light = calculateTdee({
+        sex: table.sex,
+        age: table.age,
+        heightCm: table.heightCm,
+        weightKg: row.weightKg,
+        activity: 'light',
+        goal: 'cut',
+      });
+      const moderate = calculateTdee({
+        sex: table.sex,
+        age: table.age,
+        heightCm: table.heightCm,
+        weightKg: row.weightKg,
+        activity: 'moderate',
+        goal: 'recomp',
+      });
+      assert.ok(light && moderate, `${table.caption} ${row.weightKg}`);
+      assert.equal(row.bmr, light.bmr);
+      assert.equal(row.tdeeLight, light.tdee);
+      assert.equal(row.cut, light.target);
+      assert.equal(row.tdeeModerate, moderate.tdee);
+      assert.equal(row.proteinLow, light.proteinLow);
+      assert.equal(row.proteinHigh, light.proteinHigh);
+    }
+  }
+
+  assert.ok(guide.faq.length >= 6 && guide.faq.length <= 7);
+  const questions = guide.faq.map((item) => item.question).join('\n');
+  assert.equal(questions.includes('TDEE計算'), true);
+
+  assert.ok(getPostBySlug('ja', 'tdee-keisan-hoho'));
+  assert.equal(tdeeNextHrefs('ja').macro, '/ja/macro-calculator');
+  assert.equal(tdeeNextHrefs('ja').protein, '/ja/protein-calculator');
+  assert.equal(tdeeNextHrefs('ja').third, '/ja/calorie-deficit-calculator');
+  assert.equal(tdeeNextHrefs('ja').bmi, '/ja/bmi-calculator');
+
+  const html = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'ja' }));
+  assert.equal(html.includes(`>${copy.h1}</h1>`), true);
+  const faqCount = jsonLdFaqCount(html);
+  assert.equal(faqCount, guide.faq.length);
+  const ids = h2Ids(html);
+  assert.equal(new Set(ids).size, ids.length, ids.join(', '));
+  for (const id of ['what-it-means', 'activity-levels', 'worked-example', 'tdee-sanko', 'how-to-use', 'faq', 'next-steps']) {
+    assert.ok(ids.includes(id), id);
+  }
+  for (const id of ids) {
+    assert.match(id, /^[a-z0-9-]+$/, id);
+  }
+  assert.equal(html.includes('href="/ja/macro-calculator"'), true);
+  assert.equal(html.includes('href="/ja/protein-calculator"'), true);
+  assert.equal(html.includes('href="/ja/calorie-deficit-calculator"'), true);
+  assert.equal(html.includes('href="/ja/bmi-calculator"'), true);
+  assert.equal(html.includes('href="/ja/blog/tdee-keisan-hoho"'), true);
+  const firstFemale = tables.tables[0]?.rows[0];
+  const lastMale = tables.tables[1]?.rows[4];
+  assert.ok(firstFemale && lastMale);
+  for (const figure of [
+    firstFemale.bmr.toLocaleString('ja'),
+    firstFemale.tdeeLight.toLocaleString('ja'),
+    firstFemale.cut.toLocaleString('ja'),
+    firstFemale.tdeeModerate.toLocaleString('ja'),
+    `${firstFemale.proteinLow}–${firstFemale.proteinHigh}`,
+    lastMale.bmr.toLocaleString('ja'),
+    lastMale.tdeeLight.toLocaleString('ja'),
+    lastMale.cut.toLocaleString('ja'),
+    lastMale.tdeeModerate.toLocaleString('ja'),
+    `${lastMale.proteinLow}–${lastMale.proteinHigh}`,
+  ]) {
+    assert.ok(html.includes(figure), figure);
+  }
+  assert.doesNotMatch(JSON.stringify(guide), /無料|\bfree\b/i);
+  assert.doesNotMatch(html, /無料|\bfree\b/i);
+  assert.equal(hrefsFromHtml(html).some(isQuizHost), false);
+
+  const english = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'en' }));
+  const korean = renderToStaticMarkup(createElement(TdeeCalculatorPage, { language: 'ko' }));
+  assert.equal(english.includes('tdee-sanko'), false);
+  assert.equal(korean.includes('tdee-sanko'), false);
+  assert.equal(TDEE_COPY.en.metaTitle, 'TDEE calculator: daily calories and a weekly budget | Nutree');
+  assert.equal(TDEE_COPY.en.h1, 'TDEE calculator');
+  assert.equal(TDEE_COPY.ko.guide, undefined);
 });

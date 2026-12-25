@@ -11,6 +11,7 @@ import { PROTEIN_ES } from '../src/lib/calculators/protein/es';
 import { PROTEIN_FR } from '../src/lib/calculators/protein/fr';
 import { PROTEIN_ID } from '../src/lib/calculators/protein/id';
 import { PROTEIN_MS } from '../src/lib/calculators/protein/ms';
+import { PROTEIN_RU } from '../src/lib/calculators/protein/ru';
 import { PROTEIN_TH } from '../src/lib/calculators/protein/th';
 import { PROTEIN_VI } from '../src/lib/calculators/protein/vi';
 import { calculateProtein, poundsToKg, PROTEIN_PER_KG } from '../src/lib/protein';
@@ -18,7 +19,7 @@ import { PROTEIN_ARTICLE } from '../src/lib/protein-content';
 import { gramsPerPound, proteinReferenceRows } from '../src/lib/protein-reference';
 import { hrefsFromHtml } from './quiz-link';
 
-const BANNED = /\b(free|gratis|miễn phí|percuma)\b|ฟรี/i;
+const BANNED = /\b(free|gratis|miễn phí|percuma)\b|ฟรี|бесплатн/i;
 
 function htmlHasQuizHost(html: string): boolean {
   return hrefsFromHtml(html).some((href) => {
@@ -195,10 +196,11 @@ test('localized protein tables use calculator grams for 50–100 kg and keep the
     id: 'Protein harian menurut berat badan',
     ms: 'Protein harian mengikut berat badan',
     th: 'โปรตีนต่อวันตามน้ำหนักตัว',
+    ru: 'Суточная норма белка по массе тела',
   } as const;
   const expectedRows = proteinReferenceRows();
 
-  for (const language of ['en', 'es', 'id', 'ms', 'th'] as const) {
+  for (const language of ['en', 'es', 'id', 'ms', 'th', 'ru'] as const) {
     const tree = ProteinReferenceTable({ language });
     const h2 = findFirst(tree, 'h2');
     assert.ok(h2, `${language} h2`);
@@ -222,11 +224,21 @@ test('localized protein tables use calculator grams for 50–100 kg and keep the
       assert.equal(introText.includes('estimaciones de la calculadora'), true);
       assert.equal(introText.includes('prescripción médica personal'), true);
     }
+    if (language === 'ru') {
+      const words = introText.trim().split(/\s+/);
+      assert.ok(words.length >= 40 && words.length <= 65, `ru intro has ${words.length} words`);
+      assert.equal(introText.includes('0,83'), true);
+      assert.equal(introText.includes('1,0–1,2'), true);
+      assert.equal(introText.includes('1,4–2,0'), true);
+      assert.equal(introText.includes('оценки калькулятора'), true);
+    }
     const seventy = expectedRows.find((row) => row.weightKg === 70);
     assert.ok(seventy);
-    assert.equal(introText.includes(seventy.general), true, `${language} 70 kg general`);
-    assert.equal(introText.includes(seventy.older), true, `${language} 70 kg older`);
-    assert.equal(introText.includes(seventy.active), true, `${language} 70 kg active`);
+    const gramLabel = (label: string) =>
+      language === 'ru' && label.endsWith(' g') ? `${label.slice(0, -2)} г` : label;
+    assert.equal(introText.includes(gramLabel(seventy.general)), true, `${language} 70 kg general`);
+    assert.equal(introText.includes(gramLabel(seventy.older)), true, `${language} 70 kg older`);
+    assert.equal(introText.includes(gramLabel(seventy.active)), true, `${language} 70 kg active`);
 
     const table = findFirst(tree, 'table');
     assert.ok(table, `${language} table`);
@@ -256,9 +268,9 @@ test('localized protein tables use calculator grams for 50–100 kg and keep the
 
     for (const [index, expected] of expectedRows.entries()) {
       const cells = childElements(rows[index]!).filter((child) => child.type === 'th' || child.type === 'td');
-      assert.equal(textContent(cells[1]!), expected.general, `${language} ${expected.weightKg} general`);
-      assert.equal(textContent(cells[2]!), expected.older, `${language} ${expected.weightKg} older`);
-      assert.equal(textContent(cells[3]!), expected.active, `${language} ${expected.weightKg} active`);
+      assert.equal(textContent(cells[1]!), gramLabel(expected.general), `${language} ${expected.weightKg} general`);
+      assert.equal(textContent(cells[2]!), gramLabel(expected.older), `${language} ${expected.weightKg} older`);
+      assert.equal(textContent(cells[3]!), gramLabel(expected.active), `${language} ${expected.weightKg} active`);
       for (const profile of ['general', 'older', 'active'] as const) {
         const result = calculateProtein({ weightKg: expected.weightKg, profile });
         assert.ok(result, `${expected.weightKg} ${profile}`);
@@ -274,21 +286,22 @@ test('localized protein tables use calculator grams for 50–100 kg and keep the
   }
 });
 
-test('showsProteinReferenceTable is true for English, Spanish, Indonesian, Malay and Thai only', () => {
-  for (const language of ['en', 'es', 'id', 'ms', 'th'] as const) {
+test('showsProteinReferenceTable is true for English, Spanish, Indonesian, Malay, Thai and Russian only', () => {
+  for (const language of ['en', 'es', 'id', 'ms', 'th', 'ru'] as const) {
     assert.equal(showsProteinReferenceTable(language), true, language);
   }
-  for (const language of ['vi', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'ru', 'km', 'my', 'ar'] as const) {
+  for (const language of ['vi', 'fr', 'de', 'ja', 'zh', 'zh-tw', 'ko', 'km', 'my', 'ar'] as const) {
     assert.equal(showsProteinReferenceTable(language), false, language);
   }
 });
 
-test('Indonesian, Malay, Thai and Spanish protein pages show the weight table and keep H1', () => {
+test('Indonesian, Malay, Thai, Spanish and Russian protein pages show the weight table and keep H1', () => {
   const english = renderToStaticMarkup(createElement(ProteinCalculatorPage, { language: 'en' }));
   const indonesian = renderToStaticMarkup(createElement(ProteinCalculatorPage, { language: 'id' }));
   const malay = renderToStaticMarkup(createElement(ProteinCalculatorPage, { language: 'ms' }));
   const thai = renderToStaticMarkup(createElement(ProteinCalculatorPage, { language: 'th' }));
   const spanish = renderToStaticMarkup(createElement(ProteinCalculatorPage, { language: 'es' }));
+  const russian = renderToStaticMarkup(createElement(ProteinCalculatorPage, { language: 'ru' }));
   const vietnamese = renderToStaticMarkup(createElement(ProteinCalculatorPage, { language: 'vi' }));
   const french = renderToStaticMarkup(createElement(ProteinCalculatorPage, { language: 'fr' }));
 
@@ -297,13 +310,18 @@ test('Indonesian, Malay, Thai and Spanish protein pages show the weight table an
   assert.match(malay, /<h1[^>]*>Kalkulator protein<\/h1>/);
   assert.match(thai, /<h1[^>]*>เครื่องคำนวณโปรตีน<\/h1>/);
   assert.match(spanish, /<h1[^>]*>Calculadora de proteínas<\/h1>/);
+  assert.match(russian, /<h1[^>]*>Калькулятор белка<\/h1>/);
+  assert.equal(PROTEIN_RU.metaTitle, 'Калькулятор белка: норма белка в день по весу | Nutree');
+  assert.equal(PROTEIN_RU.h1, 'Калькулятор белка');
 
-  for (const html of [english, indonesian, malay, thai, spanish]) {
+  for (const html of [english, indonesian, malay, thai, spanish, russian]) {
     assert.equal(html.includes('id="protein-by-weight"'), true);
     assert.doesNotMatch(html, BANNED);
     assert.equal(htmlHasQuizHost(html), false);
   }
 
+  assert.equal(russian.includes('58 г'), true);
+  assert.equal(russian.includes('0,83'), true);
   assert.equal(vietnamese.includes('protein-by-weight'), false);
   assert.equal(french.includes('protein-by-weight'), false);
   assert.equal(PROTEIN_VI.metaTitle, 'Tính protein: lượng đạm cần mỗi ngày theo cân nặng | Nutree');

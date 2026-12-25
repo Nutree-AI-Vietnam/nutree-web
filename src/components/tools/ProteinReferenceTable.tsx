@@ -4,10 +4,17 @@ import { numberLocale } from '@/lib/intl-languages';
 
 const tableWrapClass = 'mt-4 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white';
 
-export type ProteinReferenceLanguage = 'en' | 'es' | 'id' | 'ms' | 'th';
+export type ProteinReferenceLanguage = 'en' | 'es' | 'id' | 'ms' | 'th' | 'ru';
 
 export function showsProteinReferenceTable(language: string): language is ProteinReferenceLanguage {
-  return language === 'en' || language === 'es' || language === 'id' || language === 'ms' || language === 'th';
+  return (
+    language === 'en' ||
+    language === 'es' ||
+    language === 'id' ||
+    language === 'ms' ||
+    language === 'th' ||
+    language === 'ru'
+  );
 }
 
 const LOCALIZED_COPY = {
@@ -43,18 +50,33 @@ const LOCALIZED_COPY = {
     older: '65 tahun ke atas',
     active: 'Berlatih',
   },
+  ru: {
+    heading: 'Суточная норма белка по массе тела',
+    caption: 'Суточная норма белка по массе тела и группе',
+    weight: 'Вес',
+    general: 'Взрослый',
+    older: '65 лет и старше',
+    active: 'Тренировки',
+  },
 } as const;
 
-function gramsRange(weightKg: number, profile: 'general' | 'older' | 'active'): string {
+function gramsRange(weightKg: number, profile: 'general' | 'older' | 'active', unit = 'g'): string {
   const result = calculateProtein({ weightKg, profile });
   if (!result) throw new Error(`protein reference weight out of range: ${weightKg}`);
-  return result.gramsLow === result.gramsHigh ? `${result.gramsLow} g` : `${result.gramsLow}–${result.gramsHigh} g`;
+  return result.gramsLow === result.gramsHigh
+    ? `${result.gramsLow} ${unit}`
+    : `${result.gramsLow}–${result.gramsHigh} ${unit}`;
+}
+
+function localizedGrams(label: string, language: Exclude<ProteinReferenceLanguage, 'en'>): string {
+  return language === 'ru' ? label.replace(/ g$/, ' г') : label;
 }
 
 function localizedIntro(language: Exclude<ProteinReferenceLanguage, 'en'>): string {
-  const general = gramsRange(70, 'general');
-  const older = gramsRange(70, 'older');
-  const active = gramsRange(70, 'active');
+  const unit = language === 'ru' ? 'г' : 'g';
+  const general = gramsRange(70, 'general', unit);
+  const older = gramsRange(70, 'older', unit);
+  const active = gramsRange(70, 'active', unit);
   const perKg = new Intl.NumberFormat(numberLocale(language), {
     minimumFractionDigits: 1,
     maximumFractionDigits: 2,
@@ -74,6 +96,9 @@ function localizedIntro(language: Exclude<ProteinReferenceLanguage, 'en'>): stri
   if (language === 'id') {
     return `Protein harian dalam gram adalah berat badan dalam kilogram dikali rentang g/kg untuk kelompok itu. Pada 70 kg, hasilnya ${general} untuk orang dewasa umum (${generalPerKg} g/kg), ${older} pada usia 65 tahun ke atas (${olderLow}–${olderHigh} g/kg) dan ${active} saat berlatih (${activeLow}–${activeHigh} g/kg). Angka ini berasal dari kalkulator, bukan anjuran pribadi.`;
   }
+  if (language === 'ru') {
+    return `Суточная норма белка в граммах равна массе тела в килограммах, умноженной на диапазон г/кг выбранной группы. При 70 кг взрослый без регулярных тренировок получает ${general} (${generalPerKg} г/кг), при возрасте 65 лет и старше — ${older} (${olderLow}–${olderHigh} г/кг), а при тренировках — ${active} (${activeLow}–${activeHigh} г/кг). Это оценки калькулятора, а не персональное назначение.`;
+  }
   return `Protein harian dalam gram ialah berat badan dalam kilogram didarab julat g/kg bagi kumpulan itu. Pada 70 kg, hasilnya ${general} untuk orang dewasa umum (${generalPerKg} g/kg), ${older} pada umur 65 tahun ke atas (${olderLow}–${olderHigh} g/kg) dan ${active} semasa berlatih (${activeLow}–${activeHigh} g/kg). Angka ini datang daripada kalkulator, bukan preskripsi peribadi.`;
 }
 
@@ -84,7 +109,8 @@ function localizedProteinReferenceTable({ language }: { language: Exclude<Protei
     minimumFractionDigits: 1,
     maximumFractionDigits: 2,
   });
-  const generalHeader = `${copy.general}, ${perKg.format(PROTEIN_PER_KG.general.low)} g/kg`;
+  const perKgUnit = language === 'ru' ? 'г/кг' : 'g/kg';
+  const generalHeader = `${copy.general}, ${perKg.format(PROTEIN_PER_KG.general.low)} ${perKgUnit}`;
   const olderHeader = `${copy.older}, ${perKg.format(PROTEIN_PER_KG.older.low)}–${perKg.format(PROTEIN_PER_KG.older.high)}`;
   const activeHeader = `${copy.active}, ${perKg.format(PROTEIN_PER_KG.active.low)}–${perKg.format(PROTEIN_PER_KG.active.high)}`;
 
@@ -118,13 +144,13 @@ function localizedProteinReferenceTable({ language }: { language: Exclude<Protei
               <tr key={row.weightKg} className="border-t border-primary-forest/10">
                 <th
                   scope="row"
-                  className={`px-4 py-3 text-left font-semibold text-foreground${language === 'es' ? ' whitespace-nowrap' : ''}`}
+                  className={`px-4 py-3 text-left font-semibold text-foreground${language === 'es' || language === 'ru' ? ' whitespace-nowrap' : ''}`}
                 >
                   {row.weightKg} kg
                 </th>
-                <td className="px-4 py-3 tabular-nums text-muted">{row.general}</td>
-                <td className="px-4 py-3 tabular-nums text-muted">{row.older}</td>
-                <td className="px-4 py-3 tabular-nums text-muted">{row.active}</td>
+                <td className="px-4 py-3 tabular-nums text-muted">{localizedGrams(row.general, language)}</td>
+                <td className="px-4 py-3 tabular-nums text-muted">{localizedGrams(row.older, language)}</td>
+                <td className="px-4 py-3 tabular-nums text-muted">{localizedGrams(row.active, language)}</td>
               </tr>
             ))}
           </tbody>
