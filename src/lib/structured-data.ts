@@ -70,7 +70,12 @@ export function organizationFor(language: HomeLanguage = 'vi') {
       url: language === 'vi' ? `${SITE_CONFIG.url}/contact` : `${SITE_CONFIG.url}/en/contact`,
       availableLanguage: ['Vietnamese', 'English'],
     },
-    sameAs: [SITE_CONFIG.social.tiktok, SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
+    sameAs: [
+      SITE_CONFIG.social.tiktok,
+      SITE_CONFIG.stores.appStore,
+      SITE_CONFIG.stores.googlePlay,
+      'https://www.producthunt.com/products/nutree',
+    ],
   };
 }
 
