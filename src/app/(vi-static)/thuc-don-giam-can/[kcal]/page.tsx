@@ -185,8 +185,15 @@ export default async function MealPlanPresetPage({ params }: { params: Promise<{
               height={1067}
               className="h-auto w-full rounded-2xl"
             />
-            <figcaption className="mt-2.5 px-2 pb-1 text-xs text-muted">
-              Infographic thực đơn mẫu 1.500 calo 1 ngày từ món Việt (tổng ước tính 1.495 kcal).
+            <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-muted">
+              <span>Infographic thực đơn mẫu 1.500 calo 1 ngày từ món Việt (tổng ước tính 1.495 kcal).</span>
+              <a
+                href="/images/infographics/thuc-don-giam-can-1500-calo-mon-viet.jpg"
+                download="thuc-don-giam-can-1500-calo-nutree.jpg"
+                className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2 hover:text-primary-emerald"
+              >
+                Tải ảnh về máy ↓
+              </a>
             </figcaption>
           </figure>
         ) : null}

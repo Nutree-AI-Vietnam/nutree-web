@@ -40,8 +40,17 @@ export default function BangCaloMonVietPage() {
             height={1067}
             className="h-auto w-full rounded-2xl"
           />
-          <figcaption className="mt-2.5 px-2 pb-1 text-xs text-muted">
-            Infographic tổng hợp calo 12 món Việt phổ biến theo khẩu phần minh họa — lưu về máy để tra nhanh khi đi ăn ngoài.
+          <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-muted">
+            <span>
+              Infographic tổng hợp calo 12 món Việt phổ biến theo khẩu phần minh họa — lưu về máy để tra nhanh khi đi ăn ngoài.
+            </span>
+            <a
+              href="/images/infographics/bang-calo-mon-an-viet-nam.jpg"
+              download="bang-calo-mon-an-viet-nam-nutree.jpg"
+              className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2 hover:text-primary-emerald"
+            >
+              Tải ảnh về máy ↓
+            </a>
           </figcaption>
         </figure>
 
