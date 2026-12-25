@@ -127,7 +127,20 @@
 
 ---
 
-## 7. Nhịp xuất bản & KPI của Team Content
-- **Tần suất:** `3–4 bộ Carousel / tuần` (Thứ 2: Pillar 1 · Thứ 4: Pillar 2 · Thứ 6: Pillar 3 · Chủ nhật: Pillar 1 hoặc Pillar 4).
+## 7. Lịch xuất bản hằng ngày (7 bài / tuần) & KPI Team Content
+
+- **Tần suất:** **1 bộ Carousel / ngày (7 bài / tuần)** — đăng cố định vào khung giờ vàng VN (**`11:45–12:15`** giờ nghỉ trưa hoặc **`20:30–21:30`** tối).
+
+| Thứ | Pillar | Mục tiêu thuật toán | Gợi ý nhịp tâm lý người xem |
+|---|---|---|---|
+| **Thứ 2** | **Pillar 1** — Reality Audit | **Share & Tag** | Chọc tự nhột đầu tuần (*"Tuần này quyết tâm giảm cân..."*) |
+| **Thứ 3** | **Pillar 2** — Tier List S–F | **Comment** | Xếp hạng đồ ăn sáng / đồ uống văn phòng gây tranh luận |
+| **Thứ 4** | **Pillar 3** — Bản đồ Sinh tồn | **Save** | Gợi ý ăn trưa văn phòng / mâm cơm gia đình thông minh |
+| **Thứ 5** | **Pillar 1** — Reality Audit | **Share & Tag** | Bóc trần calo ẩn giữa tuần (café làm việc, ăn xế, đồ uống) |
+| **Thứ 6** | **Pillar 2** — Tier List S–F | **Comment** | Xếp hạng độ "sát thương" các kèo ăn tối / nhậu / buffet cuối tuần |
+| **Thứ 7** | **Pillar 3** — Bản đồ Sinh tồn | **Save** | Chiến thuật sống sót qua tiệc / nhậu bằng Ngân sách Calo Tuần |
+| **Chủ nhật** | **Pillar 4** — Culture & Seasonal | **Reach mới** | Bắt trend món đang hot trên TikTok / mổ xẻ món khó đoán / theo mùa |
+
+- **Cách vận hành không bị kiệt sức (Batching):** Sản xuất cuốn chiếu theo cụm **7 bài/lần** trên đúng **3 bộ template thiết kế cố định** (Reality Audit · Tier List · Survival/Trend) → luôn có sẵn kho dự phòng trước 3–5 ngày.
 - **KPI duy nhất trên TikTok (Thuần ATL):** **Views · Swipe-through Rate · Shares · Comments · Saves.** Không ép gắn link, không chèo kéo tải app — chỉ để nhận diện thương hiệu **Nutree** sạch đẹp ở Slide cuối để người xem tự nhớ và tự tìm khi có nhu cầu.
 - **Nguồn tra cứu số liệu nội bộ cho team:** `https://nutreeai.com/bao-cao-an-uong-2026` · `https://nutreeai.com/bang-calo-mon-viet` · `https://nutreeai.com/ngan-sach-calo-tuan`

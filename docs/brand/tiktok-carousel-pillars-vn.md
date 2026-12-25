@@ -52,7 +52,8 @@
 
 ---
 
-## Nhịp xuất bản khuyến nghị (Bền vững cho team gọn nhẹ)
-- **Tần suất:** `3–4 bộ Carousel / tuần` (Thứ 2: Pillar 1 · Thứ 4: Pillar 2 · Thứ 6: Pillar 3 · Chủ nhật: Pillar 1 hoặc Pillar 4).
+## Nhịp xuất bản hằng ngày (7 bài / tuần)
+- **Tần suất:** **1 bộ Carousel / ngày** vào khung giờ vàng VN (`11:45–12:15` hoặc `20:30–21:30`).
+- **Lịch xoay vòng cố định:** **T2** Pillar 1 (Share) · **T3** Pillar 2 (Comment) · **T4** Pillar 3 (Save) · **T5** Pillar 1 (Share) · **T6** Pillar 2 (Comment) · **T7** Pillar 3 (Save) · **CN** Pillar 4 (Trend/Culture).
 - **Nhận diện hình ảnh cố định:** Nền `#1A4739` (Forest) hoặc `#EEF4F0` (Mist), điểm nhấn `#29B6A1` (Teal), chữ `Be Vietnam Pro`, tối đa 25–35 chữ/slide, căn lưới sạch như tạp chí.
 - **Cách kích Comment sau khi đăng:** Tự ghim 1 câu hỏi ngắn sắc sảo dưới phần bình luận (VD: *"Món tủ của bạn đang đứng hạng mấy?"* hoặc *"Bạn dính mấy món trong 4 slide trên?"*).
