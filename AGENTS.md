@@ -13,8 +13,9 @@
 ## Blog content (MDX)
 
 Articles live in `content/blog/<slug>.mdx` and are published at `/blog/<slug>`. Before writing or
-editing a post, read `content/blog/README.md`: it defines the file name, frontmatter, categories,
-allowed components and the health-content rules. `npm run build` validates every post.
+editing a post, read `content-pillars.md` (6 Content Pillars, writing craft, anti-AI-slop rules &
+10-point QA gate), `seo-process.md`, and `content/blog/README.md` (file name, frontmatter,
+categories, allowed components and health-content rules). `npm run build` validates every post.
 
 - Loading and validation: `src/lib/blog.ts`
 - Categories: `src/lib/blog-categories.ts`

@@ -12,10 +12,10 @@
 
 ## SEO rules (every page)
 
-Before creating or editing any page, read `seo-process.md` and follow it: it applies every time,
-without being asked, and wins over `content/blog/README.md` where it is stricter. Business context
-(audience, competitors, tone, what never to claim) is in `site-context.md`; campaign status and next
-steps are in `seo-roadmap.md`.
+Before creating or editing any page, read `seo-process.md` and `content-pillars.md` and follow them:
+they apply every time, without being asked, and win over `content/blog/README.md` where stricter.
+Business context (audience, competitors, tone, what never to claim) is in `site-context.md`;
+campaign status and next steps are in `seo-roadmap.md`.
 
 ## Blog content (MDX)
 

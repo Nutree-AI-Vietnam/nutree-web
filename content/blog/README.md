@@ -4,6 +4,10 @@ Each `.mdx` file in this folder is one article, published at `https://nutreeai.c
 There is nothing else to register: the post list, category pages, related posts, `sitemap.xml` and the
 RSS feed (`/blog/feed.xml`) all pick up new files on the next build.
 
+Before picking a topic or drafting, also read `content-pillars.md` at the repo root: it defines the
+6 Content Pillar dimensions, weekly pillar rotation, anti-AI-slop writing craft, internal-linking hubs
+and the 10-point QA gate.
+
 `macro-la-gi.mdx` is a complete example that follows every rule below.
 
 The blog has a separate English edition (see [English posts](#english-posts)) and a Japanese one (see [Japanese posts](#japanese-posts)), and Spanish, French, German and Chinese ones (see

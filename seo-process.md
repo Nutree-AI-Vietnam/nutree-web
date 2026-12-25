@@ -2,7 +2,9 @@
 
 These rules apply to every page created or edited on nutreeai.com, every time, without anyone
 having to ask. Where they are stricter than `content/blog/README.md`, these rules win. Business
-context (audience, competitors, tone, what we must never claim) is in `site-context.md`.
+context (audience, competitors, tone, what we must never claim) is in `site-context.md`; content
+strategy, the 6 Content Pillars, weekly pillar rotation and writing-craft standards are in
+`content-pillars.md`.
 
 ## Rules
 
