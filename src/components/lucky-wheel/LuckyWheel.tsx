@@ -11,12 +11,14 @@ import {
   priceFor,
   readSpinCount,
   sliceAt,
+  sourceFromSearch,
   stopAngle,
   tierForSpinNumber,
   wheelAppLink,
   writeSpinCount,
   type WheelDevice,
   type WheelSet,
+  type WheelSource,
 } from '@/lib/lucky-wheel';
 import { burstConfetti } from './confetti';
 import { createWheelSounds, type WheelSounds } from './sounds';
@@ -49,6 +51,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
   const [phase, setPhase] = useState<Phase>('idle');
   const [won, setWon] = useState(0);
   const [device, setDevice] = useState<WheelDevice>('other');
+  const [source, setSource] = useState<WheelSource>('web_vongquay');
   const [copied, setCopied] = useState(false);
   /** Completed spins for this browser (mirrors localStorage; ref stays fresh inside spin()). */
   const [spinsDone, setSpinsDone] = useState(0);
@@ -69,6 +72,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
 
   useEffect(() => {
     setDevice(deviceFromUserAgent(navigator.userAgent));
+    setSource(sourceFromSearch(window.location.search));
     const saved = readSpinCount(window.localStorage);
     spinsDoneRef.current = saved;
     setSpinsDone(saved);
@@ -272,7 +276,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
             )}
           </div>
           {hasCode ? (
-            <a className={styles.open} href={wheelAppLink(result.voucher.code)} data-cta-placement="lucky_wheel">
+            <a className={styles.open} href={wheelAppLink(result.voucher.code, source)} data-cta-placement="lucky_wheel">
               Mở app Nutree
             </a>
           ) : null}
