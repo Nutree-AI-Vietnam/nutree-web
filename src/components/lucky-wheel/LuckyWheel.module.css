@@ -1,0 +1,106 @@
+.stage {
+  --night: #0d3226;
+  --gold: #ffc53d;
+  --red: #d8342b;
+  --cream: #fff6e3;
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  /* Not "hidden": focus and links could still scroll a hidden box and move the voucher. */
+  overflow: clip;
+  padding: max(28px, env(safe-area-inset-top)) 16px 28px;
+  background: var(--night);
+  color: var(--cream);
+  text-align: center;
+}
+.rays {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 220vmax;
+  height: 220vmax;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(#124132 0 11.25deg, transparent 0 22.5deg);
+}
+.stage > *:not(.rays):not(.confetti):not(.sheet) { position: relative; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; }
+.logo img { width: 30px; height: 30px; border-radius: 8px; }
+.title {
+  max-width: 11em;
+  margin: 16px 0 0;
+  font-size: clamp(32px, 9.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.intro { max-width: 23em; margin: 10px 0 0; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+.wheelBox { width: min(94vw, 47svh, 520px); min-width: 270px; margin: 18px 0 18px; }
+.wheel { display: block; width: 100%; height: auto; overflow: visible; }
+.dishName { font-size: 15px; font-weight: 800; }
+.hub { cursor: pointer; }
+.hub text { font-size: 21px; font-weight: 800; }
+.spin, .open {
+  display: flex;
+  min-height: 60px;
+  width: 100%;
+  max-width: 360px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #3b1d00;
+  font: inherit;
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.spin { box-shadow: 0 6px 0 #c98a06; transition: transform 0.1s, box-shadow 0.1s; }
+.spin:active { transform: translateY(5px); box-shadow: 0 1px 0 #c98a06; }
+.spin:disabled { opacity: 0.65; cursor: default; }
+.stage :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.sheet :focus-visible { outline-color: #0d3226; }
+.sheet .won:focus-visible { outline: none; }
+.odds { max-width: 26em; margin: 20px 0 0; font-size: 14px; line-height: 1.45; color: #cfe0d7; text-wrap: balance; }
+.confetti { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.sheet {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  transform: translateX(-50%);
+  padding: 0 20px 22px;
+  border-radius: 28px 28px 0 0;
+  background: var(--cream);
+  color: #1c2b24;
+  animation: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes rise { from { transform: translate(-50%, 100%); } }
+.photo {
+  display: block;
+  width: 124px;
+  height: 124px;
+  margin: -62px auto 0;
+  border: 5px solid var(--cream);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.won { margin: 0; padding-top: 10px; font-size: 32px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.after { margin: 6px auto 0; max-width: 21em; font-size: 16px; line-height: 1.45; text-wrap: balance; }
+.ticket { display: grid; margin: 16px 0; border-radius: 18px; background: var(--red); color: #fff; }
+.offer { padding: 14px 16px 12px; border-bottom: 2px dashed rgb(255 246 227 / 0.65); font-size: 16px; font-weight: 600; }
+.offer strong { display: block; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.codeRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; }
+.code { font-size: 27px; font-weight: 800; letter-spacing: 0.04em; user-select: all; }
+.copy { min-height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; color: #a31f18; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.sheet .open { max-width: none; background: #0d3226; color: #fff; font-size: 18px; min-height: 56px; }
+.how { text-wrap: pretty; margin: 12px 0 0; font-size: 14px; line-height: 1.5; }
+.fine { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #55635c; }
+.again { min-height: 44px; margin-top: 4px; padding: 0 16px; border: 0; background: none; color: #0d3226; font: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
