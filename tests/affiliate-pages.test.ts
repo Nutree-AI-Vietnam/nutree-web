@@ -288,6 +288,7 @@ test('affiliate copy stays commission-only, with no quiz links or invented payou
   assert.match(form, /mailto:\$\{AFFILIATE_CONTACT_EMAIL\}/);
   assert.match(form, /readAffiliateUtmFromSearch/);
   assert.match(form, /utm_source/);
+  assert.match(form, /utm_content/);
   assert.match(form, /affiliate_application_submitted/);
   assert.equal(AFFILIATE_LINK_LABEL.vi, 'Đối tác Affiliate');
   assert.equal(AFFILIATE_LINK_LABEL.en, 'Affiliate');
@@ -366,14 +367,29 @@ test('affiliate application validation rejects bad input and treats a filled hon
   if (!tooLong.ok) assert.equal(tooLong.field, 'utm_campaign');
 
   const fromSearch = readAffiliateUtmFromSearch(
-    '?utm_source=threads&utm_medium=social&utm_campaign=launch&utm_content=ignored'
+    '?utm_source=threads&utm_medium=social&utm_campaign=launch&utm_content=lan-creator'
   );
   assert.deepEqual(fromSearch, {
     utm_source: 'threads',
     utm_medium: 'social',
     utm_campaign: 'launch',
+    utm_content: 'lan-creator',
   });
   assert.deepEqual(readAffiliateUtmFromSearch('?utm_source=' + 'y'.repeat(101)), {});
+
+  const withContent = parseAffiliateApplication({
+    ...VALID,
+    utm_source: 'outreach_email',
+    utm_content: ' lan-creator ',
+  });
+  assert.equal(withContent.ok, true);
+  if (withContent.ok && !('honeypot' in withContent)) {
+    assert.equal(withContent.application.utm_content, 'lan-creator');
+  }
+
+  const tooLongContent = parseAffiliateApplication({ ...VALID, utm_content: 'x'.repeat(101) });
+  assert.equal(tooLongContent.ok, false);
+  if (!tooLongContent.ok) assert.equal(tooLongContent.field, 'utm_content');
 });
 
 test('POST /api/affiliate-apply validates, logs, and returns the matching status', async () => {
@@ -434,8 +450,23 @@ test('POST /api/affiliate-apply validates, logs, and returns the matching status
     assert.equal(loggedUtm.includes('"utm_medium":"social"'), true);
     assert.equal(loggedUtm.includes('"utm_campaign":"creator-directory"'), true);
 
+    logs.length = 0;
+    const createdWithContent = await POST(
+      jsonRequest({
+        ...VALID,
+        utm_source: 'outreach_email',
+        utm_content: 'lan-creator',
+      })
+    );
+    assert.equal(createdWithContent.status, 201);
+    const loggedContent = logs.find((line) => line.includes('"event":"affiliate_application"'));
+    assert.ok(loggedContent);
+    assert.equal(loggedContent.includes('"utm_content":"lan-creator"'), true);
+
     const overlongUtm = await POST(jsonRequest({ ...VALID, utm_source: 'z'.repeat(101) }));
     assert.equal(overlongUtm.status, 400);
+    const overlongContent = await POST(jsonRequest({ ...VALID, utm_content: 'z'.repeat(101) }));
+    assert.equal(overlongContent.status, 400);
 
     const wrongType = await handleAffiliateApplyRequest(jsonRequest(VALID, 'text/plain'));
     assert.equal(wrongType.status, 415);

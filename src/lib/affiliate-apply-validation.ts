@@ -11,7 +11,7 @@ const URL_MAX = 500;
 const NOTE_MAX = 1000;
 export const AFFILIATE_UTM_MAX = 100;
 
-export const AFFILIATE_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const;
+export const AFFILIATE_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const;
 export type AffiliateUtmKey = (typeof AFFILIATE_UTM_KEYS)[number];
 export type AffiliateUtmParams = Partial<Record<AffiliateUtmKey, string>>;
 
@@ -30,6 +30,8 @@ export interface AffiliateApplication {
   utm_source?: string;
   utm_medium?: string;
   utm_campaign?: string;
+  utm_content?: string;
+  userAgent?: string;
 }
 
 export type AffiliateApplyField =
@@ -40,7 +42,8 @@ export type AffiliateApplyField =
   | 'audienceNote'
   | 'market'
   | 'locale'
-  | AffiliateUtmKey;
+  | AffiliateUtmKey
+  | 'userAgent';
 
 export interface AffiliateApplyFailure {
   ok: false;
