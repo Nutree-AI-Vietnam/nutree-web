@@ -196,11 +196,18 @@ export function Footer() {
                 </li>
               ))}
               {language === 'vi' ? (
-                <li>
-                  <Link href="/thuc-don-giam-can" className={linkClass}>
-                    Thực đơn giảm cân
-                  </Link>
-                </li>
+                <>
+                  <li>
+                    <Link href="/thuc-don-giam-can" className={linkClass}>
+                      Thực đơn giảm cân
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/bang-calo-mon-viet" className={linkClass}>
+                      Bảng calo món ăn Việt Nam
+                    </Link>
+                  </li>
+                </>
               ) : null}
             </ul>
           </div>

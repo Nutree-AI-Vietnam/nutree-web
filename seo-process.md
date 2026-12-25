@@ -2,7 +2,9 @@
 
 These rules apply to every page created or edited on nutreeai.com, every time, without anyone
 having to ask. Where they are stricter than `content/blog/README.md`, these rules win. Business
-context (audience, competitors, tone, what we must never claim) is in `site-context.md`.
+context (audience, competitors, tone, what we must never claim) is in `site-context.md`; content
+strategy, the 6 Content Pillars, weekly pillar rotation and writing-craft standards are in
+`content-pillars.md`.
 
 ## Rules
 
@@ -19,7 +21,24 @@ context (audience, competitors, tone, what we must never claim) is in `site-cont
 8. **Never rank Nutree first in a list of tools or providers.**
 9. **Every change is a pull request that shows the diff.** Since 2026-12-02 the daily task merges
    its own blog pull requests once the checks in "Automated publishing" below pass; nobody has to
-   approve them first. Changes to anything other than blog content still wait for a person.
+   approve them first. Since 2026-12-14 the site owner (Nutree) delegated nutreeai.com SEO changes
+   to the SEO agent, which may merge non-blog SEO PRs itself after CI (build, lint, type-check,
+   tests, CodeQL, GitGuardian, Vercel) passes and canonicals/sitemap/robots are verified. Backend,
+   payments, auth and infra changes still need the owning engineer.
+
+## Standing rules (owner decisions, Dec 2026)
+
+- **2026-12-22:** Do not add or route nutreeai.com CTAs to quiz.nutreeai.com; use App Store / Google Play store badges with `store_link_click` attribution. Exception: existing homepage hero/bottom quiz CTAs and `/mua-goi` stay as they are.
+- **2026-12-22:** Answer-first format for new and refreshed posts and guides: a direct 40-65 word answer under each H2, stable H2 anchor ids.
+- **Dec 2026:** Never change the title, H1 or meta title of any sleep-calculator page in any locale without strong evidence (meta description, body, tables, FAQ allowed).
+- **Dec 2026:** Keep existing blog H2 strings verbatim when refreshing (rehypeSlug anchors are ranked as fragment URLs in Search Console).
+- **Dec 2026:** Bylines stay team-only ("Đội ngũ Nutree" / "The Nutree team" / "El equipo de Nutree"); never add a fake reviewer, expert, doctor or badge. No medical claims.
+- **Dec 2026:** No "free" / "gratis" / "miễn phí" in calculator copy.
+- **Dec 2026:** Content limits: no scaled AI, glossary, city or programmatic pages; no machine-translated copies; no bought, swapped or requested links; max 10 dish-calorie pages; no English posts about Vietnamese food; no blog explainer that cannibalizes a calculator (e.g. EN TDEE explainer vs `/en/tdee-calculator`, `/es/blog/como-calcular-macros` vs `/es/macro-calculator`).
+- **Dec 2026:** Published Nutree data uses anonymous aggregates only, every bucket at least 50 logs and 20 distinct users; never user ids or PII.
+- **2026-12-24:** Focus locales: vi (`/`), en, es, plus th, id, ms. Locales ar, km, my, zh, de stay noindex.
+- **Dec 2026:** Tests must be CodeQL-safe: parse URLs with `new URL(href, 'https://nutreeai.com').hostname` (never `.includes('quiz.nutreeai.com')`), no regex HTML stripping or manual entity unescaping.
+- **Dec 2026:** Keep all 5 font weights preloaded.
 
 ## Campaign rules (from Paul Vengeons' guide, adopted 2026-10-18)
 
@@ -84,8 +103,9 @@ published nothing since 2026-11-08). It reads this file, `site-context.md`, `seo
   content queue" in `seo-roadmap.md`, and adds five rows for a language whose rows have run out.
   Each page is its own pull request. On Mondays the routine moves each language's pace up or
   down by the rule in that table and says so in its report.
-- A pull request stays open as a draft, for a person, only when QA still fails after three rounds
-  or when it touches anything outside blog content.
+- For the automated daily blog task, a pull request stays open as a draft, for a person, only when
+  QA still fails after three rounds or when it touches anything outside blog content. SEO-agent
+  changes follow rule 9.
 
 ## Automated publishing (decided by Alex on 2026-12-02)
 
@@ -101,8 +121,9 @@ to enforce them without a person reading every post.
 The task may squash-merge a pull request it opened only when all of these hold:
 
 1. The diff touches only `content/blog/**`, blog images under `public/`, the queue rows and pace
-   table in `seo-roadmap.md`, and the run log `seo-run-log.md`. A pull request that touches code, configuration, rule files or any other page
-   is never merged by the task.
+   table in `seo-roadmap.md`, and the run log `seo-run-log.md`. The automated daily blog task never
+   merges a pull request that touches code, configuration, rule files or any other page. SEO-agent
+   changes follow rule 9.
 2. An independent QA agent passed the post (readability, no machine-writing tells, search basics,
    every number sourced with two sources opened and matched, images, call to action).
 3. `npm run type-check`, `npm run lint` and `npm run build` pass, and the pull request's own checks

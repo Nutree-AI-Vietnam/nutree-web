@@ -13,7 +13,7 @@ import {
   getCookieConsentSnapshot,
   subscribeCookieConsent,
 } from '@/lib/cookie-consent-store';
-import { armGoogleAds } from '@/lib/optional-analytics';
+import { armGoogleTags } from '@/lib/optional-analytics';
 import { applyQuizAttribution } from '@/lib/quiz-attribution';
 import {
   localeFromDocumentLang,
@@ -50,8 +50,10 @@ const ATTRIBUTION_PARAMS = [
 
 const STORAGE_KEY = 'nutree-ad-attribution';
 
-// Google Ads stays off until the team sets these; there is no placeholder account.
+// Google tags stay off until the team sets these; there is no placeholder account.
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+const GA4_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA4_ID;
+const GOOGLE_TAG_IDS = [GA4_MEASUREMENT_ID, GOOGLE_ADS_ID].filter((id): id is string => Boolean(id));
 /** Conversion label for "clicked through to the quiz", from the Google Ads conversion action. */
 const GOOGLE_ADS_QUIZ_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_QUIZ_LABEL;
 const QUIZ_HOST = new URL(SITE_CONFIG.quizUrl).host;
@@ -159,10 +161,10 @@ export function AdAttribution() {
 
     let idleHandle: number | undefined;
     const timer =
-      GOOGLE_ADS_ID && choice === 'accepted'
+      GOOGLE_TAG_IDS.length > 0 && choice === 'accepted'
         ? window.setTimeout(() => {
-            if (readConsentCookie(document.cookie) !== 'accepted' || !GOOGLE_ADS_ID) return;
-            const load = () => armGoogleAds(GOOGLE_ADS_ID);
+            if (readConsentCookie(document.cookie) !== 'accepted' || GOOGLE_TAG_IDS.length === 0) return;
+            const load = () => armGoogleTags(GOOGLE_TAG_IDS);
             if ('requestIdleCallback' in window) idleHandle = window.requestIdleCallback(load, { timeout: 3000 });
             else load();
           }, TAG_DELAY_MS)

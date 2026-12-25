@@ -9,6 +9,7 @@ import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry'
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { MEAL_PLAN_PATH } from '@/lib/meal-plan';
 import { MEAL_PLAN_COPY, MEAL_PLAN_NAME } from '@/lib/meal-plan-content';
+import { VN_CALORIE_TABLE_COPY, VN_CALORIE_TABLE_PATH } from '@/lib/vn-calorie-table';
 import { TOOLS_INDEX_COPY } from '@/lib/tools-index-content';
 import {
   EMBED_LANDING_TOOLS_HUB_LINK,
@@ -102,15 +103,26 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
                 </li>
               ))}
               {group === 'energy' && language === 'vi' ? (
-                <li>
-                  <Link
-                    href={MEAL_PLAN_PATH}
-                    className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
-                  >
-                    <h3 className="font-display text-lg font-bold text-primary-forest">{MEAL_PLAN_NAME}</h3>
-                    <p className="mt-2 text-base leading-relaxed text-muted">{MEAL_PLAN_COPY.intro}</p>
-                  </Link>
-                </li>
+                <>
+                  <li>
+                    <Link
+                      href={MEAL_PLAN_PATH}
+                      className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+                    >
+                      <h3 className="font-display text-lg font-bold text-primary-forest">{MEAL_PLAN_NAME}</h3>
+                      <p className="mt-2 text-base leading-relaxed text-muted">{MEAL_PLAN_COPY.intro}</p>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={VN_CALORIE_TABLE_PATH}
+                      className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+                    >
+                      <h3 className="font-display text-lg font-bold text-primary-forest">{VN_CALORIE_TABLE_COPY.h1}</h3>
+                      <p className="mt-2 text-base leading-relaxed text-muted">{VN_CALORIE_TABLE_COPY.metaDescription}</p>
+                    </Link>
+                  </li>
+                </>
               ) : null}
             </ul>
           </section>

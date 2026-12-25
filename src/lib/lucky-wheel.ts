@@ -26,7 +26,7 @@ export interface WheelVoucher {
 
 export interface WheelSlice {
   id: string;
-  /** Text drawn on the wheel segment — the yearly price for this slice's offer. */
+  /** The dish name, for screen readers and analytics; the segment itself shows only the picture. */
   label: string;
   /** A picture in public/thuc-don. */
   image: string;
@@ -67,13 +67,12 @@ const YEAR_299: WheelVoucher = {
 
 const dish = (
   id: string,
-  dishLabel: string,
+  label: string,
   voucher: WheelVoucher,
-  inSentence = dishLabel.toLowerCase(),
+  inSentence = label.toLowerCase(),
 ): WheelSlice => ({
   id,
-  // Price on the rim so both offers are visible on the wheel itself.
-  label: voucher.price,
+  label,
   image: `/thuc-don/${id}.webp`,
   won: `Trúng ${inSentence}!`,
   voucher,
