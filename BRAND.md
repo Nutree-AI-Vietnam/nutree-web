@@ -23,6 +23,7 @@ Binding brand strategy for all products (`nutree_ai`, `nutree-web`, `nutree_web_
 | Attribute | Do | Don't |
 |---|---|---|
 | **Corporate Authority** | Speak as **Nutree** (objective, composed, magazine-grade editorial voice). Let data and product utility speak. | No indie/founder-diary tone, no "build in public", no informal slang or self-deprecating disclaimers. |
+| **Smart & Witty (Social)** | Dry, observant wit (benchmark: *Spotify Wrapped, Oatly*) — gently call out relatable everyday food myths with real numbers so people smile, share, and debate. | Never dry/bureaucratic like an insurance brochure, and never loud/cringe clickbait (*"OMG sốc chấn động!!!"*). |
 | **Scientific & Honest** | Cite primary sources (USDA, Viện Dinh dưỡng Quốc gia, WHO, AASM, MEXT, peer-reviewed studies). State clearly what is an estimate. | Never promise *"giảm X kg trong Y ngày"*, never invent stats/reviewers, never make medical claims. |
 | **Practical & Empathetic** | Fit real daily habits (office lunches, shared family meals, weekend dinners). | Never shame users for eating rice, phở, or going to a weekend party; never push extreme diets. |
 | **Calm & Direct** | Short sentences, transparent math, clear tables, zero fluff. | No hype, no clickbait, no AI filler (*"Trong thế giới hiện đại ngày nay..."*). |
