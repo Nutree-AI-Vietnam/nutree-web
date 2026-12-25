@@ -2,12 +2,19 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import {
+  CODE_PENDING_MESSAGE,
   DISH_WHEEL,
+  SPIN_CODES,
+  SPIN_COUNT_KEY,
   SPIN_MS,
   angleAt,
   pickSlice,
+  pickSliceForTier,
+  readSpinCount,
   sliceAt,
   stopAngle,
+  tierForSpinNumber,
+  writeSpinCount,
 } from '../src/lib/lucky-wheel';
 
 test('the wheel stops on the slice that was picked, from any start', () => {
@@ -29,7 +36,61 @@ test('every slice is equally likely', () => {
   }
 });
 
-test('every slice gives the same voucher, and every picture exists', () => {
-  assert.equal(new Set(DISH_WHEEL.slices.map((slice) => slice.voucher.code)).size, 1);
-  for (const slice of DISH_WHEEL.slices) assert.ok(existsSync(`public${slice.image}`), slice.id);
+test('spin 1 is the 399k tier; spin 2 and later stay on 299k', () => {
+  assert.equal(tierForSpinNumber(1), 'first');
+  assert.equal(tierForSpinNumber(2), 'second');
+  assert.equal(tierForSpinNumber(3), 'second');
+  assert.equal(tierForSpinNumber(99), 'second');
+});
+
+test('both 399k and 299k prizes appear on the wheel', () => {
+  const prices = new Set(DISH_WHEEL.slices.map((slice) => slice.voucher.price));
+  const labels = new Set(DISH_WHEEL.slices.map((slice) => slice.label));
+  assert.deepEqual(prices, new Set(['399.000đ', '299.000đ']));
+  assert.deepEqual(labels, new Set(['399.000đ', '299.000đ']));
+  assert.equal(DISH_WHEEL.slices.filter((slice) => slice.voucher.tier === 'first').length, 4);
+  assert.equal(DISH_WHEEL.slices.filter((slice) => slice.voucher.tier === 'second').length, 4);
+});
+
+test('pickSliceForTier only lands on a matching prize segment', () => {
+  for (const tier of ['first', 'second'] as const) {
+    for (let step = 0; step < 4; step += 1) {
+      const index = pickSliceForTier(DISH_WHEEL.slices, tier, () => step / 4);
+      assert.equal(DISH_WHEEL.slices[index]?.voucher.tier, tier);
+      assert.equal(DISH_WHEEL.slices[index]?.label, tier === 'first' ? '399.000đ' : '299.000đ');
+    }
+  }
+});
+
+test('SPIN_CODES are empty placeholders for the CTO, with a pending fallback', () => {
+  assert.equal(SPIN_CODES.first, '');
+  assert.equal(SPIN_CODES.second, '');
+  assert.ok(CODE_PENDING_MESSAGE.length > 0);
+  for (const slice of DISH_WHEEL.slices) {
+    assert.equal(slice.voucher.code, '');
+    assert.ok(existsSync(`public${slice.image}`), slice.id);
+  }
+});
+
+test('the old single-code copy lines are gone', () => {
+  assert.equal(DISH_WHEEL.intro, undefined);
+  assert.equal(DISH_WHEEL.odds, undefined);
+});
+
+test('spin count persists through a storage-like object', () => {
+  const store = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      store.set(key, value);
+    },
+  };
+  assert.equal(readSpinCount(storage), 0);
+  writeSpinCount(storage, 1);
+  assert.equal(store.get(SPIN_COUNT_KEY), '1');
+  assert.equal(readSpinCount(storage), 1);
+  writeSpinCount(storage, 2);
+  assert.equal(readSpinCount(storage), 2);
+  writeSpinCount(storage, 3);
+  assert.equal(readSpinCount(storage), 3);
 });
