@@ -1,7 +1,7 @@
 import type { SleepCopy } from './types';
 
 export const SLEEP_VI: SleepCopy = {
-  metaTitle: 'Tính giờ ngủ: giờ đi ngủ, giờ thức dậy theo tuổi | Nutree',
+  metaTitle: 'Tính giờ ngủ theo chu kỳ 90 phút & độ tuổi | Nutree',
   metaDescription:
     'Tính giờ ngủ: bảng tra nhanh 10h30, 11h, 11h30, 12h30 để xem mấy giờ dậy, hoặc nhập giờ dậy để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
   h1: 'Tính giờ ngủ',

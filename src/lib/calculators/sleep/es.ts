@@ -1,7 +1,7 @@
 import type { SleepCopy } from './types';
 
 export const SLEEP_ES: SleepCopy = {
-  metaTitle: 'Calculadora de sueño: hora de dormir y despertar | Nutree',
+  metaTitle: 'Calculadora de sueño: ciclos de 90 min y hora de dormir',
   metaDescription:
     'Calculadora de sueño: si te acuestas a las 10, 11 o ahora, calcula a qué hora despertar en ciclos de 90 min (7, 7,5, 8 o 9 h) o cuántas horas duermes por edad.',
   h1: 'Calculadora de sueño',

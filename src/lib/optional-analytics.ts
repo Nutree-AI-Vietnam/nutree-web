@@ -30,13 +30,13 @@ export function stopGoogleAds(): void {
 
 let googleTag: GoogleTagState = initialGoogleTagState();
 
-function applyGoogleActions(actions: Array<'insert-script' | 'config' | 'deny'>, adsId: string) {
+function applyGoogleActions(actions: Array<'insert-script' | 'config' | 'deny'>, tagIds: string[]) {
   if (actions.includes('deny')) stopGoogleAds();
-  if (actions.includes('config')) configureGoogleAds(adsId);
-  if (actions.includes('insert-script')) insertGoogleAdsScript(adsId);
+  if (actions.includes('config')) configureGoogleTags(tagIds);
+  if (actions.includes('insert-script') && tagIds[0]) insertGoogleTagScript(tagIds);
 }
 
-function configureGoogleAds(adsId: string) {
+function configureGoogleTags(tagIds: string[]) {
   window.dataLayer = window.dataLayer ?? [];
   window.gtag = function gtag() {
     // gtag.js reads the arguments object itself, so it must be pushed as is.
@@ -51,33 +51,41 @@ function configureGoogleAds(adsId: string) {
     ad_personalization: 'granted',
     analytics_storage: 'granted',
   });
-  window.gtag('config', adsId);
+  for (const id of tagIds) {
+    window.gtag('config', id);
+  }
 }
 
-function insertGoogleAdsScript(adsId: string) {
+function insertGoogleTagScript(tagIds: string[]) {
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(adsId)}`;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tagIds[0])}`;
   script.onload = () => {
     const next = reduceGoogleTag(googleTag, 'script-load');
     googleTag = next.state;
-    applyGoogleActions(next.actions, adsId);
+    applyGoogleActions(next.actions, tagIds);
   };
   document.head.appendChild(script);
 }
 
-/** Load Google Ads only after the script arrives and consent is still accepted. */
-export function armGoogleAds(adsId: string): void {
-  if (!consentGranted()) return;
+/** Load one or more Google tags (GA4 and/or Google Ads) via a single gtag.js script after consent. */
+export function armGoogleTags(tagIds: string[]): void {
+  const ids = tagIds.filter(Boolean);
+  if (ids.length === 0 || !consentGranted()) return;
   const next = reduceGoogleTag(googleTag, 'allow');
   googleTag = next.state;
-  applyGoogleActions(next.actions, adsId);
+  applyGoogleActions(next.actions, ids);
+}
+
+/** Load Google Ads only after the script arrives and consent is still accepted. */
+export function armGoogleAds(adsId: string): void {
+  armGoogleTags([adsId]);
 }
 
 export function stopOptionalAnalytics(): void {
   const next = reduceGoogleTag(googleTag, 'deny');
   googleTag = next.state;
-  applyGoogleActions(next.actions, '');
+  applyGoogleActions(next.actions, []);
   const calls = optionalAnalyticsCalls('denied', { posthogLoaded: true, googleLoaded: false });
   if (calls.some((call) => call.method === 'optOut')) void stopPostHog();
 }

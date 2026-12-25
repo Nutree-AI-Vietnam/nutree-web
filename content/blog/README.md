@@ -170,11 +170,20 @@ Every published post has a cover and usually 1–2 pictures in the body; the bui
 The cover heads the post and shows on post cards, share cards, Google Discover and image search. Body
 pictures break up long sections and show the food the text is about.
 
-Since 21 Oct 2026 every new picture is a photorealistic food photo made with AI (OpenAI GPT-Image-2.5
-since Dec 2026; see [AI food photos](#ai-food-photos)) and turned into the published JPEG with
-`npm run blog:image`. Don't download pictures from other websites or stock sites, and don't use any
-other image-generation service.
-Pictures published before then keep their frosted-glass look (see
+**Image source rule (no Cloudflare Workers AI):**
+- **Do NOT use Cloudflare Workers AI** (or Flux via Cloudflare) to generate blog images.
+- Prefer **free commercial-license photography** from **Unsplash, Pexels, or Openverse (CC0 / CC BY / CC BY-SA)** and process every downloaded image through `npm run blog:image` (without `--ai`) so it is cropped to `16:9` (cover) or `3:2` / `4:3` (body), at least 1200 px wide, and under 400 KB:
+
+  ```bash
+  npm run blog:image -- \
+    --input /path/to/downloaded.jpg \
+    --out /blog/<slug>/<name>.jpg \
+    --aspect 16:9 \
+    --width 1600
+  ```
+
+- If AI-generated food photos are needed for specific Vietnamese dishes not available on stock sites, use the OpenAI helper below (never Cloudflare Workers AI).
+Pictures published before 21 Oct 2026 keep their frosted-glass look (see
 [Older pictures: frosted glass](#older-pictures-frosted-glass)).
 
 ### The look

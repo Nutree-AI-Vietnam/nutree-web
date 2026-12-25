@@ -190,7 +190,7 @@ test('Japanese article data has the Japanese language, breadcrumbs and no word c
     crumbs.itemListElement.map((crumb) => crumb.name),
     ['ホーム', 'ブログ', post.category.label, post.title]
   );
-  assert.deepEqual(getBlogBreadcrumbs('ja').map((crumb) => crumb.path), ['/', '/ja/blog']);
+  assert.deepEqual(getBlogBreadcrumbs('ja').map((crumb) => crumb.path), ['/ja', '/ja/blog']);
 });
 
 test('the sitemap lists the Japanese blog, its posts and the index pairing with the other blogs', () => {

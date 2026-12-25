@@ -20,6 +20,7 @@ allowed components and the health-content rules. `npm run build` validates every
 - Categories: `src/lib/blog-categories.ts`
 - MDX components and styles: `src/components/blog/` (allowed in posts: `<Callout>`, `<AppCta />`, `<DishCalorieBuilder />` — see `content/blog/README.md`)
 - Routes, including the RSS feed at `/blog/feed.xml`: `src/app/blog/`
+- **Blog images rule:** Do NOT use Cloudflare Workers AI to generate blog images; use free commercial-license photos (Unsplash, Pexels, or Openverse CC0/CC-BY) processed via `npm run blog:image`.
 
 ## Architecture
 
