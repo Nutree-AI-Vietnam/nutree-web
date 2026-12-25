@@ -1,4 +1,5 @@
 import { CalculatorPageShell } from '@/components/tools/CalculatorPageShell';
+import { EnSleepQuickTables } from '@/components/tools/EnSleepQuickTables';
 import { EsSleepQuickTables } from '@/components/tools/EsSleepQuickTables';
 import { SleepCalculator } from '@/components/tools/SleepCalculator';
 import { ViSleepQuickTables } from '@/components/tools/ViSleepQuickTables';
@@ -18,6 +19,8 @@ export function SleepCalculatorPage({ language }: { language: HomeLanguage }) {
           <EsSleepQuickTables />
         ) : language === 'vi' ? (
           <ViSleepQuickTables />
+        ) : language === 'en' ? (
+          <EnSleepQuickTables />
         ) : undefined
       }
     >
