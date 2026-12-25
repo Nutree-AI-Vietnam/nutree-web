@@ -34,7 +34,7 @@ export const FOODVISOR_DE: ComparePageCopy = {
     },
     {
       title: 'Mehr App-Sprachen',
-      text: 'Die Sprachenliste der App-Store-Seite enthält Italienisch, Koreanisch, Portugiesisch, Polnisch, Russisch, Türkisch und weitere Sprachen, die Nutree nicht anbietet. Wenn Sie eine davon brauchen, deckt nur Foodvisor sie ab.',
+      text: 'Die Sprachenliste der App-Store-Seite enthält Italienisch, Portugiesisch, Polnisch, Türkisch, Dänisch, Niederländisch, Finnisch, Griechisch und weitere Sprachen, die Nutree nicht anbietet. Wenn Sie eine davon brauchen, deckt nur Foodvisor sie ab.',
       sourceIds: ['app-store'],
     },
   ],

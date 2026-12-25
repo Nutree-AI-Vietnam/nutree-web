@@ -34,7 +34,7 @@ export const FOODVISOR_VI: ComparePageCopy = {
     },
     {
       title: 'Nhiều ngôn ngữ ứng dụng hơn',
-      text: 'Danh sách ngôn ngữ trên trang App Store có tiếng Ý, Hàn, Bồ Đào Nha, Ba Lan, Nga, Thổ Nhĩ Kỳ và những ngôn ngữ khác mà Nutree không có. Nếu bạn cần một trong số đó, Foodvisor là ứng dụng duy nhất trong hai ứng dụng đáp ứng được.',
+      text: 'Danh sách ngôn ngữ trên trang App Store có tiếng Ý, Bồ Đào Nha, Ba Lan, Thổ Nhĩ Kỳ, Đan Mạch, Hà Lan, Phần Lan, Hy Lạp và những ngôn ngữ khác mà Nutree không có. Nếu bạn cần một trong số đó, Foodvisor là ứng dụng duy nhất trong hai ứng dụng đáp ứng được.',
       sourceIds: ['app-store'],
     },
   ],

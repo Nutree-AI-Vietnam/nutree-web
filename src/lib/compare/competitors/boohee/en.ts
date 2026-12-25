@@ -77,7 +77,7 @@ export const BOOHEE_EN: ComparePageCopy = {
     {
       question: 'Can I use Nutree in Chinese?',
       answer:
-        'Yes: the Nutree app is available in Simplified Chinese as well as English, Vietnamese, Spanish, French, German and Japanese. We have not checked which regional app stores list it, so look at the store page for your region. Unlike Boohee, Nutree does not describe a human guidance team; it has an AI assistant you can chat with.',
+        'Yes: the Nutree app is available in 16 languages, including Simplified Chinese, Traditional Chinese, English, Vietnamese, Spanish, French, German, Japanese, Korean, Thai, Indonesian, Malay, Russian, Khmer, Burmese and Arabic. We have not checked which regional app stores list it, so look at the store page for your region. Unlike Boohee, Nutree does not describe a human guidance team; it has an AI assistant you can chat with.',
     },
   ],
   trademark: '薄荷健康 (Boohee) is a trademark of its owner. Nutree is not affiliated with or endorsed by 薄荷健康 (Boohee).',

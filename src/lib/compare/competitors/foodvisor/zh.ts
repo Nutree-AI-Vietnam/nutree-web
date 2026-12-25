@@ -34,7 +34,7 @@ export const FOODVISOR_ZH: ComparePageCopy = {
     },
     {
       title: '支持更多应用语言',
-      text: 'App Store 介绍中的语言列表包含意大利语、韩语、葡萄牙语、波兰语、俄语、土耳其语等 Nutree 没有的语言。如果你需要其中某一种,两者之中只有 Foodvisor 能满足。',
+      text: 'App Store 介绍中的语言列表包含意大利语、葡萄牙语、波兰语、土耳其语、丹麦语、荷兰语、芬兰语、希腊语等 Nutree 没有的语言。如果你需要其中某一种,两者之中只有 Foodvisor 能满足。',
       sourceIds: ['app-store'],
     },
   ],

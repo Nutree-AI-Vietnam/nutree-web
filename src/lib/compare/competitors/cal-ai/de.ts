@@ -23,8 +23,8 @@ export const CAL_AI_DE: ComparePageCopy = {
       sourceIds: ['app-store'],
     },
     {
-      title: 'Mehr App-Sprachen',
-      text: 'Im App-Store-Eintrag stehen fünfzehn Sprachen, darunter Arabisch, Hindi, Italienisch, Koreanisch, Portugiesisch und Russisch neben Englisch, Japanisch und Chinesisch. Nutree läuft in sieben; fehlt deine, kann Cal AI die Lösung sein. Vietnamesisch steht nicht auf der Liste.',
+      title: 'Sprachen, die Nutree nicht anbietet',
+      text: 'Im App-Store-Eintrag stehen fünfzehn Sprachen, darunter Hindi, Italienisch, Portugiesisch, Niederländisch, Aserbaidschanisch und Rumänisch neben Englisch, Japanisch, Chinesisch, Arabisch, Koreanisch und Russisch. Nutree läuft in 16; fehlt deine und ist es Hindi, Italienisch oder Portugiesisch, kann Cal AI die Lösung sein. Vietnamesisch steht nicht auf der Liste.',
       sourceIds: ['app-store'],
     },
     {
@@ -36,7 +36,7 @@ export const CAL_AI_DE: ComparePageCopy = {
   suits: {
     competitor: [
       'eine kurze Routine mit dem Foto im Mittelpunkt und wenig drumherum möchtest',
-      'eine App-Sprache brauchst, die Nutree nicht bietet, etwa Koreanisch, Italienisch oder Portugiesisch',
+      'eine App-Sprache brauchst, die Nutree nicht bietet, etwa Hindi, Italienisch oder Portugiesisch',
       'eigene Lebensmittel und Rezepte anlegst und willst, dass sich die App häufige Mahlzeiten merkt',
       'eine App lieber in einer Testphase ausprobierst, bevor du dich entscheidest',
     ],
@@ -67,7 +67,7 @@ export const CAL_AI_DE: ComparePageCopy = {
     {
       question: 'Welche Sprachen unterstützen Cal AI und Nutree?',
       answer:
-        'Nutree läuft auf Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch und vereinfachtem Chinesisch. Der App-Store-Eintrag von Cal AI nennt fünfzehn Sprachen, darunter Englisch, Spanisch, Französisch, Deutsch, Japanisch und Chinesisch sowie Arabisch, Hindi, Italienisch, Koreanisch, Portugiesisch und weitere, aber nicht Vietnamesisch.',
+        'Nutree läuft in 16 Sprachen: Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch, vereinfachtes Chinesisch, traditionelles Chinesisch, Koreanisch, Thai, Indonesisch, Malaiisch, Russisch, Khmer, Birmanisch und Arabisch. Der App-Store-Eintrag von Cal AI nennt fünfzehn Sprachen, darunter Englisch, Spanisch, Französisch, Deutsch, Japanisch, Chinesisch, Arabisch, Koreanisch und Russisch sowie Hindi, Italienisch, Portugiesisch und weitere, aber nicht Vietnamesisch.',
     },
   ],
   trademark: 'Cal AI ist eine Marke ihres Inhabers. Nutree ist weder mit Cal AI verbunden noch von Cal AI unterstützt.',

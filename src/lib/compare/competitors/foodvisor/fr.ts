@@ -34,7 +34,7 @@ export const FOODVISOR_FR: ComparePageCopy = {
     },
     {
       title: 'Plus de langues pour l’appli',
-      text: 'La liste de langues de la fiche App Store comprend l’italien, le coréen, le portugais, le polonais, le russe, le turc et d’autres langues que Nutree ne propose pas. Si vous avez besoin de l’une d’elles, Foodvisor est le seul des deux à y répondre.',
+      text: 'La liste de langues de la fiche App Store comprend l’italien, le portugais, le polonais, le turc, le danois, le néerlandais, le finnois, le grec et d’autres langues que Nutree ne propose pas. Si vous avez besoin de l’une d’elles, Foodvisor est le seul des deux à y répondre.',
       sourceIds: ['app-store'],
     },
   ],

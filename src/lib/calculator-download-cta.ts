@@ -1,6 +1,6 @@
 import type { HomeLanguage } from './intl-languages';
 
-/** Sidebar copy on calculator pages. Compare pages keep the quiz strings in `TDEE_COPY.cta`. */
+/** Sidebar copy on calculator pages and the download call to action on compare pages. */
 export const CALCULATOR_DOWNLOAD_CTA: Record<HomeLanguage, { title: string; text: string; button: string }> = {
   vi: {
     title: 'Tải ứng dụng Nutree để theo dõi con số này',

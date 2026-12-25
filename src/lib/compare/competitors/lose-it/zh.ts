@@ -33,8 +33,8 @@ export const LOSE_IT_ZH: ComparePageCopy = {
       sourceIds: ['how-it-works', 'app-store'],
     },
     {
-      title: '支持更多界面语言',
-      text: 'App Store 介绍列出了韩语、波兰语和葡萄牙语,这些 Nutree 没有。它的语言里没有越南语。',
+      title: '应用支持波兰语和葡萄牙语',
+      text: 'App Store 介绍列出了波兰语和葡萄牙语,这些 Nutree 没有。它的语言里没有越南语。',
       sourceIds: ['app-store'],
     },
   ],
@@ -43,7 +43,7 @@ export const LOSE_IT_ZH: ComparePageCopy = {
       '想先用基础方案,以后再加付费方案',
       '想在记录饮食的同一个应用里记录断食、GLP-1 药物或血压',
       '喜欢有好友和互助小组的社区',
-      '需要韩语、波兰语或葡萄牙语',
+      '需要波兰语或葡萄牙语',
     ],
     nutree: [
       '想要每周预算,在吃多的一天之后重新分配剩下的日子',

@@ -286,6 +286,17 @@ test('high-impression English pages link the MyFitnessPal alternative once, and 
   assert.match(deficitPage, /side-by-side calorie app comparison/);
   assert.doesNotMatch(CALORIE_DEFICIT_EN.how.paragraphs.join('\n'), /myfitnesspal/i);
 
+  const caloriesBurnedPage = read('src/components/tools/CaloriesBurnedCalculatorPage.tsx');
+  assert.match(caloriesBurnedPage, /href="\/en\/compare\/myfitnesspal-alternative"/);
+  assert.equal((caloriesBurnedPage.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  assert.match(caloriesBurnedPage, /side-by-side calorie app comparison/);
+
+  const proteinPage = read('src/components/tools/ProteinCalculatorPage.tsx');
+  assert.match(proteinPage, /href="\/en\/compare\/myfitnesspal-alternative"/);
+  assert.equal((proteinPage.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  assert.match(proteinPage, /side-by-side calorie app comparison/);
+  assert.match(proteinPage, /language === 'en'/);
+
   const banking = read('content/blog/en/calorie-banking.mdx');
   assert.match(banking, /\[MyFitnessPal alternative\]\(\/en\/compare\/myfitnesspal-alternative\)/);
   assert.equal((banking.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
@@ -306,6 +317,24 @@ test('high-impression English pages link the MyFitnessPal alternative once, and 
   const proteinGuide = read('content/blog/en/how-much-protein-per-day-to-lose-weight.mdx');
   assert.match(proteinGuide, /\[MyFitnessPal alternative\]\(\/en\/compare\/myfitnesspal-alternative\)/);
   assert.equal((proteinGuide.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+
+  const aiCounters = read('content/blog/en/do-ai-calorie-counters-work.mdx');
+  assert.match(aiCounters, /\[MyFitnessPal alternative\]\(\/en\/compare\/myfitnesspal-alternative\)/);
+  assert.equal((aiCounters.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  assert.equal(aiCounters.includes('## How does Nutree handle this?'), true);
+  for (const heading of [
+    '## What did the 2026 study find?',
+    '## What does the wider research say?',
+    '## Where do photo calorie counters go wrong?',
+    '## How much does an error like that matter?',
+    '## How do you get a better number from an AI calorie counter?',
+    '## How does Nutree handle this?',
+    '## Are some foods easier to count than others?',
+    '## Frequently asked questions',
+    '## References',
+  ]) {
+    assert.equal(aiCounters.includes(heading), true, heading);
+  }
   assert.equal((proteinGuide.match(/\/en\/protein-calculator/g) ?? []).length, 2);
   for (const heading of [
     '## How much protein per day to lose weight, by body weight?',

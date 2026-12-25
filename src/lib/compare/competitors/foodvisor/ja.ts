@@ -34,7 +34,7 @@ export const FOODVISOR_JA: ComparePageCopy = {
     },
     {
       title: '対応言語が多い',
-      text: 'App Storeの説明の言語リストには、イタリア語、韓国語、ポルトガル語、ポーランド語、ロシア語、トルコ語など、Nutreeにはない言語が含まれています。これらの言語が必要な方には、2つのうちFoodvisorだけが対応しています。',
+      text: 'App Storeの説明の言語リストには、イタリア語、ポルトガル語、ポーランド語、トルコ語、デンマーク語、オランダ語、フィンランド語、ギリシャ語など、Nutreeにはない言語が含まれています。これらの言語が必要な方には、2つのうちFoodvisorだけが対応しています。',
       sourceIds: ['app-store'],
     },
   ],
