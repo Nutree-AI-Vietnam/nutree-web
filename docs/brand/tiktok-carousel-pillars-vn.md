@@ -44,13 +44,11 @@
   3. *Mâm cơm gia đình Việt: Gắp kiểu A (`850 kcal`, ít đạm) vs Gắp kiểu B (`520 kcal`, giàu đạm giữ cơ).*
   4. *Vì sao đi bộ 30 phút không cứu được 1 ly trà sữa — và bạn vẫn nên đi bộ vì lý do khác.*
 
-### Pillar 4 (10% — Khẳng định vị thế Brand & Kéo tải App): **"Dữ liệu thật từ 340.000+ bữa ăn Việt"**
-*Vũ khí độc quyền không đối thủ nào sao chép được — chốt nhận diện Nutree là thương hiệu dẫn đầu ngành.*
-- **Cơ chế:** Slide 1 bỏ lửng 1 sự thật ngược trực giác → Slide 2–4 giải mã bằng biểu đồ dữ liệu Nutree → Slide 5–6 show gọn trải nghiệm app / Weekly Recap.
-- **Ví dụ series:**
-  1. *Người Việt KHÔNG tăng cân vì ăn khuya (chỉ chiếm 5,4%) — khung giờ thật sự quyết định là 12:00–12:59 (15,8%).*
-  2. *Top 3 món ăn được chụp ảnh nhiều nhất trên Nutree 2026 — món #3 làm bạn giật mình về calo.*
-  3. *Vì sao 37,7% người dùng chọn chụp ảnh thay vì gõ tay từng món — demo 3 giây quét món Việt.*
+### Pillar 4 (10% — Khẳng định vị thế Brand & Kéo tải App): **"Khoảnh khắc Nutree ngoài đời thật" (Product & Culture Moments)**
+*Không lặp lại mãi 1 bộ dữ liệu cũ — xoay vòng 3 định dạng luôn mới theo mùa và trend đời thật:*
+- **Thử thách món khó (Scan Challenge):** Đem những món cực khó đoán calo (mẹt bún đậu mắm tôm, mâm cỗ, nồi lẩu, món đang hot trend trên TikTok) quét trực tiếp trên Nutree để xem calo & đạm tách từng món.
+- **Khoe Tuần Cân Bằng (Weekly Recap Spotlight):** Dùng chính **Thẻ Weekly Recap** của Nutree kể các tuần đời thật (*"Đi tiệc 2 buổi vẫn đúng ngân sách"*, *"Ăn quán cả tuần vẫn đủ đạm"*).
+- **Bản tin theo Mùa (Seasonal Data Drop — tối đa 1 lần/tháng):** Tung số liệu mới theo đúng mùa/dịp lễ (Tết, hè, mùa lẩu, đồ uống đang trend).
 
 ---
 
