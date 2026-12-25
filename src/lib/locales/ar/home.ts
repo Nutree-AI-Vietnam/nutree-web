@@ -122,6 +122,13 @@ export const home: HomeOverrides = {
     contact: 'اتصل بنا',
     cookieChoices: 'خيارات ملفات تعريف الارتباط',
     deleteAccount: 'حذف الحساب',
+    companyInfo: 'بيانات التواصل',
+    companyName: 'اسم الشركة',
+    taxId: 'الرقم الضريبي (MST)',
+    taxIssuedDate: 'تاريخ الإصدار',
+    taxIssuedPlace: 'جهة الإصدار',
+    address: 'العنوان المسجّل',
+    email: 'البريد الإلكتروني',
   },
   cookies: {
     title: 'ملفات تعريف الارتباط',

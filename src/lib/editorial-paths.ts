@@ -32,6 +32,9 @@ const BLOG_BYLINE: Partial<Record<HomeLanguage, string>> = {
   de: 'Das Nutree-Team',
   ja: 'Nutreeチーム',
   zh: 'Nutree 团队',
+  ar: 'فريق Nutree',
+  ko: 'Nutree 팀',
+  ru: 'команда Nutree',
 };
 
 /** The byline already used on that language's blog. Other languages keep the organization name. */

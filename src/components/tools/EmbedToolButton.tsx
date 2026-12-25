@@ -9,7 +9,7 @@ import {
   EMBED_FALLBACK_HINT,
   type EmbedTool,
 } from '@/lib/embed-snippet';
-import { EMBED_LANDING_COPY, embedLandingPath, isEmbedLandingLanguage } from '@/lib/embed-landing-content';
+import { EMBED_LANDING_LINK_LABEL, embedLandingPath } from '@/lib/embed-landing-content';
 import type { CalculatorLanguage } from '@/lib/calculator-tools';
 import { cn } from '@/lib/cn';
 
@@ -29,9 +29,8 @@ export function EmbedToolButton({
   const snippetId = useId();
   const [status, setStatus] = useState<'idle' | 'copied' | 'fallback'>('idle');
   const snippet = buildEmbedSnippet(tool, language);
-  const landingLanguage = isEmbedLandingLanguage(language) ? language : 'en';
   const landingHref = embedLandingPath(language);
-  const landingLabel = EMBED_LANDING_COPY[landingLanguage].landingLinkLabel;
+  const landingLabel = EMBED_LANDING_LINK_LABEL[language];
 
   const copy = async () => {
     try {
