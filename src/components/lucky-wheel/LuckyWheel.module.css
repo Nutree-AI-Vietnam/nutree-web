@@ -39,7 +39,6 @@
 .intro { max-width: 23em; margin: 10px 0 0; font-size: 17px; line-height: 1.45; text-wrap: balance; }
 .wheelBox { width: min(94vw, 47svh, 520px); min-width: 270px; margin: 18px 0 18px; }
 .wheel { display: block; width: 100%; height: auto; overflow: visible; }
-.dishName { font-size: 13px; font-weight: 800; }
 .hub { cursor: pointer; }
 .hub text { font-size: 21px; font-weight: 800; }
 .spin, .open {

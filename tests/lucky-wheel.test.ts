@@ -44,11 +44,10 @@ test('spin 1 is the 399k tier; spin 2 and later stay on 299k', () => {
   assert.equal(tierForSpinNumber(99), 'second');
 });
 
-test('both 399k and 299k prizes appear on the wheel', () => {
+test('half the dishes carry each prize, and no label shows a price', () => {
   const prices = new Set(DISH_WHEEL.slices.map((slice) => slice.voucher.price));
-  const labels = new Set(DISH_WHEEL.slices.map((slice) => slice.label));
   assert.deepEqual(prices, new Set(['399.000đ', '299.000đ']));
-  assert.deepEqual(labels, new Set(['399.000đ', '299.000đ']));
+  for (const slice of DISH_WHEEL.slices) assert.doesNotMatch(slice.label, /\d/);
   assert.equal(DISH_WHEEL.slices.filter((slice) => slice.voucher.tier === 'first').length, 4);
   assert.equal(DISH_WHEEL.slices.filter((slice) => slice.voucher.tier === 'second').length, 4);
 });
@@ -58,7 +57,7 @@ test('pickSliceForTier only lands on a matching prize segment', () => {
     for (let step = 0; step < 4; step += 1) {
       const index = pickSliceForTier(DISH_WHEEL.slices, tier, () => step / 4);
       assert.equal(DISH_WHEEL.slices[index]?.voucher.tier, tier);
-      assert.equal(DISH_WHEEL.slices[index]?.label, tier === 'first' ? '399.000đ' : '299.000đ');
+      assert.equal(DISH_WHEEL.slices[index]?.voucher.price, tier === 'first' ? '399.000đ' : '299.000đ');
     }
   }
 });
