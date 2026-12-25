@@ -50,6 +50,7 @@ export function AffiliateCommissionVisual({ copy }: { copy: AffiliateCopy }) {
         <ul className="mt-4 space-y-2 text-base leading-relaxed text-foreground">
           <li>{copy.exampleOne}</li>
           <li>{copy.exampleTen}</li>
+          <li>{copy.exampleHundred}</li>
         </ul>
         <p className="mt-4 text-sm leading-relaxed text-muted">{copy.exampleDisclaimer}</p>
       </div>

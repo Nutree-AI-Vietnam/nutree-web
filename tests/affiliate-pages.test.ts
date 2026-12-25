@@ -16,10 +16,13 @@ import {
   AFFILIATE_ALTERNATES,
   AFFILIATE_CONTACT_EMAIL,
   AFFILIATE_COPY,
+  AFFILIATE_EXAMPLE_HUNDRED_COMMISSION,
   AFFILIATE_EXAMPLE_ONE_COMMISSION,
   AFFILIATE_EXAMPLE_PLAN_PRICE,
   AFFILIATE_EXAMPLE_PLAN_PRICE_VND,
+  AFFILIATE_EXAMPLE_PRICE_USD,
   AFFILIATE_EXAMPLE_TEN_COMMISSION,
+  formatAffiliateUsd,
   AFFILIATE_LANGUAGES,
   AFFILIATE_LINK_LABEL,
   AFFILIATE_PATH,
@@ -153,6 +156,9 @@ test('five affiliate locales render the commission visual with 30%', () => {
 
   assert.equal(AFFILIATE_EXAMPLE_PLAN_PRICE_VND, PAY_AMOUNTS.yearly);
   assert.equal(PAY_AMOUNTS.yearly, 899_000);
+  assert.equal(AFFILIATE_EXAMPLE_PRICE_USD, 29);
+  assert.equal(formatAffiliateUsd(8.7, 'en'), '$8.70');
+  assert.equal(formatAffiliateUsd(87, 'en'), '$87');
 
   for (const language of AFFILIATE_LANGUAGES) {
     const html = renderToStaticMarkup(createElement(AffiliatePage, { language }));
@@ -161,23 +167,47 @@ test('five affiliate locales render the commission visual with 30%', () => {
     assert.equal(html.includes(copy.commissionTitle), true, `${language} heading`);
     assert.equal(html.includes('30%'), true, `${language} 30%`);
     assert.equal(html.includes(exampleLabels[language]), true, `${language} example label`);
-    assert.equal(html.includes(AFFILIATE_EXAMPLE_PLAN_PRICE), true, `${language} plan price`);
-    assert.equal(html.includes(AFFILIATE_EXAMPLE_ONE_COMMISSION), true, `${language} one commission`);
-    assert.equal(html.includes(AFFILIATE_EXAMPLE_TEN_COMMISSION), true, `${language} ten commission`);
+    assert.equal(html.includes(copy.exampleLead), true, `${language} example lead`);
+    assert.equal(html.includes(copy.exampleOne), true, `${language} one commission`);
+    assert.equal(html.includes(copy.exampleTen), true, `${language} ten commission`);
+    assert.equal(html.includes(copy.exampleHundred), true, `${language} hundred commission`);
     assert.equal(html.includes(copy.exampleDisclaimer), true, `${language} disclaimer`);
     for (const step of copy.commissionSteps) {
       assert.equal(html.includes(step), true, `${language} step`);
     }
   }
+
+  const viHtml = renderToStaticMarkup(createElement(AffiliatePage, { language: 'vi' }));
+  assert.equal(viHtml.includes('269.700đ'), true);
+  assert.equal(viHtml.includes(AFFILIATE_EXAMPLE_PLAN_PRICE), true);
+  assert.equal(viHtml.includes(AFFILIATE_EXAMPLE_ONE_COMMISSION), true);
+  assert.equal(viHtml.includes(AFFILIATE_EXAMPLE_TEN_COMMISSION), true);
+  assert.equal(viHtml.includes(AFFILIATE_EXAMPLE_HUNDRED_COMMISSION), true);
+  assert.equal(AFFILIATE_EXAMPLE_ONE_COMMISSION, '269.700đ');
 });
 
-test('non-Vietnamese example leads name the Vietnam website price in VND', () => {
+test('non-Vietnamese pages show the illustrative USD commission example', () => {
   for (const language of ['en', 'es', 'id', 'th'] as const) {
-    const lead = AFFILIATE_COPY[language].exampleLead;
-    assert.equal(lead.includes('VND'), true, `${language} example lead mentions VND`);
-    assert.equal(lead.includes(AFFILIATE_EXAMPLE_PLAN_PRICE), true, `${language} example lead cites plan price`);
+    const html = renderToStaticMarkup(createElement(AffiliatePage, { language }));
+    const copy = AFFILIATE_COPY[language];
+    const one = formatAffiliateUsd(8.7, language);
+    const ten = formatAffiliateUsd(87, language);
+    const hundred = formatAffiliateUsd(870, language);
+    assert.equal(copy.exampleLead.includes('USD'), true, `${language} example lead mentions USD`);
+    assert.equal(copy.exampleLead.includes('VND'), false, `${language} example lead still mentions VND`);
+    assert.equal(copy.exampleLead.includes('Vietnam'), false, `${language} example lead still mentions Vietnam`);
+    assert.equal(html.includes(one), true, `${language} missing ${one}`);
+    assert.equal(html.includes(ten), true, `${language} missing ${ten}`);
+    assert.equal(html.includes(hundred), true, `${language} missing ${hundred}`);
+    assert.equal(html.includes('899.000'), false, `${language} still shows the VND plan price`);
+    assert.equal(html.includes('269.700'), false, `${language} still shows the VND commission`);
   }
-  assert.equal(AFFILIATE_COPY.vi.exampleLead.includes('VND'), false);
+
+  const enHtml = renderToStaticMarkup(createElement(AffiliatePage, { language: 'en' }));
+  assert.equal(enHtml.includes('$8.70'), true);
+  assert.equal(enHtml.includes('$87'), true);
+  assert.equal(enHtml.includes('$870'), true);
+  assert.equal(enHtml.includes('USD'), true);
 });
 
 test('affiliate copy states the 30% recurring commission in every locale', () => {
@@ -238,10 +268,14 @@ test('affiliate copy stays commission-only, with no quiz links or invented payou
     for (const percent of percents) {
       assert.equal(percent.replace(/\s+/g, ''), '30%', `${language} unexpected percent ${percent}`);
     }
-    assert.equal(/\$\d+/.test(blob), false, `${language} invented dollar amount`);
+    if (language === 'vi') {
+      assert.equal(/\$\d+/.test(blob), false, 'vi invented dollar amount');
+      assert.equal(copy.exampleLead.includes(AFFILIATE_EXAMPLE_PLAN_PRICE), true, 'vi cites plan price');
+    } else {
+      assert.equal(copy.exampleLead.includes('USD'), true, `${language} cites USD`);
+    }
     assert.equal(copy.faq.length >= 4 && copy.faq.length <= 6, true);
     assert.match(copy.intro, /hoa hồng|commission|comisión|komisi|ค่าคอมมิชชัน/i);
-    assert.equal(copy.exampleLead.includes(AFFILIATE_EXAMPLE_PLAN_PRICE), true, `${language} cites plan price`);
   }
 
   const footer = readFileSync(new URL('../src/components/layout/Footer.tsx', import.meta.url), 'utf8');
