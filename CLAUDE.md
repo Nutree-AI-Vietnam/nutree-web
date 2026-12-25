@@ -26,7 +26,7 @@ are published at `/ja/blog/<slug>`, a third blog (see "Japanese posts" in `conte
 German and Chinese blogs (`content/blog/<es|fr|de|zh>/`, published at `/<code>/blog/<slug>`) already have posts.
 `/es/blog` and `/fr/blog` are live and indexable. `/de/blog` and `/zh/blog` are live, but they stay noindex
 (and out of the sitemap and hreflang) because those locales are in `NOINDEX_LOCALES` (`src/lib/noindex-locales.ts`:
-ar, km, my, zh, de). An empty blog still stays hidden (noindex, no sitemap, no links) until its first post;
+km, my, zh, de). An empty blog still stays hidden (noindex, no sitemap, no links) until its first post;
 see "Spanish, French, German and Chinese posts" in `content/blog/README.md`. Before writing or
 editing a post, read `content/blog/README.md`: it defines the file name, frontmatter, categories,
 allowed components and the health-content rules. `npm run build` validates every post.

@@ -5,7 +5,7 @@
  * The pages stay up, the language switcher still links to them, and robots.txt still
  * allows the crawl so Google can fetch the page and see the noindex tag.
  */
-export const NOINDEX_LOCALES = ['ar', 'km', 'my', 'zh', 'de'] as const;
+export const NOINDEX_LOCALES = ['km', 'my', 'zh', 'de'] as const;
 
 export type NoindexLocale = (typeof NOINDEX_LOCALES)[number];
 

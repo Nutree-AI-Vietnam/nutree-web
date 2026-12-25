@@ -34,6 +34,7 @@ test('indexed home pages name each other, and noindexed locales are left out', (
     id: '/id',
     ms: '/ms',
     ru: '/ru',
+    ar: '/ar',
     'x-default': '/en',
   });
   const homeAlternates: Record<string, string> = HOME_LANGUAGE_ALTERNATES;

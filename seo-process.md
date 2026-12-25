@@ -36,7 +36,8 @@ strategy, the 6 Content Pillars, weekly pillar rotation and writing-craft standa
 - **Dec 2026:** No "free" / "gratis" / "miễn phí" in calculator copy.
 - **Dec 2026:** Content limits: no scaled AI, glossary, city or programmatic pages; no machine-translated copies; no bought, swapped or requested links; max 10 dish-calorie pages; no English posts about Vietnamese food; no blog explainer that cannibalizes a calculator (e.g. EN TDEE explainer vs `/en/tdee-calculator`, `/es/blog/como-calcular-macros` vs `/es/macro-calculator`).
 - **Dec 2026:** Published Nutree data uses anonymous aggregates only, every bucket at least 50 logs and 20 distinct users; never user ids or PII.
-- **2026-12-24:** Focus locales: vi (`/`), en, es, plus th, id, ms. Locales ar, km, my, zh, de stay noindex.
+- **2026-12-24:** Focus locales: vi (`/`), en, es, plus th, id, ms. Locales km, my, zh, de stay noindex.
+- **2026-12-26:** Site owner (Nutree) approved re-indexing Arabic. `/ar` is `index, follow`, listed in the sitemap, and included in hreflang.
 - **Dec 2026:** Tests must be CodeQL-safe: parse URLs with `new URL(href, 'https://nutreeai.com').hostname` (never `.includes('quiz.nutreeai.com')`), no regex HTML stripping or manual entity unescaping.
 - **Dec 2026:** Keep all 5 font weights preloaded.
 

@@ -26,6 +26,26 @@ export function embedLandingPath(language: HomeLanguage | string): string {
   return EMBED_LANDING_PATH.en;
 }
 
+/** Link text on TDEE/BMI pages. Other languages keep the English label and still open `/en/embed`. */
+export const EMBED_LANDING_LINK_LABEL: Record<HomeLanguage, string> = {
+  vi: 'Xem trang nhúng công cụ',
+  en: 'See the embed page',
+  es: 'Ver la página para insertar',
+  fr: 'See the embed page',
+  de: 'See the embed page',
+  ja: '埋め込みページを見る',
+  zh: 'See the embed page',
+  'zh-tw': 'See the embed page',
+  ko: '임베드 페이지 보기',
+  th: 'See the embed page',
+  id: 'See the embed page',
+  ms: 'See the embed page',
+  ru: 'Открыть страницу для встраивания',
+  km: 'See the embed page',
+  my: 'See the embed page',
+  ar: 'عرض صفحة التضمين',
+};
+
 export function embedLandingFromPath(pathname: string | null | undefined): EmbedLandingLanguage | undefined {
   if (!pathname) return undefined;
   const path = pathname.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';

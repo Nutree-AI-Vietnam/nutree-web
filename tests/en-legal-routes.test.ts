@@ -38,6 +38,7 @@ test('English legal routes lock the locale and pair hreflang with the Vietnamese
       id: `/id${viPath}`,
       ms: `/ms${viPath}`,
       ru: `/ru${viPath}`,
+      ar: `/ar${viPath}`,
       'x-default': viPath,
     });
     assert.equal(privacyAwareHref(viPath, 'en'), `/en${viPath}`);
