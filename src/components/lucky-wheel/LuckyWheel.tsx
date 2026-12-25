@@ -6,13 +6,16 @@ import {
   SPIN_MS,
   WHEEL_DEADLINE,
   angleAt,
+  deviceFromUserAgent,
   pickSliceForTier,
+  priceFor,
   readSpinCount,
   sliceAt,
   stopAngle,
   tierForSpinNumber,
   wheelAppLink,
   writeSpinCount,
+  type WheelDevice,
   type WheelSet,
 } from '@/lib/lucky-wheel';
 import { burstConfetti } from './confetti';
@@ -45,6 +48,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
 
   const [phase, setPhase] = useState<Phase>('idle');
   const [won, setWon] = useState(0);
+  const [device, setDevice] = useState<WheelDevice>('other');
   const [copied, setCopied] = useState(false);
   /** Completed spins for this browser (mirrors localStorage; ref stays fresh inside spin()). */
   const [spinsDone, setSpinsDone] = useState(0);
@@ -64,6 +68,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
   }, []);
 
   useEffect(() => {
+    setDevice(deviceFromUserAgent(navigator.userAgent));
     const saved = readSpinCount(window.localStorage);
     spinsDoneRef.current = saved;
     setSpinsDone(saved);
@@ -161,6 +166,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
   }
 
   const result = slices[won];
+  const { price, note } = priceFor(result.voucher, device);
   const hasCode = Boolean(result.voucher.code);
 
   return (
@@ -247,7 +253,8 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
           <div className={styles.ticket}>
             <div className={styles.offer}>
               Nutree Premium cả năm
-              <strong>{result.voucher.price}</strong>
+              <strong>{price}</strong>
+              {note ? <span>{note}</span> : null}
             </div>
             {hasCode ? (
               <div className={styles.codeRow}>
@@ -274,8 +281,8 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
             thiệu?” rồi dán vào.
           </p>
           <p className={styles.fine}>
-            Dùng được đến {WHEEL_DEADLINE}, mỗi tài khoản một lần. Gói tự gia hạn {result.voucher.price} mỗi
-            năm, hủy trong App Store hoặc Google Play.
+            Dùng được đến {WHEEL_DEADLINE}, mỗi tài khoản một lần. Gói tự gia hạn mỗi năm theo giá
+            này, hủy trong App Store hoặc Google Play.
           </p>
           <button type="button" className={styles.again} onClick={again}>
             Quay món khác

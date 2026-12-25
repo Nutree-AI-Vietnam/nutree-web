@@ -8,8 +8,10 @@ import {
   SPIN_COUNT_KEY,
   SPIN_MS,
   angleAt,
+  deviceFromUserAgent,
   pickSlice,
   pickSliceForTier,
+  priceFor,
   readSpinCount,
   sliceAt,
   stopAngle,
@@ -45,7 +47,7 @@ test('spin 1 is the 399k tier; spin 2 and later stay on 299k', () => {
 });
 
 test('half the dishes carry each prize, and no label shows a price', () => {
-  const prices = new Set(DISH_WHEEL.slices.map((slice) => slice.voucher.price));
+  const prices = new Set(DISH_WHEEL.slices.map((slice) => slice.voucher.price.ios));
   assert.deepEqual(prices, new Set(['399.000đ', '299.000đ']));
   for (const slice of DISH_WHEEL.slices) assert.doesNotMatch(slice.label, /\d/);
   assert.equal(DISH_WHEEL.slices.filter((slice) => slice.voucher.tier === 'first').length, 4);
@@ -57,7 +59,7 @@ test('pickSliceForTier only lands on a matching prize segment', () => {
     for (let step = 0; step < 4; step += 1) {
       const index = pickSliceForTier(DISH_WHEEL.slices, tier, () => step / 4);
       assert.equal(DISH_WHEEL.slices[index]?.voucher.tier, tier);
-      assert.equal(DISH_WHEEL.slices[index]?.voucher.price, tier === 'first' ? '399.000đ' : '299.000đ');
+      assert.equal(DISH_WHEEL.slices[index]?.voucher.price.ios, tier === 'first' ? '399.000đ' : '299.000đ');
     }
   }
 });
@@ -65,7 +67,7 @@ test('pickSliceForTier only lands on a matching prize segment', () => {
 test('each prize carries the code and app link for its own price', () => {
   assert.ok(CODE_PENDING_MESSAGE.length > 0);
   for (const slice of DISH_WHEEL.slices) {
-    const code = slice.voucher.price === '399.000đ' ? 'QUAY399' : 'QUAY299';
+    const code = slice.voucher.price.ios === '399.000đ' ? 'QUAY399' : 'QUAY299';
     assert.equal(slice.voucher.code, code);
     assert.equal(slice.voucher.code, SPIN_CODES[slice.voucher.tier]);
     assert.equal(
@@ -73,6 +75,20 @@ test('each prize carries the code and app link for its own price', () => {
       `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`,
     );
     assert.ok(existsSync(`public${slice.image}`), slice.id);
+  }
+});
+
+test('each phone sees the price its own store charges', () => {
+  const android = deviceFromUserAgent('Mozilla/5.0 (Linux; Android 15; SM-S921B) Chrome/140 Mobile');
+  const ios = deviceFromUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X)');
+  const other = deviceFromUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)');
+  for (const { voucher } of DISH_WHEEL.slices) {
+    const [onIos, onAndroid] =
+      voucher.tier === 'first' ? ['399.000đ', '359.000đ'] : ['299.000đ', '269.000đ'];
+    assert.deepEqual(priceFor(voucher, ios), { price: onIos });
+    assert.deepEqual(priceFor(voucher, android), { price: onAndroid });
+    assert.equal(priceFor(voucher, other).price, onIos);
+    assert.ok(priceFor(voucher, other).note?.includes(onAndroid));
   }
 });
 
