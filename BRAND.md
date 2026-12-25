@@ -7,15 +7,22 @@ Binding brand strategy for all products (`nutree_ai`, `nutree-web`, `nutree_web_
 ## 1. Brand North Star
 
 - **Brand Name:** Nutree
-- **Tagline:** *Eat With Science* — Ăn bằng khoa học, giảm mỡ không bỏ món ngon.
+- **Tagline:** *Eat With Science* — Ăn bằng khoa học, sống khỏe bền vững không cực đoan.
 - **Category & Onlyness:**
   - Not a manual Western calorie log (MyFitnessPal) and not just a raw photo-calorie gimmick (Cal AI).
   - **Nutree is the science-backed nutrition assistant built around a Weekly Calorie Budget** — helping real people eat everyday local food (cơm quán, cơm gia đình, tiệc cuối tuần) and still hit their body goals without guilt or quitting.
+- **Brand Elevation North Star (Horizon 2):**
+  - Front door (acquisition): effortless local-food nutrition tracking & Weekly Calorie Budget.
+  - Long-term elevation: **Everyday Longevity** — sustainable nutrition, adequate protein, sleep, hydration, and movement for long-term healthspan (not crash dieting). Do not over-promise clinical biomarkers before they exist in-app.
 
-## 2. Brand Voice & Tone
+## 2. Brand Voice & Tone (Category-Leader Corporate Standard)
+
+- **Mandatory Perspective:** Nutree ALWAYS speaks as an established, category-leading health-tech brand (benchmark: *Oura, Strava, WHOOP, Apple Health*).
+- **STRICT BAN on Indie / Build-in-Public Tone:** Never use first-person founder diary phrasing (*"mình vừa code...", "team mình mới làm...", "mình là solo dev..."*). Never beg for shares, reviews, or support. Lead with authority, data, and clear utility.
 
 | Attribute | Do | Don't |
 |---|---|---|
+| **Corporate Authority** | Speak as **Nutree** (objective, composed, magazine-grade editorial voice). Let data and product utility speak. | No indie/founder-diary tone, no "build in public", no informal slang or self-deprecating disclaimers. |
 | **Scientific & Honest** | Cite primary sources (USDA, Viện Dinh dưỡng Quốc gia, WHO, AASM, MEXT, peer-reviewed studies). State clearly what is an estimate. | Never promise *"giảm X kg trong Y ngày"*, never invent stats/reviewers, never make medical claims. |
 | **Practical & Empathetic** | Fit real daily habits (office lunches, shared family meals, weekend dinners). | Never shame users for eating rice, phở, or going to a weekend party; never push extreme diets. |
 | **Calm & Direct** | Short sentences, transparent math, clear tables, zero fluff. | No hype, no clickbait, no AI filler (*"Trong thế giới hiện đại ngày nay..."*). |
@@ -28,16 +35,17 @@ Binding brand strategy for all products (`nutree_ai`, `nutree-web`, `nutree_web_
 - **Typography:** `Be Vietnam Pro` (clean, legible Vietnamese & Latin)
 - **Signature Visual Motif:** The **Weekly Calorie Budget** view (showing flexible daily balance across 7 days) + clean, watermarked `nutreeai.com` reference Infographics.
 
-## 4. Three Zero-Ad Growth Pillars (1-Person Team Operating Model)
+## 4. Four Corporate Brand Pillars (Zero-Ad Growth Engine)
 
-1. **Product-Led Brand Loops:**
-   - Web: 1-tap downloadable branded Infographics (`/bang-calo-mon-viet`, `/thuc-don-giam-can/1500-calo`) and embeddable calculators (`/embed`, `/en/embed`, `/es/embed`).
-   - Mobile (`nutree_ai`): Weekly Recap Share Card so users organically share their flexible weekly progress on Stories/Threads.
-2. **Owned Utility & Authority (`nutreeai.com`):**
-   - Managed solely by `John - SEO` (2 routines: 08:00 daily health/measure + 14:00 Mon/Wed/Fri research/ship; 14-day cooldown per URL; ~2 quality posts/week; App Store / Google Play CTAs only).
-3. **Founder Data Storytelling (~1 hr/week):**
-   - 3 scheduled Threads/Facebook posts per week (Meta Business Suite, pulled from existing Infographics & sourced articles).
-   - 1 exclusive **Monthly Data Study** using anonymized Nutree app aggregates (`>=50 logs & >=20 distinct users`, zero PII) — cite-worthy PR asset for journalists, communities, and organic backlinks.
+1. **Owned Editorial & Visual Authority (`Nutree` Official Channels):**
+   - Publish exclusively from official **Nutree / Nutree Vietnam** channels (Fanpage, Threads, Instagram) using one cohesive visual system (`#EEF4F0` / `#1A4739` / `#29B6A1`, `Be Vietnam Pro`) and data-led infographics.
+2. **Quarterly Flagship Data Campaigns (Strava *Year in Sport* Model):**
+   - Release 1 major anonymized data study per quarter (`>=50 logs & >=20 distinct users`, zero PII) packaged with a dedicated report page (`/bao-cao-an-uong-2026`), press infographic, and media pitch kit (`docs/brand/press-kit-and-outreach-vn.md`).
+3. **Partner & Ambassador Seeding (Oura / Gymshark Model):**
+   - Let credible third parties carry the brand: PT/Run Clubs, nutritionists/doctors, and wellness creators invited via formal **Nutree Partner Program** outreach (1-year Pro access + structured media kit).
+4. **Flagship Product & Utility Touchpoints:**
+   - **Web (`nutreeai.com`):** High-utility interactive tools (`/bang-calo-mon-viet`, `/ngan-sach-calo-tuan`, `/bao-cao-an-uong-2026`), downloadable infographics, embeddable calculators (`/embed`), and SEO operated by `John - SEO` (App Store / Google Play CTAs only).
+   - **Mobile (`nutree_ai`):** Flagship **Nutree Weekly Recap** share card (9:16 editorial aesthetic) so users organically display their weekly balance on Stories/Threads.
 
 ## 5. Monthly CMO Scorecard (3 KPIs Only)
 
