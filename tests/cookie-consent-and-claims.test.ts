@@ -5,6 +5,7 @@ import {
   consentCookie,
   consentValue,
   parseCookieConsent,
+  posthogCaptureAllowed,
   readConsentCookie,
   resolveStoredConsent,
   tikTokDispatch,
@@ -61,6 +62,9 @@ test('optional TikTok consent defaults to deny and ignores an old accept', () =>
   assert.equal(tikTokDispatch('accepted', true), 'send');
   assert.equal(consentCookie('accepted').includes('Secure'), false);
   assert.match(consentCookie('accepted', true), /Secure/);
+  assert.equal(posthogCaptureAllowed(null), true);
+  assert.equal(posthogCaptureAllowed('accepted'), true);
+  assert.equal(posthogCaptureAllowed('denied'), false);
 });
 
 test('the first HTML does not install or queue the TikTok pixel', () => {

@@ -8,6 +8,9 @@ import {
 import { CALORIE_SCANNER_PATH, calorieScannerFromPath } from './calorie-scanner-content';
 import { EMAIL_QUIZ_BASE_PATH } from './email-quiz-content';
 import { EDITORIAL_PATH, editorialFromPath } from './editorial-paths';
+import { aboutFromPath, ABOUT_PATH } from './about-content';
+import { affiliateFromPath, AFFILIATE_PATH } from './affiliate-content';
+import { embedLandingFromPath, EMBED_LANDING_PATH } from './embed-landing-content';
 import { compareFromPath, compareIndexFromPath, compareSwitchTarget } from './compare/registry';
 import { HOME_PATH } from './home-language';
 import { BLOG_LOCALES } from './blog-locales';
@@ -23,7 +26,15 @@ import type { Locale } from './translations';
  */
 export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (!pathname) return undefined;
-  if (pathname === HOME_PATH.en || pathname === '/en/about' || pathname === EDITORIAL_PATH.en) return 'en';
+  if (
+    pathname === HOME_PATH.en ||
+    pathname === ABOUT_PATH.en ||
+    pathname === AFFILIATE_PATH.en ||
+    pathname === EDITORIAL_PATH.en ||
+    pathname === EMBED_LANDING_PATH.en
+  ) {
+    return 'en';
+  }
   if (pathname === PRIVACY_PATH.en || pathname.startsWith(`${PRIVACY_PATH.en}/`)) return 'en';
   // The twelve page families that exist in all seven languages: /en/terms, /en/faq, /en/why, …
   if (pageFamilyFromPath(pathname)?.language === 'en') return 'en';
@@ -32,7 +43,15 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (calculatorFromPath(pathname)?.language === 'en') return 'en';
   if (toolsIndexFromPath(pathname) === 'en') return 'en';
   if (compareFromPath(pathname)?.language === 'en' || compareIndexFromPath(pathname) === 'en') return 'en';
-  if (pathname === HOME_PATH.vi || pathname === '/about' || pathname === EDITORIAL_PATH.vi) return 'vi';
+  if (
+    pathname === HOME_PATH.vi ||
+    pathname === ABOUT_PATH.vi ||
+    pathname === AFFILIATE_PATH.vi ||
+    pathname === EDITORIAL_PATH.vi ||
+    pathname === EMBED_LANDING_PATH.vi
+  ) {
+    return 'vi';
+  }
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'vi';
   if (pathname === '/delete-account') return 'vi';
   if (pathname === CALORIE_SCANNER_PATH.vi) return 'vi';
@@ -60,7 +79,9 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/why', '/en/why'],
   ['/research', '/en/research'],
   ['/contact', '/en/contact'],
-  ['/about', '/en/about'],
+  [ABOUT_PATH.vi, ABOUT_PATH.en],
+  [AFFILIATE_PATH.vi, AFFILIATE_PATH.en],
+  [EMBED_LANDING_PATH.vi, EMBED_LANDING_PATH.en],
   [EDITORIAL_PATH.vi, EDITORIAL_PATH.en],
   [CALORIE_SCANNER_PATH.vi, CALORIE_SCANNER_PATH.en],
   [TOOLS_INDEX_PATHS.vi, TOOLS_INDEX_PATHS.en],
@@ -88,6 +109,12 @@ export function languageSwitchHref(pathname: string, target: Locale): string {
     if (comparison) return comparison;
     if (calorieScannerFromPath(path)) return CALORIE_SCANNER_PATH[target];
     if (editorialFromPath(path)) return EDITORIAL_PATH[target];
+    const about = aboutFromPath(path);
+    if (about) return ABOUT_PATH[target];
+    const affiliate = affiliateFromPath(path);
+    if (affiliate) return AFFILIATE_PATH[target];
+    const embedLanding = embedLandingFromPath(path);
+    if (embedLanding) return EMBED_LANDING_PATH[target];
     const calculator = calculatorFromPath(path);
     if (calculator) return CALCULATOR_PATHS[calculator.tool][target];
     if (toolsIndexFromPath(path)) return TOOLS_INDEX_PATHS[target];

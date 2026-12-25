@@ -59,7 +59,11 @@ export function intlLanguageFromPath(pathname: string | null | undefined): IntlL
   if (
     segment === 'es' &&
     rest.length === 0 &&
-    (subpage === 'ai-calorie-scanner' || subpage === 'politica-editorial')
+    (subpage === 'ai-calorie-scanner' ||
+      subpage === 'politica-editorial' ||
+      subpage === 'about' ||
+      subpage === 'embed' ||
+      subpage === 'affiliate')
   ) {
     return 'es';
   }

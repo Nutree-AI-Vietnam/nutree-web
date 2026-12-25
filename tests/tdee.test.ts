@@ -180,6 +180,12 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
     ' To turn a weekly pace into a daily calorie target, use the ',
   );
   assert.equal(TDEE_COPY.en.guide?.next.calorieDeficitAfter, '.');
+  assert.equal(TDEE_COPY.en.guide?.next.compare, 'side-by-side calorie app comparison');
+  assert.equal(TDEE_COPY.en.guide?.next.compareBefore, ' If you are choosing a logging app, see the ');
+  assert.equal(TDEE_COPY.en.guide?.next.compareAfter, '.');
+  assert.equal(TDEE_COPY.es.guide?.next.article, 'qué es el TDEE y cómo calcularlo');
+  assert.equal(TDEE_COPY.es.guide?.next.articleBefore, ' La explicación paso a paso está en ');
+  assert.equal(TDEE_COPY.es.guide?.next.articleAfter, '.');
   assert.equal(TDEE_COPY.es.guide?.next.micronutrient, undefined);
   assert.equal(TDEE_COPY.es.guide?.next.caloriesBurned, undefined);
   assert.equal(TDEE_COPY.es.guide?.next.calorieDeficit, undefined);
@@ -209,9 +215,15 @@ test('the Spanish TDEE guide matches calculateTdee for the form defaults', () =>
   assert.match(page, /language === 'en' && next\.calorieDeficit/);
   assert.match(page, /href="\/en\/calorie-deficit-calculator"/);
   assert.equal((page.match(/\/en\/calorie-deficit-calculator/g) ?? []).length, 1);
+  assert.match(page, /language === 'en' && next\.compare/);
+  assert.match(page, /href="\/en\/compare\/myfitnesspal-alternative"/);
+  assert.equal((page.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
   assert.match(page, /language === 'es' && next\.bodyFat/);
   assert.match(page, /href="\/es\/body-fat-calculator"/);
   assert.equal((page.match(/\/es\/body-fat-calculator/g) ?? []).length, 1);
+  assert.match(page, /language === 'es' && next\.article/);
+  assert.match(page, /href="\/es\/blog\/que-es-el-tdee-y-como-calcularlo"/);
+  assert.equal((page.match(/\/es\/blog\/que-es-el-tdee-y-como-calcularlo/g) ?? []).length, 1);
   assert.equal(page.includes('/en/protein-calculator'), false);
 });
 
@@ -446,5 +458,8 @@ test('the Vietnamese TDEE guide matches calculateTdee and fills the live SERP ga
   assert.equal(TDEE_COPY.en.guide?.referenceTables, undefined);
   assert.equal(TDEE_COPY.es.guide?.referenceTables, undefined);
   assert.equal(TDEE_COPY.en.guide?.next.mealPlan, undefined);
-  assert.equal(TDEE_COPY.es.guide?.next.article, undefined);
+  assert.equal(TDEE_COPY.es.guide?.next.article, 'qué es el TDEE y cómo calcularlo');
+  assert.equal(spanish.includes('/es/blog/que-es-el-tdee-y-como-calcularlo'), true);
+  assert.equal(english.includes('/en/compare/myfitnesspal-alternative'), true);
+  assert.equal(spanish.includes('/en/compare/myfitnesspal-alternative'), false);
 });

@@ -138,6 +138,10 @@ export interface TdeeGuide {
     calorieDeficitBefore?: string;
     calorieDeficit?: string;
     calorieDeficitAfter?: string;
+    /** English only. Other languages leave these out, so their Next steps paragraph stays as it is. */
+    compareBefore?: string;
+    compare?: string;
+    compareAfter?: string;
     /** Spanish only. Other languages leave these out, so their Next steps paragraph stays as it is. */
     bodyFatBefore?: string;
     bodyFat?: string;
@@ -146,6 +150,7 @@ export interface TdeeGuide {
     mealPlanBefore?: string;
     mealPlan?: string;
     mealPlanAfter?: string;
+    /** Vietnamese and Spanish. Other languages leave these out. */
     articleBefore?: string;
     article?: string;
     articleAfter?: string;
@@ -239,6 +244,9 @@ const TDEE_EN_GUIDE: TdeeGuide = {
     calorieDeficitBefore: ' To turn a weekly pace into a daily calorie target, use the ',
     calorieDeficit: 'calorie deficit calculator',
     calorieDeficitAfter: '.',
+    compareBefore: ' If you are choosing a logging app, see the ',
+    compare: 'side-by-side calorie app comparison',
+    compareAfter: '.',
   },
 };
 
@@ -337,6 +345,9 @@ const TDEE_ES_GUIDE: TdeeGuide = {
     bodyFatBefore: ' Si quieres una estimación del porcentaje de grasa a partir de las medidas, abre la ',
     bodyFat: 'calculadora de grasa corporal',
     bodyFatAfter: '.',
+    articleBefore: ' La explicación paso a paso está en ',
+    article: 'qué es el TDEE y cómo calcularlo',
+    articleAfter: '.',
   },
 };
 

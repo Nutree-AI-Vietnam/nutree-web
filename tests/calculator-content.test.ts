@@ -90,9 +90,11 @@ test('every tool has a page copy for every language, with a unique title ending 
       const maxFaq =
         language === 'es' && tool === 'sleep'
           ? 15
-          : (language === 'es' && tool === 'macro') || (language === 'vi' && tool === 'sleep')
+          : language === 'es' && tool === 'macro'
             ? 13
-            : 5;
+            : language === 'vi' && tool === 'sleep'
+              ? 16
+              : 5;
       if (copy.faq) {
         assert.ok(copy.faq.length >= 4 && copy.faq.length <= maxFaq, `${tool} ${language} FAQ has ${copy.faq.length}`);
       }
@@ -182,6 +184,9 @@ test('new Spanish calculator links point at real sitemap URLs and do not say fre
     ...markdownHrefs(TDEE_COPY.es.guide),
     ...Object.values(tdeeNextHrefs('es')),
     ...Object.values(tdeeNextHrefs('en')),
+    '/es/blog/que-es-el-tdee-y-como-calcularlo',
+    '/en/compare/myfitnesspal-alternative',
+    '/en/blog/how-much-protein-per-day-to-lose-weight',
   ];
   assert.ok(hrefs.length >= 8);
   for (const href of hrefs) assert.equal(paths.has(href), true, href);
@@ -201,9 +206,10 @@ test('English micronutrient and protein descriptions match the search queries an
 
   assert.equal(
     PROTEIN_EN.metaDescription,
-    'How much protein do you need? Enter your body weight to get a daily protein range in grams for adults, adults 65 and over, or training, with per-meal amounts.',
+    'Protein calculator: enter weight and goal to see a daily protein target in grams, g/kg and g/lb for adults, adults 65+ or training, with sources.',
   );
-  assert.equal([...PROTEIN_EN.metaDescription].length, 158);
+  assert.equal([...PROTEIN_EN.metaDescription].length, 145);
+  assert.ok([...PROTEIN_EN.metaDescription].length >= 140 && [...PROTEIN_EN.metaDescription].length <= 155);
   assert.equal(PROTEIN_EN.metaTitle, 'Protein calculator: daily protein by body weight | Nutree');
   assert.equal(PROTEIN_EN.h1, 'Protein calculator');
   assert.doesNotMatch(`${MICRONUTRIENT_EN.metaDescription} ${PROTEIN_EN.metaDescription}`, /\b(free|gratis)\b/i);
@@ -267,6 +273,57 @@ test('the named pages link the meal plan, logged-dish roundup, and rising Englis
   assert.match(mealPrep, /\[calorie deficit calculator\]\(\/en\/calorie-deficit-calculator\)/);
 });
 
+test('high-impression English pages link the MyFitnessPal alternative once, and the protein guide still links the calculator', () => {
+  const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const deficitPage = read('src/components/tools/CalorieDeficitCalculatorPage.tsx');
+  assert.match(deficitPage, /href="\/en\/compare\/myfitnesspal-alternative"/);
+  assert.equal((deficitPage.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  assert.match(deficitPage, /side-by-side calorie app comparison/);
+  assert.doesNotMatch(CALORIE_DEFICIT_EN.how.paragraphs.join('\n'), /myfitnesspal/i);
+
+  const banking = read('content/blog/en/calorie-banking.mdx');
+  assert.match(banking, /\[MyFitnessPal alternative\]\(\/en\/compare\/myfitnesspal-alternative\)/);
+  assert.equal((banking.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  for (const heading of [
+    '## What is calorie banking?',
+    '## Does calorie banking work for weight loss?',
+    '## How do you work out a weekly calorie budget?',
+    '## How much should you bank?',
+    '## How do you plan for a big meal out?',
+    '## When does calorie banking go wrong?',
+    '## How does Nutree handle a weekly budget?',
+    '## Frequently asked questions',
+    '## References',
+  ]) {
+    assert.equal(banking.includes(heading), true, heading);
+  }
+
+  const proteinGuide = read('content/blog/en/how-much-protein-per-day-to-lose-weight.mdx');
+  assert.match(proteinGuide, /\[MyFitnessPal alternative\]\(\/en\/compare\/myfitnesspal-alternative\)/);
+  assert.equal((proteinGuide.match(/\/en\/compare\/myfitnesspal-alternative/g) ?? []).length, 1);
+  assert.equal((proteinGuide.match(/\/en\/protein-calculator/g) ?? []).length, 2);
+  for (const heading of [
+    '## How much protein per day to lose weight, by body weight?',
+    '## Why do protein needs rise in a calorie deficit?',
+    '## How should you spread protein across meals?',
+    '## What mistakes throw the daily protein target off?',
+    '## Frequently asked questions',
+    '## References',
+  ]) {
+    assert.equal(proteinGuide.includes(heading), true, heading);
+  }
+
+  const added = [
+    'If you are weighing another tracker, the [MyFitnessPal alternative](/en/compare/myfitnesspal-alternative) page compares photo logging, macros and a weekly budget, and says where MyFitnessPal is stronger.',
+    'If you are choosing a logging app, the [MyFitnessPal alternative](/en/compare/myfitnesspal-alternative) page sets Nutree next to MyFitnessPal on photo logging and macros.',
+    deficitPage,
+  ].join('\n');
+  assert.doesNotMatch(added, /\b(free|gratis)\b/i);
+  for (const href of [...added.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((match) => match[1])) {
+    assert.notEqual(new URL(href, 'https://nutreeai.com').hostname, 'quiz.nutreeai.com', href);
+  }
+});
+
 test('the named English posts link the micronutrient and protein calculators in the body', () => {
   const read = (file: string) => readFileSync(new URL(`../content/blog/en/${file}`, import.meta.url), 'utf8');
   const fiber = read('how-to-eat-more-fiber-without-bloating.mdx');
@@ -299,9 +356,12 @@ test('Vietnamese sleep and Spanish body-fat and deficit descriptions match the s
   assert.equal(SLEEP_VI.h1, 'Tính giờ ngủ');
   assert.equal(
     SLEEP_VI.metaDescription,
-    'Tính giờ ngủ: nhập giờ đi ngủ (22h, 23h, 0h) để xem mấy giờ dậy, hoặc nhập giờ dậy (5h30, 6h, 7h) để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
+    'Tính giờ ngủ: bảng tra nhanh 10h30, 11h, 11h30, 12h30 để xem mấy giờ dậy, hoặc nhập giờ dậy để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
   );
-  assert.equal([...SLEEP_VI.metaDescription].length, 157);
+  assert.equal([...SLEEP_VI.metaDescription].length, 151);
+  assert.match(SLEEP_VI.metaDescription, /bảng tra nhanh 10h30, 11h, 11h30, 12h30/);
+  assert.match(SLEEP_VI.metaDescription, /chu kỳ 90 phút/);
+  assert.match(SLEEP_VI.metaDescription, /AASM/);
 
   assert.equal(BODY_FAT_ES.metaTitle, 'Calculadora de grasa corporal: método de la Marina | Nutree');
   assert.equal(BODY_FAT_ES.h1, 'Calculadora de grasa corporal');
@@ -354,6 +414,13 @@ test('Spanish posts and the Spanish TDEE next step link the rising calculators o
   const nap = read('content/blog/ngu-trua-co-map-khong.mdx');
   assert.equal((coffee.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
   assert.equal((nap.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
+
+  const calorieDeficitVi = read('content/blog/tham-hut-calo-la-gi.mdx');
+  const evening = read('content/blog/buoi-toi-doi-an-gi-khong-map.mdx');
+  assert.equal((calorieDeficitVi.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
+  assert.equal((evening.match(/\/tinh-gio-ngu/g) ?? []).length, 1);
+  assert.match(calorieDeficitVi, /\[tính giờ ngủ\]\(\/tinh-gio-ngu\)/);
+  assert.match(evening, /\[tính giờ ngủ\]\(\/tinh-gio-ngu\)/);
 });
 
 test('the tools index copy fits the search-result limits in every language and names every group', () => {

@@ -1,4 +1,8 @@
-/** Optional TikTok measurement only. A missing or outdated value stays denied. */
+/**
+ * Optional advertising cookies (TikTok, Google Ads) stay off until Allow.
+ * PostHog visit measurement is on unless the stored choice is denied.
+ * A missing or outdated value stays denied for TikTok and Google.
+ */
 export const COOKIE_CONSENT_NAME = 'nutree-cookie-consent';
 export const COOKIE_CONSENT_VERSION = '1';
 export const TIKTOK_PIXEL_ID = 'D9DG1BJC77UD5IE51T1G';
@@ -49,6 +53,11 @@ export function consentCookie(choice: CookieConsentChoice, secure = false): stri
 
 export function tiktokEventsAllowed(cookieHeader: string | null | undefined): boolean {
   return readConsentCookie(cookieHeader) === 'accepted';
+}
+
+/** PostHog captures unless the visitor explicitly rejected cookies. */
+export function posthogCaptureAllowed(choice: CookieConsentChoice | null): boolean {
+  return choice !== 'denied';
 }
 
 /**

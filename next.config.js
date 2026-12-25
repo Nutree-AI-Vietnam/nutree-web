@@ -55,6 +55,23 @@ const nextConfig = {
       { source: '/pay', destination: '/mua-goi', permanent: false },
     ];
   },
+  async rewrites() {
+    // A menu link in one of our emails opens the short menu page (src/lib/email-day-menu.ts) at the
+    // same address: the day first, then the app button. Other visitors keep the full page.
+    const fromEmail = { type: 'query', key: 'utm_source', value: 'email' };
+    return {
+      beforeFiles: [
+        {
+          source: '/thuc-don-giam-can',
+          has: [fromEmail, { type: 'query', key: 'kcal', value: '(?<kcal>[1-5]\\d{3}|6000)' }],
+          destination: '/thuc-don-tu-email/:kcal',
+        },
+        { source: '/thuc-don-giam-can', has: [fromEmail], destination: '/thuc-don-tu-email/1500' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   images: {
     // Serve pre-optimized static assets directly from public/ instead of routing through /_next/image
     // (which Cloudflare treats as DYNAMIC with max-age=0 and can fail on Vercel optimizer limits/503s).

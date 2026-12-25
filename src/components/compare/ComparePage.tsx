@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { StoreBadges } from '@/components/ui/StoreBadges';
+import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
 import { calculatorName } from '@/lib/calculator-content';
 import { calculatorPath, type CalculatorTool } from '@/lib/calculator-tools';
 import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
@@ -39,6 +41,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
   const name = facts.name;
   const shared = TDEE_COPY[language];
   const quizUrl = quizEntryUrl(language === 'vi' ? 'vi' : 'en');
+  const storeCta = language === 'en' && id === 'myfitnesspal' ? CALCULATOR_DOWNLOAD_CTA.en : null;
   const sourceNumber = (sourceId: string) => facts.sources.findIndex((source) => source.id === sourceId) + 1;
   const others = competitorsIn(language).filter((other) => other !== id);
 
@@ -246,14 +249,27 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
           </nav>
 
           <aside className="rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 sm:p-8">
-            <h2 className="font-display text-xl font-bold text-foreground">{shared.cta.title}</h2>
-            <p className="mt-3 text-base leading-relaxed text-muted">{shared.cta.text}</p>
-            <a
-              href={quizUrl}
-              className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-primary-forest px-6 text-base font-semibold text-white transition-colors hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
-            >
-              {shared.cta.button}
-            </a>
+            {storeCta ? (
+              <>
+                <h2 className="font-display text-xl font-bold text-foreground">{storeCta.title}</h2>
+                <p className="mt-3 text-base leading-relaxed text-muted">{storeCta.text}</p>
+                <p className="mt-6 text-sm font-medium text-foreground">{storeCta.button}</p>
+                <div className="mt-3">
+                  <StoreBadges size="sm" placement="compare_cta" />
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="font-display text-xl font-bold text-foreground">{shared.cta.title}</h2>
+                <p className="mt-3 text-base leading-relaxed text-muted">{shared.cta.text}</p>
+                <a
+                  href={quizUrl}
+                  className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-primary-forest px-6 text-base font-semibold text-white transition-colors hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
+                >
+                  {shared.cta.button}
+                </a>
+              </>
+            )}
           </aside>
         </div>
       </div>
