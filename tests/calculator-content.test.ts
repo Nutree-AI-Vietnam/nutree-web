@@ -93,15 +93,17 @@ test('every tool has a page copy for every language, with a unique title ending 
           ? 15
           : language === 'es' && tool === 'macro'
             ? 13
-            : language === 'vi' && tool === 'sleep'
-              ? 16
-              : language === 'en' && tool === 'sleep'
-                ? 6
-                : (language === 'id' || language === 'ms' || language === 'th') && tool === 'sleep'
-                  ? 9
-                  : language === 'th' && tool === 'bmi'
-                    ? 8
-                    : 5;
+            : language === 'es' && tool === 'protein'
+              ? 6
+              : language === 'vi' && tool === 'sleep'
+                ? 16
+                : language === 'en' && tool === 'sleep'
+                  ? 6
+                  : (language === 'id' || language === 'ms' || language === 'th') && tool === 'sleep'
+                    ? 9
+                    : language === 'th' && tool === 'bmi'
+                      ? 8
+                      : 5;
       if (copy.faq) {
         assert.ok(copy.faq.length >= 4 && copy.faq.length <= maxFaq, `${tool} ${language} FAQ has ${copy.faq.length}`);
       }

@@ -52,6 +52,11 @@ export const PROTEIN_ARTICLE: Partial<Record<HomeLanguage, { href: string; intro
     intro: 'Muốn hiểu vì sao protein quan trọng khi giảm mỡ và cách chia vào các bữa? Đọc bài',
     anchor: 'ăn bao nhiêu protein để giảm mỡ',
   },
+  es: {
+    href: '/es/blog/perder-grasa-y-perder-peso-es-lo-mismo',
+    intro: '¿Quieres entender cómo cuidar la masa muscular mientras bajas de grasa? Lee nuestra guía sobre',
+    anchor: 'la diferencia entre perder grasa y perder peso',
+  },
 };
 
 export const PROTEIN_SOURCES: CalculatorSource[] = [
