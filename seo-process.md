@@ -103,8 +103,9 @@ published nothing since 2026-11-08). It reads this file, `site-context.md`, `seo
   content queue" in `seo-roadmap.md`, and adds five rows for a language whose rows have run out.
   Each page is its own pull request. On Mondays the routine moves each language's pace up or
   down by the rule in that table and says so in its report.
-- A pull request stays open as a draft, for a person, only when QA still fails after three rounds
-  or when it touches anything outside blog content.
+- For the automated daily blog task, a pull request stays open as a draft, for a person, only when
+  QA still fails after three rounds or when it touches anything outside blog content. SEO-agent
+  changes follow rule 9.
 
 ## Automated publishing (decided by Alex on 2026-12-02)
 
@@ -120,8 +121,9 @@ to enforce them without a person reading every post.
 The task may squash-merge a pull request it opened only when all of these hold:
 
 1. The diff touches only `content/blog/**`, blog images under `public/`, the queue rows and pace
-   table in `seo-roadmap.md`, and the run log `seo-run-log.md`. A pull request that touches code, configuration, rule files or any other page
-   is never merged by the task.
+   table in `seo-roadmap.md`, and the run log `seo-run-log.md`. The automated daily blog task never
+   merges a pull request that touches code, configuration, rule files or any other page. SEO-agent
+   changes follow rule 9.
 2. An independent QA agent passed the post (readability, no machine-writing tells, search basics,
    every number sourced with two sources opened and matched, images, call to action).
 3. `npm run type-check`, `npm run lint` and `npm run build` pass, and the pull request's own checks
