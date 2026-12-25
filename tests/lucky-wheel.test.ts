@@ -23,10 +23,13 @@ test('the wheel stops on the slice that was picked, from any start', () => {
 });
 
 test('every slice is equally likely', () => {
-  const seen = Array.from({ length: 8 }, (_, value) => pickSlice(8, () => value));
-  assert.deepEqual(seen, [0, 1, 2, 3, 4, 5, 6, 7]);
-  const draws = [2 ** 32 - 1, 4];
-  assert.equal(pickSlice(7, () => draws.shift() as number), 4);
+  const share = 2 ** 29;
+  for (let index = 0; index < 8; index += 1) {
+    assert.equal(pickSlice(8, () => index * share), index);
+    assert.equal(pickSlice(8, () => (index + 1) * share - 1), index);
+  }
+  const draws = [2 ** 32 - 1, 0];
+  assert.equal(pickSlice(7, () => draws.shift() as number), 0);
 });
 
 test('every slice gives the same voucher, and every picture exists', () => {

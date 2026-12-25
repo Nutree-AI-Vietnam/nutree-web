@@ -67,15 +67,15 @@ export function wheelAppLink(code: string): string {
   return `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`;
 }
 
-/** An even pick from `count` slices. Values past the last full multiple are drawn again. */
+/** An even pick from `count` slices: equal shares of the 32-bit range, drawing again past the last. */
 export function pickSlice(
   count: number,
   draw: () => number = () => crypto.getRandomValues(new Uint32Array(1))[0]
 ): number {
-  const limit = Math.floor(2 ** 32 / count) * count;
-  let value = draw();
-  while (value >= limit) value = draw();
-  return value % count;
+  const share = Math.floor(2 ** 32 / count);
+  let index = count;
+  while (index >= count) index = Math.floor(draw() / share);
+  return index;
 }
 
 export const SPIN_MS = 5600;
