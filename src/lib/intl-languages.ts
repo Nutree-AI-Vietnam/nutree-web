@@ -67,6 +67,10 @@ export function intlLanguageFromPath(pathname: string | null | undefined): IntlL
   ) {
     return 'es';
   }
+  // Indonesian and Thai creator affiliate pages. Other languages keep using /en/affiliate.
+  if ((segment === 'id' || segment === 'th') && rest.length === 0 && subpage === 'affiliate') {
+    return segment;
+  }
   // The comparison index and the comparison pages that exist in this language.
   if (isIntlComparePath(segments)) return segment;
   if (rest.length > 0) return undefined;

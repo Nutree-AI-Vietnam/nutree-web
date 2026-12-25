@@ -1,16 +1,32 @@
 import { SITE_CONFIG } from './constants';
 import type { HomeLanguage } from './intl-languages';
+import { formatVnd, PAY_AMOUNTS } from './pay-bank';
 import { ORGANIZATION_ID, organization } from './structured-data';
 
-/** Vietnamese, English and Spanish. Other locales link to the English page. */
-export const AFFILIATE_PATH = { vi: '/affiliate', en: '/en/affiliate', es: '/es/affiliate' } as const;
+/** Vietnamese, English, Spanish, Indonesian and Thai. Other locales link to the English page. */
+export const AFFILIATE_PATH = {
+  vi: '/affiliate',
+  en: '/en/affiliate',
+  es: '/es/affiliate',
+  id: '/id/affiliate',
+  th: '/th/affiliate',
+} as const;
 
 export type AffiliateLanguage = keyof typeof AFFILIATE_PATH;
+
+export const AFFILIATE_LANGUAGES = ['vi', 'en', 'es', 'id', 'th'] as const;
+
+/** Indonesian and Thai affiliate pages live under the shared `[lang]` routes. */
+export const AFFILIATE_INTL_LANGUAGES = ['id', 'th'] as const;
+
+export type AffiliateIntlLanguage = (typeof AFFILIATE_INTL_LANGUAGES)[number];
 
 export const AFFILIATE_ALTERNATES: Record<string, string> = {
   vi: AFFILIATE_PATH.vi,
   en: AFFILIATE_PATH.en,
   es: AFFILIATE_PATH.es,
+  id: AFFILIATE_PATH.id,
+  th: AFFILIATE_PATH.th,
   'x-default': AFFILIATE_PATH.en,
 };
 
@@ -28,35 +44,56 @@ export const AFFILIATE_PLATFORMS = [
 
 export type AffiliatePlatform = (typeof AFFILIATE_PLATFORMS)[number];
 
-export const AFFILIATE_MARKETS = ['vi', 'en', 'es', 'other'] as const;
+export const AFFILIATE_MARKETS = ['vi', 'en', 'es', 'id', 'th', 'other'] as const;
 
 export type AffiliateMarket = (typeof AFFILIATE_MARKETS)[number];
 
+/**
+ * Website yearly plan from `PAY_AMOUNTS.yearly` in `src/lib/pay-bank.ts`.
+ * Used only for the labelled illustrative commission example.
+ */
+export const AFFILIATE_EXAMPLE_PLAN_PRICE_VND = PAY_AMOUNTS.yearly;
+export const AFFILIATE_COMMISSION_PERCENT = 30;
+export const AFFILIATE_EXAMPLE_SUBSCRIBER_COUNT = 10;
+export const AFFILIATE_EXAMPLE_PLAN_PRICE = formatVnd(AFFILIATE_EXAMPLE_PLAN_PRICE_VND);
+export const AFFILIATE_EXAMPLE_ONE_COMMISSION = formatVnd(
+  Math.round((AFFILIATE_EXAMPLE_PLAN_PRICE_VND * AFFILIATE_COMMISSION_PERCENT) / 100)
+);
+export const AFFILIATE_EXAMPLE_TEN_COMMISSION = formatVnd(
+  Math.round((AFFILIATE_EXAMPLE_PLAN_PRICE_VND * AFFILIATE_COMMISSION_PERCENT) / 100) *
+    AFFILIATE_EXAMPLE_SUBSCRIBER_COUNT
+);
+
 export function isAffiliateLanguage(language: string): language is AffiliateLanguage {
-  return language === 'vi' || language === 'en' || language === 'es';
+  return AFFILIATE_LANGUAGES.some((item) => item === language);
 }
 
-/** Vietnamese, English and Spanish have their own page. Every other language uses English. */
+export function isAffiliateIntlLanguage(language: string): language is AffiliateIntlLanguage {
+  return AFFILIATE_INTL_LANGUAGES.some((item) => item === language);
+}
+
+/** Pages exist in Vietnamese, English, Spanish, Indonesian and Thai. Every other language uses English. */
 export function affiliatePath(language: HomeLanguage | string): string {
-  if (language === 'vi') return AFFILIATE_PATH.vi;
-  if (language === 'es') return AFFILIATE_PATH.es;
+  if (isAffiliateLanguage(language)) return AFFILIATE_PATH[language];
   return AFFILIATE_PATH.en;
 }
 
 export function affiliateFromPath(pathname: string | null | undefined): AffiliateLanguage | undefined {
   if (!pathname) return undefined;
   const path = pathname.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
-  if (path === AFFILIATE_PATH.vi) return 'vi';
-  if (path === AFFILIATE_PATH.en) return 'en';
-  if (path === AFFILIATE_PATH.es) return 'es';
+  for (const language of AFFILIATE_LANGUAGES) {
+    if (path === AFFILIATE_PATH[language]) return language;
+  }
   return undefined;
 }
 
-/** Footer label. Shown only on Vietnamese, English and Spanish. */
+/** Footer label. Shown only on languages that have their own affiliate page. */
 export const AFFILIATE_LINK_LABEL: Record<AffiliateLanguage, string> = {
   vi: 'Đối tác Affiliate',
   en: 'Affiliate',
   es: 'Afiliados',
+  id: 'Afiliasi',
+  th: 'แอฟฟิลิเอต',
 };
 
 export interface AffiliateFaqItem {
@@ -104,6 +141,13 @@ export interface AffiliateCopy {
   whoList: string[];
   howTitle: string;
   how: string[];
+  commissionTitle: string;
+  commissionSteps: [string, string, string];
+  exampleLabel: string;
+  exampleLead: string;
+  exampleOne: string;
+  exampleTen: string;
+  exampleDisclaimer: string;
   faqTitle: string;
   faq: AffiliateFaqItem[];
   form: AffiliateFormCopy;
@@ -125,7 +169,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
     pitch: [
       'Không có phí tham gia và không có khoản trả trước. Nutree không thu tiền của creator để vào chương trình. Đây là hợp tác chỉ chia hoa hồng, không phí cứng.',
       'Hoa hồng là 30% doanh thu định kỳ (recurring rev-share) trên gói Nutree trả phí được ghi nhận qua mã khuyến mãi hoặc liên kết giới thiệu riêng của bạn.',
-      'Lịch và phương thức chi trả được xác nhận khi onboard. Trang này không nêu ngày chuyển tiền, mức tối thiểu hay số tiền mẫu.',
+      'Lịch và phương thức chi trả được xác nhận khi onboard. Trang này không nêu ngày chuyển tiền hay mức tối thiểu. Phần cách nhận hoa hồng có ví dụ minh hoạ từ giá gói đã công bố trên website; giá thực tế thay đổi theo cửa hàng, quốc gia và thuế.',
     ],
     whoTitle: 'Dành cho ai',
     who: 'Chương trình dành cho người làm nội dung về dinh dưỡng, tập luyện và sức khỏe hằng ngày, trên kênh của chính họ.',
@@ -142,6 +186,18 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'Nếu đơn được nhận, bạn nhận mã khuyến mãi và liên kết giới thiệu riêng.',
       'Bạn nhận 30% doanh thu định kỳ (recurring rev-share) trên mỗi người đăng ký gói trả phí được ghi nhận qua mã hoặc liên kết đó.',
     ],
+    commissionTitle: 'Cách bạn nhận hoa hồng',
+    commissionSteps: [
+      'Người theo dõi đăng ký gói trả phí bằng mã hoặc liên kết của creator.',
+      'Nutree ghi nhận đăng ký đó cho creator.',
+      'Creator nhận 30% mỗi lần gia hạn, trong suốt thời gian người đó còn duy trì gói.',
+    ],
+    exampleLabel: 'Ví dụ minh hoạ',
+    exampleLead: `Gói năm trên website Nutree đang niêm yết ${AFFILIATE_EXAMPLE_PLAN_PRICE} một kỳ gia hạn. Đây là giá lấy từ bảng giá thanh toán trên website, không phải mức thu nhập cam kết.`,
+    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} cho mỗi lần gia hạn của một người đăng ký.`,
+    exampleTen: `10 người đăng ký × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} cho mỗi kỳ gia hạn năm, nếu cả 10 người đều gia hạn.`,
+    exampleDisclaimer:
+      'Giá thực tế thay đổi theo cửa hàng ứng dụng, quốc gia và thuế. Điều khoản cuối cùng được xác nhận khi onboard.',
     faqTitle: 'Câu hỏi thường gặp',
     faq: [
       {
@@ -172,7 +228,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       {
         question: 'Khi nào nhận hoa hồng?',
         answer:
-          'Lịch và phương thức chi trả được xác nhận khi onboard. Trang này không nêu ngày chuyển tiền, mức tối thiểu hay số tiền mẫu.',
+          'Lịch và phương thức chi trả được xác nhận khi onboard. Trang này không nêu ngày chuyển tiền hay mức tối thiểu. Ví dụ ở phần cách nhận hoa hồng chỉ để minh hoạ từ giá gói đã công bố.',
       },
     ],
     form: {
@@ -213,6 +269,8 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
         vi: 'Tiếng Việt',
         en: 'Tiếng Anh',
         es: 'Tiếng Tây Ban Nha',
+        id: 'Tiếng Indonesia',
+        th: 'Tiếng Thái',
         other: 'Khác',
       },
     },
@@ -233,7 +291,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
     pitch: [
       'There is no joining fee and no upfront cash fee. Nutree does not charge creators to take part. This is a commission-only partnership.',
       'Commission is a 30% recurring revenue share on paid Nutree subscriptions attributed to your unique promo code or referral link.',
-      'The payout schedule and method are confirmed upon onboarding. This page does not state a transfer day, a minimum balance, or a sample amount.',
+      'The payout schedule and method are confirmed upon onboarding. This page does not state a transfer day or a minimum balance. The commission section includes an illustrative example from a published website plan price; actual prices vary by store, country, and taxes.',
     ],
     whoTitle: 'Who it is for',
     who: 'The program is for people who already publish about nutrition, training, and everyday health on their own channels.',
@@ -250,6 +308,18 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'If the application is accepted, you receive your own promo code and referral link.',
       'You earn a 30% recurring revenue share on each paid subscriber attributed to that code or link.',
     ],
+    commissionTitle: 'How you earn',
+    commissionSteps: [
+      'A follower subscribes with the creator’s code or link.',
+      'Nutree attributes the subscription to the creator.',
+      'The creator earns 30% of every renewal payment for as long as that subscriber stays subscribed.',
+    ],
+    exampleLabel: 'Illustrative example',
+    exampleLead: `The Nutree yearly plan on this website is listed at ${AFFILIATE_EXAMPLE_PLAN_PRICE} per renewal period. This figure comes from the website checkout price, and it is not a promised income.`,
+    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} for each yearly renewal of one subscriber.`,
+    exampleTen: `10 subscribers × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} per yearly renewal period, if all 10 renew.`,
+    exampleDisclaimer:
+      'Actual prices vary by store, country, and taxes. Final terms are confirmed at onboarding.',
     faqTitle: 'Frequently asked questions',
     faq: [
       {
@@ -280,7 +350,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       {
         question: 'When are commissions paid?',
         answer:
-          'Payout schedule and method are confirmed upon onboarding. This page does not state a transfer day, a minimum balance, or a sample amount.',
+          'Payout schedule and method are confirmed upon onboarding. This page does not state a transfer day or a minimum balance. The example in the commission section is illustrative and uses a published plan price.',
       },
     ],
     form: {
@@ -321,6 +391,8 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
         vi: 'Vietnamese',
         en: 'English',
         es: 'Spanish',
+        id: 'Indonesian',
+        th: 'Thai',
         other: 'Other',
       },
     },
@@ -341,7 +413,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
     pitch: [
       'No hay cuota de alta ni pago en efectivo por adelantado. Nutree no cobra a los creadores por participar. Es una colaboración solo a comisión, sin pago fijo.',
       'La comisión es un 30% de comisión recurrente (30% de ingresos recurrentes) de las suscripciones de pago de Nutree atribuidas a tu código promocional o enlace de referido.',
-      'El calendario y el método de pago se confirman al incorporarte. Esta página no indica un día de transferencia, un saldo mínimo ni una cantidad de ejemplo.',
+      'El calendario y el método de pago se confirman al incorporarte. Esta página no indica un día de transferencia ni un saldo mínimo. La sección de comisión incluye un ejemplo ilustrativo con un precio de plan publicado en el sitio; los precios reales varían según la tienda, el país y los impuestos.',
     ],
     whoTitle: 'Para quién es',
     who: 'El programa es para quienes ya publican sobre nutrición, entrenamiento y salud cotidiana en sus propios canales.',
@@ -358,6 +430,18 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'Si la solicitud se acepta, recibes tu código promocional y tu enlace de referido.',
       'Cobras un 30% de comisión recurrente por cada suscriptor de pago atribuido a ese código o enlace.',
     ],
+    commissionTitle: 'Cómo ganas',
+    commissionSteps: [
+      'Un seguidor se suscribe con el código o el enlace del creador.',
+      'Nutree atribuye esa suscripción al creador.',
+      'El creador recibe el 30% de cada renovación mientras esa persona siga suscrita.',
+    ],
+    exampleLabel: 'Ejemplo ilustrativo',
+    exampleLead: `El plan anual de Nutree en este sitio figura a ${AFFILIATE_EXAMPLE_PLAN_PRICE} por periodo de renovación. La cifra sale del precio de pago publicado en el sitio y no es un ingreso prometido.`,
+    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} por cada renovación anual de un suscriptor.`,
+    exampleTen: `10 suscriptores × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} por cada periodo de renovación anual, si los 10 renuevan.`,
+    exampleDisclaimer:
+      'Los precios reales varían según la tienda, el país y los impuestos. Las condiciones finales se confirman al incorporarte.',
     faqTitle: 'Preguntas frecuentes',
     faq: [
       {
@@ -388,7 +472,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       {
         question: '¿Cuándo se pagan las comisiones?',
         answer:
-          'El calendario y el método de pago se confirman al incorporarte. Esta página no indica un día de transferencia, un saldo mínimo ni una cantidad de ejemplo.',
+          'El calendario y el método de pago se confirman al incorporarte. Esta página no indica un día de transferencia ni un saldo mínimo. El ejemplo de la sección de comisión es ilustrativo y usa un precio de plan publicado.',
       },
     ],
     form: {
@@ -429,12 +513,258 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
         vi: 'Vietnamita',
         en: 'Inglés',
         es: 'Español',
+        id: 'Indonesio',
+        th: 'Tailandés',
         other: 'Otro',
       },
     },
     appTitle: 'La app Nutree',
     appBody:
       'Nutree es una app para el teléfono. Tus seguidores la descargan en las tiendas; los planes de pago se venden en la app o por los canales ya publicados en este sitio.',
+    appStore: 'App Store',
+    googlePlay: 'Google Play',
+  },
+  id: {
+    metaTitle: 'Program Afiliasi Kreator Nutree | Nutree',
+    metaDescription:
+      'Kemitraan kreator Nutree hanya komisi: bagi hasil 30% berulang, tanpa biaya di muka. Dapat komisi saat pengikut membeli langganan Nutree.',
+    h1: 'Program Afiliasi Kreator Nutree',
+    intro:
+      'Nutree mengajak kreator bergabung dalam kemitraan hanya komisi. Tidak ada biaya untuk mendaftar dan tidak ada biaya tunai di muka. Saat pengikut memulai langganan Nutree berbayar lewat kode promo atau tautan rujukan Anda, Anda mendapat bagi hasil 30% berulang dari langganan itu.',
+    pitchTitle: 'Kemitraan hanya komisi',
+    pitch: [
+      'Tidak ada biaya pendaftaran dan tidak ada biaya tunai di muka. Nutree tidak menagih kreator untuk ikut serta. Ini kemitraan hanya komisi.',
+      'Komisinya adalah bagi hasil 30% berulang dari langganan Nutree berbayar yang tercatat lewat kode promo atau tautan rujukan khusus Anda.',
+      'Jadwal dan cara pencairan dikonfirmasi saat onboarding. Halaman ini tidak menyebut hari transfer atau saldo minimum. Bagian cara mendapat komisi memuat contoh ilustratif dari harga paket yang sudah dipublikasikan di situs; harga aktual berbeda menurut toko aplikasi, negara, dan pajak.',
+    ],
+    whoTitle: 'Untuk siapa program ini',
+    who: 'Program ini untuk orang yang sudah membuat konten tentang gizi, latihan, dan kesehatan sehari-hari di kanal mereka sendiri.',
+    whoList: [
+      'Kreator gizi dan kebugaran di TikTok, YouTube, Instagram, atau Threads',
+      'Pelatih pribadi dan pelatih lari',
+      'Penulis blog kesehatan',
+      'YouTuber',
+      'Penulis newsletter',
+    ],
+    howTitle: 'Cara kerjanya',
+    how: [
+      'Kirim pendaftaran lewat formulir di bawah, termasuk kanal atau situs utama Anda.',
+      'Jika pendaftaran diterima, Anda mendapat kode promo dan tautan rujukan sendiri.',
+      'Anda mendapat bagi hasil 30% berulang untuk setiap pelanggan berbayar yang tercatat lewat kode atau tautan itu.',
+    ],
+    commissionTitle: 'Cara Anda mendapat komisi',
+    commissionSteps: [
+      'Pengikut berlangganan memakai kode atau tautan kreator.',
+      'Nutree mencatat langganan itu untuk kreator.',
+      'Kreator mendapat 30% dari setiap pembayaran perpanjangan selama pelanggan itu tetap berlangganan.',
+    ],
+    exampleLabel: 'Contoh ilustratif',
+    exampleLead: `Paket tahunan Nutree di situs ini tercantum ${AFFILIATE_EXAMPLE_PLAN_PRICE} per periode perpanjangan. Angka ini diambil dari harga checkout di situs, dan bukan janji penghasilan.`,
+    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} untuk setiap perpanjangan tahunan satu pelanggan.`,
+    exampleTen: `10 pelanggan × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} per periode perpanjangan tahunan, jika ke-10 pelanggan itu memperpanjang.`,
+    exampleDisclaimer:
+      'Harga aktual berbeda menurut toko aplikasi, negara, dan pajak. Ketentuan akhir dikonfirmasi saat onboarding.',
+    faqTitle: 'Pertanyaan yang sering diajukan',
+    faq: [
+      {
+        question: 'Apakah ada biaya untuk bergabung?',
+        answer:
+          'Tidak. Ini kemitraan hanya komisi: tanpa biaya pendaftaran dan tanpa biaya tunai di muka. Anda mendapat bagi hasil 30% berulang saat langganan berbayar tercatat atas nama Anda.',
+      },
+      {
+        question: 'Berapa besar komisinya?',
+        answer:
+          'Kreator mendapat bagi hasil 30% berulang dari langganan Nutree berbayar yang tercatat lewat kode promo atau tautan rujukan khusus. Kemitraannya hanya komisi, tanpa biaya tunai di muka. Jadwal dan cara pencairan dikonfirmasi saat onboarding.',
+      },
+      {
+        question: 'Apakah ada jumlah pengikut minimum?',
+        answer:
+          'Tidak. Halaman ini tidak menetapkan ukuran audiens minimum. Pendaftaran ditinjau dari kanal, topik, dan pasar yang Anda kirim.',
+      },
+      {
+        question: 'Bagaimana pelacakan rujukan bekerja?',
+        answer:
+          'Setelah onboarding Anda mendapat kode promo dan tautan rujukan sendiri. Langganan berbayar yang masuk lewat kode atau tautan itu tercatat untuk Anda. Halaman ini tidak menjelaskan cookie atau jangka waktu atribusi tertentu.',
+      },
+      {
+        question: 'Apakah saya perlu mengungkapkan kemitraan ini?',
+        answer:
+          'Ya. Saat menyebut Nutree, katakan dengan jelas bahwa Anda bisa mendapat komisi jika seseorang berlangganan lewat kode atau tautan Anda. Pembaca perlu tahu bahwa itu rujukan berbayar.',
+      },
+      {
+        question: 'Kapan komisi dibayarkan?',
+        answer:
+          'Jadwal dan cara pencairan dikonfirmasi saat onboarding. Halaman ini tidak menyebut hari transfer atau saldo minimum. Contoh di bagian komisi hanya ilustrasi dari harga paket yang sudah dipublikasikan.',
+      },
+    ],
+    form: {
+      title: 'Kirim pendaftaran',
+      nameLabel: 'Nama lengkap atau nama kreator',
+      nameHint: 'Nama yang Anda pakai di kanal juga bisa.',
+      emailLabel: 'Email',
+      platformLabel: 'Platform utama',
+      platformPlaceholder: 'Pilih platform',
+      urlLabel: 'URL kanal atau situs',
+      urlHint: 'Harus diawali https:// atau http://',
+      noteLabel: 'Ukuran audiens, niche, atau catatan singkat',
+      noteHint: 'Opsional.',
+      marketLabel: 'Bahasa atau pasar',
+      marketPlaceholder: 'Pilih bahasa atau pasar',
+      submit: 'Kirim pendaftaran',
+      submitting: 'Mengirim…',
+      required: 'Harap isi kolom ini.',
+      invalidEmail: 'Masukkan alamat email yang valid.',
+      invalidUrl: 'Masukkan URL yang diawali http:// atau https://.',
+      invalidPlatform: 'Pilih platform utama Anda.',
+      invalidMarket: 'Pilih bahasa atau pasar.',
+      submitError: 'Pendaftaran belum terkirim. Coba lagi, atau kirim email langsung.',
+      successTitle: 'Pendaftaran sudah diterima',
+      successBody:
+        'Terima kasih. Tim Nutree akan meninjau pendaftaran ini. Jika ingin menindaklanjuti, Anda bisa mengirim email langsung.',
+      followUp: 'Kirim email ke',
+      platforms: {
+        tiktok: 'TikTok',
+        youtube: 'YouTube',
+        instagram: 'Instagram',
+        threads: 'Threads',
+        blog: 'Blog',
+        newsletter: 'Newsletter',
+        other: 'Lainnya',
+      },
+      markets: {
+        vi: 'Bahasa Vietnam',
+        en: 'Bahasa Inggris',
+        es: 'Bahasa Spanyol',
+        id: 'Bahasa Indonesia',
+        th: 'Bahasa Thai',
+        other: 'Lainnya',
+      },
+    },
+    appTitle: 'Aplikasi Nutree',
+    appBody:
+      'Nutree adalah aplikasi ponsel. Pengikut mengunduhnya dari toko aplikasi; paket berbayar dijual di dalam aplikasi atau lewat kanal yang sudah dipublikasikan di situs ini.',
+    appStore: 'App Store',
+    googlePlay: 'Google Play',
+  },
+  th: {
+    metaTitle: 'โปรแกรมแอฟฟิลิเอตครีเอเตอร์ Nutree | Nutree',
+    metaDescription:
+      'พันธมิตรครีเอเตอร์ Nutree แบบค่าคอมมิชชันอย่างเดียว ส่วนแบ่งรายได้ต่อเนื่อง 30% ไม่มีค่าธรรมเนียมล่วงหน้า ได้ค่าคอมเมื่อผู้ติดตามสมัครแพ็กเกจแบบชำระเงิน',
+    h1: 'โปรแกรมแอฟฟิลิเอตสำหรับครีเอเตอร์ Nutree',
+    intro:
+      'Nutree ชวนครีเอเตอร์ร่วมงานแบบรับเฉพาะค่าคอมมิชชัน ไม่มีค่าสมัครและไม่มีเงินสดจ่ายล่วงหน้า เมื่อผู้ติดตามเริ่มสมัครแพ็กเกจ Nutree แบบชำระเงินผ่านรหัสโปรโมชันหรือลิงก์แนะนำของคุณ คุณจะได้รับส่วนแบ่งรายได้ต่อเนื่อง 30% จากแพ็กเกจนั้น',
+    pitchTitle: 'ร่วมงานแบบค่าคอมมิชชันอย่างเดียว',
+    pitch: [
+      'ไม่มีค่าเข้าร่วมและไม่มีเงินสดจ่ายล่วงหน้า Nutree ไม่เก็บเงินครีเอเตอร์เพื่อเข้าร่วมโปรแกรม นี่คือการร่วมงานแบบค่าคอมมิชชันอย่างเดียว',
+      'ค่าคอมมิชชันคือส่วนแบ่งรายได้ต่อเนื่อง 30% จากแพ็กเกจ Nutree แบบชำระเงินที่ถูกบันทึกผ่านรหัสโปรโมชันหรือลิงก์แนะนำเฉพาะของคุณ',
+      'รอบและวิธีจ่ายเงินจะยืนยันตอนเริ่มงาน หน้านี้ไม่ระบุวันโอนหรือยอดขั้นต่ำ ส่วนวิธีได้รับค่าคอมมิชชันมีตัวอย่างประกอบจากราคาแพ็กเกจที่เผยแพร่บนเว็บไซต์ ราคาจริงต่างกันตามสโตร์ ประเทศ และภาษี',
+    ],
+    whoTitle: 'เหมาะกับใคร',
+    who: 'โปรแกรมนี้สำหรับคนที่เผยแพร่เนื้อหาเรื่องโภชนาการ การออกกำลังกาย และสุขภาพในชีวิตประจำวันบนช่องของตนเองอยู่แล้ว',
+    whoList: [
+      'ครีเอเตอร์ด้านโภชนาการและฟิตเนสบน TikTok, YouTube, Instagram หรือ Threads',
+      'เทรนเนอร์ส่วนตัวและโค้ชวิ่ง',
+      'บล็อกเกอร์สุขภาพ',
+      'ยูทูบเบอร์',
+      'ผู้เขียนจดหมายข่าว',
+    ],
+    howTitle: 'ขั้นตอนการเข้าร่วม',
+    how: [
+      'ส่งใบสมัครผ่านแบบฟอร์มด้านล่าง พร้อมช่องหรือเว็บไซต์หลักของคุณ',
+      'หากใบสมัครได้รับการตอบรับ คุณจะได้รับรหัสโปรโมชันและลิงก์แนะนำของตนเอง',
+      'คุณได้รับส่วนแบ่งรายได้ต่อเนื่อง 30% จากผู้สมัครแบบชำระเงินแต่ละคนที่ถูกบันทึกผ่านรหัสหรือลิงก์นั้น',
+    ],
+    commissionTitle: 'คุณได้รับค่าคอมมิชชันอย่างไร',
+    commissionSteps: [
+      'ผู้ติดตามสมัครแพ็กเกจด้วยรหัสหรือลิงก์ของครีเอเตอร์',
+      'Nutree บันทึกการสมัครนั้นให้ครีเอเตอร์',
+      'ครีเอเตอร์ได้รับ 30% ของทุกการต่ออายุ ตราบใดที่ผู้สมัครรายนั้นยังคงสมัครอยู่',
+    ],
+    exampleLabel: 'ตัวอย่างประกอบ',
+    exampleLead: `แพ็กเกจรายปีของ Nutree บนเว็บไซต์นี้ระบุราคา ${AFFILIATE_EXAMPLE_PLAN_PRICE} ต่อรอบการต่ออายุ ตัวเลขนี้มาจากราคาชำระเงินบนเว็บไซต์ และไม่ใช่รายได้ที่รับประกัน`,
+    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} ต่อการต่ออายุรายปีของผู้สมัครหนึ่งคน`,
+    exampleTen: `ผู้สมัคร 10 คน × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} ต่อรอบการต่ออายุรายปี หากทั้ง 10 คนต่ออายุ`,
+    exampleDisclaimer:
+      'ราคาจริงต่างกันตามสโตร์ ประเทศ และภาษี เงื่อนไขสุดท้ายจะยืนยันตอนเริ่มงาน',
+    faqTitle: 'คำถามที่พบบ่อย',
+    faq: [
+      {
+        question: 'ต้องเสียค่าใช้จ่ายเพื่อเข้าร่วมหรือไม่',
+        answer:
+          'ไม่ต้อง นี่คือการร่วมงานแบบค่าคอมมิชชันอย่างเดียว ไม่มีค่าเข้าร่วมและไม่มีเงินสดจ่ายล่วงหน้า คุณได้รับส่วนแบ่งรายได้ต่อเนื่อง 30% เมื่อมีแพ็กเกจแบบชำระเงินถูกบันทึกให้คุณ',
+      },
+      {
+        question: 'อัตราค่าคอมมิชชันเท่าไร',
+        answer:
+          'ครีเอเตอร์ได้รับส่วนแบ่งรายได้ต่อเนื่อง 30% จากแพ็กเกจ Nutree แบบชำระเงินที่ถูกบันทึกผ่านรหัสโปรโมชันหรือลิงก์แนะนำเฉพาะ การร่วมงานเป็นแบบค่าคอมมิชชันอย่างเดียว ไม่มีเงินสดจ่ายล่วงหน้า รอบและวิธีจ่ายเงินจะยืนยันตอนเริ่มงาน',
+      },
+      {
+        question: 'มีจำนวนผู้ติดตามขั้นต่ำหรือไม่',
+        answer:
+          'ไม่มี หน้านี้ไม่ได้กำหนดขนาดผู้ชมขั้นต่ำ ใบสมัครจะพิจารณาจากช่อง หัวข้อ และตลาดที่คุณส่งมา',
+      },
+      {
+        question: 'การติดตามการแนะนำทำงานอย่างไร',
+        answer:
+          'หลังเริ่มงาน คุณจะได้รับรหัสโปรโมชันและลิงก์แนะนำของตนเอง แพ็กเกจแบบชำระเงินที่มาจากรหัสหรือลิงก์นั้นจะถูกบันทึกให้คุณ หน้านี้ไม่ได้อธิบายคุกกี้หรือช่วงเวลาการระบุแหล่งที่มาแบบเฉพาะเจาะจง',
+      },
+      {
+        question: 'ต้องเปิดเผยการร่วมงานนี้หรือไม่',
+        answer:
+          'ต้อง เมื่อพูดถึง Nutree ให้บอกชัดว่าคุณอาจได้รับค่าคอมมิชชันหากมีคนสมัครผ่านรหัสหรือลิงก์ของคุณ ผู้อ่านควรรู้ว่านี่คือการแนะนำที่มีค่าคอมมิชชัน',
+      },
+      {
+        question: 'จ่ายค่าคอมมิชชันเมื่อไร',
+        answer:
+          'รอบและวิธีจ่ายเงินจะยืนยันตอนเริ่มงาน หน้านี้ไม่ระบุวันโอนหรือยอดขั้นต่ำ ตัวอย่างในส่วนค่าคอมมิชชันเป็นเพียงตัวอย่างประกอบจากราคาแพ็กเกจที่เผยแพร่แล้ว',
+      },
+    ],
+    form: {
+      title: 'ส่งใบสมัคร',
+      nameLabel: 'ชื่อ-นามสกุล หรือชื่อครีเอเตอร์',
+      nameHint: 'ใช้ชื่อที่คุณใช้บนช่องได้',
+      emailLabel: 'อีเมล',
+      platformLabel: 'แพลตฟอร์มหลัก',
+      platformPlaceholder: 'เลือกแพลตฟอร์ม',
+      urlLabel: 'URL ของช่องหรือเว็บไซต์',
+      urlHint: 'ต้องขึ้นต้นด้วย https:// หรือ http://',
+      noteLabel: 'ขนาดผู้ชม หัวข้อ หรือหมายเหตุสั้น ๆ',
+      noteHint: 'ไม่บังคับ',
+      marketLabel: 'ภาษาหรือตลาด',
+      marketPlaceholder: 'เลือกภาษาหรือตลาด',
+      submit: 'ส่งใบสมัคร',
+      submitting: 'กำลังส่ง…',
+      required: 'กรุณากรอกช่องนี้',
+      invalidEmail: 'กรอกอีเมลที่ถูกต้อง',
+      invalidUrl: 'กรอก URL ที่ขึ้นต้นด้วย http:// หรือ https://',
+      invalidPlatform: 'เลือกแพลตฟอร์มหลัก',
+      invalidMarket: 'เลือกภาษาหรือตลาด',
+      submitError: 'ยังส่งใบสมัครไม่ได้ ลองอีกครั้ง หรือส่งอีเมลโดยตรง',
+      successTitle: 'ได้รับใบสมัครแล้ว',
+      successBody:
+        'ขอบคุณ ทีม Nutree จะพิจารณาใบสมัคร หากต้องการติดตามต่อ คุณส่งอีเมลโดยตรงได้',
+      followUp: 'ส่งอีเมลถึง',
+      platforms: {
+        tiktok: 'TikTok',
+        youtube: 'YouTube',
+        instagram: 'Instagram',
+        threads: 'Threads',
+        blog: 'บล็อก',
+        newsletter: 'จดหมายข่าว',
+        other: 'อื่น ๆ',
+      },
+      markets: {
+        vi: 'ภาษาเวียดนาม',
+        en: 'ภาษาอังกฤษ',
+        es: 'ภาษาสเปน',
+        id: 'ภาษาอินโดนีเซีย',
+        th: 'ภาษาไทย',
+        other: 'อื่น ๆ',
+      },
+    },
+    appTitle: 'แอป Nutree',
+    appBody:
+      'Nutree เป็นแอปบนมือถือ ผู้ติดตามดาวน์โหลดจากสโตร์แอป แพ็กเกจแบบชำระเงินขายในแอปหรือผ่านช่องทางที่เผยแพร่บนเว็บไซต์นี้แล้ว',
     appStore: 'App Store',
     googlePlay: 'Google Play',
   },

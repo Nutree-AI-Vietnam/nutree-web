@@ -17,7 +17,7 @@ export type AffiliateUtmParams = Partial<Record<AffiliateUtmKey, string>>;
 
 const PLATFORM_SET: ReadonlySet<string> = new Set(AFFILIATE_PLATFORMS);
 const MARKET_SET: ReadonlySet<string> = new Set(AFFILIATE_MARKETS);
-const PAGE_LOCALES: ReadonlySet<string> = new Set(['vi', 'en', 'es']);
+const PAGE_LOCALES: ReadonlySet<string> = new Set(['vi', 'en', 'es', 'id', 'th']);
 
 export interface AffiliateApplication {
   name: string;
@@ -26,7 +26,7 @@ export interface AffiliateApplication {
   channelUrl: string;
   audienceNote: string;
   market: AffiliateMarket;
-  locale: 'vi' | 'en' | 'es';
+  locale: 'vi' | 'en' | 'es' | 'id' | 'th';
   utm_source?: string;
   utm_medium?: string;
   utm_campaign?: string;
