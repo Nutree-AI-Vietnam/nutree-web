@@ -2,13 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  CODE_PENDING_MESSAGE,
   SPIN_MS,
   WHEEL_DEADLINE,
   angleAt,
-  pickSlice,
+  pickSliceForTier,
+  readSpinCount,
   sliceAt,
   stopAngle,
+  tierForSpinNumber,
   wheelAppLink,
+  writeSpinCount,
   type WheelSet,
 } from '@/lib/lucky-wheel';
 import { burstConfetti } from './confetti';
@@ -43,6 +47,8 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
   const [phase, setPhase] = useState<Phase>('idle');
   const [won, setWon] = useState(0);
   const [copied, setCopied] = useState(false);
+  /** Completed spins for this browser (mirrors localStorage; ref stays fresh inside spin()). */
+  const [spinsDone, setSpinsDone] = useState(0);
   const face = useRef<SVGGElement>(null);
   const pointer = useRef<SVGGElement>(null);
   const confetti = useRef<HTMLCanvasElement>(null);
@@ -51,10 +57,17 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
   const frame = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const sounds = useRef<WheelSounds | null>(null);
+  const spinsDoneRef = useRef(0);
 
   const turn = useCallback((degrees: number) => {
     angle.current = degrees;
     face.current?.setAttribute('transform', `rotate(${degrees})`);
+  }, []);
+
+  useEffect(() => {
+    const saved = readSpinCount(window.localStorage);
+    spinsDoneRef.current = saved;
+    setSpinsDone(saved);
   }, []);
 
   useEffect(() => {
@@ -70,27 +83,38 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
     if (phase === 'open') heading.current?.focus({ preventScroll: true });
   }, [phase]);
 
-  function land(index: number) {
+  function land(index: number, spinNumber: number) {
     const slice = slices[index];
+    const tier = tierForSpinNumber(spinNumber);
     setWon(index);
     setPhase('landed');
     sounds.current?.win();
     if (confetti.current) burstConfetti(confetti.current);
-    onEvent?.('lucky_wheel_landed', { slice: slice.label, code: slice.voucher.code });
+    onEvent?.('lucky_wheel_landed', {
+      slice: slice.label,
+      code: slice.voucher.code || 'pending',
+      spin: String(spinNumber),
+      tier,
+    });
+    spinsDoneRef.current = spinNumber;
+    setSpinsDone(spinNumber);
+    writeSpinCount(window.localStorage, spinNumber);
     timer.current = setTimeout(() => setPhase('open'), REVEAL_MS);
   }
 
   function spin() {
     if (phase !== 'idle') return;
     sounds.current ??= createWheelSounds();
-    const index = pickSlice(count);
+    const spinNumber = spinsDoneRef.current + 1;
+    const tier = tierForSpinNumber(spinNumber);
+    const index = pickSliceForTier(slices, tier);
     const from = angle.current;
     const to = stopAngle(from, index, count, Math.random() * 2 - 1);
     setPhase('spinning');
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       turn(to);
-      land(index);
+      land(index, spinNumber);
       return;
     }
 
@@ -113,16 +137,20 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
         return;
       }
       pointer.current?.removeAttribute('transform');
-      land(index);
+      land(index, spinNumber);
     };
     frame.current = requestAnimationFrame(step);
   }
 
-  async function copyCode(code: string) {
+  async function copyCode(code: string, tier: string) {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      onEvent?.('lucky_wheel_code_copied', { code });
+      onEvent?.('lucky_wheel_code_copied', {
+        code,
+        spin: String(spinsDone),
+        tier,
+      });
     } catch {
       // The code is selectable text next to the button.
     }
@@ -134,6 +162,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
   }
 
   const result = slices[won];
+  const hasCode = Boolean(result.voucher.code);
 
   return (
     <div className={styles.stage}>
@@ -144,7 +173,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
         Nutree
       </div>
       <h1 className={styles.title}>{set.title}</h1>
-      <p className={styles.intro}>{set.intro}</p>
+      {set.intro ? <p className={styles.intro}>{set.intro}</p> : null}
 
       <div className={styles.wheelBox}>
         <svg
@@ -210,7 +239,7 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
       <button type="button" className={styles.spin} onClick={spin} disabled={phase !== 'idle'}>
         {phase === 'spinning' ? 'Đang quay…' : 'Quay ngay'}
       </button>
-      <p className={styles.odds}>{set.odds}</p>
+      {set.odds ? <p className={styles.odds}>{set.odds}</p> : null}
 
       {phase === 'open' ? (
         <section className={styles.sheet} aria-labelledby="wheel-won">
@@ -225,16 +254,26 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
               Nutree Premium cả năm
               <strong>{result.voucher.price}</strong>
             </div>
-            <div className={styles.codeRow}>
-              <span className={styles.code}>{result.voucher.code}</span>
-              <button type="button" className={styles.copy} onClick={() => copyCode(result.voucher.code)}>
-                {copied ? 'Đã chép' : 'Chép mã'}
-              </button>
-            </div>
+            {hasCode ? (
+              <div className={styles.codeRow}>
+                <span className={styles.code}>{result.voucher.code}</span>
+                <button
+                  type="button"
+                  className={styles.copy}
+                  onClick={() => copyCode(result.voucher.code, result.voucher.tier)}
+                >
+                  {copied ? 'Đã chép' : 'Chép mã'}
+                </button>
+              </div>
+            ) : (
+              <p className={styles.codePending}>{CODE_PENDING_MESSAGE}</p>
+            )}
           </div>
-          <a className={styles.open} href={wheelAppLink(result.voucher.code)} data-cta-placement="lucky_wheel">
-            Mở app Nutree
-          </a>
+          {hasCode ? (
+            <a className={styles.open} href={wheelAppLink(result.voucher.code)} data-cta-placement="lucky_wheel">
+              Mở app Nutree
+            </a>
+          ) : null}
           <p className={styles.how}>
             Chưa có app thì chép mã trước, cài xong tới màn chọn gói, bấm “Bạn có mã ưu đãi hoặc mã giới
             thiệu?” rồi dán vào.

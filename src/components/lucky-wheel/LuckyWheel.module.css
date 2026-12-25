@@ -39,7 +39,7 @@
 .intro { max-width: 23em; margin: 10px 0 0; font-size: 17px; line-height: 1.45; text-wrap: balance; }
 .wheelBox { width: min(94vw, 47svh, 520px); min-width: 270px; margin: 18px 0 18px; }
 .wheel { display: block; width: 100%; height: auto; overflow: visible; }
-.dishName { font-size: 15px; font-weight: 800; }
+.dishName { font-size: 13px; font-weight: 800; }
 .hub { cursor: pointer; }
 .hub text { font-size: 21px; font-weight: 800; }
 .spin, .open {
@@ -98,6 +98,14 @@
 .offer strong { display: block; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
 .codeRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; }
 .code { font-size: 27px; font-weight: 800; letter-spacing: 0.04em; user-select: all; }
+.codePending {
+  margin: 0;
+  padding: 16px 18px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
 .copy { min-height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; color: #a31f18; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .sheet .open { max-width: none; background: #0d3226; color: #fff; font-size: 18px; min-height: 56px; }
 .how { text-wrap: pretty; margin: 12px 0 0; font-size: 14px; line-height: 1.5; }

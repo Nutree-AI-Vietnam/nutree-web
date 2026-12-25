@@ -5,7 +5,7 @@ import { createPageMetadata } from '@/lib/seo';
 /** For people who come from our videos, so it stays out of search. */
 export const metadata = createPageMetadata({
   title: 'Vòng quay Nutree',
-  description: DISH_WHEEL.intro,
+  description: DISH_WHEEL.title,
   path: LUCKY_WHEEL_PATH,
   noindex: true,
 });

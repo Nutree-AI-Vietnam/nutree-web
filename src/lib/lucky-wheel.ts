@@ -1,18 +1,32 @@
 /**
  * The spin wheel at /vong-quay, made to be filmed on a phone for our videos and then used by the
- * people who watch them. Every slice is equally likely and the page says what each slice gives, so
- * a filmed spin is the same spin a viewer gets.
+ * people who watch them. Spin 1 always lands on the 399k yearly offer; spin 2 and later always land
+ * on the 299k offer. Within each tier the dish is still an even pick, so a filmed spin matches what
+ * a viewer gets for that spin number.
  */
 export const LUCKY_WHEEL_PATH = '/vong-quay';
+
+/**
+ * Promo codes the CTO fills in before launch. Empty string = show a neutral fallback instead of a
+ * blank code box. Previous hard-coded single code was `QUAY299` (299.000đ for every spin).
+ */
+export const SPIN_CODES = {
+  first: '' /* 399k */,
+  second: '' /* 299k */,
+} as const;
+
+export type SpinTier = keyof typeof SPIN_CODES;
 
 export interface WheelVoucher {
   code: string;
   /** What the code opens in the app: the yearly plan at this price. */
   price: string;
+  tier: SpinTier;
 }
 
 export interface WheelSlice {
   id: string;
+  /** Text drawn on the wheel segment — the yearly price for this slice's offer. */
   label: string;
   /** A picture in public/thuc-don. */
   image: string;
@@ -23,43 +37,64 @@ export interface WheelSlice {
 
 export interface WheelSet {
   title: string;
-  intro: string;
-  odds: string;
+  /** Optional line under the title; omit or leave empty to hide. */
+  intro?: string;
+  /** Optional line under the spin button; omit or leave empty to hide. */
+  odds?: string;
   afterWin: string;
   slices: readonly WheelSlice[];
 }
 
-/** A row of `promo_codes`. It stops working at the end of WHEEL_DEADLINE. */
-const YEAR_299: WheelVoucher = { code: 'QUAY299', price: '299.000đ' };
-
 export const WHEEL_DEADLINE = '23:59 ngày 15/01/2027';
 
-const dish = (id: string, label: string, inSentence = label.toLowerCase()): WheelSlice => ({
+/** Shown in the result sheet when `SPIN_CODES` still has an empty placeholder. */
+export const CODE_PENDING_MESSAGE = 'Mã đang được chuẩn bị. Quay lại sau nhé.';
+
+/** localStorage key for how many times this browser has finished a spin. */
+export const SPIN_COUNT_KEY = 'nutree_lucky_wheel_spin_count';
+
+const YEAR_399: WheelVoucher = {
+  code: SPIN_CODES.first,
+  price: '399.000đ',
+  tier: 'first',
+};
+
+const YEAR_299: WheelVoucher = {
+  code: SPIN_CODES.second,
+  price: '299.000đ',
+  tier: 'second',
+};
+
+const dish = (
+  id: string,
+  dishLabel: string,
+  voucher: WheelVoucher,
+  inSentence = dishLabel.toLowerCase(),
+): WheelSlice => ({
   id,
-  label,
+  // Price on the rim so both offers are visible on the wheel itself.
+  label: voucher.price,
   image: `/thuc-don/${id}.webp`,
   won: `Trúng ${inSentence}!`,
-  voucher: YEAR_299,
+  voucher,
 });
 
 /**
- * The wheel picks a dish; everyone who spins gets the same voucher. Keep it one voucher: a wheel that
- * decides who pays less is a chance-based promotion, which Vietnamese law treats separately.
+ * Four dishes for each yearly price. Spin logic picks a slice whose voucher matches the spin tier;
+ * the dish within that tier is random.
  */
 export const DISH_WHEEL: WheelSet = {
   title: 'Quay trúng món nào, ăn món đó',
-  intro: 'Ai quay cũng có mã Nutree Premium 299.000đ cho cả năm.',
-  odds: '8 món chia đều, quay ra ngẫu nhiên. Món nào cũng nhận cùng một mã.',
   afterWin: 'Ăn xong nhớ chụp một tấm, Nutree ghi lại bữa đó cho bạn.',
   slices: [
-    dish('pho-bo', 'Phở bò'),
-    dish('com-tam', 'Cơm tấm'),
-    dish('bun-bo', 'Bún bò'),
-    dish('banh-mi', 'Bánh mì'),
-    dish('mi-quang', 'Mì Quảng', 'mì Quảng'),
-    dish('com-ga-xoi', 'Cơm gà xối mỡ'),
-    dish('xoi-ga', 'Xôi gà'),
-    dish('com-chien', 'Cơm chiên'),
+    dish('pho-bo', 'Phở bò', YEAR_399),
+    dish('com-tam', 'Cơm tấm', YEAR_299),
+    dish('bun-bo', 'Bún bò', YEAR_399),
+    dish('banh-mi', 'Bánh mì', YEAR_299),
+    dish('mi-quang', 'Mì Quảng', YEAR_399, 'mì Quảng'),
+    dish('com-ga-xoi', 'Cơm gà xối mỡ', YEAR_299),
+    dish('xoi-ga', 'Xôi gà', YEAR_399),
+    dish('com-chien', 'Cơm chiên', YEAR_299),
   ],
 };
 
@@ -67,9 +102,47 @@ export function wheelAppLink(code: string): string {
   return `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`;
 }
 
-/** An even pick from `count` slices. It decides the dish, not the voucher, so Math.random will do. */
+/** Spin number 1 → first (399k); every later spin → second (299k). */
+export function tierForSpinNumber(spinNumber: number): SpinTier {
+  return spinNumber <= 1 ? 'first' : 'second';
+}
+
+export function readSpinCount(storage: Pick<Storage, 'getItem'> | null | undefined): number {
+  if (!storage) return 0;
+  try {
+    const raw = storage.getItem(SPIN_COUNT_KEY);
+    const n = raw == null ? 0 : Number.parseInt(raw, 10);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function writeSpinCount(storage: Pick<Storage, 'setItem'> | null | undefined, count: number): void {
+  if (!storage) return;
+  try {
+    storage.setItem(SPIN_COUNT_KEY, String(Math.max(0, Math.floor(count))));
+  } catch {
+    // Private mode / quota — in-memory state in the component still tracks this session.
+  }
+}
+
+/** An even pick from `count` slices. */
 export function pickSlice(count: number, random: () => number = Math.random): number {
   return Math.floor(random() * count);
+}
+
+/** Pick a slice index whose voucher matches `tier`. Falls back to any slice if none match. */
+export function pickSliceForTier(
+  slices: readonly WheelSlice[],
+  tier: SpinTier,
+  random: () => number = Math.random,
+): number {
+  const matching = slices
+    .map((slice, index) => (slice.voucher.tier === tier ? index : -1))
+    .filter((index) => index >= 0);
+  if (matching.length === 0) return pickSlice(slices.length, random);
+  return matching[pickSlice(matching.length, random)]!;
 }
 
 export const SPIN_MS = 5600;
