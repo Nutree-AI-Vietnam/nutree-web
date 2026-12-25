@@ -14,7 +14,18 @@ export function fetchAffiliateApplications(
 }
 
 function csvCell(value: string | null | undefined): string {
-  const text = value ?? '';
+  let text = value ?? '';
+  const first = text[0];
+  if (
+    first === '=' ||
+    first === '+' ||
+    first === '-' ||
+    first === '@' ||
+    first === '\t' ||
+    first === '\r'
+  ) {
+    text = `'${text}`;
+  }
   if (text.includes('"') || text.includes(',') || text.includes('\n') || text.includes('\r')) {
     return `"${text.replace(/"/g, '""')}"`;
   }

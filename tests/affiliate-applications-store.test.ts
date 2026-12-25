@@ -240,3 +240,59 @@ test('the admin applications page is noindex, guarded, and absent from the sitem
   assert.match(csv, /"Lan, Nguyen"/);
   assert.match(csv, /lan-creator/);
 });
+
+test('CSV export prefixes formula-leading cells and leaves normal values unchanged', async () => {
+  const { affiliateApplicationsCsv } = await import('../src/lib/affiliate-application-admin-api');
+  const csv = affiliateApplicationsCsv([
+    {
+      id: 'app-2',
+      created_at: '2026-12-25T04:00:00Z',
+      name: '=1+1',
+      email: 'lan@example.com',
+      platform: 'threads',
+      channel_url: 'https://www.threads.net/@lan',
+      market: 'vi',
+      locale: 'vi',
+      note: '+cmd',
+      utm_source: '-2+3',
+      utm_medium: '@SUM(A1)',
+      utm_campaign: '\t=1+1',
+      utm_content: '\r=1+1',
+      user_agent: 'Mozilla/5.0',
+      status: 'new',
+    },
+    {
+      id: 'app-3',
+      created_at: '2026-12-25T04:00:00Z',
+      name: 'Lan Nguyen',
+      email: 'lan@example.com',
+      platform: 'threads',
+      channel_url: 'https://www.threads.net/@lan',
+      market: 'vi',
+      locale: 'vi',
+      note: 'Runs 5k',
+      utm_source: 'outreach_email',
+      utm_medium: 'email',
+      utm_campaign: 'spring',
+      utm_content: 'lan-creator',
+      user_agent: null,
+      status: 'new',
+    },
+  ]);
+
+  assert.match(csv, /'=1\+1/);
+  assert.match(csv, /'\+cmd/);
+  assert.match(csv, /'-2\+3/);
+  assert.match(csv, /'@SUM\(A1\)/);
+  assert.match(csv, /'\t=1\+1/);
+  assert.match(csv, /"'\r=1\+1"/);
+  assert.match(csv, /Lan Nguyen/);
+  assert.match(csv, /https:\/\/www\.threads\.net\/@lan/);
+  assert.match(csv, /lan@example.com/);
+  assert.match(csv, /Runs 5k/);
+  assert.match(csv, /outreach_email/);
+  assert.equal(csv.includes(',=1+1,'), false);
+  assert.equal(csv.includes(',+cmd,'), false);
+  assert.equal(csv.includes(',-2+3,'), false);
+  assert.equal(csv.includes(',@SUM(A1),'), false);
+});
