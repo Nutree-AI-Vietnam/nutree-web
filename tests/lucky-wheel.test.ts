@@ -14,6 +14,7 @@ import {
   priceFor,
   readSpinCount,
   sliceAt,
+  sourceFromSearch,
   stopAngle,
   tierForSpinNumber,
   wheelAppLink,
@@ -75,6 +76,14 @@ test('each prize carries the code and app link for its own price', () => {
       `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`,
     );
     assert.ok(existsSync(`public${slice.image}`), slice.id);
+  }
+});
+
+test('only visitors from our emails get the email source in the app link', () => {
+  const link = (search: string) => wheelAppLink('QUAY399', sourceFromSearch(search));
+  assert.match(link('?utm_source=email&utm_campaign=vong_quay'), /code=QUAY399&source=email_tet_vongquay$/);
+  for (const search of ['', '?utm_source=tiktok', '?utm_medium=email']) {
+    assert.match(link(search), /code=QUAY399&source=web_vongquay$/);
   }
 });
 

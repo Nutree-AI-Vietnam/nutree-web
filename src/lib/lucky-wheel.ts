@@ -112,8 +112,15 @@ export function priceFor(voucher: WheelVoucher, device: WheelDevice): { price: s
   return { price: voucher.price.ios, note: `Giá trên iPhone. Trên Android là ${voucher.price.android}.` };
 }
 
-export function wheelAppLink(code: string): string {
-  return `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`;
+export type WheelSource = 'web_vongquay' | 'email_tet_vongquay';
+
+/** Visitors from our emails carry `utm_source=email`; the app counts them apart from everyone else. */
+export function sourceFromSearch(search: string): WheelSource {
+  return new URLSearchParams(search).get('utm_source') === 'email' ? 'email_tet_vongquay' : 'web_vongquay';
+}
+
+export function wheelAppLink(code: string, source: WheelSource = 'web_vongquay'): string {
+  return `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=${source}`;
 }
 
 /** Spin number 1 → first (399k); every later spin → second (299k). */
