@@ -35,6 +35,7 @@ const NAV: { group: string; pages: { href: AdminPageHref; label: string; icon: I
     group: 'Tăng trưởng',
     pages: [
       { href: '/admin/affiliate-invites', label: 'Lời mời cộng tác viên', icon: 'link' },
+      { href: '/admin/affiliate-applications', label: 'Đơn đăng ký cộng tác', icon: 'inbox' },
       { href: '/admin/premium-grant', label: 'Cấp Premium', icon: 'check' },
       { href: '/admin/promo-codes', label: 'Mã khuyến mãi', icon: 'code' },
     ],

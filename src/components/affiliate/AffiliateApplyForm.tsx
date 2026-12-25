@@ -69,6 +69,7 @@ function reportAffiliateSubmit(
       ...(utm.utm_source ? { utm_source: utm.utm_source } : {}),
       ...(utm.utm_medium ? { utm_medium: utm.utm_medium } : {}),
       ...(utm.utm_campaign ? { utm_campaign: utm.utm_campaign } : {}),
+      ...(utm.utm_content ? { utm_content: utm.utm_content } : {}),
     });
   });
 }
