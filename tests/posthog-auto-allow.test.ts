@@ -41,6 +41,8 @@ test('PostHogProvider initializes on mount without an Allow gate or idle delay',
   assert.ok(provider.includes('hydrateCookieConsent'));
   assert.ok(provider.includes('posthogCaptureAllowed'));
   assert.ok(provider.includes("import('posthog-js')"));
+  assert.ok(provider.includes('disable_session_recording: true'));
+  assert.equal(provider.includes('startSessionRecording'), false);
 });
 
 test('store_link_click still sends placement, locale, page_type, cta_target, store, from_path, and href', () => {

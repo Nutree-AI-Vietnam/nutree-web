@@ -76,13 +76,10 @@ export function PostHogProvider({
         posthog.init(key, {
           api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? POSTHOG_API_HOST_FALLBACK,
           capture_pageview: true,
-          session_recording: {
-            recordCrossOriginIframes: true,
-          },
+          disable_session_recording: true,
         });
       }
       if (calls.some((call) => call.method === 'optIn')) posthog.opt_in_capturing();
-      if (calls.some((call) => call.method === 'startSessionRecording')) posthog.startSessionRecording();
       if (calls.some((call) => call.method === 'identify') && user?.id) {
         posthog.identify(user.id, {
           email: user.email,
