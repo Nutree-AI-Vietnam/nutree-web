@@ -14,8 +14,8 @@ export interface WheelVoucher {
 export interface WheelSlice {
   id: string;
   label: string;
-  /** A picture in public/thuc-don; a slice without one shows its label in large type. */
-  image?: string;
+  /** A picture in public/thuc-don. */
+  image: string;
   /** The headline once the wheel stops here. */
   won: string;
   voucher: WheelVoucher;
@@ -25,15 +25,12 @@ export interface WheelSet {
   title: string;
   intro: string;
   odds: string;
-  /** Whether people may spin again. Only when every slice gives the same voucher. */
-  respin: boolean;
   afterWin: string;
   slices: readonly WheelSlice[];
 }
 
-/** Rows of `promo_codes`. Both stop working at the end of WHEEL_DEADLINE. */
+/** A row of `promo_codes`. It stops working at the end of WHEEL_DEADLINE. */
 const YEAR_299: WheelVoucher = { code: 'QUAY299', price: '299.000đ' };
-const YEAR_399: WheelVoucher = { code: 'QUAY399', price: '399.000đ' };
 
 export const WHEEL_DEADLINE = '23:59 ngày 15/01/2027';
 
@@ -45,12 +42,14 @@ const dish = (id: string, label: string, inSentence = label.toLowerCase()): Whee
   voucher: YEAR_299,
 });
 
-/** The wheel picks a dish; everyone who spins gets the same voucher. */
+/**
+ * The wheel picks a dish; everyone who spins gets the same voucher. Keep it one voucher: a wheel that
+ * decides who pays less is a chance-based promotion, which Vietnamese law treats separately.
+ */
 export const DISH_WHEEL: WheelSet = {
   title: 'Quay trúng món nào, ăn món đó',
   intro: 'Ai quay cũng có mã Nutree Premium 299.000đ cho cả năm.',
   odds: '8 món chia đều, quay ra ngẫu nhiên. Món nào cũng nhận cùng một mã.',
-  respin: true,
   afterWin: 'Ăn xong nhớ chụp một tấm, Nutree ghi lại bữa đó cho bạn.',
   slices: [
     dish('pho-bo', 'Phở bò'),
@@ -63,35 +62,6 @@ export const DISH_WHEEL: WheelSet = {
     dish('com-chien', 'Cơm chiên'),
   ],
 };
-
-const price = (id: string, label: string, voucher: WheelVoucher): WheelSlice => ({
-  id,
-  label,
-  won: `Trúng voucher ${label}!`,
-  voucher,
-});
-
-/** The wheel picks the voucher: six slices at 399k, two at 299k. */
-export const VOUCHER_WHEEL: WheelSet = {
-  title: 'Quay một vòng, nhận voucher Nutree',
-  intro: 'Ô nào cũng trúng. Mỗi điện thoại quay một lần.',
-  odds: '6 ô 399.000đ, 2 ô 299.000đ. Ô nào cũng có cơ hội như nhau.',
-  respin: false,
-  afterWin: 'Voucher này mở gói Premium cả năm trong app Nutree.',
-  slices: [
-    price('a', '299k', YEAR_299),
-    price('b', '399k', YEAR_399),
-    price('c', '399k', YEAR_399),
-    price('d', '399k', YEAR_399),
-    price('e', '299k', YEAR_299),
-    price('f', '399k', YEAR_399),
-    price('g', '399k', YEAR_399),
-    price('h', '399k', YEAR_399),
-  ],
-};
-
-/** The set the live page uses. */
-export const LIVE_WHEEL = DISH_WHEEL;
 
 export function wheelAppLink(code: string): string {
   return `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`;

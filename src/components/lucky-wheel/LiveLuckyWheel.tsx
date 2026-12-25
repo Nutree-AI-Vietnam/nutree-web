@@ -1,7 +1,7 @@
 'use client';
 
 import { COOKIE_CONSENT_NAME, posthogCaptureAllowed, resolveStoredConsent } from '@/lib/cookie-consent';
-import { LIVE_WHEEL } from '@/lib/lucky-wheel';
+import { DISH_WHEEL } from '@/lib/lucky-wheel';
 import { LuckyWheel } from './LuckyWheel';
 
 function currentConsent() {
@@ -20,5 +20,5 @@ function capture(name: string, properties: Record<string, string>) {
 }
 
 export function LiveLuckyWheel() {
-  return <LuckyWheel set={LIVE_WHEEL} onEvent={capture} />;
+  return <LuckyWheel set={DISH_WHEEL} onEvent={capture} />;
 }

@@ -17,7 +17,6 @@ import styles from './LuckyWheel.module.css';
 
 const FILLS = ['#fff6e3', '#d8342b', '#ffc53d', '#1f8a6d'];
 const INKS = ['#1c2b24', '#fff', '#3b1d00', '#fff'];
-const STORAGE_KEY = 'nutree_vong_quay';
 /** How long the stopped wheel stays in view before the voucher covers its lower half. */
 const REVEAL_MS = 900;
 
@@ -27,16 +26,6 @@ interface LuckyWheelProps {
   set: WheelSet;
   logoSrc?: string;
   onEvent?: (name: string, properties: Record<string, string>) => void;
-}
-
-function savedSlice(set: WheelSet): number {
-  if (set.respin) return -1;
-  try {
-    const id = localStorage.getItem(STORAGE_KEY);
-    return set.slices.findIndex((slice) => slice.id === id);
-  } catch {
-    return -1;
-  }
 }
 
 function slicePath(count: number): string {
@@ -69,19 +58,13 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
   }, []);
 
   useEffect(() => {
-    const saved = savedSlice(set);
-    if (saved >= 0) {
-      turn(-saved * (360 / set.slices.length));
-      setWon(saved);
-      setPhase('open');
-    }
     return () => {
       cancelAnimationFrame(frame.current);
       clearTimeout(timer.current);
       sounds.current?.close();
       sounds.current = null;
     };
-  }, [set, turn]);
+  }, []);
 
   useEffect(() => {
     if (phase === 'open') heading.current?.focus({ preventScroll: true });
@@ -93,13 +76,6 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
     setPhase('landed');
     sounds.current?.win();
     if (confetti.current) burstConfetti(confetti.current);
-    if (!set.respin) {
-      try {
-        localStorage.setItem(STORAGE_KEY, slice.id);
-      } catch {
-        // Private mode: the voucher still shows, it is only not remembered.
-      }
-    }
     onEvent?.('lucky_wheel_landed', { slice: slice.label, code: slice.voucher.code });
     timer.current = setTimeout(() => setPhase('open'), REVEAL_MS);
   }
@@ -191,26 +167,18 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
               return (
                 <g key={slice.id} transform={`rotate(${index * sweep})`}>
                   <path d={slicePath(count)} fill={FILLS[tone]} />
-                  {slice.image ? (
-                    <>
-                      <text className={styles.dishName} y={-152} textAnchor="middle" fill={INKS[tone]}>
-                        {slice.label}
-                      </text>
-                      <circle cy={-104} r={40} fill="#fff" />
-                      <image
-                        href={slice.image}
-                        x={-37}
-                        y={-141}
-                        width={74}
-                        height={74}
-                        clipPath="url(#wheel-photo)"
-                      />
-                    </>
-                  ) : (
-                    <text className={styles.big} y={-118} textAnchor="middle" fill={INKS[tone]}>
-                      {slice.label}
-                    </text>
-                  )}
+                  <text className={styles.dishName} y={-152} textAnchor="middle" fill={INKS[tone]}>
+                    {slice.label}
+                  </text>
+                  <circle cy={-104} r={40} fill="#fff" />
+                  <image
+                    href={slice.image}
+                    x={-37}
+                    y={-141}
+                    width={74}
+                    height={74}
+                    clipPath="url(#wheel-photo)"
+                  />
                 </g>
               );
             })}
@@ -246,10 +214,8 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
 
       {phase === 'open' ? (
         <section className={styles.sheet} aria-labelledby="wheel-won">
-          {result.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className={styles.photo} src={result.image} alt="" width={124} height={124} />
-          ) : null}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={styles.photo} src={result.image} alt="" width={124} height={124} />
           <h2 id="wheel-won" ref={heading} tabIndex={-1} className={styles.won}>
             {result.won}
           </h2>
@@ -277,11 +243,9 @@ export function LuckyWheel({ set, logoSrc = '/logo-200.webp', onEvent }: LuckyWh
             Dùng được đến {WHEEL_DEADLINE}, mỗi tài khoản một lần. Gói tự gia hạn {result.voucher.price} mỗi
             năm, hủy trong App Store hoặc Google Play.
           </p>
-          {set.respin ? (
-            <button type="button" className={styles.again} onClick={again}>
-              Quay món khác
-            </button>
-          ) : null}
+          <button type="button" className={styles.again} onClick={again}>
+            Quay món khác
+          </button>
         </section>
       ) : null}
       <canvas ref={confetti} className={styles.confetti} aria-hidden="true" />

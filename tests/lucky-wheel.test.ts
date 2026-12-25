@@ -4,7 +4,6 @@ import { test } from 'node:test';
 import {
   DISH_WHEEL,
   SPIN_MS,
-  VOUCHER_WHEEL,
   angleAt,
   pickSlice,
   sliceAt,
@@ -30,15 +29,7 @@ test('every slice is equally likely', () => {
   assert.equal(pickSlice(7, () => draws.shift() as number), 4);
 });
 
-test('spinning again is offered only when every slice gives the same voucher', () => {
-  for (const set of [DISH_WHEEL, VOUCHER_WHEEL]) {
-    const codes = new Set(set.slices.map((slice) => slice.voucher.code));
-    assert.equal(set.respin, codes.size === 1);
-  }
-});
-
-test('the odds line matches the slices, and every picture exists', () => {
-  const at = (code: string) => VOUCHER_WHEEL.slices.filter((slice) => slice.voucher.code === code).length;
-  assert.equal(VOUCHER_WHEEL.odds.startsWith(`${at('QUAY399')} ô 399.000đ, ${at('QUAY299')} ô 299.000đ`), true);
+test('every slice gives the same voucher, and every picture exists', () => {
+  assert.equal(new Set(DISH_WHEEL.slices.map((slice) => slice.voucher.code)).size, 1);
   for (const slice of DISH_WHEEL.slices) assert.ok(existsSync(`public${slice.image}`), slice.id);
 });
