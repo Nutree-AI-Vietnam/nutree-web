@@ -139,8 +139,11 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
   }
 
   if (pathname === '/mua-goi') return existing(['src/lib/pay-page-content.ts']);
-  if (pathname === '/thuc-don-giam-can') {
+  if (pathname === '/thuc-don-giam-can' || pathname.startsWith('/thuc-don-giam-can/')) {
     return existing(['src/lib/meal-plan.ts', 'src/lib/meal-plan-content.ts']);
+  }
+  if (pathname === '/bang-calo-mon-viet') {
+    return existing(['src/lib/meal-plan.ts', 'src/lib/vn-calorie-table.ts']);
   }
 
   const page = pageFamilyFromPath(pathname);

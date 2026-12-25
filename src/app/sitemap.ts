@@ -45,7 +45,9 @@ import {
   isEmbedWidgetPath,
 } from '@/lib/embed-landing-content';
 import { EDITORIAL_ALTERNATES, EDITORIAL_PATH, editorialFromPath } from '@/lib/editorial-paths';
+import { MEAL_PLAN_PRESETS, mealPlanPresetPath } from '@/lib/meal-plan-presets';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
+import { VN_CALORIE_TABLE_PATH } from '@/lib/vn-calorie-table';
 import { isNoindexLocalePath } from '@/lib/noindex-locales';
 import { contentLastModified, sourceFilesForSitemapPath } from '@/lib/sitemap-lastmod';
 
@@ -95,6 +97,12 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: '/en/delete-account', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/mua-goi', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/thuc-don-giam-can', changeFrequency: 'monthly', priority: 0.8 },
+  ...MEAL_PLAN_PRESETS.map((kcal) => ({
+    path: mealPlanPresetPath(kcal),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  })),
+  { path: VN_CALORIE_TABLE_PATH, changeFrequency: 'weekly', priority: 0.9 },
   { path: '/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/en/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },
