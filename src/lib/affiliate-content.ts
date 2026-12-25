@@ -50,11 +50,12 @@ export type AffiliateMarket = (typeof AFFILIATE_MARKETS)[number];
 
 /**
  * Website yearly plan from `PAY_AMOUNTS.yearly` in `src/lib/pay-bank.ts`.
- * Used only for the labelled illustrative commission example.
+ * Used only for the labelled illustrative commission example on the Vietnamese page.
  */
 export const AFFILIATE_EXAMPLE_PLAN_PRICE_VND = PAY_AMOUNTS.yearly;
 export const AFFILIATE_COMMISSION_PERCENT = 30;
 export const AFFILIATE_EXAMPLE_SUBSCRIBER_COUNT = 10;
+export const AFFILIATE_EXAMPLE_HUNDRED_SUBSCRIBER_COUNT = 100;
 export const AFFILIATE_EXAMPLE_PLAN_PRICE = formatVnd(AFFILIATE_EXAMPLE_PLAN_PRICE_VND);
 export const AFFILIATE_EXAMPLE_ONE_COMMISSION = formatVnd(
   Math.round((AFFILIATE_EXAMPLE_PLAN_PRICE_VND * AFFILIATE_COMMISSION_PERCENT) / 100)
@@ -63,6 +64,53 @@ export const AFFILIATE_EXAMPLE_TEN_COMMISSION = formatVnd(
   Math.round((AFFILIATE_EXAMPLE_PLAN_PRICE_VND * AFFILIATE_COMMISSION_PERCENT) / 100) *
     AFFILIATE_EXAMPLE_SUBSCRIBER_COUNT
 );
+export const AFFILIATE_EXAMPLE_HUNDRED_COMMISSION = formatVnd(
+  Math.round((AFFILIATE_EXAMPLE_PLAN_PRICE_VND * AFFILIATE_COMMISSION_PERCENT) / 100) *
+    AFFILIATE_EXAMPLE_HUNDRED_SUBSCRIBER_COUNT
+);
+
+/** Illustrative yearly plan price in USD for the non-Vietnamese affiliate pages. */
+export const AFFILIATE_EXAMPLE_PRICE_USD = 29;
+export const AFFILIATE_EXAMPLE_ONE_COMMISSION_USD =
+  (AFFILIATE_EXAMPLE_PRICE_USD * AFFILIATE_COMMISSION_PERCENT) / 100;
+export const AFFILIATE_EXAMPLE_TEN_COMMISSION_USD =
+  AFFILIATE_EXAMPLE_ONE_COMMISSION_USD * AFFILIATE_EXAMPLE_SUBSCRIBER_COUNT;
+export const AFFILIATE_EXAMPLE_HUNDRED_COMMISSION_USD =
+  AFFILIATE_EXAMPLE_ONE_COMMISSION_USD * AFFILIATE_EXAMPLE_HUNDRED_SUBSCRIBER_COUNT;
+
+const AFFILIATE_USD_LOCALE = {
+  en: 'en-US',
+  es: 'es-ES',
+  id: 'id-ID',
+  th: 'th-TH',
+} as const;
+
+export type AffiliateUsdLanguage = keyof typeof AFFILIATE_USD_LOCALE;
+
+/** USD currency with locale number formatting. Whole dollars omit trailing .00. */
+export function formatAffiliateUsd(amount: number, language: AffiliateUsdLanguage): string {
+  const hasCents = Math.round(amount * 100) % 100 !== 0;
+  return new Intl.NumberFormat(AFFILIATE_USD_LOCALE[language], {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+function usdExample(language: AffiliateUsdLanguage) {
+  return {
+    price: formatAffiliateUsd(AFFILIATE_EXAMPLE_PRICE_USD, language),
+    one: formatAffiliateUsd(AFFILIATE_EXAMPLE_ONE_COMMISSION_USD, language),
+    ten: formatAffiliateUsd(AFFILIATE_EXAMPLE_TEN_COMMISSION_USD, language),
+    hundred: formatAffiliateUsd(AFFILIATE_EXAMPLE_HUNDRED_COMMISSION_USD, language),
+  };
+}
+
+const USD_EN = usdExample('en');
+const USD_ES = usdExample('es');
+const USD_ID = usdExample('id');
+const USD_TH = usdExample('th');
 
 export function isAffiliateLanguage(language: string): language is AffiliateLanguage {
   return AFFILIATE_LANGUAGES.some((item) => item === language);
@@ -147,6 +195,7 @@ export interface AffiliateCopy {
   exampleLead: string;
   exampleOne: string;
   exampleTen: string;
+  exampleHundred: string;
   exampleDisclaimer: string;
   faqTitle: string;
   faq: AffiliateFaqItem[];
@@ -196,6 +245,7 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
     exampleLead: `Gói năm trên website Nutree đang niêm yết ${AFFILIATE_EXAMPLE_PLAN_PRICE} một kỳ gia hạn. Đây là giá lấy từ bảng giá thanh toán trên website, không phải mức thu nhập cam kết.`,
     exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} cho mỗi lần gia hạn của một người đăng ký.`,
     exampleTen: `10 người đăng ký × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} cho mỗi kỳ gia hạn năm, nếu cả 10 người đều gia hạn.`,
+    exampleHundred: `100 người đăng ký × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_HUNDRED_COMMISSION} cho mỗi kỳ gia hạn năm, nếu cả 100 người đều gia hạn.`,
     exampleDisclaimer:
       'Giá thực tế thay đổi theo cửa hàng ứng dụng, quốc gia và thuế. Điều khoản cuối cùng được xác nhận khi onboard.',
     faqTitle: 'Câu hỏi thường gặp',
@@ -315,11 +365,12 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'The creator earns 30% of every renewal payment for as long as that subscriber stays subscribed.',
     ],
     exampleLabel: 'Illustrative example',
-    exampleLead: `The Nutree yearly plan on our Vietnam website is listed at ${AFFILIATE_EXAMPLE_PLAN_PRICE} (VND) per renewal period. This example uses that checkout price and is not a promised income.`,
-    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} for each yearly renewal of one subscriber.`,
-    exampleTen: `10 subscribers × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} per yearly renewal period, if all 10 renew.`,
+    exampleLead: `This illustrative example uses a yearly plan price of ${USD_EN.price} (USD). It is not a promised income.`,
+    exampleOne: `30% × ${USD_EN.price} = ${USD_EN.one} for each yearly renewal of one subscriber.`,
+    exampleTen: `10 subscribers × 30% × ${USD_EN.price} = ${USD_EN.ten} per year, if all 10 renew.`,
+    exampleHundred: `100 subscribers × 30% × ${USD_EN.price} = ${USD_EN.hundred} per year, if all 100 renew.`,
     exampleDisclaimer:
-      'Prices in other countries and app stores differ, and taxes can change the amount charged. Commission is 30% of what the subscriber actually pays. Final terms are confirmed at onboarding.',
+      'Actual subscription prices differ by country and app store, including App Store and Google Play local pricing and taxes. Commission is 30% of what the subscriber actually pays. Final terms are confirmed at onboarding.',
     faqTitle: 'Frequently asked questions',
     faq: [
       {
@@ -437,11 +488,12 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'El creador recibe el 30% de cada renovación mientras esa persona siga suscrita.',
     ],
     exampleLabel: 'Ejemplo ilustrativo',
-    exampleLead: `El plan anual de Nutree en nuestro sitio web de Vietnam figura a ${AFFILIATE_EXAMPLE_PLAN_PRICE} (VND) por periodo de renovación. Este ejemplo usa ese precio de pago y no es un ingreso prometido.`,
-    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} por cada renovación anual de un suscriptor.`,
-    exampleTen: `10 suscriptores × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} por cada periodo de renovación anual, si los 10 renuevan.`,
+    exampleLead: `Este ejemplo ilustrativo usa un precio de plan anual de ${USD_ES.price} (USD). No es un ingreso prometido.`,
+    exampleOne: `30% × ${USD_ES.price} = ${USD_ES.one} por cada renovación anual de un suscriptor.`,
+    exampleTen: `10 suscriptores × 30% × ${USD_ES.price} = ${USD_ES.ten} al año, si los 10 renuevan.`,
+    exampleHundred: `100 suscriptores × 30% × ${USD_ES.price} = ${USD_ES.hundred} al año, si los 100 renuevan.`,
     exampleDisclaimer:
-      'Los precios en otros países y en las tiendas de aplicaciones son distintos, y los impuestos pueden cambiar el importe cobrado. La comisión es el 30% de lo que realmente paga el suscriptor. Las condiciones finales se confirman al incorporarte.',
+      'Los precios reales de la suscripción cambian según el país y la tienda de aplicaciones, incluidos los precios locales de App Store y Google Play y los impuestos. La comisión es el 30% de lo que realmente paga el suscriptor. Las condiciones finales se confirman al incorporarte.',
     faqTitle: 'Preguntas frecuentes',
     faq: [
       {
@@ -559,11 +611,12 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'Kreator mendapat 30% dari setiap pembayaran perpanjangan selama pelanggan itu tetap berlangganan.',
     ],
     exampleLabel: 'Contoh ilustratif',
-    exampleLead: `Paket tahunan Nutree di situs web Vietnam kami tercantum ${AFFILIATE_EXAMPLE_PLAN_PRICE} (VND) per periode perpanjangan. Contoh ini memakai harga checkout itu dan bukan janji penghasilan.`,
-    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} untuk setiap perpanjangan tahunan satu pelanggan.`,
-    exampleTen: `10 pelanggan × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} per periode perpanjangan tahunan, jika ke-10 pelanggan itu memperpanjang.`,
+    exampleLead: `Contoh ilustratif ini memakai harga paket tahunan ${USD_ID.price} (USD). Ini bukan janji penghasilan.`,
+    exampleOne: `30% × ${USD_ID.price} = ${USD_ID.one} untuk setiap perpanjangan tahunan satu pelanggan.`,
+    exampleTen: `10 pelanggan × 30% × ${USD_ID.price} = ${USD_ID.ten} per tahun, jika ke-10 pelanggan itu memperpanjang.`,
+    exampleHundred: `100 pelanggan × 30% × ${USD_ID.price} = ${USD_ID.hundred} per tahun, jika ke-100 pelanggan itu memperpanjang.`,
     exampleDisclaimer:
-      'Harga di negara lain dan di toko aplikasi berbeda, dan pajak dapat mengubah jumlah yang ditagih. Komisi adalah 30% dari jumlah yang benar-benar dibayar pelanggan. Ketentuan akhir dikonfirmasi saat onboarding.',
+      'Harga langganan aktual berbeda menurut negara dan toko aplikasi, termasuk harga lokal App Store dan Google Play serta pajak. Komisi adalah 30% dari jumlah yang benar-benar dibayar pelanggan. Ketentuan akhir dikonfirmasi saat onboarding.',
     faqTitle: 'Pertanyaan yang sering diajukan',
     faq: [
       {
@@ -681,11 +734,12 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'ครีเอเตอร์ได้รับ 30% ของทุกการต่ออายุ ตราบใดที่ผู้สมัครรายนั้นยังคงสมัครอยู่',
     ],
     exampleLabel: 'ตัวอย่างประกอบ',
-    exampleLead: `แพ็กเกจรายปีของ Nutree บนเว็บไซต์เวียดนามระบุราคา ${AFFILIATE_EXAMPLE_PLAN_PRICE} (VND) ต่อรอบการต่ออายุ ตัวอย่างนี้ใช้ราคาชำระเงินนั้น และไม่ใช่รายได้ที่รับประกัน`,
-    exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} ต่อการต่ออายุรายปีของผู้สมัครหนึ่งคน`,
-    exampleTen: `ผู้สมัคร 10 คน × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} ต่อรอบการต่ออายุรายปี หากทั้ง 10 คนต่ออายุ`,
+    exampleLead: `ตัวอย่างประกอบนี้ใช้ราคาแพ็กเกจรายปี ${USD_TH.price} (USD) และไม่ใช่รายได้ที่รับประกัน`,
+    exampleOne: `30% × ${USD_TH.price} = ${USD_TH.one} ต่อการต่ออายุรายปีของผู้สมัครหนึ่งคน`,
+    exampleTen: `ผู้สมัคร 10 คน × 30% × ${USD_TH.price} = ${USD_TH.ten} ต่อปี หากทั้ง 10 คนต่ออายุ`,
+    exampleHundred: `ผู้สมัคร 100 คน × 30% × ${USD_TH.price} = ${USD_TH.hundred} ต่อปี หากทั้ง 100 คนต่ออายุ`,
     exampleDisclaimer:
-      'ราคาในประเทศอื่นและในสโตร์แอปต่างกัน และภาษีอาจทำให้ยอดที่เรียกเก็บเปลี่ยนไป ค่าคอมมิชชันคือ 30% ของยอดที่ผู้สมัครจ่ายจริง เงื่อนไขสุดท้ายจะยืนยันตอนเริ่มงาน',
+      'ราคาสมัครจริงต่างกันตามประเทศและสโตร์แอป รวมถึงราคาท้องถิ่นของ App Store และ Google Play และภาษี ค่าคอมมิชชันคือ 30% ของยอดที่ผู้สมัครจ่ายจริง เงื่อนไขสุดท้ายจะยืนยันตอนเริ่มงาน',
     faqTitle: 'คำถามที่พบบ่อย',
     faq: [
       {
