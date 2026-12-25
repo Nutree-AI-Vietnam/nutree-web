@@ -33,8 +33,8 @@ export const LOSE_IT_JA: ComparePageCopy = {
       sourceIds: ['how-it-works', 'app-store'],
     },
     {
-      title: '対応言語が多い',
-      text: 'App Storeの説明には、Nutreeにない韓国語、ポーランド語、ポルトガル語が挙げられています。ベトナム語は含まれていません。',
+      title: 'ポーランド語とポルトガル語',
+      text: 'App Storeの説明には、Nutreeにないポーランド語とポルトガル語が挙げられています。ベトナム語は含まれていません。',
       sourceIds: ['app-store'],
     },
   ],
@@ -43,7 +43,7 @@ export const LOSE_IT_JA: ComparePageCopy = {
       '基本のプランから始めて、あとで有料プランを足したい方',
       '断食、GLP-1薬、血圧を食事と同じアプリで記録したい方',
       '友達やサポートグループのいるコミュニティが好きな方',
-      '韓国語、ポーランド語、ポルトガル語のいずれかが必要な方',
+      'ポーランド語かポルトガル語が必要な方',
     ],
     nutree: [
       '食べすぎた日の後、残りの日に配分し直す週間予算がほしい方',

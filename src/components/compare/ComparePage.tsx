@@ -4,14 +4,13 @@ import { StoreBadges } from '@/components/ui/StoreBadges';
 import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
 import { calculatorName } from '@/lib/calculator-content';
 import { calculatorPath, type CalculatorTool } from '@/lib/calculator-tools';
-import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
+import { SITE_CONFIG } from '@/lib/constants';
 import { COMPARE_CONTENT, competitorName } from '@/lib/compare/content';
 import { COMPARE_LABELS, formatCheckedDate, type CompareLabels } from '@/lib/compare/labels';
 import { compareIndexPath, comparePath, competitorsIn, type CompareLanguage, type CompetitorId } from '@/lib/compare/registry';
 import { compareStructuredData } from '@/lib/compare/structured-data';
 import { NUTREE_FACTS, NUTREE_OPTIONAL_FACTS } from '@/lib/compare/nutree-facts';
 import { FACT_KEYS, OPTIONAL_FACT_KEYS, type CompetitorFact, type FactValue } from '@/lib/compare/types';
-import { TDEE_COPY } from '@/lib/tdee-content';
 
 /** Calculators linked from every comparison: the ones people reach for when choosing a daily target. */
 const RELATED_TOOLS: readonly CalculatorTool[] = ['tdee', 'calorie-deficit', 'macro'];
@@ -30,7 +29,7 @@ const H2_CLASS = 'font-display text-2xl font-bold text-foreground';
 /**
  * One "<app> alternative" page in one language: the short answer, the table built from the facts
  * files, where the competitor is stronger, what Nutree does differently, the price model in words,
- * who each suits, the FAQ, the sources with the day they were checked, and the quiz call to action.
+ * who each suits, the FAQ, the sources with the day they were checked, and the store download call to action.
  * The competitor's official pages are linked only in the sources list, with rel="nofollow noopener".
  */
 export async function ComparePage({ id, language }: { id: CompetitorId; language: CompareLanguage }) {
@@ -39,9 +38,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
   if (!copy) return null;
   const labels = COMPARE_LABELS[language];
   const name = facts.name;
-  const shared = TDEE_COPY[language];
-  const quizUrl = quizEntryUrl(language === 'vi' ? 'vi' : 'en');
-  const storeCta = language === 'en' && id === 'myfitnesspal' ? CALCULATOR_DOWNLOAD_CTA.en : null;
+  const storeCta = CALCULATOR_DOWNLOAD_CTA[language] ?? CALCULATOR_DOWNLOAD_CTA.en;
   const sourceNumber = (sourceId: string) => facts.sources.findIndex((source) => source.id === sourceId) + 1;
   const others = competitorsIn(language).filter((other) => other !== id);
 
@@ -66,7 +63,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
 
         <div className="mt-12 max-w-3xl space-y-12">
           <section>
-            <h2 className={H2_CLASS}>{labels.answerTitle}</h2>
+            <h2 id="short-answer" className={H2_CLASS}>{labels.answerTitle}</h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
               {copy.answer.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -75,7 +72,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
           </section>
 
           <section>
-            <h2 className={H2_CLASS}>{labels.glanceTitle}</h2>
+            <h2 id="at-a-glance" className={H2_CLASS}>{labels.glanceTitle}</h2>
             <div className="mt-4 overflow-x-auto rounded-3xl bg-white ring-1 ring-primary-forest/10">
               <table className="w-full min-w-[34rem] border-collapse text-left text-sm sm:text-base">
                 <caption className="sr-only">{labels.glanceTitle}</caption>
@@ -113,7 +110,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
           </section>
 
           <section>
-            <h2 className={H2_CLASS}>{labels.strongerTitle(name)}</h2>
+            <h2 id="where-stronger" className={H2_CLASS}>{labels.strongerTitle(name)}</h2>
             <p className="mt-4 text-base leading-relaxed text-muted">{copy.strongerIntro}</p>
             <ul className="mt-5 space-y-5">
               {copy.stronger.map((point) => (
@@ -135,7 +132,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
           </section>
 
           <section>
-            <h2 className={H2_CLASS}>{labels.differentTitle}</h2>
+            <h2 id="what-nutree-does-differently" className={H2_CLASS}>{labels.differentTitle}</h2>
             <p className="mt-4 text-base leading-relaxed text-muted">{labels.differentIntro}</p>
             <ul className="mt-5 space-y-5">
               {labels.differentPoints.map((point) => (
@@ -148,7 +145,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
           </section>
 
           <section>
-            <h2 className={H2_CLASS}>{labels.priceTitle}</h2>
+            <h2 id="price-model" className={H2_CLASS}>{labels.priceTitle}</h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
               <p>{labels.nutreePlan}</p>
               <p>{copy.competitorPlan}</p>
@@ -166,7 +163,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
           </section>
 
           <section>
-            <h2 className={H2_CLASS}>{labels.suitsTitle}</h2>
+            <h2 id="who-each-suits" className={H2_CLASS}>{labels.suitsTitle}</h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <div className="rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10">
                 <h3 className="text-lg font-semibold text-foreground">{labels.suitsCompetitor(name)}</h3>
@@ -188,7 +185,7 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
           </section>
 
           <section>
-            <h2 className={H2_CLASS}>{labels.faqTitle}</h2>
+            <h2 id="faq" className={H2_CLASS}>{labels.faqTitle}</h2>
             <div className="mt-4 space-y-6">
               {copy.faq.map((item) => (
                 <div key={item.question}>
@@ -249,27 +246,12 @@ export async function ComparePage({ id, language }: { id: CompetitorId; language
           </nav>
 
           <aside className="rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 sm:p-8">
-            {storeCta ? (
-              <>
-                <h2 className="font-display text-xl font-bold text-foreground">{storeCta.title}</h2>
-                <p className="mt-3 text-base leading-relaxed text-muted">{storeCta.text}</p>
-                <p className="mt-6 text-sm font-medium text-foreground">{storeCta.button}</p>
-                <div className="mt-3">
-                  <StoreBadges size="sm" placement="compare_cta" />
-                </div>
-              </>
-            ) : (
-              <>
-                <h2 className="font-display text-xl font-bold text-foreground">{shared.cta.title}</h2>
-                <p className="mt-3 text-base leading-relaxed text-muted">{shared.cta.text}</p>
-                <a
-                  href={quizUrl}
-                  className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-primary-forest px-6 text-base font-semibold text-white transition-colors hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2"
-                >
-                  {shared.cta.button}
-                </a>
-              </>
-            )}
+            <h2 className="font-display text-xl font-bold text-foreground">{storeCta.title}</h2>
+            <p className="mt-3 text-base leading-relaxed text-muted">{storeCta.text}</p>
+            <p className="mt-6 text-sm font-medium text-foreground">{storeCta.button}</p>
+            <div className="mt-3">
+              <StoreBadges size="sm" placement="compare_cta" />
+            </div>
           </aside>
         </div>
       </div>

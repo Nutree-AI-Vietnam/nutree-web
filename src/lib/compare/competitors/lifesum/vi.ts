@@ -82,7 +82,7 @@ export const LIFESUM_VI: ComparePageCopy = {
     {
       question: 'Lifesum và Nutree hỗ trợ những ngôn ngữ nào?',
       answer:
-        'Nutree chạy bằng tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Trang App Store của Lifesum nêu tiếng Anh, Tây Ban Nha, Pháp, Đức cùng nhiều ngôn ngữ khác như Đan Mạch, Hà Lan, Phần Lan, Ý, Na Uy, Ba Lan, Bồ Đào Nha, Nga và Thụy Điển, nhưng không có tiếng Việt, Nhật hay Trung.',
+        'Nutree chạy bằng 16 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật, Trung giản thể, Trung phồn thể, Hàn, Thái, Indonesia, Mã Lai, Nga, Khmer, Miến Điện và Ả Rập. Trang App Store của Lifesum nêu tiếng Anh, Tây Ban Nha, Pháp, Đức và Nga cùng nhiều ngôn ngữ khác như Đan Mạch, Hà Lan, Phần Lan, Ý, Na Uy, Ba Lan, Bồ Đào Nha và Thụy Điển, nhưng không có tiếng Việt, Nhật hay Trung.',
     },
   ],
   trademark: 'Lifesum là nhãn hiệu của chủ sở hữu. Nutree không liên kết với hay được Lifesum chứng thực.',

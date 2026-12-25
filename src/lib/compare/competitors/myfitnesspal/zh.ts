@@ -57,7 +57,7 @@ export const MYFITNESSPAL_ZH: ComparePageCopy = {
     },
     {
       "title": "支持更多应用语言",
-      "text": "App Store 页面列出的语言比 Nutree 的七种更多,例如意大利语、韩语、葡萄牙语、印尼语和波兰语。越南语不在其中。",
+      "text": "App Store 页面列出了 Nutree 没有的语言,例如意大利语、葡萄牙语、波兰语、丹麦语、荷兰语、挪威语、瑞典语和土耳其语。越南语不在其中。",
       "sourceIds": [
         "app-store"
       ]
@@ -97,7 +97,7 @@ export const MYFITNESSPAL_ZH: ComparePageCopy = {
     {
       question: '两款应用分别支持哪些语言?',
       answer:
-        'Nutree 支持英语、越南语、西班牙语、法语、德语、日语和简体中文。MyFitnessPal 的 App Store 页面列出了英语、西班牙语、法语、德语、日语和中文,但没有越南语,另外还有意大利语、韩语和葡萄牙语等。',
+        'Nutree 支持 16 种语言:英语、越南语、西班牙语、法语、德语、日语、简体中文、繁体中文、韩语、泰语、印尼语、马来语、俄语、高棉语、缅甸语和阿拉伯语。MyFitnessPal 的 App Store 页面列出了英语、西班牙语、法语、德语、日语、中文、韩语和印尼语,但没有越南语,另外还有意大利语、葡萄牙语、波兰语、丹麦语、荷兰语、挪威语、瑞典语和土耳其语等。',
     },
   ],
   trademark: 'MyFitnessPal 是其所有者的商标。Nutree 与 MyFitnessPal 没有关联,也未获得 MyFitnessPal 的认可。',

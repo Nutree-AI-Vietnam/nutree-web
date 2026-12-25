@@ -82,7 +82,7 @@ export const LIFESUM_FR: ComparePageCopy = {
     {
       question: 'Quelles langues Lifesum et Nutree prennent-elles en charge ?',
       answer:
-        'Nutree fonctionne en anglais, vietnamien, espagnol, français, allemand, japonais et chinois simplifié. La fiche App Store de Lifesum cite l’anglais, l’espagnol, le français et l’allemand ainsi que plusieurs autres, comme le danois, le néerlandais, le finnois, l’italien, le norvégien, le polonais, le portugais, le russe et le suédois, mais pas le vietnamien, le japonais ni le chinois.',
+        'Nutree fonctionne en 16 langues : anglais, vietnamien, espagnol, français, allemand, japonais, chinois simplifié, chinois traditionnel, coréen, thaï, indonésien, malais, russe, khmer, birman et arabe. La fiche App Store de Lifesum cite l’anglais, l’espagnol, le français, l’allemand et le russe ainsi que plusieurs autres, comme le danois, le néerlandais, le finnois, l’italien, le norvégien, le polonais, le portugais et le suédois, mais pas le vietnamien, le japonais ni le chinois.',
     },
   ],
   trademark: 'Lifesum est une marque de son propriétaire. Nutree n’est ni affiliée à Lifesum ni approuvée par elle.',

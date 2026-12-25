@@ -33,8 +33,8 @@ export const LOSE_IT_ES: ComparePageCopy = {
       sourceIds: ['how-it-works', 'app-store'],
     },
     {
-      title: 'Más idiomas en la app',
-      text: 'Su ficha de la App Store nombra coreano, polaco y portugués, que Nutree no ofrece. El vietnamita no figura entre sus idiomas.',
+      title: 'Polaco y portugués en la app',
+      text: 'Su ficha de la App Store nombra polaco y portugués, que Nutree no ofrece. El vietnamita no figura entre sus idiomas.',
       sourceIds: ['app-store'],
     },
   ],
@@ -43,7 +43,7 @@ export const LOSE_IT_ES: ComparePageCopy = {
       'quieres empezar con un plan básico y añadir uno de pago más adelante',
       'llevas un ayuno, medicación GLP-1 o la presión arterial en la misma app que la comida',
       'te gusta una comunidad con amigos y grupos de apoyo',
-      'necesitas coreano, polaco o portugués en la app',
+      'necesitas polaco o portugués en la app',
     ],
     nutree: [
       'quieres un presupuesto semanal que reequilibre los días que te quedan tras un día de exceso',

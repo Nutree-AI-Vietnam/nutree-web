@@ -33,8 +33,8 @@ export const LOSE_IT_VI: ComparePageCopy = {
       sourceIds: ['how-it-works', 'app-store'],
     },
     {
-      title: 'Nhiều ngôn ngữ ứng dụng hơn',
-      text: 'Trang App Store của họ nêu tiếng Hàn, Ba Lan và Bồ Đào Nha mà Nutree không có. Tiếng Việt không nằm trong số ngôn ngữ của họ.',
+      title: 'Tiếng Ba Lan và Bồ Đào Nha trong ứng dụng',
+      text: 'Trang App Store của họ nêu tiếng Ba Lan và Bồ Đào Nha mà Nutree không có. Tiếng Việt không nằm trong số ngôn ngữ của họ.',
       sourceIds: ['app-store'],
     },
   ],
@@ -43,7 +43,7 @@ export const LOSE_IT_VI: ComparePageCopy = {
       'muốn bắt đầu với gói cơ bản rồi mới nâng lên gói trả phí',
       'theo dõi nhịn ăn, thuốc GLP-1 hoặc huyết áp ngay trong ứng dụng ghi ăn uống',
       'thích một cộng đồng có bạn bè và nhóm hỗ trợ',
-      'cần tiếng Hàn, Ba Lan hoặc Bồ Đào Nha trong ứng dụng',
+      'cần tiếng Ba Lan hoặc Bồ Đào Nha trong ứng dụng',
     ],
     nutree: [
       'muốn ngân sách theo tuần tự cân bằng lại những ngày còn lại sau một ngày ăn lệch',

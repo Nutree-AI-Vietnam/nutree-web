@@ -25,7 +25,11 @@ function CaloriesBurnedClusterLinks({ language }: { language: CaloriesBurnedRefe
         <Link href="/en/calorie-deficit-calculator" className={clusterLinkClass}>
           calorie deficit calculator
         </Link>{' '}
-        for a target at a chosen pace.
+        for a target at a chosen pace. If you are choosing a logging app, see the{' '}
+        <Link href="/en/compare/myfitnesspal-alternative" className={clusterLinkClass}>
+          side-by-side calorie app comparison
+        </Link>
+        .
       </p>
     );
   }

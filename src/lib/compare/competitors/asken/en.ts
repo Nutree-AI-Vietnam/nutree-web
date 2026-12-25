@@ -72,7 +72,7 @@ export const ASKEN_EN: ComparePageCopy = {
     {
       question: 'Can I use Nutree if I read Japanese?',
       answer:
-        'Yes: Nutree’s app is available in Japanese along with English, Vietnamese, Spanish, French, German and Simplified Chinese. Unlike asken, Nutree’s own pages say nothing about dietitian-supervised advice; it has an AI assistant instead. Ask a doctor or dietitian before changing your diet if you are pregnant, under 18, ill or have had an eating disorder.',
+        'Yes: Nutree’s app is available in 16 languages, including Japanese, English, Vietnamese, Spanish, French, German, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, Burmese and Arabic. Unlike asken, Nutree’s own pages say nothing about dietitian-supervised advice; it has an AI assistant instead. Ask a doctor or dietitian before changing your diet if you are pregnant, under 18, ill or have had an eating disorder.',
     },
   ],
   trademark: 'あすけん (asken) is a trademark of its owner. Nutree is not affiliated with or endorsed by あすけん (asken).',

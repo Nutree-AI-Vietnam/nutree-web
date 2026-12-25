@@ -15,17 +15,31 @@ export function ProteinCalculatorPage({ language }: { language: HomeLanguage }) 
       copy={PROTEIN_COPY[language]}
       sources={PROTEIN_SOURCES}
       extra={
-        article && (
+        language === 'en' ? (
           <p className="mt-10 text-base leading-relaxed text-muted">
-            {article.intro}{' '}
+            Once you have a daily protein range, logging is the next step. The{' '}
             <Link
-              href={article.href}
+              href="/en/compare/myfitnesspal-alternative"
               className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2"
             >
-              {article.anchor}
-            </Link>
-            .
+              side-by-side calorie app comparison
+            </Link>{' '}
+            sets photo logging, macros and a weekly budget next to another tracker, and says where that tracker is
+            stronger.
           </p>
+        ) : (
+          article && (
+            <p className="mt-10 text-base leading-relaxed text-muted">
+              {article.intro}{' '}
+              <Link
+                href={article.href}
+                className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2"
+              >
+                {article.anchor}
+              </Link>
+              .
+            </p>
+          )
         )
       }
       afterTool={showsProteinReferenceTable(language) ? <ProteinReferenceTable language={language} /> : null}

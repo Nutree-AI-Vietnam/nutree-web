@@ -23,8 +23,8 @@ export const CAL_AI_EN: ComparePageCopy = {
       sourceIds: ['app-store'],
     },
     {
-      title: 'More app languages',
-      text: 'Its App Store listing names fifteen languages, including Arabic, Hindi, Italian, Korean, Portuguese and Russian besides English, Japanese and Chinese. Nutree runs in seven; if yours is not among them, Cal AI may be the one that works for you. Vietnamese is not on its list.',
+      title: 'Languages Nutree does not list',
+      text: 'Its App Store listing names fifteen languages, including Hindi, Italian, Portuguese, Dutch, Azerbaijani and Romanian besides English, Japanese, Chinese, Arabic, Korean and Russian. Nutree runs in 16; if yours is Hindi, Italian or Portuguese, Cal AI may be the one that works for you. Vietnamese is not on its list.',
       sourceIds: ['app-store'],
     },
     {
@@ -36,7 +36,7 @@ export const CAL_AI_EN: ComparePageCopy = {
   suits: {
     competitor: [
       'want a short, photo-first routine without much else around it',
-      'need an app language that Nutree does not list, such as Korean, Italian or Portuguese',
+      'need an app language that Nutree does not list, such as Hindi, Italian or Portuguese',
       'add your own foods and recipes and want the app to remember frequent meals',
       'like to try an app through a trial before deciding',
     ],
@@ -67,7 +67,7 @@ export const CAL_AI_EN: ComparePageCopy = {
     {
       question: 'Which languages do Cal AI and Nutree support?',
       answer:
-        'Nutree runs in English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese. Cal AI’s App Store listing names fifteen languages, including English, Spanish, French, German, Japanese and Chinese, plus Arabic, Hindi, Italian, Korean, Portuguese and others, but not Vietnamese.',
+        'Nutree runs in 16 languages: English, Vietnamese, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, Burmese and Arabic. Cal AI’s App Store listing names fifteen languages, including English, Spanish, French, German, Japanese, Chinese, Arabic, Korean and Russian, plus Hindi, Italian, Portuguese and others, but not Vietnamese.',
     },
   ],
   trademark: 'Cal AI is a trademark of its owner. Nutree is not affiliated with or endorsed by Cal AI.',

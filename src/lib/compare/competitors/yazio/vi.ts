@@ -34,7 +34,7 @@ export const YAZIO_VI: ComparePageCopy = {
     },
     {
       title: 'Nhiều ngôn ngữ ứng dụng hơn',
-      text: 'Trang App Store của Yazio liệt kê một danh sách ngôn ngữ dài, gồm tiếng Ý, Hà Lan, Ba Lan, Bồ Đào Nha, Hàn và Thổ Nhĩ Kỳ. Tiếng Việt không nằm trong số đó.',
+      text: 'Trang App Store của Yazio liệt kê một danh sách ngôn ngữ dài, gồm tiếng Ý, Hà Lan, Ba Lan, Bồ Đào Nha, Đan Mạch và Thổ Nhĩ Kỳ. Tiếng Việt không nằm trong số đó.',
       sourceIds: ['app-store'],
     },
     {
@@ -72,7 +72,7 @@ export const YAZIO_VI: ComparePageCopy = {
     {
       question: 'Hai ứng dụng hỗ trợ những ngôn ngữ nào?',
       answer:
-        'Nutree chạy bằng tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Trang App Store của Yazio nêu tiếng Anh, Tây Ban Nha, Pháp, Đức, Nhật và Trung nhưng không có tiếng Việt, cùng nhiều ngôn ngữ khác như Ý, Hà Lan, Ba Lan và Thổ Nhĩ Kỳ.',
+        'Nutree chạy bằng 16 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật, Trung giản thể, Trung phồn thể, Hàn, Thái, Indonesia, Mã Lai, Nga, Khmer, Miến Điện và Ả Rập. Trang App Store của Yazio nêu tiếng Anh, Tây Ban Nha, Pháp, Đức, Nhật, Trung và Hàn nhưng không có tiếng Việt, cùng nhiều ngôn ngữ khác như Ý, Hà Lan, Ba Lan và Thổ Nhĩ Kỳ.',
     },
     {
       question: 'Có bắt đầu dùng Yazio mà chưa phải trả tiền được không, còn Nutree thì sao?',

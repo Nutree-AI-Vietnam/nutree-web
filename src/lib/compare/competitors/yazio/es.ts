@@ -34,7 +34,7 @@ export const YAZIO_ES: ComparePageCopy = {
     },
     {
       title: 'Más idiomas de la app',
-      text: 'Su ficha de App Store enumera una lista larga de idiomas, entre ellos italiano, neerlandés, polaco, portugués, coreano y turco. El vietnamita no está entre ellos.',
+      text: 'Su ficha de App Store enumera una lista larga de idiomas, entre ellos italiano, neerlandés, polaco, portugués, danés y turco. El vietnamita no está entre ellos.',
       sourceIds: ['app-store'],
     },
     {
@@ -72,7 +72,7 @@ export const YAZIO_ES: ComparePageCopy = {
     {
       question: '¿Qué idiomas admiten las dos apps?',
       answer:
-        'Nutree funciona en inglés, vietnamita, español, francés, alemán, japonés y chino simplificado. La ficha de App Store de Yazio nombra inglés, español, francés, alemán, japonés y chino pero no vietnamita, además de muchos otros como italiano, neerlandés, polaco y turco.',
+        'Nutree funciona en 16 idiomas: inglés, vietnamita, español, francés, alemán, japonés, chino simplificado, chino tradicional, coreano, tailandés, indonesio, malayo, ruso, jemer, birmano y árabe. La ficha de App Store de Yazio nombra inglés, español, francés, alemán, japonés, chino y coreano pero no vietnamita, además de muchos otros como italiano, neerlandés, polaco y turco.',
     },
     {
       question: '¿Puedo empezar con Yazio sin pagar, y con Nutree?',

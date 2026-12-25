@@ -34,7 +34,7 @@ export const YAZIO_DE: ComparePageCopy = {
     },
     {
       title: 'Mehr App-Sprachen',
-      text: 'Der App-Store-Eintrag nennt eine lange Liste von Sprachen, darunter Italienisch, Niederländisch, Polnisch, Portugiesisch, Koreanisch und Türkisch. Vietnamesisch gehört nicht dazu.',
+      text: 'Der App-Store-Eintrag nennt eine lange Liste von Sprachen, darunter Italienisch, Niederländisch, Polnisch, Portugiesisch, Dänisch und Türkisch. Vietnamesisch gehört nicht dazu.',
       sourceIds: ['app-store'],
     },
     {
@@ -72,7 +72,7 @@ export const YAZIO_DE: ComparePageCopy = {
     {
       question: 'Welche Sprachen unterstützen die beiden Apps?',
       answer:
-        'Nutree läuft auf Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch und in vereinfachtem Chinesisch. Der App-Store-Eintrag von Yazio nennt Englisch, Spanisch, Französisch, Deutsch, Japanisch und Chinesisch, aber nicht Vietnamesisch, dazu viele weitere wie Italienisch, Niederländisch, Polnisch und Türkisch.',
+        'Nutree läuft in 16 Sprachen: Englisch, Vietnamesisch, Spanisch, Französisch, Deutsch, Japanisch, vereinfachtes Chinesisch, traditionelles Chinesisch, Koreanisch, Thai, Indonesisch, Malaiisch, Russisch, Khmer, Birmanisch und Arabisch. Der App-Store-Eintrag von Yazio nennt Englisch, Spanisch, Französisch, Deutsch, Japanisch, Chinesisch und Koreanisch, aber nicht Vietnamesisch, dazu viele weitere wie Italienisch, Niederländisch, Polnisch und Türkisch.',
     },
     {
       question: 'Kann ich mit Yazio ohne Bezahlen starten, und mit Nutree?',
