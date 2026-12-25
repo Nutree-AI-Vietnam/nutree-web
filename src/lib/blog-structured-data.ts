@@ -2,6 +2,7 @@ import { getCategoryPath, getTranslations, toIsoDateTime, type BlogPost } from '
 import type { BlogCategory } from './blog-categories';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from './blog-locales';
 import { SITE_CONFIG } from './constants';
+import { editorialPath } from './editorial-paths';
 import { DEFAULT_OG_IMAGE } from './seo';
 import { ORGANIZATION_ID, ORGANIZATION_LOGO, WEBSITE_ID, organization, website } from './structured-data';
 
@@ -141,6 +142,7 @@ export function getPostStructuredData(post: BlogPost) {
         },
         inLanguage: BLOG_LOCALES[post.locale].htmlLang,
         articleSection: post.category.label,
+        publishingPrinciples: absoluteUrl(editorialPath(post.locale)),
         // A word count means words, so a language counted in characters leaves it out.
         ...(BLOG_LOCALES[post.locale].readingSpeed.unit === 'words' && { wordCount: post.wordCount }),
         ...(post.tags.length > 0 && { keywords: post.tags.join(', ') }),

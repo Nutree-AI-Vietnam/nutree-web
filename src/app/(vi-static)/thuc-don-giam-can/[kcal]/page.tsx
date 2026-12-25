@@ -6,6 +6,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { buildMealPlan, MEAL_PLAN_PATH } from '@/lib/meal-plan';
 import { MEAL_PLAN_COPY } from '@/lib/meal-plan-content';
 import {
+  MEAL_PLAN_PRESET_GUIDES,
   MEAL_PLAN_PRESETS,
   mealPlanPresetPath,
   mealPlanPresetSlug,
@@ -43,6 +44,7 @@ export default async function MealPlanPresetPage({ params }: { params: Promise<{
 
   const formattedTarget = target.toLocaleString('vi-VN');
   const formattedTotal = plan.total.toLocaleString('vi-VN');
+  const guide = MEAL_PLAN_PRESET_GUIDES[target];
   const url = `${SITE_CONFIG.url}${mealPlanPresetPath(target)}`;
   const faq = [
     {
@@ -172,6 +174,24 @@ export default async function MealPlanPresetPage({ params }: { params: Promise<{
             </Link>
           </div>
         </div>
+
+        <section className="mt-12 max-w-3xl rounded-3xl border border-primary-forest/10 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="font-display text-2xl font-bold text-foreground">
+            Ai phù hợp với mức {formattedTarget} calo và lưu ý khi áp dụng
+          </h2>
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted">
+            <p>
+              <strong className="text-foreground">Đối tượng thường phù hợp:</strong> {guide.whoFits}
+            </p>
+            <p>
+              <strong className="text-foreground">Trọng tâm dinh dưỡng ở mốc {formattedTarget} kcal:</strong>{' '}
+              {guide.focusTip}
+            </p>
+            <p>
+              <strong className="text-foreground">Cách điều chỉnh linh hoạt:</strong> {guide.swapTip}
+            </p>
+          </div>
+        </section>
 
         <section className="mt-12 max-w-3xl">
           <h2 className="font-display text-2xl font-bold text-foreground">Xem các mức calo phổ biến khác</h2>

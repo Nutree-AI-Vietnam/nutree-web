@@ -35,6 +35,21 @@ export const organization = {
     addressLocality: 'Cần Thơ',
     addressCountry: 'VN',
   },
+  publishingPrinciples: `${SITE_CONFIG.url}/chinh-sach-bien-tap`,
+  knowsAbout: [
+    'Nutrition',
+    'Calorie counting',
+    'Total Daily Energy Expenditure (TDEE)',
+    'Macronutrients',
+    'Vietnamese food nutrition',
+    'Sleep cycles',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: LEGAL_COMPANY.email,
+    url: `${SITE_CONFIG.url}/contact`,
+  },
   sameAs: [SITE_CONFIG.social.tiktok, SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
 };
 
