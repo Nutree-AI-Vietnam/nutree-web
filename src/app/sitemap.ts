@@ -108,6 +108,8 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: AFFILIATE_PATH.vi, changeFrequency: 'monthly', priority: 0.6 },
   { path: AFFILIATE_PATH.en, changeFrequency: 'monthly', priority: 0.6 },
   { path: AFFILIATE_PATH.es, changeFrequency: 'monthly', priority: 0.6 },
+  { path: AFFILIATE_PATH.id, changeFrequency: 'monthly', priority: 0.6 },
+  { path: AFFILIATE_PATH.th, changeFrequency: 'monthly', priority: 0.6 },
   { path: EDITORIAL_PATH.vi, changeFrequency: 'yearly', priority: 0.4 },
   { path: EDITORIAL_PATH.en, changeFrequency: 'yearly', priority: 0.4 },
   { path: EDITORIAL_PATH.es, changeFrequency: 'yearly', priority: 0.4 },

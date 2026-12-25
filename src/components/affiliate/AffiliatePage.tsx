@@ -1,4 +1,5 @@
 import { AffiliateApplyForm } from '@/components/affiliate/AffiliateApplyForm';
+import { AffiliateCommissionVisual } from '@/components/affiliate/AffiliateCommissionVisual';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AFFILIATE_COPY, type AffiliateLanguage, affiliateStructuredData } from '@/lib/affiliate-content';
 import { SITE_CONFIG } from '@/lib/constants';
@@ -47,6 +48,8 @@ export function AffiliatePage({ language }: { language: AffiliateLanguage }) {
             ))}
           </ol>
         </section>
+
+        <AffiliateCommissionVisual copy={copy} />
 
         <section className="mt-10">
           <h2 className="font-display text-2xl font-bold text-foreground">{copy.appTitle}</h2>

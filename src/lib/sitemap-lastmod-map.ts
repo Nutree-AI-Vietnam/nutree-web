@@ -8,7 +8,7 @@
 export const SITEMAP_FILE_DATES: Record<string, string> = {
   "src/app/(vi)/research/research-content.ts": "2026-12-02",
   "src/lib/about-content.ts": "2026-12-23",
-  "src/lib/affiliate-content.ts": "2026-12-24",
+  "src/lib/affiliate-content.ts": "2026-12-25",
   "src/lib/bmi-content.ts": "2026-12-11",
   "src/lib/bmr-content.ts": "2026-12-11",
   "src/lib/body-fat-content.ts": "2026-12-11",
