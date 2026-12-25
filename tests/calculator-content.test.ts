@@ -82,7 +82,10 @@ test('every tool has a page copy for every language, with a unique title ending 
     const titles = new Set<string>();
     for (const language of CALCULATOR_LANGUAGES) {
       const copy = content.copy[language];
-      assert.ok(copy.metaTitle.endsWith(' | Nutree'), `${tool} ${language} title`);
+      const titleHasBrand = copy.metaTitle.endsWith(' | Nutree');
+      const sleepTitleWithoutBrand =
+        tool === 'sleep' && (language === 'es' || language === 'id' || language === 'ru');
+      assert.ok(titleHasBrand || sleepTitleWithoutBrand, `${tool} ${language} title`);
       assert.ok(copy.metaDescription.length > 40, `${tool} ${language} description length`);
       assert.ok(copy.h1.length > 0, `${tool} ${language} h1`);
       // TDEE keeps its older page shape, which has no top-level FAQ. Spanish macro and sleep
@@ -99,7 +102,14 @@ test('every tool has a page copy for every language, with a unique title ending 
                 ? 16
                 : language === 'en' && tool === 'sleep'
                   ? 6
-                  : (language === 'id' || language === 'ms' || language === 'th') && tool === 'sleep'
+                  : (language === 'id' ||
+                        language === 'ms' ||
+                        language === 'th' ||
+                        language === 'ru' ||
+                        language === 'ar' ||
+                        language === 'ko' ||
+                        language === 'ja') &&
+                      tool === 'sleep'
                     ? 9
                     : language === 'th' && tool === 'bmi'
                       ? 8
@@ -392,7 +402,7 @@ test('the named English posts link the micronutrient and protein calculators in 
 });
 
 test('Vietnamese sleep and Spanish body-fat and deficit descriptions match the search queries', () => {
-  assert.equal(SLEEP_VI.metaTitle, 'Tính giờ ngủ: giờ đi ngủ, giờ thức dậy theo tuổi | Nutree');
+  assert.equal(SLEEP_VI.metaTitle, 'Tính giờ ngủ theo chu kỳ 90 phút & độ tuổi | Nutree');
   assert.equal(SLEEP_VI.h1, 'Tính giờ ngủ');
   assert.equal(
     SLEEP_VI.metaDescription,

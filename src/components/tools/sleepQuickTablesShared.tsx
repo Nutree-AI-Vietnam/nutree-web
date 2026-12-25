@@ -32,6 +32,8 @@ export interface SleepQuickTablesCopy {
   formatAgeHours: (group: AgeGroup) => string;
   footnote: string;
   sleepCopy: SleepCopy;
+  /** Arabic tables set this so columns follow RTL and clock values stay left-to-right. */
+  dir?: 'rtl';
 }
 
 export function recommendedHoursFromAasm(
@@ -71,6 +73,7 @@ function ScheduleTable({
   labels,
   columns,
   mode,
+  rtl,
 }: {
   caption: string;
   rowHeader: string;
@@ -78,18 +81,31 @@ function ScheduleTable({
   labels: Record<string, string>;
   columns: readonly [string, string, string, string];
   mode: SleepMode;
+  rtl: boolean;
 }) {
+  const tableClass = rtl
+    ? 'w-full min-w-[36rem] border-collapse text-start text-sm'
+    : 'w-full min-w-[36rem] border-collapse text-left text-sm';
+  const captionClass = rtl
+    ? 'px-4 py-3 text-start text-base font-semibold text-foreground'
+    : 'px-4 py-3 text-left text-base font-semibold text-foreground';
+  const colClass = rtl
+    ? 'px-4 py-3 text-start font-semibold text-foreground'
+    : 'px-4 py-3 font-semibold text-foreground';
+  const rowClass = rtl
+    ? 'px-4 py-3 text-start font-semibold text-foreground'
+    : 'px-4 py-3 text-left font-semibold text-foreground';
   return (
     <div className="mt-6 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white">
-      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-        <caption className="px-4 py-3 text-left text-base font-semibold text-foreground">{caption}</caption>
+      <table dir={rtl ? 'rtl' : undefined} className={tableClass}>
+        <caption className={captionClass}>{caption}</caption>
         <thead className="bg-primary-forest/[0.04]">
           <tr>
-            <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+            <th scope="col" className={colClass}>
               {rowHeader}
             </th>
             {columns.map((column) => (
-              <th key={column} scope="col" className="px-4 py-3 font-semibold text-foreground">
+              <th key={column} scope="col" className={colClass}>
                 {column}
               </th>
             ))}
@@ -98,11 +114,15 @@ function ScheduleTable({
         <tbody>
           {clocks.map((clock) => (
             <tr key={clock} className="border-t border-primary-forest/10">
-              <th scope="row" className="px-4 py-3 text-left font-semibold text-foreground">
-                {labels[clock]}
+              <th scope="row" className={rowClass}>
+                {rtl ? <bdi dir="ltr">{labels[clock]}</bdi> : labels[clock]}
               </th>
               {scheduleTimes(mode, clock).map((time, index) => (
-                <td key={`${clock}-${columns[index]}`} className="px-4 py-3 tabular-nums text-muted">
+                <td
+                  key={`${clock}-${columns[index]}`}
+                  dir={rtl ? 'ltr' : undefined}
+                  className="px-4 py-3 tabular-nums text-muted"
+                >
                   {time}
                 </td>
               ))}
@@ -114,17 +134,29 @@ function ScheduleTable({
   );
 }
 
-function AgeTable({ copy }: { copy: SleepQuickTablesCopy }) {
+function AgeTable({ copy, rtl }: { copy: SleepQuickTablesCopy; rtl: boolean }) {
+  const tableClass = rtl
+    ? 'w-full min-w-[28rem] border-collapse text-start text-sm'
+    : 'w-full min-w-[28rem] border-collapse text-left text-sm';
+  const captionClass = rtl
+    ? 'px-4 py-3 text-start text-base font-semibold text-foreground'
+    : 'px-4 py-3 text-left text-base font-semibold text-foreground';
+  const colClass = rtl
+    ? 'px-4 py-3 text-start font-semibold text-foreground'
+    : 'px-4 py-3 font-semibold text-foreground';
+  const rowClass = rtl
+    ? 'px-4 py-3 text-start font-semibold text-foreground'
+    : 'px-4 py-3 text-left font-semibold text-foreground';
   return (
     <div className="mt-6 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white">
-      <table className="w-full min-w-[28rem] border-collapse text-left text-sm">
-        <caption className="px-4 py-3 text-left text-base font-semibold text-foreground">{copy.ageCaption}</caption>
+      <table dir={rtl ? 'rtl' : undefined} className={tableClass}>
+        <caption className={captionClass}>{copy.ageCaption}</caption>
         <thead className="bg-primary-forest/[0.04]">
           <tr>
-            <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+            <th scope="col" className={colClass}>
               {copy.ageGroupHeader}
             </th>
-            <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+            <th scope="col" className={colClass}>
               {copy.ageHoursHeader}
             </th>
           </tr>
@@ -132,7 +164,7 @@ function AgeTable({ copy }: { copy: SleepQuickTablesCopy }) {
         <tbody>
           {AGE_GROUPS.map((group) => (
             <tr key={group} className="border-t border-primary-forest/10">
-              <th scope="row" className="px-4 py-3 text-left font-semibold text-foreground">
+              <th scope="row" className={rowClass}>
                 {copy.sleepCopy.form.ageGroups[group].label}
               </th>
               <td className="px-4 py-3 text-muted">{copy.formatAgeHours(group)}</td>
@@ -146,8 +178,9 @@ function AgeTable({ copy }: { copy: SleepQuickTablesCopy }) {
 
 /** Shared 24-hour bedtime, wake-up, and AASM tables for one locale. */
 export function SleepQuickTables({ copy }: { copy: SleepQuickTablesCopy }) {
+  const rtl = copy.dir === 'rtl';
   return (
-    <section className="mt-10 min-w-0">
+    <section className="mt-10 min-w-0" dir={rtl ? 'rtl' : undefined}>
       <h2 id={copy.headingId} className={headingClass}>
         {copy.heading}
       </h2>
@@ -159,6 +192,7 @@ export function SleepQuickTables({ copy }: { copy: SleepQuickTablesCopy }) {
         labels={copy.bedLabels}
         columns={copy.columns}
         mode="bed"
+        rtl={rtl}
       />
       <ScheduleTable
         caption={copy.wakeCaption}
@@ -167,8 +201,9 @@ export function SleepQuickTables({ copy }: { copy: SleepQuickTablesCopy }) {
         labels={copy.wakeLabels}
         columns={copy.columns}
         mode="wake"
+        rtl={rtl}
       />
-      <AgeTable copy={copy} />
+      <AgeTable copy={copy} rtl={rtl} />
       <p className="mt-4 text-base leading-relaxed text-muted">{copy.footnote}</p>
     </section>
   );
