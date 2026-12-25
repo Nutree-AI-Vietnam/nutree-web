@@ -84,6 +84,8 @@ Source: "The complete 20-prompt SEO campaign process with Claude Opus 5.5" (X po
 
 ## The daily content routine
 
+The Claude Cloud Routine "Daily SEO" (`nutree-seo-daily`) was retired on 2026-12-25; see `docs/seo/daily-job-cloud.md`.
+
 The "Nutree SEO" scheduled task runs every day at 09:00 Vietnam time from the Claude desktop app
 (task id `nutree-seo-daily`; it replaced the "Nutree - SEM" cloud routine on 2026-12-02, which had
 published nothing since 2026-11-08). It reads this file, `site-context.md`, `seo-roadmap.md` and

@@ -1,6 +1,6 @@
 # Nutree Content Pillars & Writing Playbook
 
-Mandatory strategy and craft guide for every content agent (daily cloud routine `nutree-seo-daily`, Claude Code, Antigravity, Codex, and human writers). Read this alongside `seo-process.md`, `site-context.md`, `seo-roadmap.md`, and `content/blog/README.md` before choosing a topic or drafting any post.
+Mandatory strategy and craft guide for every content agent (daily cloud routine `nutree-seo-daily`, Claude Code, Antigravity, Codex, and human writers). Read this alongside `seo-process.md`, `site-context.md`, `seo-roadmap.md`, and `content/blog/README.md` before choosing a topic or drafting any post. The Claude Cloud Routine "Daily SEO" (`nutree-seo-daily`) was retired on 2026-12-25; see `docs/seo/daily-job-cloud.md`.
 
 ---
 
