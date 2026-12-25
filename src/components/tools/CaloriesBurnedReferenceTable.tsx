@@ -34,9 +34,39 @@ const COPY = {
     source:
       'Valores MET: 2024 Adult Compendium of Physical Activities (Herrmann et al., 2024).',
   },
+  th: {
+    headingId: 'calories-burned-table',
+    heading: 'แคลอรี่ที่เผาผลาญใน 30 นาที ตามกิจกรรมและน้ำหนักตัว',
+    caption: 'แคลอรี่ที่เผาผลาญใน 30 นาที ตามกิจกรรมและน้ำหนักตัว',
+    activity: 'กิจกรรม',
+    met: 'MET',
+    source: 'ค่า MET: 2024 Adult Compendium of Physical Activities (Herrmann et al., 2024).',
+  },
+  id: {
+    headingId: 'calories-burned-table',
+    heading: 'Kalori terbakar dalam 30 menit menurut aktivitas dan berat badan',
+    caption: 'Kalori terbakar dalam 30 menit menurut aktivitas dan berat badan',
+    activity: 'Aktivitas',
+    met: 'MET',
+    source: 'Nilai MET: 2024 Adult Compendium of Physical Activities (Herrmann et al., 2024).',
+  },
+  ms: {
+    headingId: 'calories-burned-table',
+    heading: 'Kalori terbakar dalam 30 minit mengikut aktiviti dan berat badan',
+    caption: 'Kalori terbakar dalam 30 minit mengikut aktiviti dan berat badan',
+    activity: 'Aktiviti',
+    met: 'MET',
+    source: 'Nilai MET: 2024 Adult Compendium of Physical Activities (Herrmann et al., 2024).',
+  },
 } as const;
 
 export type CaloriesBurnedReferenceLanguage = keyof typeof COPY;
+
+export function showsCaloriesBurnedReferenceTable(
+  language: string,
+): language is CaloriesBurnedReferenceLanguage {
+  return language in COPY;
+}
 
 function sessionKcal(activity: ActivityId, weightKg: number): number {
   const result = calculateCaloriesBurned({ weightKg, activity, minutes: REFERENCE_MINUTES });
@@ -48,10 +78,19 @@ function opener(language: CaloriesBurnedReferenceLanguage, figures: { brisk: num
   if (language === 'en') {
     return `Calories use the 2024 Adult Compendium MET formula: kcal = MET × weight in kg × hours. At 70 kg for 30 minutes, brisk walking is ${figures.brisk} kcal, moderate running is ${figures.running} kcal and Hatha yoga is ${figures.yoga} kcal. Figures are gross energy spent, including resting calories.`;
   }
-  return `Las calorías usan la fórmula MET del 2024 Adult Compendium: kcal = MET × peso en kg × horas. Con 70 kg durante 30 minutos, caminar a paso rápido son ${figures.brisk} kcal, correr a ritmo moderado ${figures.running} kcal y el yoga hatha ${figures.yoga} kcal. Las cifras son gasto bruto, incluidas las calorías de reposo.`;
+  if (language === 'es') {
+    return `Las calorías usan la fórmula MET del 2024 Adult Compendium: kcal = MET × peso en kg × horas. Con 70 kg durante 30 minutos, caminar a paso rápido son ${figures.brisk} kcal, correr a ritmo moderado ${figures.running} kcal y el yoga hatha ${figures.yoga} kcal. Las cifras son gasto bruto, incluidas las calorías de reposo.`;
+  }
+  if (language === 'th') {
+    return `แคลอรี่ในตารางใช้สูตร MET ของ 2024 Adult Compendium: kcal = MET × น้ำหนักตัวเป็น kg × เวลาเป็นชั่วโมง ที่น้ำหนัก 70 kg เป็นเวลา 30 นาที การเดินเร็วได้ ${figures.brisk} kcal การวิ่งจังหวะปานกลางได้ ${figures.running} kcal และโยคะหฐะได้ ${figures.yoga} kcal ตัวเลขนี้เป็นพลังงานรวม รวมแคลอรี่ที่ใช้ขณะพัก`;
+  }
+  if (language === 'id') {
+    return `Kalori dihitung dengan rumus MET dari 2024 Adult Compendium: kcal = MET × berat dalam kg × jam. Pada berat 70 kg selama 30 menit, jalan cepat menghasilkan ${figures.brisk} kcal, lari dengan tempo sedang ${figures.running} kcal, dan yoga Hatha ${figures.yoga} kcal. Angka ini adalah energi bruto, sudah termasuk kalori saat istirahat.`;
+  }
+  return `Kalori dikira dengan formula MET daripada 2024 Adult Compendium: kcal = MET × berat dalam kg × jam. Pada 70 kg selama 30 minit, berjalan pantas ialah ${figures.brisk} kcal, berlari pada kadar sederhana ${figures.running} kcal dan yoga Hatha ${figures.yoga} kcal. Angka ini ialah tenaga kasar, termasuk kalori semasa rehat.`;
 }
 
-/** Answer-first 30-minute table for the English and Spanish calories-burned calculators. */
+/** Answer-first 30-minute table for calories-burned calculators that publish this reference. */
 export function CaloriesBurnedReferenceTable({ language }: { language: CaloriesBurnedReferenceLanguage }) {
   const copy = COPY[language];
   const activities = CALORIES_BURNED_COPY[language].activities;
