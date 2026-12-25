@@ -19,8 +19,8 @@ export type SpinTier = keyof typeof SPIN_CODES;
 
 export interface WheelVoucher {
   code: string;
-  /** What the code opens in the app: the yearly plan at this price. */
-  price: string;
+  /** What the code opens in the app: the yearly plan, at this store's price. */
+  price: { readonly ios: string; readonly android: string };
   tier: SpinTier;
 }
 
@@ -55,13 +55,13 @@ export const SPIN_COUNT_KEY = 'nutree_lucky_wheel_spin_count';
 
 const YEAR_399: WheelVoucher = {
   code: SPIN_CODES.first,
-  price: '399.000đ',
+  price: { ios: '399.000đ', android: '359.000đ' },
   tier: 'first',
 };
 
 const YEAR_299: WheelVoucher = {
   code: SPIN_CODES.second,
-  price: '299.000đ',
+  price: { ios: '299.000đ', android: '269.000đ' },
   tier: 'second',
 };
 
@@ -96,6 +96,21 @@ export const DISH_WHEEL: WheelSet = {
     dish('com-chien', 'Cơm chiên', YEAR_299),
   ],
 };
+
+/** Google Play sells the same plans for less than the App Store, so the page names the phone's own price. */
+export type WheelDevice = 'ios' | 'android' | 'other';
+
+export function deviceFromUserAgent(userAgent: string): WheelDevice {
+  if (/android/i.test(userAgent)) return 'android';
+  return /iphone|ipad|ipod/i.test(userAgent) ? 'ios' : 'other';
+}
+
+/** The price to show, plus the other store's price when we can't tell which phone it will be. */
+export function priceFor(voucher: WheelVoucher, device: WheelDevice): { price: string; note?: string } {
+  if (device === 'android') return { price: voucher.price.android };
+  if (device === 'ios') return { price: voucher.price.ios };
+  return { price: voucher.price.ios, note: `Giá trên iPhone. Trên Android là ${voucher.price.android}.` };
+}
 
 export function wheelAppLink(code: string): string {
   return `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`;
