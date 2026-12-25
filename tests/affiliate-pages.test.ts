@@ -171,6 +171,15 @@ test('five affiliate locales render the commission visual with 30%', () => {
   }
 });
 
+test('non-Vietnamese example leads name the Vietnam website price in VND', () => {
+  for (const language of ['en', 'es', 'id', 'th'] as const) {
+    const lead = AFFILIATE_COPY[language].exampleLead;
+    assert.equal(lead.includes('VND'), true, `${language} example lead mentions VND`);
+    assert.equal(lead.includes(AFFILIATE_EXAMPLE_PLAN_PRICE), true, `${language} example lead cites plan price`);
+  }
+  assert.equal(AFFILIATE_COPY.vi.exampleLead.includes('VND'), false);
+});
+
 test('affiliate copy states the 30% recurring commission in every locale', () => {
   const required: Record<(typeof AFFILIATE_LANGUAGES)[number], string[]> = {
     vi: ['30%', '30% doanh thu định kỳ (recurring rev-share)'],

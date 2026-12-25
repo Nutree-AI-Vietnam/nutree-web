@@ -315,11 +315,11 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'The creator earns 30% of every renewal payment for as long as that subscriber stays subscribed.',
     ],
     exampleLabel: 'Illustrative example',
-    exampleLead: `The Nutree yearly plan on this website is listed at ${AFFILIATE_EXAMPLE_PLAN_PRICE} per renewal period. This figure comes from the website checkout price, and it is not a promised income.`,
+    exampleLead: `The Nutree yearly plan on our Vietnam website is listed at ${AFFILIATE_EXAMPLE_PLAN_PRICE} (VND) per renewal period. This example uses that checkout price and is not a promised income.`,
     exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} for each yearly renewal of one subscriber.`,
     exampleTen: `10 subscribers × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} per yearly renewal period, if all 10 renew.`,
     exampleDisclaimer:
-      'Actual prices vary by store, country, and taxes. Final terms are confirmed at onboarding.',
+      'Prices in other countries and app stores differ, and taxes can change the amount charged. Commission is 30% of what the subscriber actually pays. Final terms are confirmed at onboarding.',
     faqTitle: 'Frequently asked questions',
     faq: [
       {
@@ -437,11 +437,11 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'El creador recibe el 30% de cada renovación mientras esa persona siga suscrita.',
     ],
     exampleLabel: 'Ejemplo ilustrativo',
-    exampleLead: `El plan anual de Nutree en este sitio figura a ${AFFILIATE_EXAMPLE_PLAN_PRICE} por periodo de renovación. La cifra sale del precio de pago publicado en el sitio y no es un ingreso prometido.`,
+    exampleLead: `El plan anual de Nutree en nuestro sitio web de Vietnam figura a ${AFFILIATE_EXAMPLE_PLAN_PRICE} (VND) por periodo de renovación. Este ejemplo usa ese precio de pago y no es un ingreso prometido.`,
     exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} por cada renovación anual de un suscriptor.`,
     exampleTen: `10 suscriptores × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} por cada periodo de renovación anual, si los 10 renuevan.`,
     exampleDisclaimer:
-      'Los precios reales varían según la tienda, el país y los impuestos. Las condiciones finales se confirman al incorporarte.',
+      'Los precios en otros países y en las tiendas de aplicaciones son distintos, y los impuestos pueden cambiar el importe cobrado. La comisión es el 30% de lo que realmente paga el suscriptor. Las condiciones finales se confirman al incorporarte.',
     faqTitle: 'Preguntas frecuentes',
     faq: [
       {
@@ -559,11 +559,11 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'Kreator mendapat 30% dari setiap pembayaran perpanjangan selama pelanggan itu tetap berlangganan.',
     ],
     exampleLabel: 'Contoh ilustratif',
-    exampleLead: `Paket tahunan Nutree di situs ini tercantum ${AFFILIATE_EXAMPLE_PLAN_PRICE} per periode perpanjangan. Angka ini diambil dari harga checkout di situs, dan bukan janji penghasilan.`,
+    exampleLead: `Paket tahunan Nutree di situs web Vietnam kami tercantum ${AFFILIATE_EXAMPLE_PLAN_PRICE} (VND) per periode perpanjangan. Contoh ini memakai harga checkout itu dan bukan janji penghasilan.`,
     exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} untuk setiap perpanjangan tahunan satu pelanggan.`,
     exampleTen: `10 pelanggan × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} per periode perpanjangan tahunan, jika ke-10 pelanggan itu memperpanjang.`,
     exampleDisclaimer:
-      'Harga aktual berbeda menurut toko aplikasi, negara, dan pajak. Ketentuan akhir dikonfirmasi saat onboarding.',
+      'Harga di negara lain dan di toko aplikasi berbeda, dan pajak dapat mengubah jumlah yang ditagih. Komisi adalah 30% dari jumlah yang benar-benar dibayar pelanggan. Ketentuan akhir dikonfirmasi saat onboarding.',
     faqTitle: 'Pertanyaan yang sering diajukan',
     faq: [
       {
@@ -681,11 +681,11 @@ export const AFFILIATE_COPY: Record<AffiliateLanguage, AffiliateCopy> = {
       'ครีเอเตอร์ได้รับ 30% ของทุกการต่ออายุ ตราบใดที่ผู้สมัครรายนั้นยังคงสมัครอยู่',
     ],
     exampleLabel: 'ตัวอย่างประกอบ',
-    exampleLead: `แพ็กเกจรายปีของ Nutree บนเว็บไซต์นี้ระบุราคา ${AFFILIATE_EXAMPLE_PLAN_PRICE} ต่อรอบการต่ออายุ ตัวเลขนี้มาจากราคาชำระเงินบนเว็บไซต์ และไม่ใช่รายได้ที่รับประกัน`,
+    exampleLead: `แพ็กเกจรายปีของ Nutree บนเว็บไซต์เวียดนามระบุราคา ${AFFILIATE_EXAMPLE_PLAN_PRICE} (VND) ต่อรอบการต่ออายุ ตัวอย่างนี้ใช้ราคาชำระเงินนั้น และไม่ใช่รายได้ที่รับประกัน`,
     exampleOne: `30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_ONE_COMMISSION} ต่อการต่ออายุรายปีของผู้สมัครหนึ่งคน`,
     exampleTen: `ผู้สมัคร 10 คน × 30% × ${AFFILIATE_EXAMPLE_PLAN_PRICE} = ${AFFILIATE_EXAMPLE_TEN_COMMISSION} ต่อรอบการต่ออายุรายปี หากทั้ง 10 คนต่ออายุ`,
     exampleDisclaimer:
-      'ราคาจริงต่างกันตามสโตร์ ประเทศ และภาษี เงื่อนไขสุดท้ายจะยืนยันตอนเริ่มงาน',
+      'ราคาในประเทศอื่นและในสโตร์แอปต่างกัน และภาษีอาจทำให้ยอดที่เรียกเก็บเปลี่ยนไป ค่าคอมมิชชันคือ 30% ของยอดที่ผู้สมัครจ่ายจริง เงื่อนไขสุดท้ายจะยืนยันตอนเริ่มงาน',
     faqTitle: 'คำถามที่พบบ่อย',
     faq: [
       {
