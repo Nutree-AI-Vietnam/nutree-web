@@ -1,9 +1,22 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MacroCalculatorPage } from '../src/components/tools/MacroCalculatorPage';
+import { RuMacroGuide } from '../src/components/tools/RuMacroGuide';
 import { CALCULATOR_LANGUAGES } from '../src/lib/calculator-tools';
+import { MACRO_RU } from '../src/lib/calculators/macro/ru';
 import { MACRO_COPY } from '../src/lib/macro-content';
 import { AMDR, calculateMacros, FAT_SHARE, KCAL_PER_GRAM, proteinPerKgFor, type MacroGoal } from '../src/lib/macro';
+import {
+  RU_MACRO_CALORIES,
+  RU_MACRO_GOALS,
+  RU_MACRO_GUIDE,
+  RU_MACRO_WEIGHT_KG,
+  ruMacroSplitRows,
+} from '../src/lib/macro-ru-guide';
 import { PROTEIN_PER_KG } from '../src/lib/protein';
+import { hrefsFromHtml } from './quiz-link';
 
 /** Dot for thousands and comma for decimals, as in the Spanish calculator prose. */
 function esProse(value: number, digits = 0): string {
@@ -194,6 +207,74 @@ test('the Spanish macro page explains the default example with the calculator’
   }
   assert.equal(MACRO_COPY.en.how.paragraphs.length, 5);
   assert.equal(MACRO_COPY.es.how.paragraphs.length, MACRO_COPY.en.how.paragraphs.length + 2);
+});
+
+const RU_BANNED = /\b(free|gratis)\b|бесплатн/i;
+
+function htmlHasQuizHost(html: string): boolean {
+  return hrefsFromHtml(html).some((href) => {
+    try {
+      return new URL(href, 'https://nutreeai.com').hostname === 'quiz.nutreeai.com';
+    } catch {
+      return false;
+    }
+  });
+}
+
+test('Russian macro split table uses calculateMacros at 70 kg and keeps title and H1', () => {
+  assert.equal(MACRO_RU.metaTitle, 'Калькулятор БЖУ: белки, жиры и углеводы в граммах | Nutree');
+  assert.equal(MACRO_RU.h1, 'Калькулятор БЖУ');
+  assert.ok([...MACRO_RU.metaDescription].length <= 155);
+  assert.equal(MACRO_RU.metaDescription.includes('Калькулятор БЖУ'), true);
+  assert.doesNotMatch(MACRO_RU.metaDescription, RU_BANNED);
+  assert.equal(MACRO_RU.faq.length, 5);
+
+  const introWords = RU_MACRO_GUIDE.intro.trim().split(/\s+/).filter(Boolean);
+  assert.ok(introWords.length >= 40 && introWords.length <= 65, `ru macro intro has ${introWords.length} words`);
+  assert.equal(RU_MACRO_GUIDE.intro.includes('БЖУ'), true);
+  assert.equal(RU_MACRO_GUIDE.headingId, 'bju-by-calories');
+
+  for (const goal of RU_MACRO_GOALS) {
+    const rows = ruMacroSplitRows(goal);
+    assert.deepEqual(
+      rows.map((row) => row.calories),
+      [...RU_MACRO_CALORIES],
+    );
+    for (const row of rows) {
+      const result = calculateMacros({ calories: row.calories, weightKg: RU_MACRO_WEIGHT_KG, goal });
+      assert.ok(result, `${goal} ${row.calories}`);
+      assert.equal(row.proteinG, result.protein.grams);
+      assert.equal(row.fatG, result.fat.grams);
+      assert.equal(row.carbsG, result.carbs.grams);
+    }
+  }
+
+  const maintain2000 = ruMacroSplitRows('maintain').find((row) => row.calories === 2000);
+  assert.deepEqual(maintain2000, { calories: 2000, proteinG: 58, fatG: 56, carbsG: 317 });
+
+  const html = renderToStaticMarkup(createElement(RuMacroGuide));
+  assert.equal(html.includes('id="bju-by-calories"'), true);
+  assert.equal(html.includes('58'), true);
+  assert.equal(html.includes('317'), true);
+  assert.doesNotMatch(html, RU_BANNED);
+
+  const russian = renderToStaticMarkup(createElement(MacroCalculatorPage, { language: 'ru' }));
+  assert.equal(russian.includes('<h1'), true);
+  assert.equal(russian.includes(MACRO_RU.h1), true);
+  assert.equal(russian.includes('id="bju-by-calories"'), true);
+  assert.equal(russian.includes('Таблица БЖУ по калорийности'), true);
+  assert.doesNotMatch(russian, RU_BANNED);
+  assert.equal(htmlHasQuizHost(russian), false);
+
+  for (const language of ['en', 'es', 'ja', 'ko', 'fr'] as const) {
+    const other = renderToStaticMarkup(createElement(MacroCalculatorPage, { language }));
+    assert.equal(other.includes('bju-by-calories'), false, language);
+    assert.equal(other.includes(MACRO_COPY[language].h1), true, language);
+  }
+  assert.equal(MACRO_COPY.en.metaTitle, 'Macro calculator: protein, carbs and fat in grams | Nutree');
+  assert.equal(MACRO_COPY.en.h1, 'Macro calculator');
+  assert.equal(MACRO_COPY.es.metaTitle, 'Calculadora de macros: proteínas, hidratos y grasas | Nutree');
+  assert.equal(MACRO_COPY.es.h1, 'Calculadora de macros');
 });
 
 test('invalid input gives no result', () => {

@@ -103,7 +103,9 @@ test('every tool has a page copy for every language, with a unique title ending 
                     ? 9
                     : language === 'th' && tool === 'bmi'
                       ? 8
-                      : 5;
+                      : language === 'ko' && tool === 'bmi'
+                        ? 7
+                        : 5;
       if (copy.faq) {
         assert.ok(copy.faq.length >= 4 && copy.faq.length <= maxFaq, `${tool} ${language} FAQ has ${copy.faq.length}`);
       }

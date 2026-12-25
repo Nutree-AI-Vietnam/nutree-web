@@ -38,7 +38,7 @@ function structuredData(language: HomeLanguage) {
 /**
  * The TDEE calculator page in one language: the tool, then how it is calculated, its limits and
  * its sources as plain text that needs no script to read. English, Spanish, Vietnamese, Indonesian,
- * Malay and Thai add an explainer under the calculator; other languages leave that block out.
+ * Malay, Thai and Japanese add an explainer under the calculator; other languages leave that block out.
  */
 export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
   const copy = TDEE_COPY[language];
@@ -353,6 +353,15 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
           <>
             {next.articleBefore}
             <Link href="/es/blog/que-es-el-tdee-y-como-calcularlo" className={linkClass}>
+              {next.article}
+            </Link>
+            {next.articleAfter}
+          </>
+        ) : null}
+        {language === 'ja' && next.article ? (
+          <>
+            {next.articleBefore}
+            <Link href="/ja/blog/tdee-keisan-hoho" className={linkClass}>
               {next.article}
             </Link>
             {next.articleAfter}

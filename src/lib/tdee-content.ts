@@ -11,6 +11,7 @@ import { tdee as ruTdee } from './locales/ru/tdee';
 import { tdee as kmTdee } from './locales/km/tdee';
 import { tdee as myTdee } from './locales/my/tdee';
 import { tdee as arTdee } from './locales/ar/tdee';
+import { TDEE_JA_GUIDE } from './tdee-guide-ja';
 import { TDEE_ID_GUIDE, TDEE_MS_GUIDE, TDEE_TH_GUIDE } from './tdee-guides-sea';
 
 /** The calculator's URL in each language. */
@@ -61,8 +62,8 @@ export interface TdeeCopy {
   sourcesTitle: string;
   cta: { title: string; text: string; button: string };
   /**
-   * Extra explainer under the calculator. English, Spanish, Vietnamese, Indonesian, Malay and Thai
-   * are filled in; other languages omit it so the page does not show a guide in the wrong language.
+   * Extra explainer under the calculator. English, Spanish, Vietnamese, Indonesian, Malay, Thai
+   * and Japanese are filled in; other languages omit it so the page does not show a guide in the wrong language.
    */
   guide?: TdeeGuide;
 }
@@ -78,7 +79,7 @@ export interface TdeeReferenceRow {
   proteinHigh: number;
 }
 
-/** Weight tables under the TDEE explainer. Vietnamese, Indonesian, Malay and Thai fill these in. */
+/** Weight tables under the TDEE explainer. Vietnamese, Indonesian, Malay, Thai and Japanese fill these in. */
 export interface TdeeReferenceTables {
   /** Stable ASCII id for the table heading. Vietnamese defaults to `bang-tdee-tham-khao`. */
   headingId?: string;
@@ -114,7 +115,7 @@ export interface TdeeGuide {
   activityNote: string;
   exampleTitle: string;
   example: string[];
-  /** Vietnamese, Indonesian, Malay and Thai. Other languages leave this out. */
+  /** Vietnamese, Indonesian, Malay, Thai and Japanese. Other languages leave this out. */
   referenceTables?: TdeeReferenceTables;
   useTitle: string;
   use: string[];
@@ -153,11 +154,11 @@ export interface TdeeGuide {
     mealPlanBefore?: string;
     mealPlan?: string;
     mealPlanAfter?: string;
-    /** Vietnamese and Spanish. Other languages leave these out. */
+    /** Vietnamese, Spanish and Japanese. Other languages leave these out. */
     articleBefore?: string;
     article?: string;
     articleAfter?: string;
-    /** Indonesian, Malay and Thai. Other languages leave these out. */
+    /** Indonesian, Malay, Thai and Japanese. Other languages leave these out. */
     bmiBefore?: string;
     bmi?: string;
     bmiAfter?: string;
@@ -528,6 +529,7 @@ export const TDEE_VI_GUIDE: TdeeGuide = {
 };
 
 export { TDEE_ID_GUIDE, TDEE_MS_GUIDE, TDEE_TH_GUIDE };
+export { TDEE_JA_GUIDE };
 
 export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
   vi: {
@@ -915,6 +917,7 @@ export const TDEE_COPY: Record<HomeLanguage, TdeeCopy> = {
       text: 'Nutreeはあなたの体に合わせて目標を設定し、写真から食事を記録し、予定どおりにいかない日があれば週間予算を自動で調整します。',
       button: 'プランを作成する',
     },
+    guide: TDEE_JA_GUIDE,
   },
   zh: {
     metaTitle: 'TDEE 计算器：每日热量与每周预算 | Nutree',
