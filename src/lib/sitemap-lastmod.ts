@@ -145,6 +145,12 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
   if (pathname === '/bang-calo-mon-viet') {
     return existing(['src/lib/meal-plan.ts', 'src/lib/vn-calorie-table.ts']);
   }
+  if (pathname === '/ngan-sach-calo-tuan') {
+    return existing(['src/app/(vi-static)/ngan-sach-calo-tuan/page.tsx']);
+  }
+  if (pathname === '/bao-cao-an-uong-2026') {
+    return existing(['src/app/(vi-static)/bao-cao-an-uong-2026/page.tsx']);
+  }
 
   const page = pageFamilyFromPath(pathname);
   if (page) return existing(pageFamilyFiles(page.family, page.language));

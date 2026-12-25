@@ -207,6 +207,16 @@ export function Footer() {
                       Bảng calo món ăn Việt Nam
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/ngan-sach-calo-tuan" className={linkClass}>
+                      Mô phỏng ngân sách calo tuần
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/bao-cao-an-uong-2026" className={linkClass}>
+                      Báo cáo ăn uống 2026
+                    </Link>
+                  </li>
                 </>
               ) : null}
             </ul>

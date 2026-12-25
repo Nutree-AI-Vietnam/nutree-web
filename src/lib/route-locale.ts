@@ -57,6 +57,7 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (pathname === CALORIE_SCANNER_PATH.vi) return 'vi';
   if (pathname === '/thuc-don-giam-can' || pathname.startsWith('/thuc-don-giam-can/')) return 'vi';
   if (pathname === '/bang-calo-mon-viet') return 'vi';
+  if (pathname === '/ngan-sach-calo-tuan' || pathname === '/bao-cao-an-uong-2026') return 'vi';
   if (pathname.startsWith(`${EMAIL_QUIZ_BASE_PATH}/`)) return 'vi';
   if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
   if (toolsIndexFromPath(pathname) === 'vi') return 'vi';

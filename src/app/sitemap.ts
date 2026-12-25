@@ -103,6 +103,8 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
     priority: 0.8,
   })),
   { path: VN_CALORIE_TABLE_PATH, changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/ngan-sach-calo-tuan', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/bao-cao-an-uong-2026', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/en/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },

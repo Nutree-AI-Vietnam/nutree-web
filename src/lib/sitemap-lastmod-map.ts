@@ -6,6 +6,8 @@
  * file with today's date.
  */
 export const SITEMAP_FILE_DATES: Record<string, string> = {
+  "src/app/(vi-static)/bao-cao-an-uong-2026/page.tsx": "2026-12-25",
+  "src/app/(vi-static)/ngan-sach-calo-tuan/page.tsx": "2026-12-25",
   "src/app/(vi)/research/research-content.ts": "2026-12-02",
   "src/lib/about-content.ts": "2026-12-23",
   "src/lib/affiliate-content.ts": "2026-12-25",
