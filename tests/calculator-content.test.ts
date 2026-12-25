@@ -86,8 +86,8 @@ test('every tool has a page copy for every language, with a unique title ending 
       assert.ok(copy.metaDescription.length > 40, `${tool} ${language} description length`);
       assert.ok(copy.h1.length > 0, `${tool} ${language} h1`);
       // TDEE keeps its older page shape, which has no top-level FAQ. Spanish macro and sleep
-      // add search FAQs on top of the shared five. English sleep adds one age FAQ. Every other
-      // page stays at 4 or 5.
+      // add search FAQs on top of the shared five. English sleep adds one age FAQ. Indonesian,
+      // Malay and Thai sleep add colloquial search FAQs. Every other page stays at 4 or 5.
       const maxFaq =
         language === 'es' && tool === 'sleep'
           ? 15
@@ -97,7 +97,9 @@ test('every tool has a page copy for every language, with a unique title ending 
               ? 16
               : language === 'en' && tool === 'sleep'
                 ? 6
-                : 5;
+                : (language === 'id' || language === 'ms' || language === 'th') && tool === 'sleep'
+                  ? 9
+                  : 5;
       if (copy.faq) {
         assert.ok(copy.faq.length >= 4 && copy.faq.length <= maxFaq, `${tool} ${language} FAQ has ${copy.faq.length}`);
       }

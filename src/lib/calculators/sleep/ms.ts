@@ -82,5 +82,25 @@ export const SLEEP_MS: SleepCopy = {
       answer:
         'Tidak. Ia hanya membuat pengiraan aritmetik dengan tempoh yang disyorkan dan waktu yang anda masukkan, dan ia tidak mendiagnosis atau merawat apa-apa. Jika anda mengalami masalah tidur yang berterusan, berbincanglah dengan doktor.',
     },
+    {
+      question: 'Tidur pukul 11 malam bangun pukul berapa?',
+      answer:
+        'Pukul 11 malam ialah 23:00. Jika anda sudah terlelap pada 23:00, 7 jam tidur bermakna bangun pada 06:00, 8 jam pada 07:00 dan 9 jam pada 08:00; lima kitaran 90 minit (7 jam 30) ialah 06:30 dan enam kitaran (9 jam) ialah 08:00. Kalkulator mengira dari waktu tidur dan menambah minit untuk terlelap. Dengan 15 minit (nilai permulaan, bukan purata), tidur pada 23:00 memberi 06:15, 07:15 dan 08:15, serta 06:45 dan 08:15 untuk lima dan enam kitaran. AASM mengesyorkan orang dewasa tidur 7 jam atau lebih; waktu ini ialah kiraan, bukan janji tentang perasaan anda.',
+    },
+    {
+      question: 'Tidur pukul 10 malam bangun pukul berapa?',
+      answer:
+        'Pukul 10 malam ialah 22:00. Jika anda sudah terlelap pada 22:00, 7 jam tidur bermakna bangun pada 05:00, 8 jam pada 06:00 dan 9 jam pada 07:00; lima kitaran 90 minit (7 jam 30) ialah 05:30 dan enam kitaran (9 jam) ialah 07:00. Kalkulator mengira dari waktu tidur dan menambah minit untuk terlelap. Dengan 15 minit (nilai permulaan, bukan purata), tidur pada 22:00 memberi 05:15, 06:15 dan 07:15, serta 05:45 dan 07:15 untuk lima dan enam kitaran. AASM mengesyorkan orang dewasa tidur 7 jam atau lebih; waktu ini ialah kiraan, bukan janji tentang perasaan anda.',
+    },
+    {
+      question: 'Berapa jam tidur yang cukup?',
+      answer:
+        'AASM dan Sleep Research Society mengesyorkan 7 jam atau lebih setiap malam untuk orang dewasa secara tetap. AASM mengesyorkan 9 hingga 12 jam untuk kanak-kanak berumur 6 hingga 12 tahun dan 8 hingga 10 jam untuk remaja berumur 13 hingga 18 tahun. Keperluan individu berbeza, jadi ini ialah cadangan untuk kumpulan, bukan angka yang sesuai untuk setiap orang.',
+    },
+    {
+      question: 'Kalau tidur sekarang bangun pukul berapa?',
+      answer:
+        'Tambah 15 minit untuk terlelap (nilai permulaan kalkulator, yang boleh anda ubah dan bukan purata), kemudian 7 jam, 7 jam 30 (5 kitaran 90 minit), 8 jam atau 9 jam (6 kitaran). Contoh: jika sekarang 22:00 dan anda baring ketika ini, anda akan bangun pada 05:15, 05:45, 06:15 atau 07:15. Jika waktu anda lain, atau anda mengambil 0 minit atau nombor lain, masukkan dalam kalkulator di atas. Waktu ini ialah kiraan, bukan janji tentang perasaan anda.',
+    },
   ],
 };
