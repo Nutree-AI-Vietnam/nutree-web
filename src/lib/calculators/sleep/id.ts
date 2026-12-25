@@ -82,5 +82,25 @@ export const SLEEP_ID: SleepCopy = {
       answer:
         'Tidak. Alat ini hanya melakukan perhitungan dengan durasi yang direkomendasikan dan waktu yang Anda masukkan, dan tidak mendiagnosis atau mengobati apa pun. Jika Anda terus mengalami kesulitan tidur, bicarakan dengan dokter.',
     },
+    {
+      question: 'Tidur jam 23.00 bangun jam berapa?',
+      answer:
+        '23.00 adalah pukul 11 malam. Jika Anda sudah tertidur pukul 23:00, tidur 7 jam berarti bangun pukul 06:00, 8 jam pukul 07:00, dan 9 jam pukul 08:00; lima siklus 90 menit (7 jam 30) adalah 06:30 dan enam siklus (9 jam) adalah 08:00. Kalkulator menghitung dari jam tidur dan menambahkan menit untuk tertidur. Dengan 15 menit (nilai awal, bukan rata-rata), tidur pukul 23:00 memberi 06:15, 07:15, dan 08:15, serta 06:45 dan 08:15 untuk lima dan enam siklus. AASM merekomendasikan orang dewasa tidur 7 jam atau lebih; jam-jam ini adalah perhitungan, bukan janji tentang perasaan Anda.',
+    },
+    {
+      question: 'Tidur jam 22.00 bangun jam berapa?',
+      answer:
+        '22.00 adalah pukul 10 malam. Jika Anda sudah tertidur pukul 22:00, tidur 7 jam berarti bangun pukul 05:00, 8 jam pukul 06:00, dan 9 jam pukul 07:00; lima siklus 90 menit (7 jam 30) adalah 05:30 dan enam siklus (9 jam) adalah 07:00. Kalkulator menghitung dari jam tidur dan menambahkan menit untuk tertidur. Dengan 15 menit (nilai awal, bukan rata-rata), tidur pukul 22:00 memberi 05:15, 06:15, dan 07:15, serta 05:45 dan 07:15 untuk lima dan enam siklus. AASM merekomendasikan orang dewasa tidur 7 jam atau lebih; jam-jam ini adalah perhitungan, bukan janji tentang perasaan Anda.',
+    },
+    {
+      question: 'Tidur jam 9 bangun jam 5 berapa jam?',
+      answer:
+        'Dari 21:00 (jam 9 malam) sampai 05:00 (jam 5 pagi) ada 8 jam: 3 jam sampai tengah malam dan 5 jam sesudahnya. Untuk orang dewasa, 8 jam berada di dalam 7 jam atau lebih per malam yang direkomendasikan AASM dan Sleep Research Society secara teratur. Selisih itu adalah waktu antara dua jam di jam dinding; kalkulator memperlakukan menit untuk tertidur secara terpisah.',
+    },
+    {
+      question: 'Kalau tidur sekarang bangun jam berapa?',
+      answer:
+        'Tambahkan 15 menit untuk tertidur (nilai awal kalkulator, yang bisa Anda ubah dan bukan rata-rata), lalu 7 jam, 7 jam 30 (5 siklus 90 menit), 8 jam, atau 9 jam (6 siklus). Contoh: jika sekarang pukul 22:00 dan Anda berbaring saat ini, Anda akan bangun pukul 05:15, 05:45, 06:15, atau 07:15. Jika jam Anda lain, atau Anda butuh 0 menit atau angka lain, masukkan di kalkulator di atas. Jam-jam ini adalah perhitungan, bukan janji tentang perasaan Anda.',
+    },
   ],
 };

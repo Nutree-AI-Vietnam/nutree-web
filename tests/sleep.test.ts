@@ -3,10 +3,16 @@ import { test } from 'node:test';
 import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { EnSleepQuickTables } from '../src/components/tools/EnSleepQuickTables';
+import { IdSleepQuickTables } from '../src/components/tools/IdSleepQuickTables';
+import { MsSleepQuickTables } from '../src/components/tools/MsSleepQuickTables';
 import { SleepCalculatorPage } from '../src/components/tools/SleepCalculatorPage';
+import { ThSleepQuickTables } from '../src/components/tools/ThSleepQuickTables';
 import { ViSleepQuickTables } from '../src/components/tools/ViSleepQuickTables';
 import { SLEEP_EN } from '../src/lib/calculators/sleep/en';
 import { SLEEP_ES } from '../src/lib/calculators/sleep/es';
+import { SLEEP_ID } from '../src/lib/calculators/sleep/id';
+import { SLEEP_MS } from '../src/lib/calculators/sleep/ms';
+import { SLEEP_TH } from '../src/lib/calculators/sleep/th';
 import { SLEEP_VI } from '../src/lib/calculators/sleep/vi';
 import { calculatorStructuredData } from '../src/lib/calculator-structured-data';
 import { CALCULATOR_LANGUAGES } from '../src/lib/calculator-tools';
@@ -242,6 +248,10 @@ test('Spanish sleep FAQ answers exact hours across midnight and keeps other lang
     if (language === 'es' || language === 'vi') continue;
     if (language === 'en') {
       assert.equal(SLEEP_COPY.en.faq.length, 6, 'en FAQ');
+      continue;
+    }
+    if (language === 'id' || language === 'ms' || language === 'th') {
+      assert.equal(SLEEP_COPY[language].faq.length, 9, `${language} FAQ`);
       continue;
     }
     assert.equal(SLEEP_COPY[language].faq.length, 5, `${language} FAQ`);
@@ -712,4 +722,343 @@ test('EnSleepQuickTables renders computed bedtime, wake, and AASM rows', () => {
   assert.equal(vietnamese.includes('id="bang-tra-nhanh-gio-ngu"'), true);
   assert.equal(spanish.includes('id="horarios-rapidos"'), true);
   assert.equal(htmlHasQuizHost(english), false);
+});
+
+const ID_BED_LABELS = [
+  '21:00 (9 malam)',
+  '22:00 (10 malam)',
+  '22:30 (10.30 malam)',
+  '23:00 (11 malam)',
+  '23:30 (11.30 malam)',
+  '00:00 (12 malam)',
+  '00:30 (12.30 malam)',
+  '01:00 (1 pagi)',
+] as const;
+
+const ID_WAKE_LABELS = [
+  '05:00 (5 pagi)',
+  '05:30 (5.30 pagi)',
+  '06:00 (6 pagi)',
+  '06:30 (6.30 pagi)',
+  '07:00 (7 pagi)',
+  '08:00 (8 pagi)',
+] as const;
+
+const MS_BED_LABELS = [
+  '21:00 (9 malam)',
+  '22:00 (10 malam)',
+  '22:30 (10:30 malam)',
+  '23:00 (11 malam)',
+  '23:30 (11:30 malam)',
+  '00:00 (12 malam)',
+  '00:30 (12:30 malam)',
+  '01:00 (1 pagi)',
+] as const;
+
+const MS_WAKE_LABELS = [
+  '05:00 (5 pagi)',
+  '05:30 (5:30 pagi)',
+  '06:00 (6 pagi)',
+  '06:30 (6:30 pagi)',
+  '07:00 (7 pagi)',
+  '08:00 (8 pagi)',
+] as const;
+
+const TH_BED_LABELS = [
+  '21:00 (3 ทุ่ม)',
+  '22:00 (4 ทุ่ม)',
+  '22:30 (4 ทุ่มครึ่ง)',
+  '23:00 (5 ทุ่ม)',
+  '23:30 (5 ทุ่มครึ่ง)',
+  '00:00 (เที่ยงคืน)',
+  '00:30 (เที่ยงคืนครึ่ง)',
+  '01:00 (ตี 1)',
+] as const;
+
+const TH_WAKE_LABELS = [
+  '05:00 (ตี 5)',
+  '05:30 (ตี 5 ครึ่ง)',
+  '06:00 (6 โมงเช้า)',
+  '06:30 (6 โมงครึ่ง)',
+  '07:00 (7 โมงเช้า)',
+  '08:00 (8 โมงเช้า)',
+] as const;
+
+const LOCKED_SLEEP_DESCRIPTIONS = {
+  vi: 'Tính giờ ngủ: bảng tra nhanh 10h30, 11h, 11h30, 12h30 để xem mấy giờ dậy, hoặc nhập giờ dậy để chọn giờ đi ngủ theo chu kỳ 90 phút và khuyến nghị AASM.',
+  en: 'Find bedtimes or wake-up times that fit the sleep duration the AASM recommends for your age group, with minutes to fall asleep and optional 90-minute cycles.',
+  es: 'Calculadora de sueño: si te acuestas a las 10, 11 o ahora, calcula a qué hora despertar en ciclos de 90 min (7, 7,5, 8 o 9 h) o cuántas horas duermes por edad.',
+  id: 'Temukan jam tidur atau jam bangun yang sesuai durasi tidur rekomendasi AASM untuk kelompok usia Anda, dengan waktu untuk tertidur dan pilihan siklus 90 menit.',
+  ms: 'Cari waktu tidur atau bangun yang sesuai dengan tempoh tidur disyorkan AASM untuk kumpulan umur anda, dengan minit untuk terlelap dan kitaran 90 minit.',
+  th: 'หาเวลาเข้านอนหรือเวลาตื่นที่สอดคล้องกับระยะเวลานอนที่ AASM แนะนำสำหรับช่วงอายุของคุณ พร้อมเวลาที่ใช้ในการหลับ และตัวเลือกรอบการนอน 90 นาที',
+} as const;
+
+function localeAgeHours(language: 'id' | 'ms' | 'th', group: (typeof AGE_GROUPS)[number]): string {
+  const { minHours, maxHours } = RECOMMENDATIONS[group];
+  if (language === 'th') {
+    return maxHours === null ? `${minHours} ชั่วโมงขึ้นไป` : `${minHours} ถึง ${maxHours} ชั่วโมง`;
+  }
+  if (language === 'ms') {
+    return maxHours === null ? `${minHours} jam atau lebih` : `${minHours} hingga ${maxHours} jam`;
+  }
+  return maxHours === null ? `${minHours} jam atau lebih` : `${minHours} sampai ${maxHours} jam`;
+}
+
+function introWordCount(text: string, language: 'id' | 'ms' | 'th'): number {
+  if (language === 'th') {
+    return [...new Intl.Segmenter('th', { granularity: 'word' }).segment(text)].filter((part) => part.isWordLike).length;
+  }
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+function assertQuickTables(options: {
+  language: 'id' | 'ms' | 'th';
+  tree: ReactNode;
+  headingId: string;
+  heading: string;
+  bedLabels: readonly string[];
+  wakeLabels: readonly string[];
+  sleepCopy: typeof SLEEP_ID;
+  banned: RegExp;
+}) {
+  const { language, tree, headingId, heading, bedLabels, wakeLabels, sleepCopy, banned } = options;
+  const headings = findAll(tree, 'h2');
+  assert.equal(headings.length, 1);
+  assert.equal(headings[0]?.props.id, headingId);
+  assert.equal(textContent(headings[0]!), heading);
+
+  const intro = childElements(tree).find((child) => child.type === 'p');
+  assert.ok(intro, 'intro');
+  const introText = textContent(intro);
+  const words = introWordCount(introText, language);
+  assert.ok(words >= 40 && words <= 65, `${language} intro is ${words} words: ${introText}`);
+  assert.match(introText, /15/);
+  assert.match(introText, /AASM/);
+
+  const tables = findAll(tree, 'table');
+  assert.equal(tables.length, 3);
+
+  const bedRows = tableRows(tables[0]!);
+  assert.equal(bedRows.length, 8);
+  for (const [index, label] of bedLabels.entries()) {
+    const cells = rowCells(bedRows[index]!);
+    assert.equal(cells[0], label);
+    assert.deepEqual(cells.slice(1), scheduleRow('bed', label.slice(0, 5), 15), label);
+  }
+
+  const wakeRows = tableRows(tables[1]!);
+  assert.equal(wakeRows.length, 6);
+  for (const [index, label] of wakeLabels.entries()) {
+    const cells = rowCells(wakeRows[index]!);
+    assert.equal(cells[0], label);
+    assert.deepEqual(cells.slice(1), scheduleRow('wake', label.slice(0, 5), 15), label);
+  }
+
+  const ageRows = tableRows(tables[2]!);
+  assert.equal(ageRows.length, AGE_GROUPS.length);
+  for (const [index, group] of AGE_GROUPS.entries()) {
+    assert.deepEqual(rowCells(ageRows[index]!), [sleepCopy.form.ageGroups[group].label, localeAgeHours(language, group)]);
+  }
+
+  const rendered = renderToStaticMarkup(tree);
+  assert.equal(rendered.includes(`id="${headingId}"`), true);
+  assert.doesNotMatch(rendered, banned);
+  assert.equal(htmlHasQuizHost(rendered), false);
+  assert.match(rendered, /21:00/);
+  assert.match(rendered, /23:00/);
+  assert.match(rendered, /00:00/);
+  assert.match(rendered, /05:00/);
+  assert.match(rendered, /08:00/);
+}
+
+test('sleep calculator metaTitle, h1, and meta description stay locked in every language', () => {
+  for (const language of CALCULATOR_LANGUAGES) {
+    assert.equal(SLEEP_COPY[language].metaTitle, LOCKED_SLEEP_TITLES[language].metaTitle, language);
+    assert.equal(SLEEP_COPY[language].h1, LOCKED_SLEEP_TITLES[language].h1, language);
+  }
+  assert.equal(SLEEP_COPY.vi.metaDescription, LOCKED_SLEEP_DESCRIPTIONS.vi);
+  assert.equal(SLEEP_COPY.en.metaDescription, LOCKED_SLEEP_DESCRIPTIONS.en);
+  assert.equal(SLEEP_COPY.es.metaDescription, LOCKED_SLEEP_DESCRIPTIONS.es);
+  assert.equal(SLEEP_ID.metaDescription, LOCKED_SLEEP_DESCRIPTIONS.id);
+  assert.equal(SLEEP_MS.metaDescription, LOCKED_SLEEP_DESCRIPTIONS.ms);
+  assert.equal(SLEEP_TH.metaDescription, LOCKED_SLEEP_DESCRIPTIONS.th);
+  assert.equal(SLEEP_ID.metaTitle, LOCKED_SLEEP_TITLES.id.metaTitle);
+  assert.equal(SLEEP_ID.h1, LOCKED_SLEEP_TITLES.id.h1);
+  assert.equal(SLEEP_MS.metaTitle, LOCKED_SLEEP_TITLES.ms.metaTitle);
+  assert.equal(SLEEP_MS.h1, LOCKED_SLEEP_TITLES.ms.h1);
+  assert.equal(SLEEP_TH.metaTitle, LOCKED_SLEEP_TITLES.th.metaTitle);
+  assert.equal(SLEEP_TH.h1, LOCKED_SLEEP_TITLES.th.h1);
+});
+
+test('Indonesian, Malay, and Thai sleep FAQs keep existing questions and add colloquial ones', () => {
+  const existing = {
+    id: [
+      'Berapa jam tidur yang saya butuhkan?',
+      'Jam berapa saya harus tidur jika bangun pukul 06.30?',
+      'Apakah satu siklus tidur benar-benar 90 menit?',
+      'Mengapa tidak ada waktu untuk bayi dan anak kecil?',
+      'Bisakah alat ini membantu mengatasi insomnia atau tidur yang buruk?',
+    ],
+    ms: [
+      'Berapa jam tidur yang saya perlukan?',
+      'Pukul berapa saya patut tidur jika saya bangun pada 06:30?',
+      'Adakah kitaran tidur benar-benar 90 minit?',
+      'Mengapa tiada waktu untuk bayi dan kanak-kanak kecil?',
+      'Bolehkah alat ini membantu insomnia atau tidur yang kurang baik?',
+    ],
+    th: [
+      'ฉันต้องนอนกี่ชั่วโมง?',
+      'ถ้าตื่น 06:30 น. ควรเข้านอนกี่โมง?',
+      'รอบการนอนคือ 90 นาทีจริงไหม?',
+      'ทำไมไม่มีเวลาสำหรับทารกและเด็กเล็ก?',
+      'เครื่องมือนี้ช่วยเรื่องนอนไม่หลับหรือการนอนที่ไม่ดีได้ไหม?',
+    ],
+  } as const;
+
+  assert.deepEqual(
+    SLEEP_ID.faq.slice(0, 5).map((item) => item.question),
+    [...existing.id],
+  );
+  assert.deepEqual(
+    SLEEP_MS.faq.slice(0, 5).map((item) => item.question),
+    [...existing.ms],
+  );
+  assert.deepEqual(
+    SLEEP_TH.faq.slice(0, 5).map((item) => item.question),
+    [...existing.th],
+  );
+  assert.equal(SLEEP_ID.faq.length, 9);
+  assert.equal(SLEEP_MS.faq.length, 9);
+  assert.equal(SLEEP_TH.faq.length, 9);
+  assert.equal(new Set(SLEEP_ID.faq.map((item) => item.question)).size, SLEEP_ID.faq.length);
+  assert.equal(new Set(SLEEP_MS.faq.map((item) => item.question)).size, SLEEP_MS.faq.length);
+  assert.equal(new Set(SLEEP_TH.faq.map((item) => item.question)).size, SLEEP_TH.faq.length);
+
+  const idAnswer = (question: string) => {
+    const item = SLEEP_ID.faq.find((entry) => entry.question === question);
+    assert.ok(item, question);
+    return item.answer;
+  };
+  const msAnswer = (question: string) => {
+    const item = SLEEP_MS.faq.find((entry) => entry.question === question);
+    assert.ok(item, question);
+    return item.answer;
+  };
+  const thAnswer = (question: string) => {
+    const item = SLEEP_TH.faq.find((entry) => entry.question === question);
+    assert.ok(item, question);
+    return item.answer;
+  };
+
+  for (const clock of [...scheduleRow('bed', '23:00', 0), ...scheduleRow('bed', '23:00', 15)]) {
+    assert.ok(idAnswer('Tidur jam 23.00 bangun jam berapa?').includes(clock), clock);
+    assert.ok(msAnswer('Tidur pukul 11 malam bangun pukul berapa?').includes(clock), clock);
+  }
+  for (const clock of [...scheduleRow('bed', '22:00', 0), ...scheduleRow('bed', '22:00', 15)]) {
+    assert.ok(idAnswer('Tidur jam 22.00 bangun jam berapa?').includes(clock), clock);
+    assert.ok(msAnswer('Tidur pukul 10 malam bangun pukul berapa?').includes(clock), clock);
+  }
+  assert.equal(elapsedHours('21:00', '05:00'), 8);
+  assert.match(idAnswer('Tidur jam 9 bangun jam 5 berapa jam?'), /8 jam/);
+  assert.match(idAnswer('Tidur jam 9 bangun jam 5 berapa jam?'), /AASM/);
+  for (const clock of scheduleRow('bed', '22:00', 15)) {
+    assert.ok(idAnswer('Kalau tidur sekarang bangun jam berapa?').includes(clock), clock);
+    assert.ok(msAnswer('Kalau tidur sekarang bangun pukul berapa?').includes(clock), clock);
+    assert.ok(thAnswer('นอนตอนนี้ตื่นกี่โมงดี?').includes(clock), clock);
+  }
+  assert.match(msAnswer('Berapa jam tidur yang cukup?'), /7 jam atau lebih/);
+  assert.match(msAnswer('Berapa jam tidur yang cukup?'), /AASM/);
+  assert.equal(elapsedHours('23:00', '06:00'), 7);
+  assert.equal(elapsedHours('23:00', '07:00'), 8);
+  assert.match(thAnswer('นอน 5 ทุ่ม ตื่น 6 โมง กี่ชั่วโมง?'), /7 ชั่วโมง/);
+  assert.match(thAnswer('นอน 5 ทุ่ม ตื่น 6 โมง กี่ชั่วโมง?'), /AASM/);
+  assert.match(thAnswer('นอน 5 ทุ่ม ตื่น 7 โมง กี่ชั่วโมง?'), /8 ชั่วโมง/);
+  assert.match(thAnswer('คำนวณเวลานอนทำงานอย่างไร?'), /15 นาที/);
+  assert.match(thAnswer('คำนวณเวลานอนทำงานอย่างไร?'), /AASM/);
+
+  assert.doesNotMatch(JSON.stringify(SLEEP_ID.faq), /\b(free|gratis)\b/i);
+  assert.doesNotMatch(JSON.stringify(SLEEP_MS.faq), /\b(free|gratis|percuma)\b/i);
+  assert.doesNotMatch(JSON.stringify(SLEEP_TH.faq), /\bfree\b|ฟรี/i);
+
+  for (const [language, copy] of [
+    ['id', SLEEP_ID],
+    ['ms', SLEEP_MS],
+    ['th', SLEEP_TH],
+  ] as const) {
+    const data = calculatorStructuredData({
+      tool: 'sleep',
+      language,
+      name: copy.h1,
+      description: copy.metaDescription,
+      faq: copy.faq,
+    });
+    const faq = data['@graph'].find((node) => node['@type'] === 'FAQPage');
+    assert.ok(faq && 'mainEntity' in faq && faq.mainEntity);
+    assert.equal(faq.mainEntity.length, copy.faq.length);
+    for (const [index, item] of copy.faq.entries()) {
+      assert.equal(faq.mainEntity[index]?.name, item.question);
+      assert.equal(faq.mainEntity[index]?.acceptedAnswer.text, item.answer);
+    }
+  }
+});
+
+test('IdSleepQuickTables, MsSleepQuickTables, and ThSleepQuickTables render computed rows', () => {
+  assertQuickTables({
+    language: 'id',
+    tree: IdSleepQuickTables(),
+    headingId: 'tabel-cepat-jam-tidur',
+    heading: 'Tabel cepat jam tidur dan jam bangun',
+    bedLabels: ID_BED_LABELS,
+    wakeLabels: ID_WAKE_LABELS,
+    sleepCopy: SLEEP_ID,
+    banned: /\b(free|gratis)\b/i,
+  });
+  assertQuickTables({
+    language: 'ms',
+    tree: MsSleepQuickTables(),
+    headingId: 'jadual-pantas-waktu-tidur',
+    heading: 'Jadual pantas waktu tidur dan waktu bangun',
+    bedLabels: MS_BED_LABELS,
+    wakeLabels: MS_WAKE_LABELS,
+    sleepCopy: SLEEP_MS,
+    banned: /\b(free|gratis|percuma)\b/i,
+  });
+  assertQuickTables({
+    language: 'th',
+    tree: ThSleepQuickTables(),
+    headingId: 'sleep-quick-reference',
+    heading: 'ตารางอ้างอิงด่วนเวลานอนและเวลาตื่น',
+    bedLabels: TH_BED_LABELS,
+    wakeLabels: TH_WAKE_LABELS,
+    sleepCopy: SLEEP_TH,
+    banned: /\bfree\b|ฟรี/i,
+  });
+
+  const indonesian = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'id' }));
+  const malay = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'ms' }));
+  const thai = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'th' }));
+  const vietnamese = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'vi' }));
+  const english = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'en' }));
+  const spanish = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'es' }));
+
+  assert.equal(indonesian.includes('id="tabel-cepat-jam-tidur"'), true);
+  assert.equal(malay.includes('id="jadual-pantas-waktu-tidur"'), true);
+  assert.equal(thai.includes('id="sleep-quick-reference"'), true);
+  assert.match(indonesian, /<h1[^>]*>Kalkulator tidur<\/h1>/);
+  assert.match(malay, /<h1[^>]*>Kalkulator tidur<\/h1>/);
+  assert.match(thai, /<h1[^>]*>เครื่องคำนวณเวลานอน<\/h1>/);
+  assert.equal(indonesian.includes('id="jadual-pantas-waktu-tidur"'), false);
+  assert.equal(malay.includes('id="tabel-cepat-jam-tidur"'), false);
+  assert.equal(vietnamese.includes('id="tabel-cepat-jam-tidur"'), false);
+  assert.equal(english.includes('id="tabel-cepat-jam-tidur"'), false);
+  assert.equal(spanish.includes('id="tabel-cepat-jam-tidur"'), false);
+  assert.equal(vietnamese.includes('id="jadual-pantas-waktu-tidur"'), false);
+  assert.equal(english.includes('id="jadual-pantas-waktu-tidur"'), false);
+  assert.equal(spanish.includes('id="jadual-pantas-waktu-tidur"'), false);
+  assert.equal(vietnamese.includes('id="bang-tra-nhanh-gio-ngu"'), true);
+  assert.equal(english.includes('id="sleep-quick-reference"'), true);
+  assert.equal(spanish.includes('id="horarios-rapidos"'), true);
+  assert.equal(htmlHasQuizHost(indonesian), false);
+  assert.equal(htmlHasQuizHost(malay), false);
+  assert.equal(htmlHasQuizHost(thai), false);
 });
