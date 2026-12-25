@@ -1,4 +1,5 @@
 import { SITE_CONFIG, STORE_RATING } from './constants';
+import { editorialPath } from './editorial-paths';
 import { HOME_APP_FEATURE_LIST, HOME_FAQ_CONTENT } from './home-faq-content';
 import { htmlLang, INTL_HOME_METADATA, isIntlLanguage, type HomeLanguage, type IntlLanguage } from './intl-languages';
 import { pageFamilyPath } from './intl-page-paths';
@@ -17,41 +18,63 @@ export const ORGANIZATION_LOGO = {
   width: 512,
   height: 512,
 } as const;
-const ALL_APP_LANGUAGES = ['vi', 'en', 'es', 'fr', 'de', 'ja', 'zh-Hans'] as const;
+const ALL_APP_LANGUAGES = [
+  'vi',
+  'en',
+  'es',
+  'fr',
+  'de',
+  'ja',
+  'zh-Hans',
+  'zh-Hant',
+  'ko',
+  'th',
+  'id',
+  'ms',
+  'ru',
+  'km',
+  'my',
+  'ar',
+] as const;
 
-export const organization = {
-  '@type': 'Organization',
-  '@id': ORGANIZATION_ID,
-  name: SITE_CONFIG.name,
-  legalName: LEGAL_COMPANY.legalName,
-  alternateName: LEGAL_COMPANY.legalNameEn,
-  url: SITE_CONFIG.url,
-  logo: ORGANIZATION_LOGO,
-  email: LEGAL_COMPANY.email,
-  taxID: LEGAL_COMPANY.taxId,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: LEGAL_COMPANY.addressStreet,
-    addressLocality: 'Cần Thơ',
-    addressCountry: 'VN',
-  },
-  publishingPrinciples: `${SITE_CONFIG.url}/chinh-sach-bien-tap`,
-  knowsAbout: [
-    'Nutrition',
-    'Calorie counting',
-    'Total Daily Energy Expenditure (TDEE)',
-    'Macronutrients',
-    'Vietnamese food nutrition',
-    'Sleep cycles',
-  ],
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'customer support',
+export function organizationFor(language: HomeLanguage = 'vi') {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: SITE_CONFIG.name,
+    legalName: LEGAL_COMPANY.legalName,
+    alternateName: LEGAL_COMPANY.legalNameEn,
+    url: SITE_CONFIG.url,
+    logo: ORGANIZATION_LOGO,
     email: LEGAL_COMPANY.email,
-    url: `${SITE_CONFIG.url}/contact`,
-  },
-  sameAs: [SITE_CONFIG.social.tiktok, SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
-};
+    taxID: LEGAL_COMPANY.taxId,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: LEGAL_COMPANY.addressStreet,
+      addressLocality: 'Cần Thơ',
+      addressCountry: 'VN',
+    },
+    publishingPrinciples: `${SITE_CONFIG.url}${editorialPath(language)}`,
+    knowsAbout: [
+      'Nutrition',
+      'Calorie counting',
+      'Total Daily Energy Expenditure (TDEE)',
+      'Macronutrients',
+      'Vietnamese food nutrition',
+      'Sleep cycles',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: LEGAL_COMPANY.email,
+      url: language === 'vi' ? `${SITE_CONFIG.url}/contact` : `${SITE_CONFIG.url}/en/contact`,
+      availableLanguage: ['Vietnamese', 'English'],
+    },
+    sameAs: [SITE_CONFIG.social.tiktok, SITE_CONFIG.stores.appStore, SITE_CONFIG.stores.googlePlay],
+  };
+}
+
+export const organization = organizationFor('vi');
 
 export const website = {
   '@type': 'WebSite',
@@ -145,7 +168,7 @@ export function homeStructuredData(language: HomeLanguage) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      organization,
+      organizationFor(language),
       { ...website, inLanguage: htmlLang(language), url },
       buildMobileApplication(language),
       buildHomeFaqNode(language),

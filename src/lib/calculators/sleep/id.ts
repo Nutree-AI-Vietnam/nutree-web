@@ -1,7 +1,7 @@
 import type { SleepCopy } from './types';
 
 export const SLEEP_ID: SleepCopy = {
-  metaTitle: 'Kalkulator tidur: jam tidur dan jam bangun per usia | Nutree',
+  metaTitle: 'Kalkulator tidur: siklus 90 menit & jam bangun ideal',
   metaDescription:
     'Temukan jam tidur atau jam bangun yang sesuai durasi tidur rekomendasi AASM untuk kelompok usia Anda, dengan waktu untuk tertidur dan pilihan siklus 90 menit.',
   h1: 'Kalkulator tidur',
