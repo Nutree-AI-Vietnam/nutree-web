@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { EnSleepQuickTables } from '../src/components/tools/EnSleepQuickTables';
 import { SleepCalculatorPage } from '../src/components/tools/SleepCalculatorPage';
 import { ViSleepQuickTables } from '../src/components/tools/ViSleepQuickTables';
+import { SLEEP_EN } from '../src/lib/calculators/sleep/en';
 import { SLEEP_ES } from '../src/lib/calculators/sleep/es';
 import { SLEEP_VI } from '../src/lib/calculators/sleep/vi';
 import { calculatorStructuredData } from '../src/lib/calculator-structured-data';
@@ -238,6 +240,10 @@ test('Spanish sleep FAQ answers exact hours across midnight and keeps other lang
 
   for (const language of CALCULATOR_LANGUAGES) {
     if (language === 'es' || language === 'vi') continue;
+    if (language === 'en') {
+      assert.equal(SLEEP_COPY.en.faq.length, 6, 'en FAQ');
+      continue;
+    }
     assert.equal(SLEEP_COPY[language].faq.length, 5, `${language} FAQ`);
     assert.equal(SLEEP_COPY[language].metaTitle.includes('22:00'), false, language);
   }
@@ -563,5 +569,147 @@ test('ViSleepQuickTables renders computed bedtime, wake, and AASM rows', () => {
   assert.equal(english.includes('id="bang-tra-nhanh-gio-ngu"'), false);
   assert.equal(spanish.includes('id="bang-tra-nhanh-gio-ngu"'), false);
   assert.equal(spanish.includes('id="horarios-rapidos"'), true);
+  assert.equal(english.includes('id="sleep-quick-reference"'), true);
+  assert.equal(vietnamese.includes('id="sleep-quick-reference"'), false);
+  assert.equal(spanish.includes('id="sleep-quick-reference"'), false);
   assert.equal(htmlHasQuizHost(vietnamese), false);
+});
+
+const EN_BED_CLOCKS = ['21:00', '22:00', '22:30', '23:00', '23:30', '00:00', '00:30', '01:00'] as const;
+const EN_WAKE_CLOCKS = ['05:00', '05:30', '06:00', '06:30', '07:00', '08:00'] as const;
+
+const LOCKED_SLEEP_TITLES = {
+  vi: { metaTitle: 'Tính giờ ngủ: giờ đi ngủ, giờ thức dậy theo tuổi | Nutree', h1: 'Tính giờ ngủ' },
+  en: { metaTitle: 'Sleep calculator: bedtime and wake time by age | Nutree', h1: 'Sleep calculator' },
+  es: { metaTitle: 'Calculadora de sueño: hora de dormir y despertar | Nutree', h1: 'Calculadora de sueño' },
+  fr: { metaTitle: 'Calculateur de sommeil : coucher et réveil par âge | Nutree', h1: 'Calculateur de sommeil' },
+  de: { metaTitle: 'Schlafrechner: Zubettgehen und Aufstehen nach Alter | Nutree', h1: 'Schlafrechner' },
+  ja: { metaTitle: '睡眠時間計算：年齢別の就寝時刻・起床時刻 | Nutree', h1: '睡眠時間計算' },
+  zh: { metaTitle: '睡眠时间计算器：按年龄算入睡和起床时间 | Nutree', h1: '睡眠时间计算器' },
+  'zh-tw': { metaTitle: '睡眠計算機：依年齡算就寢與起床時間 | Nutree', h1: '睡眠計算機' },
+  ko: { metaTitle: '수면 계산기: 나이별 취침 시각과 기상 시각 | Nutree', h1: '수면 계산기' },
+  th: { metaTitle: 'คำนวณเวลานอน: เวลาเข้านอนและตื่นตามอายุ | Nutree', h1: 'เครื่องคำนวณเวลานอน' },
+  id: { metaTitle: 'Kalkulator tidur: jam tidur dan jam bangun per usia | Nutree', h1: 'Kalkulator tidur' },
+  ms: { metaTitle: 'Kalkulator tidur: waktu tidur dan bangun ikut umur | Nutree', h1: 'Kalkulator tidur' },
+  ru: { metaTitle: 'Калькулятор сна: время отхода ко сну и подъёма | Nutree', h1: 'Калькулятор сна' },
+  km: { metaTitle: 'គណនាការគេង៖ ម៉ោងចូលគេង និងម៉ោងភ្ញាក់តាមអាយុ | Nutree', h1: 'ម៉ាស៊ីនគណនាការគេង' },
+  my: { metaTitle: 'အိပ်ချိန် တွက်စက်: အသက်အလိုက် အိပ်ချိန်၊ နိုးချိန် | Nutree', h1: 'အိပ်ချိန် တွက်စက်' },
+  ar: { metaTitle: 'حاسبة النوم: وقت النوم ووقت الاستيقاظ حسب العمر | Nutree', h1: 'حاسبة النوم' },
+} as const;
+
+function scheduleRow12(mode: 'bed' | 'wake', clock: string, latencyMinutes: number): string[] {
+  const result = calculateSleepTimes({ ageGroup: 'adult', mode, clock, latencyMinutes });
+  assert.ok(result, `${mode} ${clock} ${latencyMinutes}`);
+  const hours = Object.fromEntries(result.durations.map((option) => [option.hours, formatClock(option.time, true)]));
+  const cycles = Object.fromEntries(result.cycles.map((option) => [option.cycles, formatClock(option.time, true)]));
+  return [hours[7], cycles[5], hours[8], cycles[6]];
+}
+
+function recommendedHours(group: (typeof AGE_GROUPS)[number]): string {
+  const { minHours, maxHours } = RECOMMENDATIONS[group];
+  return maxHours === null ? `${minHours} or more hours` : `${minHours} to ${maxHours} hours`;
+}
+
+test('sleep calculator metaTitle and h1 stay locked in every language', () => {
+  for (const language of CALCULATOR_LANGUAGES) {
+    assert.equal(SLEEP_COPY[language].metaTitle, LOCKED_SLEEP_TITLES[language].metaTitle, language);
+    assert.equal(SLEEP_COPY[language].h1, LOCKED_SLEEP_TITLES[language].h1, language);
+  }
+  assert.equal(SLEEP_EN.metaTitle, LOCKED_SLEEP_TITLES.en.metaTitle);
+  assert.equal(SLEEP_EN.h1, LOCKED_SLEEP_TITLES.en.h1);
+  assert.equal(SLEEP_VI.metaTitle, LOCKED_SLEEP_TITLES.vi.metaTitle);
+  assert.equal(SLEEP_VI.h1, LOCKED_SLEEP_TITLES.vi.h1);
+  assert.equal(SLEEP_ES.metaTitle, LOCKED_SLEEP_TITLES.es.metaTitle);
+  assert.equal(SLEEP_ES.h1, LOCKED_SLEEP_TITLES.es.h1);
+});
+
+test('EnSleepQuickTables renders computed bedtime, wake, and AASM rows', () => {
+  const existingQuestions = [
+    'How many hours of sleep do I need?',
+    'What time should I go to bed if I wake up at 6:30 AM?',
+    'Is a sleep cycle really 90 minutes?',
+    'Why are there no times for babies and young children?',
+    'Can this tool help with insomnia or poor sleep?',
+  ];
+  assert.deepEqual(
+    SLEEP_EN.faq.slice(0, 5).map((item) => item.question),
+    existingQuestions,
+  );
+  assert.equal(SLEEP_EN.faq.length, 6);
+  assert.equal(SLEEP_EN.faq[5]?.question, 'How much sleep do I need by age?');
+  assert.match(SLEEP_EN.faq[5]?.answer ?? '', /9 to 12 hours/);
+  assert.match(SLEEP_EN.faq[5]?.answer ?? '', /8 to 10 hours/);
+  assert.match(SLEEP_EN.faq[5]?.answer ?? '', /7 or more hours/);
+  assert.match(SLEEP_EN.faq[5]?.answer ?? '', /AASM/);
+  assert.equal(new Set(SLEEP_EN.faq.map((item) => item.question)).size, SLEEP_EN.faq.length);
+
+  const tree = EnSleepQuickTables();
+  const headings = findAll(tree, 'h2');
+  assert.equal(headings.length, 2);
+  assert.equal(headings[0]?.props.id, 'sleep-quick-reference');
+  assert.equal(textContent(headings[0]!), 'Sleep calculator quick-reference tables');
+  assert.equal(headings[1]?.props.id, 'sleep-by-age');
+  assert.equal(textContent(headings[1]!), 'Recommended sleep by age');
+
+  const intro = childElements(tree).find((child) => child.type === 'p');
+  assert.ok(intro, 'intro');
+  const introText = textContent(intro);
+  const words = introText.split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 40 && words <= 65, `intro is ${words} words: ${introText}`);
+  assert.match(introText, /15 minutes/);
+  assert.match(introText, /90 minutes/);
+  assert.match(introText, /5 cycles/);
+  assert.match(introText, /6 cycles/);
+
+  const tables = findAll(tree, 'table');
+  assert.equal(tables.length, 3);
+
+  const bedRows = tableRows(tables[0]!);
+  assert.equal(bedRows.length, 8);
+  for (const [index, clock] of EN_BED_CLOCKS.entries()) {
+    const cells = rowCells(bedRows[index]!);
+    const minutes = parseClock(clock);
+    assert.ok(minutes !== null, clock);
+    assert.equal(cells[0], formatClock(minutes, true));
+    assert.deepEqual(cells.slice(1), scheduleRow12('bed', clock, 15), clock);
+  }
+
+  const wakeRows = tableRows(tables[1]!);
+  assert.equal(wakeRows.length, 6);
+  for (const [index, clock] of EN_WAKE_CLOCKS.entries()) {
+    const cells = rowCells(wakeRows[index]!);
+    const minutes = parseClock(clock);
+    assert.ok(minutes !== null, clock);
+    assert.equal(cells[0], formatClock(minutes, true));
+    assert.deepEqual(cells.slice(1), scheduleRow12('wake', clock, 15), clock);
+  }
+
+  const ageRows = tableRows(tables[2]!);
+  assert.equal(ageRows.length, AGE_GROUPS.length);
+  for (const [index, group] of AGE_GROUPS.entries()) {
+    assert.deepEqual(rowCells(ageRows[index]!), [SLEEP_EN.form.ageGroups[group].label, recommendedHours(group)]);
+  }
+
+  const rendered = renderToStaticMarkup(tree);
+  assert.equal(rendered.includes('id="sleep-quick-reference"'), true);
+  assert.equal(rendered.includes('id="sleep-by-age"'), true);
+  assert.doesNotMatch(rendered, /\bfree\b/i);
+  assert.equal(htmlHasQuizHost(rendered), false);
+  assert.match(rendered, /9:00 PM/);
+  assert.match(rendered, /12:00 AM/);
+  assert.match(rendered, /1:00 AM/);
+  assert.match(rendered, /5:00 AM/);
+  assert.match(rendered, /8:00 AM/);
+
+  const english = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'en' }));
+  const vietnamese = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'vi' }));
+  const spanish = renderToStaticMarkup(createElement(SleepCalculatorPage, { language: 'es' }));
+  assert.equal(english.includes('id="sleep-quick-reference"'), true);
+  assert.equal(english.includes('id="sleep-by-age"'), true);
+  assert.match(english, /<h1[^>]*>Sleep calculator<\/h1>/);
+  assert.equal(vietnamese.includes('id="sleep-quick-reference"'), false);
+  assert.equal(spanish.includes('id="sleep-quick-reference"'), false);
+  assert.equal(vietnamese.includes('id="bang-tra-nhanh-gio-ngu"'), true);
+  assert.equal(spanish.includes('id="horarios-rapidos"'), true);
+  assert.equal(htmlHasQuizHost(english), false);
 });

@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import test from 'node:test';
+import sitemap from '../src/app/sitemap';
+import { metadata as emailDayMenuMetadata } from '../src/app/(vi-static)/thuc-don-tu-email/[kcal]/page';
 import {
   EMAIL_DAY_MENU_DISHES,
   EMAIL_DAY_MENU_KCALS,
@@ -56,4 +58,14 @@ test('only menu links from our emails lead to the short page', async () => {
   const level = new RegExp(`^${beforeFiles[0].has[1].value}$`);
   for (const kcal of ['1000', '1248', '5999', '6000']) assert.equal(level.exec(kcal)?.groups?.kcal, kcal);
   for (const kcal of ['999', '6001', '7000', '12480', '1500.5', 'abc']) assert.equal(level.exec(kcal), null, kcal);
+});
+
+test('email day menu pages stay noindex and out of the sitemap', () => {
+  assert.deepEqual(emailDayMenuMetadata.robots, { index: false, follow: false });
+  assert.equal(emailDayMenuMetadata.alternates?.canonical, MEAL_PLAN_PATH);
+  const paths = sitemap().map((entry) => new URL(entry.url).pathname);
+  assert.equal(
+    paths.some((path) => path === EMAIL_DAY_MENU_PATH || path.startsWith(`${EMAIL_DAY_MENU_PATH}/`)),
+    false,
+  );
 });
