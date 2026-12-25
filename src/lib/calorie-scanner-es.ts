@@ -21,8 +21,6 @@ export const CALORIE_SCANNER_ES: CalorieScannerContent = {
   badge: 'Foto del plato · Código de barras · Etiqueta · Voz',
   h1: 'Escáner de calorías con IA',
   lead: 'Haz una foto del plato, escanea un código de barras o fotografía la etiqueta impresa. Nutree separa los ingredientes, estima calorías, macros y micronutrientes, y guarda cada registro en un presupuesto semanal que se va ajustando.',
-  primaryCta: 'Crear mi plan',
-  orDownload: 'o instálala directamente en iOS y Android',
   highlights: [
     'Foto, código de barras, etiqueta, voz y texto en el mismo flujo',
     'Ración de 0,5x a 2x y edición de cada ingrediente',

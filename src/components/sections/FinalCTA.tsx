@@ -5,6 +5,7 @@ import { DART_UI_COPY } from '@/components/dart/dart-copy';
 import { MacroBeakerCard, type MacroDaySnapshot } from '@/components/dart/MacroBeakerCard';
 import { WaveRibbonCard } from '@/components/dart/WaveRibbonCard';
 import { StoreBadges } from '@/components/ui/StoreBadges';
+import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
 import { quizEntryUrl } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 
@@ -20,11 +21,14 @@ const CTA_SNAPSHOT: MacroDaySnapshot = {
 
 interface FinalCTAProps {
   storePlacement?: string;
+  /** When true, the primary action is the App Store and Google Play badges. */
+  storePrimary?: boolean;
 }
 
-export function FinalCTA({ storePlacement }: FinalCTAProps) {
+export function FinalCTA({ storePlacement, storePrimary = false }: FinalCTAProps) {
   const { locale, language, t } = useLocale();
   const copy = DART_UI_COPY[language];
+  const downloadCta = CALCULATOR_DOWNLOAD_CTA[language];
 
   return (
     <section id="download" className="section-padding relative bg-[#FAF9F6]">
@@ -52,25 +56,34 @@ export function FinalCTA({ storePlacement }: FinalCTAProps) {
               </h2>
 
               <p className="mb-8 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">
-                {t.finalCta.subtext}
+                {storePrimary ? downloadCta.text : t.finalCta.subtext}
               </p>
 
-              <a
-                href={quizEntryUrl(locale)}
-                className="group inline-flex h-14 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-8 text-base font-semibold text-primary-forest shadow-[0_18px_40px_-16px_rgba(0,0,0,0.5)] transition duration-200 hover:bg-energy-lime active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-forest motion-reduce:transition-none sm:w-auto"
-              >
-                <span>{t.finalCta.primaryCta}</span>
-                <ArrowRight
-                  size={18}
-                  weight="bold"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                />
-              </a>
+              {storePrimary ? (
+                <div>
+                  <p className="mb-2.5 text-sm font-medium text-white/90">{downloadCta.button}</p>
+                  <StoreBadges size="sm" className="justify-start" placement={storePlacement} />
+                </div>
+              ) : (
+                <>
+                  <a
+                    href={quizEntryUrl(locale)}
+                    className="group inline-flex h-14 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-8 text-base font-semibold text-primary-forest shadow-[0_18px_40px_-16px_rgba(0,0,0,0.5)] transition duration-200 hover:bg-energy-lime active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-forest motion-reduce:transition-none sm:w-auto"
+                  >
+                    <span>{t.finalCta.primaryCta}</span>
+                    <ArrowRight
+                      size={18}
+                      weight="bold"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    />
+                  </a>
 
-              <div className="mt-7">
-                <p className="mb-2.5 text-xs font-medium text-white/75">{t.finalCta.orDownload}</p>
-                <StoreBadges size="sm" className="justify-start" placement={storePlacement} />
-              </div>
+                  <div className="mt-7">
+                    <p className="mb-2.5 text-xs font-medium text-white/75">{t.finalCta.orDownload}</p>
+                    <StoreBadges size="sm" className="justify-start" placement={storePlacement} />
+                  </div>
+                </>
+              )}
 
               <p className="mt-6 text-sm text-white/75">{t.finalCta.trustMessage}</p>
             </div>
