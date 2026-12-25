@@ -183,6 +183,10 @@ test('localized protein tables use calculator grams for 50–100 kg and keep the
     assert.ok(intro, `${language} intro`);
     const introText = textContent(intro);
     assert.equal(introText.length > 40, true, `${language} intro`);
+    if (language === 'id') {
+      assert.equal(introText.includes('bukan anjuran pribadi'), true);
+      assert.equal(introText.includes('resep'), false);
+    }
     const seventy = expectedRows.find((row) => row.weightKg === 70);
     assert.ok(seventy);
     assert.equal(introText.includes(seventy.general), true, `${language} 70 kg general`);

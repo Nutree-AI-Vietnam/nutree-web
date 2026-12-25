@@ -95,7 +95,7 @@ export const SLEEP_MS: SleepCopy = {
     {
       question: 'Berapa jam tidur yang cukup?',
       answer:
-        'AASM dan Sleep Research Society mengesyorkan 7 jam atau lebih setiap malam untuk orang dewasa secara tetap. AASM mengesyorkan 9 hingga 12 jam untuk kanak-kanak berumur 6 hingga 12 tahun dan 8 hingga 10 jam untuk remaja berumur 13 hingga 18 tahun. Keperluan individu berbeza, jadi ini ialah cadangan untuk kumpulan, bukan angka yang sesuai untuk setiap orang.',
+        'AASM dan Sleep Research Society mengesyorkan 7 jam atau lebih setiap malam untuk orang dewasa secara tetap. AASM mengesyorkan 9 hingga 12 jam untuk kanak-kanak berumur 6 hingga 12 tahun dan 8 hingga 10 jam untuk remaja berumur 13 hingga 17 tahun. Keperluan individu berbeza, jadi ini ialah cadangan untuk kumpulan, bukan angka yang sesuai untuk setiap orang.',
     },
     {
       question: 'Kalau tidur sekarang bangun pukul berapa?',
