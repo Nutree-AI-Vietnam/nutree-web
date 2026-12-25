@@ -67,15 +67,9 @@ export function wheelAppLink(code: string): string {
   return `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`;
 }
 
-/** An even pick from `count` slices: equal shares of the 32-bit range, drawing again past the last. */
-export function pickSlice(
-  count: number,
-  draw: () => number = () => crypto.getRandomValues(new Uint32Array(1))[0]
-): number {
-  const share = Math.floor(2 ** 32 / count);
-  let index = count;
-  while (index >= count) index = Math.floor(draw() / share);
-  return index;
+/** An even pick from `count` slices. It decides the dish, not the voucher, so Math.random will do. */
+export function pickSlice(count: number, random: () => number = Math.random): number {
+  return Math.floor(random() * count);
 }
 
 export const SPIN_MS = 5600;
