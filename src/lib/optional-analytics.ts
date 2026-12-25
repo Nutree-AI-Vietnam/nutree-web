@@ -36,24 +36,63 @@ function applyGoogleActions(actions: Array<'insert-script' | 'config' | 'deny'>,
   if (actions.includes('insert-script') && tagIds[0]) insertGoogleTagScript(tagIds);
 }
 
-function configureGoogleTags(tagIds: string[]) {
+let ga4ScriptInserted = false;
+let ga4ConfiguredId: string | null = null;
+
+function ensureGtagStub() {
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = function gtag() {
-    // gtag.js reads the arguments object itself, so it must be pushed as is.
-    // eslint-disable-next-line prefer-rest-params
-    window.dataLayer?.push(arguments);
-  };
-  window.gtag('js', new Date());
-  window.gtag('set', 'linker', { domains: [new URL(SITE_CONFIG.quizUrl).host] });
-  window.gtag('consent', 'update', {
+  if (!window.gtag) {
+    window.gtag = function gtag() {
+      // gtag.js reads the arguments object itself, so it must be pushed as is.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
+  }
+}
+
+function configureGoogleTags(tagIds: string[]) {
+  ensureGtagStub();
+  window.gtag?.('js', new Date());
+  window.gtag?.('set', 'linker', { domains: [new URL(SITE_CONFIG.quizUrl).host] });
+  window.gtag?.('consent', 'update', {
     ad_storage: 'granted',
     ad_user_data: 'granted',
     ad_personalization: 'granted',
     analytics_storage: 'granted',
   });
   for (const id of tagIds) {
-    window.gtag('config', id);
+    window.gtag?.('config', id);
   }
+}
+
+/**
+ * Load GA4 by default (matching PostHog) unless the visitor explicitly rejected cookies.
+ * Keeps ad_* storage denied until explicit Allow.
+ */
+export function armGa4(measurementId: string): void {
+  const id = measurementId.trim();
+  if (!id.startsWith('G-') || readConsentCookie(document.cookie) === 'denied') return;
+  if (ga4ConfiguredId === id) {
+    window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+    return;
+  }
+  ensureGtagStub();
+  if (!ga4ScriptInserted) {
+    ga4ScriptInserted = true;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(script);
+  }
+  window.gtag?.('js', new Date());
+  window.gtag?.('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted',
+  });
+  window.gtag?.('config', id);
+  ga4ConfiguredId = id;
 }
 
 function insertGoogleTagScript(tagIds: string[]) {
@@ -86,6 +125,7 @@ export function stopOptionalAnalytics(): void {
   const next = reduceGoogleTag(googleTag, 'deny');
   googleTag = next.state;
   applyGoogleActions(next.actions, []);
+  if (ga4ConfiguredId) stopGoogleAds();
   const calls = optionalAnalyticsCalls('denied', { posthogLoaded: true, googleLoaded: false });
   if (calls.some((call) => call.method === 'optOut')) void stopPostHog();
 }
