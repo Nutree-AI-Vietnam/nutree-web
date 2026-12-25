@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { VietnameseCalorieTable } from '@/components/tools/VietnameseCalorieTable';
@@ -30,6 +31,19 @@ export default function BangCaloMonVietPage() {
         <div className="mt-10">
           <VietnameseCalorieTable />
         </div>
+
+        <figure className="mt-12 max-w-3xl overflow-hidden rounded-3xl border border-primary-forest/10 bg-white p-3 shadow-sm">
+          <Image
+            src="/images/infographics/bang-calo-mon-an-viet-nam.jpg"
+            alt="Bảng tổng hợp calo 12 món ăn Việt Nam phổ biến từ gỏi cuốn, phở bò, bún chả đến cơm tấm sườn trứng"
+            width={1600}
+            height={1067}
+            className="h-auto w-full rounded-2xl"
+          />
+          <figcaption className="mt-2.5 px-2 pb-1 text-xs text-muted">
+            Infographic tổng hợp calo 12 món Việt phổ biến theo khẩu phần minh họa — lưu về máy để tra nhanh khi đi ăn ngoài.
+          </figcaption>
+        </figure>
 
         <section className="mt-14 max-w-3xl">
           <h2 className="font-display text-2xl font-bold text-foreground">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -174,6 +175,21 @@ export default async function MealPlanPresetPage({ params }: { params: Promise<{
             </Link>
           </div>
         </div>
+
+        {target === 1500 ? (
+          <figure className="mt-10 max-w-3xl overflow-hidden rounded-3xl border border-primary-forest/10 bg-white p-3 shadow-sm">
+            <Image
+              src="/images/infographics/thuc-don-giam-can-1500-calo-mon-viet.jpg"
+              alt="Infographic gợi ý thực đơn giảm cân 1.500 calo 1 ngày từ món Việt gồm bánh bao, cơm tấm và bún thịt nướng"
+              width={1600}
+              height={1067}
+              className="h-auto w-full rounded-2xl"
+            />
+            <figcaption className="mt-2.5 px-2 pb-1 text-xs text-muted">
+              Infographic thực đơn mẫu 1.500 calo 1 ngày từ món Việt (tổng ước tính 1.495 kcal).
+            </figcaption>
+          </figure>
+        ) : null}
 
         <section className="mt-12 max-w-3xl rounded-3xl border border-primary-forest/10 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="font-display text-2xl font-bold text-foreground">

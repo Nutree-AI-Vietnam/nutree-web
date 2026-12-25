@@ -88,6 +88,9 @@ Every article must read like a sharp, trustworthy nutrition editor — **never**
 ### Images (Strict Policy — No Cloudflare Workers AI)
 - **Never use Cloudflare Workers AI** for blog images.
 - Use **free commercial-license stock photography** (Unsplash, Pexels, or Openverse CC0 / CC BY / CC BY-SA) processed via `npm run blog:image` (without `--ai`) to 16:9 cover (1600 px, < 400 KB) and 3:2 / 4:3 body images.
+- **Google Images & Google Discover Optimization:**
+  - For **Google Discover**: aim for 1 counter-intuitive, evidence-backed story per week (e.g., *"Đi bộ 30 phút đốt ít calo hơn 1 ly trà sữa"*, *"Ăn tối sau 19h có mập không?"*) with a crisp, text-free 16:9 cover (≥ 1200 px) and zero clickbait exaggeration.
+  - For **Google Images**: pair major pillar/hub posts with clean, high-contrast summary infographics (`1600×1067`, descriptive lowercase hyphenated filename + rich alt text).
 
 ---
 
