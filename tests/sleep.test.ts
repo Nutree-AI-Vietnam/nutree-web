@@ -1066,3 +1066,57 @@ test('IdSleepQuickTables, MsSleepQuickTables, and ThSleepQuickTables render comp
   assert.equal(htmlHasQuizHost(malay), false);
   assert.equal(htmlHasQuizHost(thai), false);
 });
+
+const TEEN_RANGE_18 = [
+  '13 to 18',
+  '13-18',
+  '13–18',
+  '13—18',
+  '13 hingga 18',
+  '13 sampai 18',
+  '13 ถึง 18',
+  '13 a 18',
+  '13 à 18',
+  '13〜18',
+  '13~18',
+  '13 đến 18',
+  '13 至 18',
+  '13 bis 18',
+  '13 إلى 18',
+  '13 ដល់ 18',
+  '13 မှ 18',
+];
+
+function sleepCopyText(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(sleepCopyText);
+  if (typeof value === 'function') {
+    try {
+      const out = (value as (...args: unknown[]) => unknown)('8', '0', '0');
+      return typeof out === 'string' ? [out] : [];
+    } catch {
+      return [];
+    }
+  }
+  if (value && typeof value === 'object') return Object.values(value).flatMap(sleepCopyText);
+  return [];
+}
+
+test('no sleep locale copy still uses a 13-18 teen range', () => {
+  for (const language of CALCULATOR_LANGUAGES) {
+    const copy = SLEEP_COPY[language];
+    assert.equal(copy.metaTitle, LOCKED_SLEEP_TITLES[language].metaTitle, language);
+    assert.equal(copy.h1, LOCKED_SLEEP_TITLES[language].h1, language);
+    const texts = sleepCopyText(copy);
+    for (const text of texts) {
+      for (const phrase of TEEN_RANGE_18) {
+        assert.equal(text.includes(phrase), false, `${language}: ${phrase} in ${text}`);
+      }
+    }
+    assert.equal(copy.form.ageGroups.teen.label.includes('17') || copy.form.ageGroups.teen.label.includes('１７'), true, language);
+  }
+  assert.equal(SLEEP_EN.result.recommended.teen.includes('13 to 17'), true);
+  assert.equal(SLEEP_EN.faq[0]?.answer.includes('13 to 17'), true);
+  assert.equal(SLEEP_MS.result.recommended.teen.includes('13 hingga 17'), true);
+  assert.equal(SLEEP_MS.limits.text.includes('13 hingga 18'), false);
+});

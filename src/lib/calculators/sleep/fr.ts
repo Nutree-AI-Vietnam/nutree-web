@@ -30,7 +30,7 @@ export const SLEEP_FR: SleepCopy = {
     wakeTimes: 'Réveillez-vous à',
     recommended: {
       child: 'L’AASM recommande 9 à 12 heures de sommeil par 24 heures pour les enfants de 6 à 12 ans, de façon régulière.',
-      teen: 'L’AASM recommande 8 à 10 heures de sommeil par 24 heures pour les adolescents de 13 à 18 ans, de façon régulière.',
+      teen: 'L’AASM recommande 8 à 10 heures de sommeil par 24 heures pour les adolescents de 13 à 17 ans, de façon régulière.',
       adult: 'L’AASM et la Sleep Research Society recommandent 7 heures de sommeil ou plus par nuit pour les adultes, de façon régulière.',
     },
     duration: (hours) => `${hours} heures de sommeil`,
@@ -46,7 +46,7 @@ export const SLEEP_FR: SleepCopy = {
     title: 'Comment c’est calculé',
     paragraphs: [
       'La page calcule en arrière ou en avant à partir d’une heure. Si vous saisissez une heure de réveil, elle retire la durée de sommeil et le temps d’endormissement pour donner une heure de coucher. Si vous saisissez une heure de coucher, elle ajoute le temps d’endormissement et la durée de sommeil pour donner une heure de réveil. Les heures passent minuit : un réveil à 07:00 avec 8 heures de sommeil et 15 minutes pour s’endormir donne 22:45 la veille au soir.',
-      'Les durées viennent de deux déclarations de consensus de l’American Academy of Sleep Medicine (AASM). Pour les adultes, l’AASM et la Sleep Research Society recommandent 7 heures ou plus par nuit de façon régulière, et ajoutent que plus de 9 heures peut convenir aux jeunes adultes, aux personnes qui rattrapent une dette de sommeil et à celles qui ont une maladie. Pour les enfants de 6 à 12 ans, l’AASM recommande 9 à 12 heures par 24 heures, et pour les adolescents de 13 à 18 ans, 8 à 10 heures. La page affiche des heures entières dans ces plages ; pour les adultes, 7, 8 et 9 heures.',
+      'Les durées viennent de deux déclarations de consensus de l’American Academy of Sleep Medicine (AASM). Pour les adultes, l’AASM et la Sleep Research Society recommandent 7 heures ou plus par nuit de façon régulière, et ajoutent que plus de 9 heures peut convenir aux jeunes adultes, aux personnes qui rattrapent une dette de sommeil et à celles qui ont une maladie. Pour les enfants de 6 à 12 ans, l’AASM recommande 9 à 12 heures par 24 heures, et pour les adolescents de 13 à 17 ans, 8 à 10 heures. La page affiche des heures entières dans ces plages ; pour les adultes, 7, 8 et 9 heures.',
       'Pour les adultes, la page affiche aussi les horaires en multiples de 90 minutes. Le NHLBI indique qu’un cycle de sommeil recommence toutes les 80 à 100 minutes et qu’il y a généralement quatre à six cycles par nuit ; 90 minutes est donc un chiffre arrondi ; cinq cycles font 7 heures 30 et six cycles font 9 heures. La répartition des stades du sommeil change aussi au cours de la nuit, et la durée recommandée est la partie appuyée par des preuves ; les cycles ne sont qu’une autre façon de lire les mêmes horaires. Ils ne sont pas affichés pour les enfants et les adolescents, car le NHLBI note que les schémas de sommeil changent avec l’âge.',
       'Les déclarations de l’AASM pour les enfants de moins de 6 ans comptent les siestes dans les 24 heures ; on ne peut donc pas en tirer une heure de coucher pour la seule nuit, et ces âges ne sont pas inclus.',
     ],
@@ -60,7 +60,7 @@ export const SLEEP_FR: SleepCopy = {
     {
       question: 'De combien d’heures de sommeil ai-je besoin ?',
       answer:
-        'L’AASM et la Sleep Research Society recommandent 7 heures ou plus par nuit pour les adultes, de façon régulière. L’AASM recommande 9 à 12 heures pour les enfants de 6 à 12 ans et 8 à 10 heures pour les adolescents de 13 à 18 ans. Le besoin varie d’une personne à l’autre ; ce sont donc des recommandations pour des groupes, pas un chiffre valable pour tout le monde.',
+        'L’AASM et la Sleep Research Society recommandent 7 heures ou plus par nuit pour les adultes, de façon régulière. L’AASM recommande 9 à 12 heures pour les enfants de 6 à 12 ans et 8 à 10 heures pour les adolescents de 13 à 17 ans. Le besoin varie d’une personne à l’autre ; ce sont donc des recommandations pour des groupes, pas un chiffre valable pour tout le monde.',
     },
     {
       question: 'À quelle heure me coucher si je me réveille à 06:30 ?',

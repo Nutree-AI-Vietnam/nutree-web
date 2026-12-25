@@ -30,7 +30,7 @@ export const SLEEP_VI: SleepCopy = {
     wakeTimes: 'Thức dậy lúc',
     recommended: {
       child: 'AASM khuyến nghị trẻ 6 đến 12 tuổi ngủ 9 đến 12 giờ mỗi 24 giờ, đều đặn.',
-      teen: 'AASM khuyến nghị thanh thiếu niên 13 đến 18 tuổi ngủ 8 đến 10 giờ mỗi 24 giờ, đều đặn.',
+      teen: 'AASM khuyến nghị thanh thiếu niên 13 đến 17 tuổi ngủ 8 đến 10 giờ mỗi 24 giờ, đều đặn.',
       adult: 'AASM và Sleep Research Society khuyến nghị người trưởng thành ngủ từ 7 giờ trở lên mỗi đêm, đều đặn.',
     },
     duration: (hours) => `Ngủ ${hours} giờ`,
@@ -46,7 +46,7 @@ export const SLEEP_VI: SleepCopy = {
     title: 'Cách tính',
     paragraphs: [
       'Trang tính ngược hoặc xuôi từ một mốc giờ. Nếu bạn nhập giờ thức dậy, trang trừ đi thời lượng ngủ và số phút bạn cần để chìm vào giấc để ra giờ đi ngủ. Nếu bạn nhập giờ đi ngủ, trang cộng số phút để chìm vào giấc và thời lượng ngủ để ra giờ thức dậy. Giờ được tính vòng qua nửa đêm: thức dậy lúc 07:00 với 8 giờ ngủ và 15 phút để chìm vào giấc cho ra 22:45 tối hôm trước.',
-      'Các thời lượng lấy từ hai tuyên bố đồng thuận của Viện Y học Giấc ngủ Hoa Kỳ (AASM). Với người trưởng thành, AASM và Sleep Research Society khuyến nghị ngủ từ 7 giờ trở lên mỗi đêm một cách đều đặn, và nêu thêm rằng ngủ hơn 9 giờ có thể phù hợp với người trẻ tuổi, người đang bù lại nợ ngủ và người đang có bệnh. Với trẻ 6 đến 12 tuổi, AASM khuyến nghị 9 đến 12 giờ mỗi 24 giờ, và với thanh thiếu niên 13 đến 18 tuổi là 8 đến 10 giờ. Trang hiển thị các số giờ tròn nằm trong những khoảng đó; với người trưởng thành là 7, 8 và 9 giờ.',
+      'Các thời lượng lấy từ hai tuyên bố đồng thuận của Viện Y học Giấc ngủ Hoa Kỳ (AASM). Với người trưởng thành, AASM và Sleep Research Society khuyến nghị ngủ từ 7 giờ trở lên mỗi đêm một cách đều đặn, và nêu thêm rằng ngủ hơn 9 giờ có thể phù hợp với người trẻ tuổi, người đang bù lại nợ ngủ và người đang có bệnh. Với trẻ 6 đến 12 tuổi, AASM khuyến nghị 9 đến 12 giờ mỗi 24 giờ, và với thanh thiếu niên 13 đến 17 tuổi là 8 đến 10 giờ. Trang hiển thị các số giờ tròn nằm trong những khoảng đó; với người trưởng thành là 7, 8 và 9 giờ.',
       'Với người trưởng thành, trang còn hiển thị các mốc giờ theo bội số của 90 phút. NHLBI cho biết một chu kỳ giấc ngủ lặp lại sau mỗi 80 đến 100 phút và thường có bốn đến sáu chu kỳ mỗi đêm, nên 90 phút là con số làm tròn; năm chu kỳ là 7 giờ 30 phút và sáu chu kỳ là 9 giờ. Tỷ lệ các giai đoạn giấc ngủ cũng thay đổi trong đêm, và thời lượng khuyến nghị mới là phần có bằng chứng, nên chu kỳ chỉ là một cách khác để đọc cùng các mốc giờ. Trang không hiển thị chu kỳ cho trẻ em và thanh thiếu niên, vì NHLBI lưu ý rằng kiểu giấc ngủ thay đổi theo độ tuổi.',
       'Các tuyên bố của AASM cho trẻ dưới 6 tuổi tính cả giấc ngủ ngày trong 24 giờ, nên không thể suy ra giờ đi ngủ chỉ cho ban đêm từ đó, và các độ tuổi này không được đưa vào.',
     ],
@@ -60,7 +60,7 @@ export const SLEEP_VI: SleepCopy = {
     {
       question: 'Tôi cần ngủ bao nhiêu giờ?',
       answer:
-        'AASM và Sleep Research Society khuyến nghị người trưởng thành ngủ từ 7 giờ trở lên mỗi đêm một cách đều đặn. AASM khuyến nghị 9 đến 12 giờ cho trẻ 6 đến 12 tuổi và 8 đến 10 giờ cho thanh thiếu niên 13 đến 18 tuổi. Nhu cầu của từng người khác nhau, nên đây là khuyến nghị cho nhóm người, không phải một con số vừa với mọi người.',
+        'AASM và Sleep Research Society khuyến nghị người trưởng thành ngủ từ 7 giờ trở lên mỗi đêm một cách đều đặn. AASM khuyến nghị 9 đến 12 giờ cho trẻ 6 đến 12 tuổi và 8 đến 10 giờ cho thanh thiếu niên 13 đến 17 tuổi. Nhu cầu của từng người khác nhau, nên đây là khuyến nghị cho nhóm người, không phải một con số vừa với mọi người.',
     },
     {
       question: 'Nếu tôi thức dậy lúc 06:30 thì nên đi ngủ lúc mấy giờ?',

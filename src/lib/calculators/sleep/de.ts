@@ -30,7 +30,7 @@ export const SLEEP_DE: SleepCopy = {
     wakeTimes: 'Aufwachen um',
     recommended: {
       child: 'Die AASM empfiehlt für Kinder von 6 bis 12 Jahren regelmäßig 9 bis 12 Stunden Schlaf pro 24 Stunden.',
-      teen: 'Die AASM empfiehlt für Jugendliche von 13 bis 18 Jahren regelmäßig 8 bis 10 Stunden Schlaf pro 24 Stunden.',
+      teen: 'Die AASM empfiehlt für Jugendliche von 13 bis 17 Jahren regelmäßig 8 bis 10 Stunden Schlaf pro 24 Stunden.',
       adult: 'Die AASM und die Sleep Research Society empfehlen für Erwachsene regelmäßig 7 oder mehr Stunden Schlaf pro Nacht.',
     },
     duration: (hours) => `${hours} Stunden Schlaf`,
@@ -46,7 +46,7 @@ export const SLEEP_DE: SleepCopy = {
     title: 'So wird gerechnet',
     paragraphs: [
       'Die Seite rechnet von einer Uhrzeit aus rückwärts oder vorwärts. Gibst du eine Aufstehzeit ein, zieht sie die Schlafdauer und die Einschlafminuten ab und nennt eine Schlafenszeit. Gibst du eine Schlafenszeit ein, addiert sie die Einschlafminuten und die Schlafdauer und nennt eine Aufstehzeit. Die Zeiten laufen über Mitternacht: Aufstehen um 07:00 Uhr mit 8 Stunden Schlaf und 15 Minuten Einschlafzeit ergibt 22:45 Uhr am Vorabend.',
-      'Die Schlafdauern stammen aus zwei Konsensstatements der American Academy of Sleep Medicine (AASM). Für Erwachsene empfehlen die AASM und die Sleep Research Society regelmäßig 7 oder mehr Stunden pro Nacht und ergänzen, dass mehr als 9 Stunden bei jungen Erwachsenen, bei Menschen mit Schlafschuld und bei Menschen mit Erkrankungen angemessen sein kann. Für Kinder von 6 bis 12 Jahren empfiehlt die AASM 9 bis 12 Stunden pro 24 Stunden, für Jugendliche von 13 bis 18 Jahren 8 bis 10 Stunden. Die Seite zeigt ganze Stunden innerhalb dieser Bereiche; bei Erwachsenen 7, 8 und 9 Stunden.',
+      'Die Schlafdauern stammen aus zwei Konsensstatements der American Academy of Sleep Medicine (AASM). Für Erwachsene empfehlen die AASM und die Sleep Research Society regelmäßig 7 oder mehr Stunden pro Nacht und ergänzen, dass mehr als 9 Stunden bei jungen Erwachsenen, bei Menschen mit Schlafschuld und bei Menschen mit Erkrankungen angemessen sein kann. Für Kinder von 6 bis 12 Jahren empfiehlt die AASM 9 bis 12 Stunden pro 24 Stunden, für Jugendliche von 13 bis 17 Jahren 8 bis 10 Stunden. Die Seite zeigt ganze Stunden innerhalb dieser Bereiche; bei Erwachsenen 7, 8 und 9 Stunden.',
       'Für Erwachsene zeigt die Seite die Zeiten auch als Vielfache von 90 Minuten. Das NHLBI sagt, dass ein Schlafzyklus alle 80 bis 100 Minuten von vorn beginnt und es meist vier bis sechs Zyklen pro Nacht gibt; 90 Minuten sind also ein gerundeter Wert, fünf Zyklen sind 7 Stunden 30 Minuten und sechs sind 9 Stunden. Auch die Mischung der Schlafstadien ändert sich im Lauf der Nacht, und die empfohlene Dauer ist der belegte Teil; Zyklen sind nur eine andere Art, dieselben Zeiten zu lesen. Für Kinder und Jugendliche werden sie nicht gezeigt, weil das NHLBI darauf hinweist, dass sich Schlafmuster mit dem Älterwerden verändern.',
       'Die AASM-Statements für Kinder unter 6 Jahren zählen Nickerchen zu den 24 Stunden, daraus lässt sich also keine Schlafenszeit nur für die Nacht ableiten; diese Altersgruppen sind deshalb nicht enthalten.',
     ],
@@ -60,7 +60,7 @@ export const SLEEP_DE: SleepCopy = {
     {
       question: 'Wie viele Stunden Schlaf brauche ich?',
       answer:
-        'Die AASM und die Sleep Research Society empfehlen für Erwachsene regelmäßig 7 oder mehr Stunden pro Nacht. Die AASM empfiehlt 9 bis 12 Stunden für Kinder von 6 bis 12 Jahren und 8 bis 10 Stunden für Jugendliche von 13 bis 18 Jahren. Der individuelle Bedarf schwankt, das sind also Empfehlungen für Gruppen, keine Zahl, die für jeden Menschen passt.',
+        'Die AASM und die Sleep Research Society empfehlen für Erwachsene regelmäßig 7 oder mehr Stunden pro Nacht. Die AASM empfiehlt 9 bis 12 Stunden für Kinder von 6 bis 12 Jahren und 8 bis 10 Stunden für Jugendliche von 13 bis 17 Jahren. Der individuelle Bedarf schwankt, das sind also Empfehlungen für Gruppen, keine Zahl, die für jeden Menschen passt.',
     },
     {
       question: 'Wann sollte ich ins Bett gehen, wenn ich um 06:30 Uhr aufstehe?',

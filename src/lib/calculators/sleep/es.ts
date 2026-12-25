@@ -30,7 +30,7 @@ export const SLEEP_ES: SleepCopy = {
     wakeTimes: 'Despierta a las',
     recommended: {
       child: 'La AASM recomienda de 9 a 12 horas de sueño cada 24 horas para niños de 6 a 12 años, de forma habitual.',
-      teen: 'La AASM recomienda de 8 a 10 horas de sueño cada 24 horas para adolescentes de 13 a 18 años, de forma habitual.',
+      teen: 'La AASM recomienda de 8 a 10 horas de sueño cada 24 horas para adolescentes de 13 a 17 años, de forma habitual.',
       adult: 'La AASM y la Sleep Research Society recomiendan 7 o más horas de sueño por noche para adultos, de forma habitual.',
     },
     duration: (hours) => `${hours} horas de sueño`,
@@ -46,7 +46,7 @@ export const SLEEP_ES: SleepCopy = {
     title: 'Cómo se calcula',
     paragraphs: [
       'La página calcula hacia atrás o hacia delante a partir de una hora. Si introduces la hora de despertar, resta la duración del sueño y los minutos que tardas en dormirte para dar una hora de acostarse. Si introduces la hora de acostarte, suma los minutos para dormirte y la duración del sueño para dar una hora de despertar. Las horas pasan de medianoche: despertar a las 07:00 con 8 horas de sueño y 15 minutos para dormirse da las 22:45 de la noche anterior.',
-      'Las duraciones salen de dos declaraciones de consenso de la American Academy of Sleep Medicine (AASM). Para adultos, la AASM y la Sleep Research Society recomiendan 7 o más horas por noche de forma habitual, y añaden que más de 9 horas puede ser adecuado en adultos jóvenes, en personas que recuperan deuda de sueño y en personas con enfermedades. Para niños de 6 a 12 años la AASM recomienda de 9 a 12 horas cada 24 horas, y para adolescentes de 13 a 18 años, de 8 a 10 horas. La página muestra horas enteras dentro de esos rangos; para adultos, 7, 8 y 9 horas.',
+      'Las duraciones salen de dos declaraciones de consenso de la American Academy of Sleep Medicine (AASM). Para adultos, la AASM y la Sleep Research Society recomiendan 7 o más horas por noche de forma habitual, y añaden que más de 9 horas puede ser adecuado en adultos jóvenes, en personas que recuperan deuda de sueño y en personas con enfermedades. Para niños de 6 a 12 años la AASM recomienda de 9 a 12 horas cada 24 horas, y para adolescentes de 13 a 17 años, de 8 a 10 horas. La página muestra horas enteras dentro de esos rangos; para adultos, 7, 8 y 9 horas.',
       'Para adultos la página muestra además las horas como múltiplos de 90 minutos. El NHLBI indica que un ciclo de sueño vuelve a empezar cada 80 a 100 minutos y que suele haber de cuatro a seis ciclos por noche, así que 90 minutos es una cifra redondeada; cinco ciclos son 7 horas y 30 minutos y seis son 9 horas. La mezcla de fases del sueño también cambia a lo largo de la noche, y la duración recomendada es la parte con respaldo científico, así que los ciclos son solo otra forma de leer las mismas horas. No se muestran para niños y adolescentes, porque el NHLBI señala que los patrones de sueño cambian con la edad.',
       'Las declaraciones de la AASM para menores de 6 años cuentan las siestas dentro de las 24 horas, así que a partir de ellas no se puede calcular una hora de acostarse solo para la noche, y esas edades no se incluyen.',
       'La diferencia entre dos horas se cuenta también si cruza la medianoche. De las 22:00 (las 10 de la noche) a las 05:00 (las 5 de la mañana) hay 7 horas. De las 22:00 a las 06:00, de las 00:00 (medianoche, las 12 de la noche) a las 08:00 y de las 23:00 (las 11 de la noche) a las 07:00 hay 8 horas. Esa resta es el tiempo entre las dos horas del reloj. La calculadora hace otra cuenta: parte de la hora de acostarte o de la hora de despertar y suma, aparte, los minutos que tardas en dormirte.',
@@ -62,7 +62,7 @@ export const SLEEP_ES: SleepCopy = {
     {
       question: '¿Cuántas horas de sueño necesito?',
       answer:
-        'La AASM y la Sleep Research Society recomiendan 7 o más horas por noche para adultos, de forma habitual. La AASM recomienda de 9 a 12 horas para niños de 6 a 12 años y de 8 a 10 horas para adolescentes de 13 a 18 años. La necesidad individual varía, así que son recomendaciones para grupos, no una cifra que valga para todas las personas.',
+        'La AASM y la Sleep Research Society recomiendan 7 o más horas por noche para adultos, de forma habitual. La AASM recomienda de 9 a 12 horas para niños de 6 a 12 años y de 8 a 10 horas para adolescentes de 13 a 17 años. La necesidad individual varía, así que son recomendaciones para grupos, no una cifra que valga para todas las personas.',
     },
     {
       question: 'Si despierto a las 06:30, ¿a qué hora debo acostarme?',
