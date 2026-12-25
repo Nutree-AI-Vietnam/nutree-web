@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CalculatorPageShell } from '@/components/tools/CalculatorPageShell';
 import { ProteinCalculator } from '@/components/tools/ProteinCalculator';
-import { ProteinReferenceTable } from '@/components/tools/ProteinReferenceTable';
+import { ProteinReferenceTable, showsProteinReferenceTable } from '@/components/tools/ProteinReferenceTable';
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { PROTEIN_ARTICLE, PROTEIN_COPY, PROTEIN_SOURCES } from '@/lib/protein-content';
 
@@ -28,7 +28,7 @@ export function ProteinCalculatorPage({ language }: { language: HomeLanguage }) 
           </p>
         )
       }
-      afterTool={language === 'en' ? <ProteinReferenceTable /> : null}
+      afterTool={showsProteinReferenceTable(language) ? <ProteinReferenceTable language={language} /> : null}
     >
       <ProteinCalculator language={language} />
     </CalculatorPageShell>

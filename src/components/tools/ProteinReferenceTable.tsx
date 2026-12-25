@@ -1,10 +1,129 @@
 import { gramsPerPound, proteinReferenceRows } from '@/lib/protein-reference';
-import { PROTEIN_PER_KG } from '@/lib/protein';
+import { calculateProtein, PROTEIN_PER_KG } from '@/lib/protein';
+import { numberLocale } from '@/lib/intl-languages';
 
 const tableWrapClass = 'mt-4 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white';
 
-/** Answer-first gram table for the English protein calculator. Figures come from `calculateProtein`. */
-export function ProteinReferenceTable() {
+export type ProteinReferenceLanguage = 'en' | 'id' | 'ms' | 'th';
+
+export function showsProteinReferenceTable(language: string): language is ProteinReferenceLanguage {
+  return language === 'en' || language === 'id' || language === 'ms' || language === 'th';
+}
+
+const LOCALIZED_COPY = {
+  th: {
+    heading: 'โปรตีนต่อวันตามน้ำหนักตัว',
+    caption: 'โปรตีนต่อวันตามน้ำหนักตัวและกลุ่ม',
+    weight: 'น้ำหนัก',
+    general: 'ผู้ใหญ่ทั่วไป',
+    older: 'อายุ 65 ปีขึ้นไป',
+    active: 'ออกกำลังกาย',
+  },
+  id: {
+    heading: 'Protein harian menurut berat badan',
+    caption: 'Protein harian menurut berat badan dan kelompok',
+    weight: 'Berat',
+    general: 'Umum',
+    older: 'Usia 65+',
+    active: 'Berlatih',
+  },
+  ms: {
+    heading: 'Protein harian mengikut berat badan',
+    caption: 'Protein harian mengikut berat badan dan kumpulan',
+    weight: 'Berat',
+    general: 'Umum',
+    older: '65 tahun ke atas',
+    active: 'Berlatih',
+  },
+} as const;
+
+function gramsRange(weightKg: number, profile: 'general' | 'older' | 'active'): string {
+  const result = calculateProtein({ weightKg, profile });
+  if (!result) throw new Error(`protein reference weight out of range: ${weightKg}`);
+  return result.gramsLow === result.gramsHigh ? `${result.gramsLow} g` : `${result.gramsLow}–${result.gramsHigh} g`;
+}
+
+function localizedIntro(language: Exclude<ProteinReferenceLanguage, 'en'>): string {
+  const general = gramsRange(70, 'general');
+  const older = gramsRange(70, 'older');
+  const active = gramsRange(70, 'active');
+  const perKg = new Intl.NumberFormat(numberLocale(language), {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 2,
+  });
+  const generalPerKg = perKg.format(PROTEIN_PER_KG.general.low);
+  const olderLow = perKg.format(PROTEIN_PER_KG.older.low);
+  const olderHigh = perKg.format(PROTEIN_PER_KG.older.high);
+  const activeLow = perKg.format(PROTEIN_PER_KG.active.low);
+  const activeHigh = perKg.format(PROTEIN_PER_KG.active.high);
+
+  if (language === 'th') {
+    return `โปรตีนต่อวันเป็นกรัม คือน้ำหนักตัวเป็นกิโลกรัมคูณช่วง g/kg ของกลุ่มนั้น ที่น้ำหนัก 70 kg ผู้ใหญ่ทั่วไปได้ ${general} (${generalPerKg} g/kg) อายุ 65 ปีขึ้นไปได้ ${older} (${olderLow}–${olderHigh} g/kg) และผู้ออกกำลังกายได้ ${active} (${activeLow}–${activeHigh} g/kg) ตัวเลขนี้มาจากเครื่องคำนวณ ไม่ใช่คำแนะนำเฉพาะบุคคล`;
+  }
+  if (language === 'id') {
+    return `Protein harian dalam gram adalah berat badan dalam kilogram dikali rentang g/kg untuk kelompok itu. Pada 70 kg, hasilnya ${general} untuk orang dewasa umum (${generalPerKg} g/kg), ${older} pada usia 65 tahun ke atas (${olderLow}–${olderHigh} g/kg) dan ${active} saat berlatih (${activeLow}–${activeHigh} g/kg). Angka ini berasal dari kalkulator, bukan resep pribadi.`;
+  }
+  return `Protein harian dalam gram ialah berat badan dalam kilogram didarab julat g/kg bagi kumpulan itu. Pada 70 kg, hasilnya ${general} untuk orang dewasa umum (${generalPerKg} g/kg), ${older} pada umur 65 tahun ke atas (${olderLow}–${olderHigh} g/kg) dan ${active} semasa berlatih (${activeLow}–${activeHigh} g/kg). Angka ini datang daripada kalkulator, bukan preskripsi peribadi.`;
+}
+
+function localizedProteinReferenceTable({ language }: { language: Exclude<ProteinReferenceLanguage, 'en'> }) {
+  const rows = proteinReferenceRows();
+  const copy = LOCALIZED_COPY[language];
+  const perKg = new Intl.NumberFormat(numberLocale(language), {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 2,
+  });
+  const generalHeader = `${copy.general}, ${perKg.format(PROTEIN_PER_KG.general.low)} g/kg`;
+  const olderHeader = `${copy.older}, ${perKg.format(PROTEIN_PER_KG.older.low)}–${perKg.format(PROTEIN_PER_KG.older.high)}`;
+  const activeHeader = `${copy.active}, ${perKg.format(PROTEIN_PER_KG.active.low)}–${perKg.format(PROTEIN_PER_KG.active.high)}`;
+
+  return (
+    <section className="mt-10 max-w-2xl">
+      <h2 id="protein-by-weight" className="scroll-mt-6 font-display text-2xl font-bold text-foreground">
+        {copy.heading}
+      </h2>
+      <p className="mt-4 text-base leading-relaxed text-muted">{localizedIntro(language)}</p>
+      <div className={tableWrapClass}>
+        <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+          <caption className="sr-only">{copy.caption}</caption>
+          <thead className="bg-primary-forest/[0.04]">
+            <tr>
+              <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+                {copy.weight}
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+                {generalHeader}
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+                {olderHeader}
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold text-foreground">
+                {activeHeader}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.weightKg} className="border-t border-primary-forest/10">
+                <th scope="row" className="px-4 py-3 text-left font-semibold text-foreground">
+                  {row.weightKg} kg
+                </th>
+                <td className="px-4 py-3 tabular-nums text-muted">{row.general}</td>
+                <td className="px-4 py-3 tabular-nums text-muted">{row.older}</td>
+                <td className="px-4 py-3 tabular-nums text-muted">{row.active}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** Answer-first gram table for protein calculators that publish this reference. Figures come from `calculateProtein`. */
+export function ProteinReferenceTable({ language = 'en' }: { language?: ProteinReferenceLanguage }) {
+  if (language !== 'en') return localizedProteinReferenceTable({ language });
+
   const rows = proteinReferenceRows();
   const perLb = {
     general: gramsPerPound(PROTEIN_PER_KG.general.low).toFixed(2),

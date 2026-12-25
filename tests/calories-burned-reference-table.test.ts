@@ -11,10 +11,15 @@ import { ACTIVITIES, calculateCaloriesBurned } from '../src/lib/calories-burned'
 import { CALORIES_BURNED_COPY } from '../src/lib/calories-burned-content';
 import { CALORIES_BURNED_EN } from '../src/lib/calculators/calories-burned/en';
 import { CALORIES_BURNED_ES } from '../src/lib/calculators/calories-burned/es';
+import { CALORIES_BURNED_ID } from '../src/lib/calculators/calories-burned/id';
+import { CALORIES_BURNED_MS } from '../src/lib/calculators/calories-burned/ms';
+import { CALORIES_BURNED_TH } from '../src/lib/calculators/calories-burned/th';
+import { numberLocale } from '../src/lib/intl-languages';
 import { hrefsFromHtml } from './quiz-link';
 
 const LANGUAGES = ['en', 'es'] as const;
-const BANNED = /\b(free|gratis|miễn phí)\b/i;
+const NEW_LANGUAGES = ['th', 'id', 'ms'] as const;
+const BANNED = /\b(free|gratis|miễn phí|percuma)\b|ฟรี/i;
 
 function htmlHasQuizHost(html: string): boolean {
   return hrefsFromHtml(html).some((href) => {
@@ -67,7 +72,11 @@ function findFirst(
   return undefined;
 }
 
-function wordCount(text: string): number {
+function wordCount(text: string, language = 'en'): number {
+  if (language === 'th') {
+    const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
+    return [...segmenter.segment(text)].filter((part) => part.isWordLike).length;
+  }
   return text.split(/\s+/).filter(Boolean).length;
 }
 
@@ -190,4 +199,130 @@ test('English and Spanish calories-burned pages show the table, cluster links, a
     assert.doesNotMatch(html, BANNED);
     assert.equal(htmlHasQuizHost(html), false);
   }
+});
+
+test('the Thai, Indonesian and Malay calories-burned titles, descriptions and H1s stay unchanged', () => {
+  assert.equal(CALORIES_BURNED_TH.metaTitle, 'คำนวณแคลอรี่ที่เผาผลาญ: ตามกิจกรรมและน้ำหนัก | Nutree');
+  assert.equal(
+    CALORIES_BURNED_TH.metaDescription,
+    'ประเมินแคลอรี่ที่เผาผลาญจากการเดิน วิ่ง ปั่นจักรยาน ว่ายน้ำ และอื่น ๆ จากน้ำหนักและจำนวนนาที ด้วยค่า MET จาก Compendium of Physical Activities',
+  );
+  assert.equal(CALORIES_BURNED_TH.h1, 'เครื่องคำนวณแคลอรี่ที่เผาผลาญ');
+  assert.equal(CALORIES_BURNED_ID.metaTitle, 'Kalkulator kalori terbakar: per aktivitas dan berat | Nutree');
+  assert.equal(
+    CALORIES_BURNED_ID.metaDescription,
+    'Perkirakan kalori terbakar saat jalan kaki, lari, bersepeda, atau berenang dari berat dan durasi, dengan nilai MET dari Compendium of Physical Activities.',
+  );
+  assert.equal(CALORIES_BURNED_ID.h1, 'Kalkulator kalori terbakar');
+  assert.equal(CALORIES_BURNED_MS.metaTitle, 'Kalkulator kalori terbakar: ikut aktiviti dan berat | Nutree');
+  assert.equal(
+    CALORIES_BURNED_MS.metaDescription,
+    'Anggarkan kalori terbakar semasa berjalan, berlari, berbasikal, berenang dan lain-lain daripada berat dan minit, dengan nilai MET daripada Compendium.',
+  );
+  assert.equal(CALORIES_BURNED_MS.h1, 'Kalkulator kalori terbakar');
+});
+
+test('the Thai, Indonesian and Malay 30-minute tables list all 16 activities and match the calculator', () => {
+  const headings = {
+    th: 'แคลอรี่ที่เผาผลาญใน 30 นาที ตามกิจกรรมและน้ำหนักตัว',
+    id: 'Kalori terbakar dalam 30 menit menurut aktivitas dan berat badan',
+    ms: 'Kalori terbakar dalam 30 minit mengikut aktiviti dan berat badan',
+  } as const;
+
+  for (const language of NEW_LANGUAGES) {
+    const tree = CaloriesBurnedReferenceTable({ language });
+    const h2 = findFirst(tree, 'h2');
+    assert.ok(h2, `${language} h2`);
+    assert.equal(h2.props.id, 'calories-burned-table');
+    assert.equal(textContent(h2), headings[language]);
+
+    const sectionChildren = childElements(tree);
+    const openerNode = sectionChildren.find((child) => child.type === 'p');
+    assert.ok(openerNode, `${language} opener`);
+    const opener = textContent(openerNode);
+    const words = wordCount(opener, language);
+    assert.ok(words >= 40 && words <= 65, `${language} opener is ${words} words: ${opener}`);
+    assert.match(opener, /kcal = MET × /);
+    assert.match(opener, /2024 Adult Compendium/);
+    const brisk = calculateCaloriesBurned({ weightKg: 70, activity: 'walking-brisk', minutes: 30 });
+    const running = calculateCaloriesBurned({ weightKg: 70, activity: 'running-moderate', minutes: 30 });
+    const yoga = calculateCaloriesBurned({ weightKg: 70, activity: 'yoga', minutes: 30 });
+    assert.ok(brisk && running && yoga);
+    assert.equal(opener.includes(String(brisk.session)), true, `${language} brisk ${brisk.session}`);
+    assert.equal(opener.includes(String(running.session)), true, `${language} running ${running.session}`);
+    assert.equal(opener.includes(String(yoga.session)), true, `${language} yoga ${yoga.session}`);
+
+    const source = sectionChildren.filter((child) => child.type === 'p').at(-1);
+    assert.ok(source, `${language} source note`);
+    assert.equal(textContent(source).includes('Herrmann et al., 2024'), true);
+
+    const wrap = findFirst(tree, 'div');
+    assert.ok(wrap, `${language} table wrap`);
+    assert.equal(String(wrap.props.className).includes('overflow-x-auto'), true);
+
+    const table = findFirst(tree, 'table');
+    assert.ok(table, `${language} table`);
+    const body = findFirst(table, 'tbody');
+    assert.ok(body, `${language} tbody`);
+    const rows = childElements(body).filter((child) => child.type === 'tr');
+    assert.equal(rows.length, 16, `${language} activity rows`);
+
+    const names = CALORIES_BURNED_COPY[language].activities;
+    const metFormat = new Intl.NumberFormat(numberLocale(language), {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
+    const kcalFormat = new Intl.NumberFormat(numberLocale(language));
+
+    for (const [index, activity] of ACTIVITIES.entries()) {
+      const cells = childElements(rows[index]).filter((child) => child.type === 'th' || child.type === 'td');
+      assert.equal(textContent(cells[0]), names[activity.id], `${language} ${activity.id} name`);
+      assert.equal(textContent(cells[1]), metFormat.format(activity.met), `${language} ${activity.id} MET`);
+      for (const [weightIndex, weight] of CALORIES_BURNED_REFERENCE_WEIGHTS.entries()) {
+        const result = calculateCaloriesBurned({
+          weightKg: weight.kg,
+          activity: activity.id,
+          minutes: 30,
+        });
+        assert.ok(result, `${activity.id} ${weight.kg}`);
+        assert.equal(
+          textContent(cells[weightIndex + 2]),
+          kcalFormat.format(result.session),
+          `${language} ${activity.id} ${weight.kg} kg`,
+        );
+      }
+    }
+
+    const rendered = renderToStaticMarkup(tree);
+    assert.doesNotMatch(rendered, BANNED);
+    assert.equal(htmlHasQuizHost(rendered), false);
+  }
+});
+
+test('Thai, Indonesian and Malay calories-burned pages show the table, cluster links, and keep H1', () => {
+  const thai = renderToStaticMarkup(createElement(CaloriesBurnedCalculatorPage, { language: 'th' }));
+  const indonesian = renderToStaticMarkup(createElement(CaloriesBurnedCalculatorPage, { language: 'id' }));
+  const malay = renderToStaticMarkup(createElement(CaloriesBurnedCalculatorPage, { language: 'ms' }));
+  const french = renderToStaticMarkup(createElement(CaloriesBurnedCalculatorPage, { language: 'fr' }));
+  const vietnamese = renderToStaticMarkup(createElement(CaloriesBurnedCalculatorPage, { language: 'vi' }));
+
+  assert.match(thai, /<h1[^>]*>เครื่องคำนวณแคลอรี่ที่เผาผลาญ<\/h1>/);
+  assert.match(indonesian, /<h1[^>]*>Kalkulator kalori terbakar<\/h1>/);
+  assert.match(malay, /<h1[^>]*>Kalkulator kalori terbakar<\/h1>/);
+
+  for (const html of [thai, indonesian, malay]) {
+    assert.equal(html.includes('id="calories-burned-table"'), true);
+    assert.doesNotMatch(html, BANNED);
+    assert.equal(htmlHasQuizHost(html), false);
+  }
+
+  assert.equal(french.includes('calories-burned-table'), false);
+  assert.equal(vietnamese.includes('calories-burned-table'), false);
+
+  assert.equal(thai.includes('href="/th/tdee-calculator"'), true);
+  assert.equal(thai.includes('href="/th/calorie-deficit-calculator"'), true);
+  assert.equal(indonesian.includes('href="/id/tdee-calculator"'), true);
+  assert.equal(indonesian.includes('href="/id/calorie-deficit-calculator"'), true);
+  assert.equal(malay.includes('href="/ms/tdee-calculator"'), true);
+  assert.equal(malay.includes('href="/ms/calorie-deficit-calculator"'), true);
 });
