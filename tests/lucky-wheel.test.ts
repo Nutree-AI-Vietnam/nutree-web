@@ -14,6 +14,7 @@ import {
   sliceAt,
   stopAngle,
   tierForSpinNumber,
+  wheelAppLink,
   writeSpinCount,
 } from '../src/lib/lucky-wheel';
 
@@ -62,12 +63,16 @@ test('pickSliceForTier only lands on a matching prize segment', () => {
   }
 });
 
-test('SPIN_CODES are empty placeholders for the CTO, with a pending fallback', () => {
-  assert.equal(SPIN_CODES.first, '');
-  assert.equal(SPIN_CODES.second, '');
+test('each prize carries the code and app link for its own price', () => {
   assert.ok(CODE_PENDING_MESSAGE.length > 0);
   for (const slice of DISH_WHEEL.slices) {
-    assert.equal(slice.voucher.code, '');
+    const code = slice.voucher.price === '399.000đ' ? 'QUAY399' : 'QUAY299';
+    assert.equal(slice.voucher.code, code);
+    assert.equal(slice.voucher.code, SPIN_CODES[slice.voucher.tier]);
+    assert.equal(
+      wheelAppLink(slice.voucher.code),
+      `https://nutree-ai.firebaseapp.com/promo?code=${code}&source=web_vongquay`,
+    );
     assert.ok(existsSync(`public${slice.image}`), slice.id);
   }
 });

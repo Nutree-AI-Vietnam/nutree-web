@@ -7,13 +7,13 @@
 export const LUCKY_WHEEL_PATH = '/vong-quay';
 
 /**
- * Promo codes the CTO fills in before launch. Empty string = show a neutral fallback instead of a
- * blank code box. Previous hard-coded single code was `QUAY299` (299.000đ for every spin).
+ * One promo code per tier. Each must exist in the backend's `promo_codes` table, ending at
+ * `WHEEL_DEADLINE`. Empty string = show a neutral fallback instead of a blank code box.
  */
-export const SPIN_CODES = {
-  first: '' /* 399k */,
-  second: '' /* 299k */,
-} as const;
+export const SPIN_CODES: { readonly first: string; readonly second: string } = {
+  first: 'QUAY399',
+  second: 'QUAY299',
+};
 
 export type SpinTier = keyof typeof SPIN_CODES;
 
