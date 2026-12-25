@@ -30,7 +30,7 @@ export const SLEEP_ID: SleepCopy = {
     wakeTimes: 'Bangun pukul',
     recommended: {
       child: 'AASM merekomendasikan tidur 9 sampai 12 jam per 24 jam secara teratur untuk anak berusia 6 sampai 12 tahun.',
-      teen: 'AASM merekomendasikan tidur 8 sampai 10 jam per 24 jam secara teratur untuk remaja berusia 13 sampai 18 tahun.',
+      teen: 'AASM merekomendasikan tidur 8 sampai 10 jam per 24 jam secara teratur untuk remaja berusia 13 sampai 17 tahun.',
       adult: 'AASM dan Sleep Research Society merekomendasikan tidur 7 jam atau lebih per malam secara teratur untuk orang dewasa.',
     },
     duration: (hours) => `Tidur ${hours} jam`,
@@ -46,7 +46,7 @@ export const SLEEP_ID: SleepCopy = {
     title: 'Cara menghitungnya',
     paragraphs: [
       'Halaman ini menghitung mundur atau maju dari satu waktu. Jika Anda memasukkan jam bangun, halaman ini mengurangkan durasi tidur dan menit yang Anda butuhkan untuk tertidur untuk mendapatkan jam tidur. Jika Anda memasukkan jam tidur, halaman ini menambahkan menit untuk tertidur dan durasi tidur untuk mendapatkan jam bangun. Waktu bisa melewati tengah malam: bangun pukul 07.00 dengan tidur 8 jam dan 15 menit untuk tertidur menghasilkan pukul 22.45 pada malam sebelumnya.',
-      'Durasinya berasal dari dua pernyataan konsensus American Academy of Sleep Medicine (AASM). Untuk orang dewasa, AASM dan Sleep Research Society merekomendasikan 7 jam atau lebih per malam secara teratur, dan menambahkan bahwa lebih dari 9 jam mungkin sesuai untuk dewasa muda, orang yang sedang memulihkan utang tidur, dan orang yang sakit. Untuk anak berusia 6 sampai 12 tahun, AASM merekomendasikan 9 sampai 12 jam per 24 jam, dan untuk remaja berusia 13 sampai 18 tahun, 8 sampai 10 jam. Halaman ini menampilkan jam utuh di dalam rentang tersebut; untuk orang dewasa, 7, 8, dan 9 jam.',
+      'Durasinya berasal dari dua pernyataan konsensus American Academy of Sleep Medicine (AASM). Untuk orang dewasa, AASM dan Sleep Research Society merekomendasikan 7 jam atau lebih per malam secara teratur, dan menambahkan bahwa lebih dari 9 jam mungkin sesuai untuk dewasa muda, orang yang sedang memulihkan utang tidur, dan orang yang sakit. Untuk anak berusia 6 sampai 12 tahun, AASM merekomendasikan 9 sampai 12 jam per 24 jam, dan untuk remaja berusia 13 sampai 17 tahun, 8 sampai 10 jam. Halaman ini menampilkan jam utuh di dalam rentang tersebut; untuk orang dewasa, 7, 8, dan 9 jam.',
       'Untuk orang dewasa, halaman ini juga menampilkan waktu sebagai kelipatan 90 menit. NHLBI menyatakan bahwa siklus tidur dimulai ulang setiap 80 sampai 100 menit dan biasanya ada empat sampai enam siklus per malam, jadi 90 menit adalah angka yang dibulatkan; lima siklus adalah 7 jam 30 menit dan enam siklus adalah 9 jam. Komposisi tahap tidur juga berubah sepanjang malam, dan durasi yang direkomendasikan adalah bagian yang berbasis bukti, jadi siklus hanyalah cara lain untuk membaca waktu yang sama. Siklus tidak ditampilkan untuk anak-anak dan remaja, karena NHLBI mencatat bahwa pola tidur berubah seiring bertambahnya usia.',
       'Pernyataan AASM untuk anak di bawah 6 tahun menghitung tidur siang dalam 24 jam, sehingga jam tidur untuk malam hari saja tidak bisa dihitung darinya, dan usia tersebut tidak disertakan.',
     ],
@@ -60,7 +60,7 @@ export const SLEEP_ID: SleepCopy = {
     {
       question: 'Berapa jam tidur yang saya butuhkan?',
       answer:
-        'AASM dan Sleep Research Society merekomendasikan tidur 7 jam atau lebih per malam secara teratur untuk orang dewasa. AASM merekomendasikan 9 sampai 12 jam untuk anak berusia 6 sampai 12 tahun dan 8 sampai 10 jam untuk remaja berusia 13 sampai 18 tahun. Kebutuhan tiap individu berbeda, jadi ini adalah rekomendasi untuk kelompok, bukan angka yang cocok untuk setiap orang.',
+        'AASM dan Sleep Research Society merekomendasikan tidur 7 jam atau lebih per malam secara teratur untuk orang dewasa. AASM merekomendasikan 9 sampai 12 jam untuk anak berusia 6 sampai 12 tahun dan 8 sampai 10 jam untuk remaja berusia 13 sampai 17 tahun. Kebutuhan tiap individu berbeda, jadi ini adalah rekomendasi untuk kelompok, bukan angka yang cocok untuk setiap orang.',
     },
     {
       question: 'Jam berapa saya harus tidur jika bangun pukul 06.30?',
