@@ -47,6 +47,7 @@ test('hreflang for a paired page lists indexed languages and keeps the Vietnames
     id: '/id/privacy',
     ms: '/ms/privacy',
     ru: '/ru/privacy',
+    ar: '/ar/privacy',
     'x-default': '/privacy',
   });
   const paired: Record<string, string> = alternates;
@@ -89,6 +90,7 @@ test('Why Nutree, Science & Sources and Contact are page families in every langu
       id: `/id/${family}`,
       ms: `/ms/${family}`,
       ru: `/ru/${family}`,
+      ar: `/ar/${family}`,
       'x-default': `/${family}`,
     });
     for (const language of LANGUAGES) {

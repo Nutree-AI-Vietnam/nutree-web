@@ -76,8 +76,6 @@ export interface CalorieScannerContent {
   badge: string;
   h1: string;
   lead: string;
-  primaryCta: string;
-  orDownload: string;
   highlights: readonly string[];
   modesEyebrow: string;
   modesTitle: string;
@@ -127,8 +125,6 @@ export const CALORIE_SCANNER_CONTENT: Record<ScannerLocale, CalorieScannerConten
     badge: 'Chụp ảnh · Mã vạch · Nhãn dinh dưỡng · Giọng nói',
     h1: 'App đếm calo bằng hình ảnh AI',
     lead: 'Chụp đĩa cơm, quét mã vạch hay chụp bảng thành phần: Nutree tách từng nguyên liệu, ước tính calo, macro cùng vi chất và kết nối thẳng vào ngân sách tuần của bạn.',
-    primaryCta: 'Tạo kế hoạch cho tôi',
-    orDownload: 'hoặc tải trực tiếp trên iOS và Android',
     highlights: [
       'Nhận diện món Việt và món quốc tế trên 7 ngôn ngữ',
       'Chỉnh nhanh khẩu phần 0,5x đến 2x và từng nguyên liệu',
@@ -301,8 +297,6 @@ export const CALORIE_SCANNER_CONTENT: Record<ScannerLocale, CalorieScannerConten
     badge: 'Food Photo · Barcode · Nutrition Label · Voice',
     h1: 'AI Calorie Scanner App',
     lead: 'Snap a meal photo, scan a barcode, or capture a printed nutrition label. Nutree breaks down ingredients, estimates calories, macros, and micronutrients, and syncs every log into an adaptive weekly budget.',
-    primaryCta: 'Build my plan',
-    orDownload: 'or install directly on iOS and Android',
     highlights: [
       'Food photo, barcode, nutrition label, voice, and text logging',
       'One-tap 0.5x to 2x portion strip and ingredient-level edits',

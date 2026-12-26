@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ContentByline } from '@/components/editorial/ContentByline';
+import { EditorialDisclosure } from '@/components/editorial/EditorialDisclosure';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { CalculatorTrust } from '@/components/tools/CalculatorTrust';
 import { EmbedToolButton } from '@/components/tools/EmbedToolButton';
@@ -8,7 +9,7 @@ import { TdeeCalculator } from '@/components/tools/TdeeCalculator';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
 import { calculatorStructuredData } from '@/lib/calculator-structured-data';
-import type { HomeLanguage } from '@/lib/intl-languages';
+import { numberLocale, type HomeLanguage } from '@/lib/intl-languages';
 import { TDEE_COPY, TDEE_SOURCES, type TdeeGuide, type TdeeReferenceTables } from '@/lib/tdee-content';
 import { tdeeNextHrefs } from '@/lib/tdee-next';
 
@@ -19,8 +20,8 @@ const linkClass =
 
 const tableWrapClass = 'mt-4 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-primary-forest/10 bg-white';
 
-function formatViNumber(value: number): string {
-  return value.toLocaleString('vi-VN');
+function formatGuideNumber(value: number, language: HomeLanguage): string {
+  return value.toLocaleString(language === 'vi' ? 'vi-VN' : numberLocale(language));
 }
 
 function structuredData(language: HomeLanguage) {
@@ -36,8 +37,8 @@ function structuredData(language: HomeLanguage) {
 
 /**
  * The TDEE calculator page in one language: the tool, then how it is calculated, its limits and
- * its sources as plain text that needs no script to read. English, Spanish and Vietnamese add an
- * explainer under the calculator; other languages leave that block out.
+ * its sources as plain text that needs no script to read. English, Spanish, Vietnamese, Indonesian,
+ * Malay, Thai and Japanese add an explainer under the calculator; other languages leave that block out.
  */
 export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
   const copy = TDEE_COPY[language];
@@ -54,6 +55,7 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
           </h1>
           <p className="mt-2 text-base leading-snug text-muted">{copy.intro}</p>
           <ContentByline language={language} />
+          <EditorialDisclosure language={language} />
         </header>
 
         <div className="mt-4">
@@ -76,7 +78,7 @@ export function TdeeCalculatorPage({ language }: { language: HomeLanguage }) {
               </div>
             </section>
 
-            {guide ? <GuideAfterFormula guide={guide} /> : null}
+            {guide ? <GuideAfterFormula guide={guide} language={language} /> : null}
 
             <CalculatorTrust
               language={language}
@@ -125,7 +127,7 @@ function MeaningSection({ guide }: { guide: TdeeGuide }) {
   );
 }
 
-function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
+function GuideAfterFormula({ guide, language }: { guide: TdeeGuide; language: HomeLanguage }) {
   return (
     <>
       <h2 id="activity-levels" className="mt-10 scroll-mt-6 font-display text-2xl font-bold text-foreground">
@@ -176,7 +178,7 @@ function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
         ))}
       </div>
 
-      {guide.referenceTables ? <ReferenceTables tables={guide.referenceTables} /> : null}
+      {guide.referenceTables ? <ReferenceTables tables={guide.referenceTables} language={language} /> : null}
 
       <h2 id="how-to-use" className="mt-10 scroll-mt-6 font-display text-2xl font-bold text-foreground">
         {guide.useTitle}
@@ -190,7 +192,7 @@ function GuideAfterFormula({ guide }: { guide: TdeeGuide }) {
   );
 }
 
-function ReferenceTables({ tables }: { tables: TdeeReferenceTables }) {
+function ReferenceTables({ tables, language }: { tables: TdeeReferenceTables; language: HomeLanguage }) {
   const headers = [
     tables.headers.weight,
     tables.headers.bmr,
@@ -202,7 +204,7 @@ function ReferenceTables({ tables }: { tables: TdeeReferenceTables }) {
 
   return (
     <section className="mt-10 min-w-0">
-      <h2 id="bang-tdee-tham-khao" className={sectionHeadingClass}>
+      <h2 id={tables.headingId ?? 'bang-tdee-tham-khao'} className={sectionHeadingClass}>
         {tables.title}
       </h2>
       <p className="mt-4 text-base leading-relaxed text-muted">{tables.intro}</p>
@@ -225,10 +227,10 @@ function ReferenceTables({ tables }: { tables: TdeeReferenceTables }) {
                   <th scope="row" className="px-4 py-3 text-left font-semibold text-foreground">
                     {row.weightKg} kg
                   </th>
-                  <td className="px-4 py-3 tabular-nums text-muted">{formatViNumber(row.bmr)}</td>
-                  <td className="px-4 py-3 tabular-nums text-muted">{formatViNumber(row.tdeeLight)}</td>
-                  <td className="px-4 py-3 tabular-nums text-muted">{formatViNumber(row.cut)}</td>
-                  <td className="px-4 py-3 tabular-nums text-muted">{formatViNumber(row.tdeeModerate)}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted">{formatGuideNumber(row.bmr, language)}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted">{formatGuideNumber(row.tdeeLight, language)}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted">{formatGuideNumber(row.cut, language)}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted">{formatGuideNumber(row.tdeeModerate, language)}</td>
                   <td className="px-4 py-3 tabular-nums text-muted">
                     {row.proteinLow}–{row.proteinHigh}
                   </td>
@@ -311,6 +313,15 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
             {next.calorieDeficitAfter}
           </>
         ) : null}
+        {language === 'en' && next.compare ? (
+          <>
+            {next.compareBefore}
+            <Link href="/en/compare/myfitnesspal-alternative" className={linkClass}>
+              {next.compare}
+            </Link>
+            {next.compareAfter}
+          </>
+        ) : null}
         {language === 'es' && next.bodyFat ? (
           <>
             {next.bodyFatBefore}
@@ -336,6 +347,33 @@ function NextSteps({ guide, language }: { guide: TdeeGuide; language: HomeLangua
               {next.article}
             </Link>
             {next.articleAfter}
+          </>
+        ) : null}
+        {language === 'es' && next.article ? (
+          <>
+            {next.articleBefore}
+            <Link href="/es/blog/que-es-el-tdee-y-como-calcularlo" className={linkClass}>
+              {next.article}
+            </Link>
+            {next.articleAfter}
+          </>
+        ) : null}
+        {language === 'ja' && next.article ? (
+          <>
+            {next.articleBefore}
+            <Link href="/ja/blog/tdee-keisan-hoho" className={linkClass}>
+              {next.article}
+            </Link>
+            {next.articleAfter}
+          </>
+        ) : null}
+        {next.bmi ? (
+          <>
+            {next.bmiBefore}
+            <Link href={hrefs.bmi} className={linkClass}>
+              {next.bmi}
+            </Link>
+            {next.bmiAfter}
           </>
         ) : null}
       </p>

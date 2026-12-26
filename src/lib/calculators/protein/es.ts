@@ -3,7 +3,7 @@ import type { ProteinCopy } from '../types';
 export const PROTEIN_ES: ProteinCopy = {
   metaTitle: 'Calculadora de proteínas: cuánta proteína al día | Nutree',
   metaDescription:
-    'Calcula tu proteína diaria según tu peso y tu grupo: adulto, mayor de 65 o entrenamiento para ganar músculo, con referencias en g/kg y sus fuentes.',
+    'Calcula tu proteína diaria en g/kg según tu peso y grupo, con una tabla de referencia de 50 a 100 kg para adulto, 65 años o más y entrenamiento.',
   h1: 'Calculadora de proteínas',
   intro:
     'Introduce tu peso y elige tu grupo para ver un rango diario de proteína basado en valores de referencia dietéticos y en un documento de posición científico, con sus fuentes.',
@@ -75,6 +75,11 @@ export const PROTEIN_ES: ProteinCopy = {
       question: '¿Es segura una dieta alta en proteínas?',
       answer:
         'La herramienta solo usa las referencias con fuente indicadas arriba y no aconseja comer más. Si tienes enfermedad renal, hepática o diabetes, o estás embarazada o en periodo de lactancia, consulta a un médico antes de aumentar la proteína.',
+    },
+    {
+      question: '¿Cómo repartir un objetivo diario de 100–150 g de proteína entre las comidas?',
+      answer:
+        'Un objetivo diario de 100–150 g se cubre en varias comidas a lo largo del día. El documento de posición de la ISSN indica, por comida, 0,25 g de proteína de alta calidad por kg de peso, o 20–40 g, idealmente cada 3–4 horas. Es una pauta general de esa fuente, no una prescripción médica.',
     },
   ],
 };

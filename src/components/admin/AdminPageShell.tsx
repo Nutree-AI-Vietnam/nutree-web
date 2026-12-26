@@ -10,6 +10,7 @@ export type AdminPageHref =
   | '/admin/foods'
   | '/admin/supplement-catalog'
   | '/admin/affiliate-invites'
+  | '/admin/affiliate-applications'
   | '/admin/premium-grant'
   | '/admin/promo-codes';
 

@@ -265,10 +265,14 @@ test('homepage store badges use home placements and keep quiz CTAs', () => {
     assertUniqueIds(html, label);
   }
 
-  const scannerBottom = renderToStaticMarkup(createElement(FinalCTA));
+  const scannerBottom = renderToStaticMarkup(
+    createElement(FinalCTA, { storePlacement: 'scanner_bottom', storePrimary: true }),
+  );
   const scannerAnchors = storeAnchors(scannerBottom);
   assert.ok(scannerAnchors.length >= 2, 'scanner FinalCTA still shows store badges');
   for (const tag of scannerAnchors) {
     assert.equal(tag.includes('data-cta-placement="home_bottom"'), false, 'scanner FinalCTA is not tagged as home');
+    assert.match(tag, /data-cta-placement="scanner_bottom"/);
   }
+  assert.equal(htmlHasQuizHost(scannerBottom), false, 'scanner FinalCTA does not link to the quiz');
 });

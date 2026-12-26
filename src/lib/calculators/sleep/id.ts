@@ -1,7 +1,7 @@
 import type { SleepCopy } from './types';
 
 export const SLEEP_ID: SleepCopy = {
-  metaTitle: 'Kalkulator tidur: jam tidur dan jam bangun per usia | Nutree',
+  metaTitle: 'Kalkulator tidur: siklus 90 menit & jam bangun ideal',
   metaDescription:
     'Temukan jam tidur atau jam bangun yang sesuai durasi tidur rekomendasi AASM untuk kelompok usia Anda, dengan waktu untuk tertidur dan pilihan siklus 90 menit.',
   h1: 'Kalkulator tidur',
@@ -30,7 +30,7 @@ export const SLEEP_ID: SleepCopy = {
     wakeTimes: 'Bangun pukul',
     recommended: {
       child: 'AASM merekomendasikan tidur 9 sampai 12 jam per 24 jam secara teratur untuk anak berusia 6 sampai 12 tahun.',
-      teen: 'AASM merekomendasikan tidur 8 sampai 10 jam per 24 jam secara teratur untuk remaja berusia 13 sampai 18 tahun.',
+      teen: 'AASM merekomendasikan tidur 8 sampai 10 jam per 24 jam secara teratur untuk remaja berusia 13 sampai 17 tahun.',
       adult: 'AASM dan Sleep Research Society merekomendasikan tidur 7 jam atau lebih per malam secara teratur untuk orang dewasa.',
     },
     duration: (hours) => `Tidur ${hours} jam`,
@@ -46,7 +46,7 @@ export const SLEEP_ID: SleepCopy = {
     title: 'Cara menghitungnya',
     paragraphs: [
       'Halaman ini menghitung mundur atau maju dari satu waktu. Jika Anda memasukkan jam bangun, halaman ini mengurangkan durasi tidur dan menit yang Anda butuhkan untuk tertidur untuk mendapatkan jam tidur. Jika Anda memasukkan jam tidur, halaman ini menambahkan menit untuk tertidur dan durasi tidur untuk mendapatkan jam bangun. Waktu bisa melewati tengah malam: bangun pukul 07.00 dengan tidur 8 jam dan 15 menit untuk tertidur menghasilkan pukul 22.45 pada malam sebelumnya.',
-      'Durasinya berasal dari dua pernyataan konsensus American Academy of Sleep Medicine (AASM). Untuk orang dewasa, AASM dan Sleep Research Society merekomendasikan 7 jam atau lebih per malam secara teratur, dan menambahkan bahwa lebih dari 9 jam mungkin sesuai untuk dewasa muda, orang yang sedang memulihkan utang tidur, dan orang yang sakit. Untuk anak berusia 6 sampai 12 tahun, AASM merekomendasikan 9 sampai 12 jam per 24 jam, dan untuk remaja berusia 13 sampai 18 tahun, 8 sampai 10 jam. Halaman ini menampilkan jam utuh di dalam rentang tersebut; untuk orang dewasa, 7, 8, dan 9 jam.',
+      'Durasinya berasal dari dua pernyataan konsensus American Academy of Sleep Medicine (AASM). Untuk orang dewasa, AASM dan Sleep Research Society merekomendasikan 7 jam atau lebih per malam secara teratur, dan menambahkan bahwa lebih dari 9 jam mungkin sesuai untuk dewasa muda, orang yang sedang memulihkan utang tidur, dan orang yang sakit. Untuk anak berusia 6 sampai 12 tahun, AASM merekomendasikan 9 sampai 12 jam per 24 jam, dan untuk remaja berusia 13 sampai 17 tahun, 8 sampai 10 jam. Halaman ini menampilkan jam utuh di dalam rentang tersebut; untuk orang dewasa, 7, 8, dan 9 jam.',
       'Untuk orang dewasa, halaman ini juga menampilkan waktu sebagai kelipatan 90 menit. NHLBI menyatakan bahwa siklus tidur dimulai ulang setiap 80 sampai 100 menit dan biasanya ada empat sampai enam siklus per malam, jadi 90 menit adalah angka yang dibulatkan; lima siklus adalah 7 jam 30 menit dan enam siklus adalah 9 jam. Komposisi tahap tidur juga berubah sepanjang malam, dan durasi yang direkomendasikan adalah bagian yang berbasis bukti, jadi siklus hanyalah cara lain untuk membaca waktu yang sama. Siklus tidak ditampilkan untuk anak-anak dan remaja, karena NHLBI mencatat bahwa pola tidur berubah seiring bertambahnya usia.',
       'Pernyataan AASM untuk anak di bawah 6 tahun menghitung tidur siang dalam 24 jam, sehingga jam tidur untuk malam hari saja tidak bisa dihitung darinya, dan usia tersebut tidak disertakan.',
     ],
@@ -60,7 +60,7 @@ export const SLEEP_ID: SleepCopy = {
     {
       question: 'Berapa jam tidur yang saya butuhkan?',
       answer:
-        'AASM dan Sleep Research Society merekomendasikan tidur 7 jam atau lebih per malam secara teratur untuk orang dewasa. AASM merekomendasikan 9 sampai 12 jam untuk anak berusia 6 sampai 12 tahun dan 8 sampai 10 jam untuk remaja berusia 13 sampai 18 tahun. Kebutuhan tiap individu berbeda, jadi ini adalah rekomendasi untuk kelompok, bukan angka yang cocok untuk setiap orang.',
+        'AASM dan Sleep Research Society merekomendasikan tidur 7 jam atau lebih per malam secara teratur untuk orang dewasa. AASM merekomendasikan 9 sampai 12 jam untuk anak berusia 6 sampai 12 tahun dan 8 sampai 10 jam untuk remaja berusia 13 sampai 17 tahun. Kebutuhan tiap individu berbeda, jadi ini adalah rekomendasi untuk kelompok, bukan angka yang cocok untuk setiap orang.',
     },
     {
       question: 'Jam berapa saya harus tidur jika bangun pukul 06.30?',
@@ -81,6 +81,26 @@ export const SLEEP_ID: SleepCopy = {
       question: 'Bisakah alat ini membantu mengatasi insomnia atau tidur yang buruk?',
       answer:
         'Tidak. Alat ini hanya melakukan perhitungan dengan durasi yang direkomendasikan dan waktu yang Anda masukkan, dan tidak mendiagnosis atau mengobati apa pun. Jika Anda terus mengalami kesulitan tidur, bicarakan dengan dokter.',
+    },
+    {
+      question: 'Tidur jam 23.00 bangun jam berapa?',
+      answer:
+        '23.00 adalah pukul 11 malam. Jika Anda sudah tertidur pukul 23:00, tidur 7 jam berarti bangun pukul 06:00, 8 jam pukul 07:00, dan 9 jam pukul 08:00; lima siklus 90 menit (7 jam 30) adalah 06:30 dan enam siklus (9 jam) adalah 08:00. Kalkulator menghitung dari jam tidur dan menambahkan menit untuk tertidur. Dengan 15 menit (nilai awal, bukan rata-rata), tidur pukul 23:00 memberi 06:15, 07:15, dan 08:15, serta 06:45 dan 08:15 untuk lima dan enam siklus. AASM merekomendasikan orang dewasa tidur 7 jam atau lebih; jam-jam ini adalah perhitungan, bukan janji tentang perasaan Anda.',
+    },
+    {
+      question: 'Tidur jam 22.00 bangun jam berapa?',
+      answer:
+        '22.00 adalah pukul 10 malam. Jika Anda sudah tertidur pukul 22:00, tidur 7 jam berarti bangun pukul 05:00, 8 jam pukul 06:00, dan 9 jam pukul 07:00; lima siklus 90 menit (7 jam 30) adalah 05:30 dan enam siklus (9 jam) adalah 07:00. Kalkulator menghitung dari jam tidur dan menambahkan menit untuk tertidur. Dengan 15 menit (nilai awal, bukan rata-rata), tidur pukul 22:00 memberi 05:15, 06:15, dan 07:15, serta 05:45 dan 07:15 untuk lima dan enam siklus. AASM merekomendasikan orang dewasa tidur 7 jam atau lebih; jam-jam ini adalah perhitungan, bukan janji tentang perasaan Anda.',
+    },
+    {
+      question: 'Tidur jam 9 bangun jam 5 berapa jam?',
+      answer:
+        'Dari 21:00 (jam 9 malam) sampai 05:00 (jam 5 pagi) ada 8 jam: 3 jam sampai tengah malam dan 5 jam sesudahnya. Untuk orang dewasa, 8 jam berada di dalam 7 jam atau lebih per malam yang direkomendasikan AASM dan Sleep Research Society secara teratur. Selisih itu adalah waktu antara dua jam di jam dinding; kalkulator memperlakukan menit untuk tertidur secara terpisah.',
+    },
+    {
+      question: 'Kalau tidur sekarang bangun jam berapa?',
+      answer:
+        'Tambahkan 15 menit untuk tertidur (nilai awal kalkulator, yang bisa Anda ubah dan bukan rata-rata), lalu 7 jam, 7 jam 30 (5 siklus 90 menit), 8 jam, atau 9 jam (6 siklus). Contoh: jika sekarang pukul 22:00 dan Anda berbaring saat ini, Anda akan bangun pukul 05:15, 05:45, 06:15, atau 07:15. Jika jam Anda lain, atau Anda butuh 0 menit atau angka lain, masukkan di kalkulator di atas. Jam-jam ini adalah perhitungan, bukan janji tentang perasaan Anda.',
     },
   ],
 };

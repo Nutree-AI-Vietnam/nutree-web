@@ -17,7 +17,7 @@ function hasHeader(headers: Array<{ key: string; value: string }>, key: string, 
 }
 
 test('embed routes allow framing, send noindex, and never set X-Frame-Options', () => {
-  const headers = headersFor('/embed/:path*');
+  const headers = headersFor('/embed/:tool(tdee|bmi|macro)');
   assert.deepEqual(headers, EMBED_ALLOW);
   assert.equal(hasHeader(headers, 'Content-Security-Policy', 'frame-ancestors *'), true);
   assert.equal(hasHeader(headers, 'X-Robots-Tag', 'noindex'), true);

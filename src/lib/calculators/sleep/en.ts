@@ -30,7 +30,7 @@ export const SLEEP_EN: SleepCopy = {
     wakeTimes: 'Wake up at',
     recommended: {
       child: 'The AASM recommends 9 to 12 hours of sleep per 24 hours for children aged 6 to 12, on a regular basis.',
-      teen: 'The AASM recommends 8 to 10 hours of sleep per 24 hours for teenagers aged 13 to 18, on a regular basis.',
+      teen: 'The AASM recommends 8 to 10 hours of sleep per 24 hours for teenagers aged 13 to 17, on a regular basis.',
       adult: 'The AASM and the Sleep Research Society recommend 7 or more hours of sleep per night for adults, on a regular basis.',
     },
     duration: (hours) => `${hours} hours of sleep`,
@@ -46,7 +46,7 @@ export const SLEEP_EN: SleepCopy = {
     title: 'How it is calculated',
     paragraphs: [
       'The page works backwards or forwards from one time. If you enter a wake-up time, it subtracts the sleep duration and the minutes you take to fall asleep to give a bedtime. If you enter a bedtime, it adds the minutes to fall asleep and the sleep duration to give a wake-up time. Times wrap past midnight: a 7:00 AM wake-up with 8 hours of sleep and 15 minutes to fall asleep gives 10:45 PM the evening before.',
-      'The durations come from two consensus statements of the American Academy of Sleep Medicine (AASM). For adults, the AASM and the Sleep Research Society recommend 7 or more hours per night on a regular basis, and add that more than 9 hours may be appropriate for young adults, people recovering from sleep debt and people with illnesses. For children aged 6 to 12 the AASM recommends 9 to 12 hours per 24 hours, and for teenagers aged 13 to 18, 8 to 10 hours. The page shows whole hours inside those ranges; for adults, 7, 8 and 9 hours.',
+      'The durations come from two consensus statements of the American Academy of Sleep Medicine (AASM). For adults, the AASM and the Sleep Research Society recommend 7 or more hours per night on a regular basis, and add that more than 9 hours may be appropriate for young adults, people recovering from sleep debt and people with illnesses. For children aged 6 to 12 the AASM recommends 9 to 12 hours per 24 hours, and for teenagers aged 13 to 17, 8 to 10 hours. The page shows whole hours inside those ranges; for adults, 7, 8 and 9 hours.',
       'For adults the page also shows the times as multiples of 90 minutes. The NHLBI says a sleep cycle starts over every 80 to 100 minutes and that there are usually four to six cycles a night, so 90 minutes is a rounded figure; five cycles is 7 hours 30 minutes and six is 9 hours. The mix of sleep stages also changes through the night, and the recommended duration is the evidence-based part, so cycles are only another way to read the same times. They are not shown for children and teenagers, because the NHLBI notes that sleep patterns change as people mature.',
       'The AASM statements for children under 6 count naps in the 24 hours, so a bedtime for the night alone cannot be worked out from them, and those ages are not included.',
       'To split a day\'s calories into protein, carbohydrate and fat, use the [macro calculator](/en/macro-calculator).',
@@ -61,7 +61,7 @@ export const SLEEP_EN: SleepCopy = {
     {
       question: 'How many hours of sleep do I need?',
       answer:
-        'The AASM and the Sleep Research Society recommend 7 or more hours a night for adults on a regular basis. The AASM recommends 9 to 12 hours for children aged 6 to 12 and 8 to 10 hours for teenagers aged 13 to 18. Individual need varies, so these are recommendations for groups, not a number that fits every person.',
+        'The AASM and the Sleep Research Society recommend 7 or more hours a night for adults on a regular basis. The AASM recommends 9 to 12 hours for children aged 6 to 12 and 8 to 10 hours for teenagers aged 13 to 17. Individual need varies, so these are recommendations for groups, not a number that fits every person.',
     },
     {
       question: 'What time should I go to bed if I wake up at 6:30 AM?',
@@ -82,6 +82,11 @@ export const SLEEP_EN: SleepCopy = {
       question: 'Can this tool help with insomnia or poor sleep?',
       answer:
         'No. It only does arithmetic with the recommended duration and the times you enter, and it does not diagnose or treat anything. If you have ongoing trouble sleeping, talk to a doctor.',
+    },
+    {
+      question: 'How much sleep do I need by age?',
+      answer:
+        'The AASM recommends 9 to 12 hours of sleep per 24 hours for children aged 6 to 12, 8 to 10 hours for teenagers aged 13 to 17, and 7 or more hours per night for adults. The calculator uses those ranges. Individual need varies, so these are recommendations for groups, not a number that fits every person.',
     },
   ],
 };

@@ -20,12 +20,70 @@ import {
   competitorLanguages,
   competitorsIn,
 } from '../src/lib/compare/registry';
-
-/** The languages beyond vi and en that comparison pages are written in. */
-const INTL_COMPARE_LANGUAGES = COMPARE_LANGUAGES.filter((language) => language !== 'vi' && language !== 'en');
+import { COMPARE_LABELS } from '../src/lib/compare/labels';
+import { NUTREE_FACTS } from '../src/lib/compare/nutree-facts';
 import { intlLanguageFromPath, INTL_LANGUAGES } from '../src/lib/intl-languages';
 import { isNoindexLocale } from '../src/lib/noindex-locales';
 import { getRouteLocale, languageSwitchHref } from '../src/lib/route-locale';
+import { hrefsFromHtml } from './quiz-link';
+
+/** The languages beyond vi and en that comparison pages are written in. */
+const INTL_COMPARE_LANGUAGES = COMPARE_LANGUAGES.filter((language) => language !== 'vi' && language !== 'en');
+
+const NUTREE_LANGUAGE_COUNT = NUTREE_FACTS.languages.detail?.split(',').length ?? 0;
+
+const STABLE_H2_IDS = [
+  'short-answer',
+  'at-a-glance',
+  'where-stronger',
+  'what-nutree-does-differently',
+  'price-model',
+  'who-each-suits',
+  'faq',
+] as const;
+
+const SEVEN_LANGUAGE_PHRASES = [
+  'seven languages',
+  'Nutree’s seven',
+  "Nutree's seven",
+  'bảy ngôn ngữ',
+  'siete idiomas',
+  'sept langues',
+  'sieben Sprachen',
+  '7言語',
+  '七种语言',
+  'Nutree runs in seven',
+  'Nutree có bảy',
+  'Nutree funciona en siete',
+  'Nutree en propose sept',
+  'Nutree läuft in sieben',
+  'Nutreeは7言語',
+  'Nutree 支持七种',
+];
+
+function collectStrings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') {
+    out.push(value);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) collectStrings(item, out);
+    return out;
+  }
+  if (typeof value === 'function') {
+    try {
+      const result = (value as (...args: unknown[]) => unknown)('Competitor', '3 December 2026');
+      if (typeof result === 'string') out.push(result);
+    } catch {
+      // Labels that need a different argument shape are covered by the rendered page.
+    }
+    return out;
+  }
+  if (value && typeof value === 'object') {
+    for (const item of Object.values(value)) collectStrings(item, out);
+  }
+  return out;
+}
 
 test('the documented URLs: /so-sanh for Vietnamese, /en/compare for English, /<lang>/compare for the rest', () => {
   assert.equal(compareIndexPath('vi'), '/so-sanh');
@@ -178,18 +236,42 @@ test('a rendered page has one h1, links competitors only in the sources with rel
       const storeLinks = anchors.filter((tag) => /apps\.apple\.com\/[a-z]{2}\/app\/myfitnesspal|play\.google\.com\/store\/apps\/details\?id=com\.myfitnesspal/.test(tag));
       for (const tag of storeLinks) assert.match(tag, /rel="nofollow noopener"/);
       assert.ok(html.includes('id="sources"'));
-      // The quiz call to action: a link whose host is the quiz, read from the parsed URL.
-      const quizLinks = anchors.filter((tag) => {
-        const href = /href="([^"]+)"/.exec(tag)?.[1];
-        if (!href) return false;
+      for (const headingId of STABLE_H2_IDS) {
+        assert.ok(html.includes(`id="${headingId}"`), `${id} ${language} missing h2 id ${headingId}`);
+      }
+      const quizLinks = hrefsFromHtml(html).filter((href) => {
         try {
-          return new URL(href.replace(/&amp;/g, '&'), 'https://nutreeai.com').hostname === 'quiz.nutreeai.com';
+          return new URL(href, 'https://nutreeai.com').hostname === 'quiz.nutreeai.com';
         } catch {
           return false;
         }
       });
-      assert.ok(quizLinks.length > 0, `${id} ${language} quiz link`);
+      assert.equal(quizLinks.length, 0, `${id} ${language} quiz link`);
+      assert.match(html, /apps\.apple\.com/);
+      assert.match(html, /play\.google\.com/);
+      assert.match(html, /data-cta-placement="compare_cta"/);
       assert.ok(!/[$€£¥₫]\s?\d|\d\s?[$€£¥₫]/.test(html.replace(/<[^>]*>/g, ' ')), `${id} ${language} price in markup`);
+    }
+  }
+});
+
+test('compare copy stays consistent with Nutree’s 16 app languages', async () => {
+  assert.equal(NUTREE_LANGUAGE_COUNT, 16);
+  for (const language of COMPARE_LANGUAGES) {
+    const labels = COMPARE_LABELS[language];
+    const labelText = collectStrings(labels).join('\n');
+    assert.ok(labelText.includes('16'), `${language} labels should name 16 languages`);
+    for (const phrase of SEVEN_LANGUAGE_PHRASES) {
+      assert.equal(labelText.includes(phrase), false, `${language} labels still say ${phrase}`);
+    }
+  }
+  for (const id of COMPETITOR_IDS) {
+    const { copy } = await COMPARE_CONTENT[id].content();
+    for (const language of competitorLanguages(id)) {
+      const text = collectStrings(copy[language]).join('\n');
+      for (const phrase of SEVEN_LANGUAGE_PHRASES) {
+        assert.equal(text.includes(phrase), false, `${id} ${language} still says ${phrase}`);
+      }
     }
   }
 });

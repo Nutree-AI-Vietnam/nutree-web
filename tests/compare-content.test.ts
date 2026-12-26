@@ -93,6 +93,28 @@ test('titles are at most 60 characters and descriptions at most 160, in every la
   }
 });
 
+test('the English MyFitnessPal alternative description is 140–155 characters and names the comparison points', async () => {
+  const copy = (await COMPARE_CONTENT.myfitnesspal.content()).copy.en!;
+  assert.equal(copy.metaTitle, 'MyFitnessPal alternative: how Nutree compares (2026)');
+  assert.equal(copy.h1, 'MyFitnessPal alternative: how Nutree compares');
+  const firstAnswerWords = copy.answer[0].trim().split(/\s+/).length;
+  assert.ok(firstAnswerWords >= 40 && firstAnswerWords <= 65, `English MyFitnessPal answer is ${firstAnswerWords} words`);
+  assert.match(copy.answer[0], /Premium/);
+  assert.match(copy.answer[0], /subscription/);
+  assert.match(copy.answer[0], /editable ingredients/);
+  assert.match(copy.answer[0], /weekly calorie budget/);
+  assert.equal(
+    copy.metaDescription,
+    'MyFitnessPal alternative: compare photo logging, macro tracking, weekly budget and plans with Nutree, and see where MyFitnessPal is stronger.',
+  );
+  const descriptionLength = length(copy.metaDescription);
+  assert.equal(descriptionLength, 141);
+  assert.ok(descriptionLength >= 140 && descriptionLength <= 155);
+  assert.match(copy.metaDescription, /photo logging/);
+  assert.match(copy.metaDescription, /macro tracking/);
+  assert.doesNotMatch(copy.metaDescription, /\bfree\b/i);
+});
+
 test('the title starts with the search term, and the h1 and the first paragraph carry it', async () => {
   for (const { id, content } of await loaded()) {
     for (const language of competitorLanguages(id)) {

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ContentByline } from '@/components/editorial/ContentByline';
+import { EditorialDisclosure } from '@/components/editorial/EditorialDisclosure';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { MealPlanTool } from '@/components/tools/MealPlanTool';
 import { RelatedToolLinks } from '@/components/tools/RelatedCalculators';
@@ -29,6 +30,7 @@ export function MealPlanPage() {
           <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary-forest md:text-4xl">{copy.h1}</h1>
           <p className="mt-2 text-base leading-snug text-muted">{copy.intro}</p>
           <ContentByline language="vi" className="mt-2 text-sm text-primary-forest" />
+          <EditorialDisclosure language="vi" />
         </header>
 
         <div className="mt-4">

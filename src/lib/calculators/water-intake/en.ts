@@ -3,7 +3,7 @@ import type { WaterIntakeCopy } from './types';
 export const WATER_INTAKE_EN: WaterIntakeCopy = {
   metaTitle: 'Water intake calculator: EFSA and US values | Nutree',
   metaDescription:
-    'See the adequate total water intake a day from EFSA and the US National Academies side by side, by sex, pregnancy or breastfeeding, in litres and glasses.',
+    'Water intake calculator: pick woman, man, pregnancy or breastfeeding to see EFSA and US daily totals in litres, plus drinks in litres and glasses.',
   h1: 'Water intake calculator',
   intro:
     'Pick your group to see the adequate intake of total water a day from two published references side by side: EFSA in Europe and the National Academies in the United States.',

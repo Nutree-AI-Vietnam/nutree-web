@@ -1,6 +1,6 @@
 # SEO run log
 
-The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per run, newest at the bottom. Each entry stays under 35 lines and has one line per language: pages published in the last 7 days and the date of the last one. Entries before 2026-12-03 were copied from the job's log on Alex's computer.
+The daily SEO job's memory (see `docs/seo/daily-job-cloud.md`). One entry per run, newest at the bottom. Each entry stays under 35 lines and has one line per language: pages published in the last 7 days and the date of the last one. Entries before 2026-12-03 were copied from the job's log on Alex's computer. The Claude Cloud Routine "Daily SEO" (`nutree-seo-daily`) was retired on 2026-12-25; see `docs/seo/daily-job-cloud.md`.
 
 ## 2026-12-02 (Wed), run 1 (first run of the desktop task; this log was created by this run)
 - Health: `/`, `/en`, `/blog`, `/en/blog`, `/blog/banh-canh-bao-nhieu-calo`, `/en/blog/banh-mi-calories`, `/tinh-tdee`, `/en/tdee-calculator`, `/ja/blog`, `/tinh-bmi` all return 200. Title, description, canonical and robots are in `<head>` and `lang` is correct (PR #64 is live). Sitemap has 158 URLs with all 33 posts. PASS.

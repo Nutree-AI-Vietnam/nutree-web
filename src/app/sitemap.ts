@@ -37,8 +37,17 @@ import { HOME_LANGUAGE_ALTERNATES, HOME_PATH } from '@/lib/home-language';
 import { INTL_HOME_PATH, INTL_LANGUAGES, intlLanguageFromPath } from '@/lib/intl-languages';
 import { PAGE_FAMILIES, pageFamilyAlternates, pageFamilyFromPath, pageFamilyPath, type PageFamily } from '@/lib/intl-page-paths';
 import { ABOUT_ALTERNATES, ABOUT_PATH, aboutFromPath } from '@/lib/about-content';
+import { AFFILIATE_ALTERNATES, AFFILIATE_PATH, affiliateFromPath } from '@/lib/affiliate-content';
+import {
+  EMBED_LANDING_ALTERNATES,
+  EMBED_LANDING_PATH,
+  embedLandingFromPath,
+  isEmbedWidgetPath,
+} from '@/lib/embed-landing-content';
 import { EDITORIAL_ALTERNATES, EDITORIAL_PATH, editorialFromPath } from '@/lib/editorial-paths';
+import { MEAL_PLAN_PRESETS, mealPlanPresetPath } from '@/lib/meal-plan-presets';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
+import { VN_CALORIE_TABLE_PATH } from '@/lib/vn-calorie-table';
 import { isNoindexLocalePath } from '@/lib/noindex-locales';
 import { contentLastModified, sourceFilesForSitemapPath } from '@/lib/sitemap-lastmod';
 
@@ -88,12 +97,29 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: '/en/delete-account', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/mua-goi', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/thuc-don-giam-can', changeFrequency: 'monthly', priority: 0.8 },
+  ...MEAL_PLAN_PRESETS.map((kcal) => ({
+    path: mealPlanPresetPath(kcal),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  })),
+  { path: VN_CALORIE_TABLE_PATH, changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/ngan-sach-calo-tuan', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/bao-cao-an-uong-2026', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/en/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },
   { path: '/en/contact', changeFrequency: 'yearly', priority: 0.5 },
   { path: ABOUT_PATH.vi, changeFrequency: 'yearly', priority: 0.5 },
   { path: ABOUT_PATH.en, changeFrequency: 'yearly', priority: 0.5 },
+  { path: ABOUT_PATH.es, changeFrequency: 'yearly', priority: 0.5 },
+  { path: EMBED_LANDING_PATH.vi, changeFrequency: 'monthly', priority: 0.6 },
+  { path: EMBED_LANDING_PATH.en, changeFrequency: 'monthly', priority: 0.6 },
+  { path: EMBED_LANDING_PATH.es, changeFrequency: 'monthly', priority: 0.6 },
+  { path: AFFILIATE_PATH.vi, changeFrequency: 'monthly', priority: 0.6 },
+  { path: AFFILIATE_PATH.en, changeFrequency: 'monthly', priority: 0.6 },
+  { path: AFFILIATE_PATH.es, changeFrequency: 'monthly', priority: 0.6 },
+  { path: AFFILIATE_PATH.id, changeFrequency: 'monthly', priority: 0.6 },
+  { path: AFFILIATE_PATH.th, changeFrequency: 'monthly', priority: 0.6 },
   { path: EDITORIAL_PATH.vi, changeFrequency: 'yearly', priority: 0.4 },
   { path: EDITORIAL_PATH.en, changeFrequency: 'yearly', priority: 0.4 },
   { path: EDITORIAL_PATH.es, changeFrequency: 'yearly', priority: 0.4 },
@@ -204,15 +230,17 @@ function languagesForSitemapPath(path: string) {
     return absoluteAll(CALORIE_SCANNER_ALTERNATES);
   }
   if (aboutFromPath(path)) return absoluteAll(ABOUT_ALTERNATES);
+  if (affiliateFromPath(path)) return absoluteAll(AFFILIATE_ALTERNATES);
+  if (embedLandingFromPath(path)) return absoluteAll(EMBED_LANDING_ALTERNATES);
   if (editorialFromPath(path)) return absoluteAll(EDITORIAL_ALTERNATES);
   if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
   return undefined;
 }
 
-/** Embeds, API handlers, and image routes are not documents. They stay out even if a route is added later. */
+/** Widget embeds, API handlers, and image routes are not documents. Landing pages under /embed stay in. */
 function isDocumentUrl(url: string): boolean {
   const pathname = new URL(url).pathname;
-  if (pathname.startsWith('/embed') || pathname.startsWith('/api')) return false;
+  if (isEmbedWidgetPath(pathname) || pathname.startsWith('/api')) return false;
   if (pathname.includes('opengraph-image') || pathname.includes('twitter-image')) return false;
   return true;
 }

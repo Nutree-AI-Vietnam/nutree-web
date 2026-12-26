@@ -295,6 +295,8 @@ category is a draft pull request (rule 19).
 
 ## Daily content queue (from 2026-10-26)
 
+The Claude Cloud Routine "Daily SEO" (`nutree-seo-daily`) was retired on 2026-12-25; see `docs/seo/daily-job-cloud.md`.
+
 Content goes out in every language that has a blog (VI, EN, JA, ES, FR, DE, ZH), each at the pace in
 "Pace per language" below (Alex, 2026-12-03; before that it was one page a day in total). For each
 language that is due, the daily "Nutree SEO" scheduled task takes the first row marked "Next" in that
@@ -503,6 +505,18 @@ as that day's post.
 | 148 | VI | "thực đơn eat clean cho người mới bắt đầu": Google suggest; page one is Long Châu (four pages, several exact titles), Pharmacity, Hello Bacsi, VTC and Google Docs PDFs; borderline, needs an angle beyond a 7-day menu; no "1000 calo" plans (extreme diet rule) | `thuc-don` | Next (research 2026-12-14) |
 | 149 | VI | "bữa sáng giảm cân nên ăn gì": Google suggest; page one not read; overlaps `mon-an-sang-giau-protein`, so check rule 1 and only write it with a clearly different angle | `thuc-don` | Next (research 2026-12-14) |
 | 150 | VI | "cơm hộp văn phòng tự làm": Google suggest (shopping variants dominate the rest); page one not read; would extend `meal-prep-la-gi`, check rule 1 first | `thuc-don` | Next (research 2026-12-14) |
+| 151 | VI | "5 lý do đếm calo 1 tuần rồi bỏ cuộc" `ly-do-dem-calo-hay-bo-cuoc`: MOFU bridge (`content-pillars.md` Pillar 4) addressing tracking friction & linking `/app-scan-calo`, `/blog/ngan-sach-calo-tuan-la-gi` | `ung-dung-ai` (MOFU) | Next (6-pillar queue 2026-12-25) |
+| 152 | VI | "cách chia macro cho người mới tập gym" `cach-chia-macro-cho-nguoi-moi-tap-gym`: Persona (gym beginners, Pillar 6) linking `/tinh-macro`, `/tinh-protein`, `/tinh-tdee` | `giam-can-tang-co` (Persona) | Next (6-pillar queue 2026-12-25) |
+| 153 | VI | "phở bò hay bún bò Huế ít calo hơn" `pho-bo-hay-bun-bo-hue-it-calo-hon`: low-competition A-vs-B comparison linking `/bang-calo-mon-viet`, `/blog/pho-bo-bao-nhieu-calo`, `/blog/bun-bo-hue-bao-nhieu-calo` | `calo-mon-viet` (A vs B) | Next (6-pillar queue 2026-12-25) |
+| 154 | VI | "ức gà hay đùi gà tốt hơn để giảm mỡ" `uc-ga-hay-dui-ga-giam-mo`: A-vs-B comparison using USDA values, linking `/tinh-protein`, `/blog/an-bao-nhieu-protein-de-giam-mo` | `dinh-duong` (A vs B) | Next (6-pillar queue 2026-12-25) |
+| 155 | VI | "diet break là gì: khi nào nên tạm nghỉ ăn thâm hụt" `diet-break-la-gi`: Advanced (Pillar 5) linking `/blog/dung-can-khi-an-tham-hut-calo`, `/tinh-tham-hut-calo` | `giam-can-tang-co` (Advanced) | Next (6-pillar queue 2026-12-25) |
+| 156 | EN | "why weight fluctuates daily on a calorie deficit" `why-weight-fluctuates-daily`: MOFU/Intermediate retention topic linking `/en/calorie-deficit-calculator`, `/en/blog/how-to-calculate-calorie-deficit` | `weight-loss-muscle-gain` (MOFU) | Next (6-pillar queue 2026-12-25) |
+| 157 | EN | "how much protein per day to lose fat and keep muscle" `how-much-protein-to-lose-fat`: Persona (gym/fat loss) linking `/en/protein-calculator`, `/en/macro-calculator` | `weight-loss-muscle-gain` (Persona) | Next (6-pillar queue 2026-12-25) |
+| 158 | EN | "eating out on a calorie deficit without a food scale" `eating-out-calorie-deficit-no-scale`: Persona (busy office workers) + MOFU linking `/en/ai-calorie-scanner`, `/en/blog/calorie-banking` | `meal-plans` (Persona/MOFU) | Next (6-pillar queue 2026-12-25) |
+| 159 | JA | "停滞期 体重 減らない 理由と対処法" `teitaiki-taiju-heranai`: Advanced (Pillar 5) supporting `/ja/tdee-calculator` and `/ja/calorie-deficit-calculator` | `weight-loss` (Advanced) | Next (6-pillar queue 2026-12-25) |
+| 160 | JA | "コンビニ ダイエット 昼ごはん 高タンパク" `konbini-diet-hirugohan-protein`: Persona (office workers in Japan) using MEXT/label framing, linking `/ja/protein-calculator`, `/ja/blog/onigiri-calorie` | `meal-plans` (Persona) | Next (6-pillar queue 2026-12-25) |
+| 161 | ES | "qué es el TDEE y cómo calcular tus calorías diarias" `que-es-el-tdee-como-calcularlo`: satellite for `calculadora tdee` (GSC striking distance pos 8.6) linking `/es/tdee-calculator` | `nutrition-basics` (Hub support) | Next (6-pillar queue 2026-12-25) |
+| 162 | ES | "cómo despertar sin cansancio con ciclos de sueño" `como-despertar-sin-cansancio-ciclos-sueno`: satellite #3 for `/es/sleep-calculator` (25k imp on GSC) | `healthy-living` (Hub support) | Next (6-pillar queue 2026-12-25) |
 
 - **Cancelled (2026-11-08):** further English translations of cơm tấm / bún bò Huế / bún chả or any
   other Vietnamese dish. `banh-mi-calories` stays as the last EN dish post; do not add more.
@@ -563,3 +577,90 @@ as that day's post.
   - **90-day holding list (do not edit yet):** `bun-cha`, `goi-cuon`, `banh-xeo`,
     `tra-sua-tran-chau`, `com-tam`, `bun-bo-hue`, `hu-tieu` — high impressions / striking
     distance in Nov 2026 GSC; leave alone until each post's `date` + 90 days.
+
+## Status 2026-12-25
+
+Shipped on `origin/main` since 2026-12-14, from `git log --oneline origin/main`. Titles only.
+PRs #180 and #182 were still open on 2026-12-25 and are not listed. Direct commits after #204
+had no PR number in the log.
+
+### Calculators/tables
+
+- #154 feat(seo): surface calculators, titles, and an About page
+- #135 feat(seo): Phase 1 embeddable calculator widgets (TDEE/BMI/macro)
+- #157 fix(seo): date the sitemap from content and lead with the calculator
+- #159 feat(seo): add a Vietnamese one-day meal plan
+- #161 feat(seo): add the Spanish calorie scanner and an editorial policy
+- #162 seo: es sleep meta description + en tdee-calculator content and internal links
+- #164 seo: Spanish TDEE and macro guides, sleep hours FAQ
+- #166 seo: tighten EN micronutrient/protein calculator descriptions and add internal links
+- #167 seo: VI indexing links + EN calculator CTR descriptions
+- #169 SEO: Vietnamese sleep FAQ and Spanish calculator snippets
+- #171 SEO: calculator H2 anchors, app-store CTAs on blog/calculators, store_link_click placement
+- #172 SEO: Spanish sleep calculator CTR snippet, schedule tables, and FAQs
+- #173 SEO: Spanish TDEE cluster and homepage store_link_click attribution
+- #177 SEO: Vietnamese TDEE guide, PAL table, examples, and FAQs
+- #183 Add Spanish about, E-E-A-T disclosures, and embed landing pages
+- #187 Add 30-minute calories-burned tables for EN and ES calculators
+- #188 SEO: Vietnamese sleep calculator quick tables, FAQs, and blog links
+- #192 Add English sleep quick tables and noindex email menu pages
+- 405b68e feat(seo): add Vietnamese calorie hub, 7 meal-plan pSEO pages, and 3 satellite articles
+
+### SEA locales
+
+- #155 feat(seo): noindex ar, km, my, zh, and de
+- #195 Localize calories-burned and protein reference tables for th, id, and ms
+- #196 Add Indonesian, Malay, and Thai sleep quick tables and FAQs
+- #198 Native TDEE guides for /id, /ms, and /th
+- #201 Add Thai BMI tables, align sleep teen ages, and retarget one EN blog CTA
+
+### Compare pages
+
+- #199 Align compare pages with 16 languages and store CTAs
+
+### Affiliate pages
+
+- #190 Add creator affiliate landing pages and application form
+- #191 State the 30% recurring affiliate commission on creator pages
+- #194 Add affiliate commission visual and Indonesian/Thai pages
+- #197 Show the affiliate commission example in USD outside Vietnam
+
+### Tracking/PostHog
+
+- #185 Auto-allow PostHog by default and capture visits immediately
+- 9f47a69 feat(seo): add FAQPage schema, multilingual breadcrumbs, GA4 support, and 6 pillar blog posts
+
+### CTA cleanup
+
+- #203 Point scanner and listed blog CTAs at the app stores
+
+### Other shipped work
+
+- #156 feat(blog): món Việt được log nhiều nhất (VI)
+- #158 feat(seo): link Vietnamese calorie posts to the tool pages
+- #160 feat(seo): shrink cover images and link homepage tools
+- #163 seo: more contextual internal links to unindexed tool pages
+- #165 seo: add vi breakfast kcal comparison post (mon-an-sang-it-calo)
+- #168 SEO: ES calorie-deficit guide and EN protein-for-weight-loss post
+- #170 SEO: answer-first H2 openers on 11 top non-Nov blog posts
+- #174 SEO: rotate related posts and add contextual tool links
+- #175 Add answer page for the "Nutree 1 phút" email quiz
+- #176 Add four quiz answer pages for the knowledge emails
+- #178 Add the phở and egg protein quiz answer page
+- #179 Thêm bài blog: Ăn ít mà không giảm cân
+- #181 Thêm bài blog: Trưa ăn gì cho nhanh
+- #184 Generate blog food photos with OpenAI instead of Workers AI
+- #186 Improve CTR copy and cluster links for rising EN/ES pages
+- #189 Short menu page for visitors from email
+- #193 Add spin wheel page at /vong-quay
+- #200 Give /vong-quay tiered 399k then 299k spin prizes
+- #202 Fill in the two spin wheel codes: QUAY399, then QUAY299
+- #204 Remove the prices from the spin wheel's slices
+- b938401 docs(seo): add 6-pillar content strategy & writing craft playbook for all agents
+
+### Current priorities
+
+- Push positions 6-10 pages into top 3.
+- Deepen th/id/ms calculators.
+- Earned links via outreach and affiliate.
+- Recheck pages that dropped during the January 2027 core update after rollout ends.

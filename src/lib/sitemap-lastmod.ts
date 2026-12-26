@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { SITEMAP_FILE_DATES } from './sitemap-lastmod-map';
 import { aboutFromPath } from './about-content';
+import { affiliateFromPath } from './affiliate-content';
+import { embedLandingFromPath } from './embed-landing-content';
 import { CALORIE_SCANNER_PATH } from './calorie-scanner-content';
 import { editorialFromPath } from './editorial-paths';
 import { calculatorFromPath, toolsIndexFromPath, type CalculatorLanguage, type CalculatorTool } from './calculator-tools';
@@ -98,6 +100,12 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
   const about = aboutFromPath(pathname);
   if (about) return existing(['src/lib/about-content.ts']);
 
+  if (affiliateFromPath(pathname)) return existing(['src/lib/affiliate-content.ts']);
+
+  if (embedLandingFromPath(pathname)) {
+    return existing(['src/lib/embed-landing-content.ts', 'src/lib/embed-snippet.ts']);
+  }
+
   if (editorialFromPath(pathname)) return existing(['src/lib/editorial-policy-content.ts']);
 
   const calculator = calculatorFromPath(pathname);
@@ -131,8 +139,17 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
   }
 
   if (pathname === '/mua-goi') return existing(['src/lib/pay-page-content.ts']);
-  if (pathname === '/thuc-don-giam-can') {
+  if (pathname === '/thuc-don-giam-can' || pathname.startsWith('/thuc-don-giam-can/')) {
     return existing(['src/lib/meal-plan.ts', 'src/lib/meal-plan-content.ts']);
+  }
+  if (pathname === '/bang-calo-mon-viet') {
+    return existing(['src/lib/meal-plan.ts', 'src/lib/vn-calorie-table.ts']);
+  }
+  if (pathname === '/ngan-sach-calo-tuan') {
+    return existing(['src/app/(vi-static)/ngan-sach-calo-tuan/page.tsx']);
+  }
+  if (pathname === '/bao-cao-an-uong-2026') {
+    return existing(['src/app/(vi-static)/bao-cao-an-uong-2026/page.tsx']);
   }
 
   const page = pageFamilyFromPath(pathname);

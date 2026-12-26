@@ -3,6 +3,8 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/cn';
+import { LUCKY_WHEEL_PATH } from '@/lib/lucky-wheel';
 import { useLocale } from '@/lib/locale-context';
 import { privacyPath } from '@/lib/privacy-path';
 import {
@@ -16,7 +18,10 @@ import {
 export function CookieConsent() {
   const { t, locale } = useLocale();
   // The admin console is a staff tool, not the marketing site: no banner there.
-  const isAdmin = usePathname()?.startsWith('/admin') ?? false;
+  const pathname = usePathname();
+  const isAdmin = pathname?.startsWith('/admin') ?? false;
+  // The spin wheel's button sits at the bottom of a phone screen, so the card goes to the top there.
+  const position = pathname === LUCKY_WHEEL_PATH ? 'top-3 sm:top-4' : 'bottom-3 sm:bottom-4';
   const { hydrated, bannerOpen } = useSyncExternalStore(
     subscribeCookieConsent,
     getCookieConsentSnapshot,
@@ -30,11 +35,14 @@ export function CookieConsent() {
   if (isAdmin || !hydrated || !bannerOpen) return null;
 
   // A small card in the bottom-left corner on wider screens and a slim bar on phones, so it does
-  // not cover the page. Reject and Allow carry the same weight; nothing loads until one is chosen.
+  // not cover the page. PostHog starts by default; Reject opts out. TikTok and Google stay off until Allow.
   return (
     <section
       aria-label={t.cookies.title}
-      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-border bg-white/95 p-4 shadow-glass-lg backdrop-blur sm:inset-x-auto sm:left-4 sm:bottom-4 sm:max-w-sm"
+      className={cn(
+        'fixed inset-x-3 z-50 rounded-2xl border border-border bg-white/95 p-4 shadow-glass-lg backdrop-blur sm:inset-x-auto sm:left-4 sm:max-w-sm',
+        position
+      )}
     >
       <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
         <span aria-hidden="true">🍪</span>

@@ -6,8 +6,11 @@
  * file with today's date.
  */
 export const SITEMAP_FILE_DATES: Record<string, string> = {
+  "src/app/(vi-static)/bao-cao-an-uong-2026/page.tsx": "2026-12-25",
+  "src/app/(vi-static)/ngan-sach-calo-tuan/page.tsx": "2026-12-25",
   "src/app/(vi)/research/research-content.ts": "2026-12-02",
-  "src/lib/about-content.ts": "2026-12-14",
+  "src/lib/about-content.ts": "2026-12-23",
+  "src/lib/affiliate-content.ts": "2026-12-25",
   "src/lib/bmi-content.ts": "2026-12-11",
   "src/lib/bmr-content.ts": "2026-12-11",
   "src/lib/body-fat-content.ts": "2026-12-11",
@@ -157,7 +160,9 @@ export const SITEMAP_FILE_DATES: Record<string, string> = {
   "src/lib/calorie-deficit-content.ts": "2026-12-11",
   "src/lib/calorie-scanner-content.ts": "2026-12-14",
   "src/lib/calorie-scanner-es.ts": "2026-12-14",
-  "src/lib/editorial-policy-content.ts": "2026-12-14",
+  "src/lib/editorial-policy-content.ts": "2026-12-23",
+  "src/lib/embed-landing-content.ts": "2026-12-23",
+  "src/lib/embed-snippet.ts": "2026-12-23",
   "src/lib/calories-burned-content.ts": "2026-12-11",
   "src/lib/compare/competitors/asken/en.ts": "2026-12-03",
   "src/lib/compare/competitors/asken/facts.ts": "2026-12-03",

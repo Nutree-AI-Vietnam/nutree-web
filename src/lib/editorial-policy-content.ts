@@ -232,7 +232,7 @@ export const EDITORIAL_COPY: Record<EditorialLanguage, EditorialCopy> = {
     ],
     relatedTitle: 'Páginas relacionadas',
     related: [
-      { label: 'Sobre Nutree (en inglés)', href: '/en/about' },
+      { label: 'Sobre Nutree', href: '/es/about' },
       { label: 'Ciencia y fuentes', href: '/es/research' },
       { label: 'Contacto', href: '/es/contact' },
     ],

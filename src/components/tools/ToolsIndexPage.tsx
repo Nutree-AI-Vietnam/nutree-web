@@ -9,7 +9,13 @@ import { compareIndexAvailable, compareIndexPath } from '@/lib/compare/registry'
 import type { HomeLanguage } from '@/lib/intl-languages';
 import { MEAL_PLAN_PATH } from '@/lib/meal-plan';
 import { MEAL_PLAN_COPY, MEAL_PLAN_NAME } from '@/lib/meal-plan-content';
+import { VN_CALORIE_TABLE_COPY, VN_CALORIE_TABLE_PATH } from '@/lib/vn-calorie-table';
 import { TOOLS_INDEX_COPY } from '@/lib/tools-index-content';
+import {
+  EMBED_LANDING_TOOLS_HUB_LINK,
+  EMBED_LANDING_TOOLS_HUB_PROMPT,
+  embedLandingPath,
+} from '@/lib/embed-landing-content';
 
 /**
  * The tools index in one language: every calculator in the registry as a card (its name and
@@ -97,15 +103,26 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
                 </li>
               ))}
               {group === 'energy' && language === 'vi' ? (
-                <li>
-                  <Link
-                    href={MEAL_PLAN_PATH}
-                    className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
-                  >
-                    <h3 className="font-display text-lg font-bold text-primary-forest">{MEAL_PLAN_NAME}</h3>
-                    <p className="mt-2 text-base leading-relaxed text-muted">{MEAL_PLAN_COPY.intro}</p>
-                  </Link>
-                </li>
+                <>
+                  <li>
+                    <Link
+                      href={MEAL_PLAN_PATH}
+                      className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+                    >
+                      <h3 className="font-display text-lg font-bold text-primary-forest">{MEAL_PLAN_NAME}</h3>
+                      <p className="mt-2 text-base leading-relaxed text-muted">{MEAL_PLAN_COPY.intro}</p>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={VN_CALORIE_TABLE_PATH}
+                      className="block h-full rounded-3xl bg-white p-6 ring-1 ring-primary-forest/10 transition-shadow hover:ring-primary-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal"
+                    >
+                      <h3 className="font-display text-lg font-bold text-primary-forest">{VN_CALORIE_TABLE_COPY.h1}</h3>
+                      <p className="mt-2 text-base leading-relaxed text-muted">{VN_CALORIE_TABLE_COPY.metaDescription}</p>
+                    </Link>
+                  </li>
+                </>
               ) : null}
             </ul>
           </section>
@@ -122,6 +139,16 @@ export function ToolsIndexPage({ language }: { language: HomeLanguage }) {
             </Link>
           </p>
         )}
+
+        <p className="mt-12 max-w-2xl text-base leading-relaxed text-muted">
+          {EMBED_LANDING_TOOLS_HUB_PROMPT[language]}{' '}
+          <Link
+            href={embedLandingPath(language)}
+            className="font-semibold text-primary-forest underline decoration-primary-teal/60 underline-offset-2 hover:text-foreground"
+          >
+            {EMBED_LANDING_TOOLS_HUB_LINK[language]}
+          </Link>
+        </p>
 
         <p className="mt-12 max-w-2xl text-sm leading-relaxed text-muted">{copy.note}</p>
       </div>

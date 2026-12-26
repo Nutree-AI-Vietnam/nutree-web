@@ -3,12 +3,12 @@ import type { ComparePageCopy } from '../../types';
 export const MYFITNESSPAL_EN: ComparePageCopy = {
   metaTitle: 'MyFitnessPal alternative: how Nutree compares (2026)',
   metaDescription:
-    'Looking for a MyFitnessPal alternative? See how Nutree compares on logging, nutrients, device connections and plans, and where MyFitnessPal is stronger.',
+    'MyFitnessPal alternative: compare photo logging, macro tracking, weekly budget and plans with Nutree, and see where MyFitnessPal is stronger.',
   h1: 'MyFitnessPal alternative: how Nutree compares',
   intro:
     'Looking for a MyFitnessPal alternative, or just weighing it against another app? This page sets MyFitnessPal next to Nutree, an AI nutrition app, using each app’s own pages, and says plainly where MyFitnessPal is the stronger choice.',
   answer: [
-    "If you want a fasting tracker, GLP-1 medication logging, or named connections to Fitbit, Garmin, Samsung Health, Google Fit and smart scales, MyFitnessPal offers those and you may well stay with it.",
+    "If you need a fasting tracker, GLP-1 medication logging, or named Fitbit, Garmin, Samsung Health, Google Fit or smart-scale connections, MyFitnessPal is the stronger fit. Nutree uses one paid subscription for photo, barcode, voice and text logging with editable ingredients, plus a weekly calorie budget that rebalances leftover days. MyFitnessPal lists barcode scan, meal scan and voice logging under Premium.",
     "The two apps overlap a lot: both log by photo, barcode and voice, search a food database, track micronutrients, workouts, steps and water, and connect to health apps and watches. If what tips it for you is a weekly calorie budget that spreads a heavy day across the days you have left, targets built from your body and goal, and meal suggestions with recipes, Nutree may suit you."
   ],
   competitorPlanCell: 'Has a free tier; paid plans called Premium and Premium Plus',
@@ -58,7 +58,7 @@ export const MYFITNESSPAL_EN: ComparePageCopy = {
     },
     {
       "title": "More app languages",
-      "text": "Its App Store listing names more languages than Nutree’s seven, such as Italian, Korean, Portuguese, Indonesian and Polish. Vietnamese is not among them.",
+      "text": "Its App Store listing names languages Nutree does not list, such as Italian, Portuguese, Polish, Danish, Dutch, Norwegian, Swedish and Turkish. Vietnamese is not among them.",
       "sourceIds": [
         "app-store"
       ]
@@ -98,7 +98,7 @@ export const MYFITNESSPAL_EN: ComparePageCopy = {
     {
       question: 'Which languages do the two apps support?',
       answer:
-        'Nutree runs in English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese. MyFitnessPal’s App Store listing names English, Spanish, French, German, Japanese and Chinese but not Vietnamese, plus others such as Italian, Korean and Portuguese.',
+        'Nutree runs in 16 languages: English, Vietnamese, Spanish, French, German, Japanese, Simplified Chinese, Traditional Chinese, Korean, Thai, Indonesian, Malay, Russian, Khmer, Burmese and Arabic. MyFitnessPal’s App Store listing names English, Spanish, French, German, Japanese, Chinese, Korean and Indonesian but not Vietnamese, plus others such as Italian, Portuguese, Polish, Danish, Dutch, Norwegian, Swedish and Turkish.',
     },
   ],
   trademark: 'MyFitnessPal is a trademark of its owner. Nutree is not affiliated with or endorsed by MyFitnessPal.',

@@ -58,7 +58,7 @@ export const MYFITNESSPAL_FR: ComparePageCopy = {
     },
     {
       "title": "Plus de langues dans l’appli",
-      "text": "Sa fiche App Store cite plus de langues que les sept de Nutree, comme l’italien, le coréen, le portugais, l’indonésien et le polonais. Le vietnamien n’en fait pas partie.",
+      "text": "Sa fiche App Store cite des langues que Nutree ne propose pas, comme l’italien, le portugais, le polonais, le danois, le néerlandais, le norvégien, le suédois et le turc. Le vietnamien n’en fait pas partie.",
       "sourceIds": [
         "app-store"
       ]
@@ -98,7 +98,7 @@ export const MYFITNESSPAL_FR: ComparePageCopy = {
     {
       question: 'Quelles langues les deux applis prennent-elles en charge ?',
       answer:
-        'Nutree fonctionne en anglais, vietnamien, espagnol, français, allemand, japonais et chinois simplifié. La fiche App Store de MyFitnessPal cite l’anglais, l’espagnol, le français, l’allemand, le japonais et le chinois, mais pas le vietnamien, ainsi que d’autres comme l’italien, le coréen et le portugais.',
+        'Nutree fonctionne en 16 langues : anglais, vietnamien, espagnol, français, allemand, japonais, chinois simplifié, chinois traditionnel, coréen, thaï, indonésien, malais, russe, khmer, birman et arabe. La fiche App Store de MyFitnessPal cite l’anglais, l’espagnol, le français, l’allemand, le japonais, le chinois, le coréen et l’indonésien, mais pas le vietnamien, ainsi que d’autres comme l’italien, le portugais, le polonais, le danois, le néerlandais, le norvégien, le suédois et le turc.',
     },
   ],
   trademark: 'MyFitnessPal est une marque de son propriétaire. Nutree n’est ni affiliée à MyFitnessPal ni approuvée par elle.',

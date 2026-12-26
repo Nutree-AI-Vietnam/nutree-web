@@ -58,7 +58,7 @@ export const MYFITNESSPAL_VI: ComparePageCopy = {
     },
     {
       "title": "Nhiều ngôn ngữ ứng dụng hơn",
-      "text": "Trang App Store của họ nêu nhiều ngôn ngữ hơn bảy ngôn ngữ của Nutree, như Ý, Hàn, Bồ Đào Nha, Indonesia và Ba Lan. Tiếng Việt không nằm trong số đó.",
+      "text": "Trang App Store của họ nêu những ngôn ngữ mà Nutree không có, như Ý, Bồ Đào Nha, Ba Lan, Đan Mạch, Hà Lan, Na Uy, Thụy Điển và Thổ Nhĩ Kỳ. Tiếng Việt không nằm trong số đó.",
       "sourceIds": [
         "app-store"
       ]
@@ -98,7 +98,7 @@ export const MYFITNESSPAL_VI: ComparePageCopy = {
     {
       question: 'Hai ứng dụng hỗ trợ những ngôn ngữ nào?',
       answer:
-        'Nutree dùng được bằng tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Trang App Store của MyFitnessPal nêu tiếng Anh, Tây Ban Nha, Pháp, Đức, Nhật và Trung nhưng không có tiếng Việt, cùng một số ngôn ngữ khác như Ý, Hàn và Bồ Đào Nha.',
+        'Nutree dùng được bằng 16 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật, Trung giản thể, Trung phồn thể, Hàn, Thái, Indonesia, Mã Lai, Nga, Khmer, Miến Điện và Ả Rập. Trang App Store của MyFitnessPal nêu tiếng Anh, Tây Ban Nha, Pháp, Đức, Nhật, Trung, Hàn và Indonesia nhưng không có tiếng Việt, cùng một số ngôn ngữ khác như Ý, Bồ Đào Nha, Ba Lan, Đan Mạch, Hà Lan, Na Uy, Thụy Điển và Thổ Nhĩ Kỳ.',
     },
   ],
   trademark: 'MyFitnessPal là nhãn hiệu của chủ sở hữu. Nutree không có liên kết với MyFitnessPal và không được MyFitnessPal bảo trợ.',

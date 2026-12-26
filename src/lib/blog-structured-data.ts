@@ -2,6 +2,7 @@ import { getCategoryPath, getTranslations, toIsoDateTime, type BlogPost } from '
 import type { BlogCategory } from './blog-categories';
 import { BLOG_LOCALES, BLOG_LOCALE_LIST, type BlogLocale } from './blog-locales';
 import { SITE_CONFIG } from './constants';
+import { editorialPath } from './editorial-paths';
 import { DEFAULT_OG_IMAGE } from './seo';
 import { ORGANIZATION_ID, ORGANIZATION_LOGO, WEBSITE_ID, organization, website } from './structured-data';
 
@@ -31,8 +32,9 @@ function blog(locale: BlogLocale) {
 /** Home › Blog, then an optional category and page, shared by every blog page. */
 export function getBlogBreadcrumbs(locale: BlogLocale, category?: BlogCategory, last?: Breadcrumb): Breadcrumb[] {
   const { path, text } = BLOG_LOCALES[locale];
+  const homePath = locale === 'vi' ? '/' : `/${locale}`;
   return [
-    { name: text.home, path: '/' },
+    { name: text.home, path: homePath },
     { name: text.blog, path },
     ...(category ? [{ name: category.label, path: getCategoryPath(locale, category.slug) }] : []),
     ...(last ? [last] : []),
@@ -51,6 +53,41 @@ function breadcrumbList(breadcrumbs: Breadcrumb[]) {
   };
 }
 
+const FAQ_HEADING_PATTERN =
+  /^##\s+(?:Câu hỏi thường gặp|Frequently asked questions|よくある質問|Preguntas frecuentes|Questions fréquentes|Häufige Fragen|常见问题|الأسئلة الشائعة)\s*$/im;
+
+function stripMarkdownToPlainText(markdown: string): string {
+  return markdown
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '')
+    .replace(/[*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Extracts visible Q&A pairs from a blog post's FAQ section (`## <FAQ heading>` followed by `###`
+ * questions) so the FAQPage JSON-LD matches the rendered text word for word.
+ */
+export function extractPostFaqItems(body: string): Array<{ question: string; answer: string }> {
+  const match = FAQ_HEADING_PATTERN.exec(body);
+  if (!match) return [];
+  const afterHeading = body.slice(match.index + match[0].length);
+  const nextSectionIndex = afterHeading.search(/\n##\s+/);
+  const faqBlock = nextSectionIndex === -1 ? afterHeading : afterHeading.slice(0, nextSectionIndex);
+
+  const items: Array<{ question: string; answer: string }> = [];
+  const parts = faqBlock.split(/\n###\s+/).slice(1);
+  for (const part of parts) {
+    const newline = part.indexOf('\n');
+    if (newline === -1) continue;
+    const question = stripMarkdownToPlainText(part.slice(0, newline));
+    const answer = stripMarkdownToPlainText(part.slice(newline + 1));
+    if (question && answer) items.push({ question, answer });
+  }
+  return items;
+}
+
 export function getPostStructuredData(post: BlogPost) {
   const url = absoluteUrl(post.url);
   const translations = getTranslations(post);
@@ -65,6 +102,8 @@ export function getPostStructuredData(post: BlogPost) {
         ? { workTranslation: translations.map((translation) => ({ '@id': articleId(translation) })) }
         : { translationOfWork: { '@id': articleId(original) } }
       : undefined;
+
+  const faqItems = extractPostFaqItems(post.body);
 
   return {
     '@context': 'https://schema.org',
@@ -103,6 +142,7 @@ export function getPostStructuredData(post: BlogPost) {
         },
         inLanguage: BLOG_LOCALES[post.locale].htmlLang,
         articleSection: post.category.label,
+        publishingPrinciples: absoluteUrl(editorialPath(post.locale)),
         // A word count means words, so a language counted in characters leaves it out.
         ...(BLOG_LOCALES[post.locale].readingSpeed.unit === 'words' && { wordCount: post.wordCount }),
         ...(post.tags.length > 0 && { keywords: post.tags.join(', ') }),
@@ -110,6 +150,21 @@ export function getPostStructuredData(post: BlogPost) {
         isPartOf: { '@id': blog(post.locale)['@id'] },
       },
       breadcrumbList(getBlogBreadcrumbs(post.locale, post.category, { name: post.title, path: post.url })),
+      ...(faqItems.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${url}#faq`,
+              url,
+              inLanguage: BLOG_LOCALES[post.locale].htmlLang,
+              mainEntity: faqItems.map((item) => ({
+                '@type': 'Question',
+                name: item.question,
+                acceptedAnswer: { '@type': 'Answer', text: item.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

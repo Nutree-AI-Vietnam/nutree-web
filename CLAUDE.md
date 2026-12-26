@@ -12,10 +12,10 @@
 
 ## SEO rules (every page)
 
-Before creating or editing any page, read `seo-process.md` and follow it: it applies every time,
-without being asked, and wins over `content/blog/README.md` where it is stricter. Business context
-(audience, competitors, tone, what never to claim) is in `site-context.md`; campaign status and next
-steps are in `seo-roadmap.md`.
+Before creating or editing any page, read `seo-process.md` and `content-pillars.md` and follow them:
+they apply every time, without being asked, and win over `content/blog/README.md` where stricter.
+Business context (audience, competitors, tone, what never to claim) is in `site-context.md`;
+campaign status and next steps are in `seo-roadmap.md`.
 
 ## Blog content (MDX)
 
@@ -23,9 +23,11 @@ Vietnamese articles live in `content/blog/<slug>.mdx` and are published at `/blo
 articles live in `content/blog/en/<slug>.mdx` and are published at `/en/blog/<slug>`, a separate blog
 paired with the Vietnamese one by `hreflang`. Japanese articles live in `content/blog/ja/<slug>.mdx` and
 are published at `/ja/blog/<slug>`, a third blog (see "Japanese posts" in `content/blog/README.md`). Spanish, French,
-German and Chinese blogs (`content/blog/<es|fr|de|zh>/`, published at `/<code>/blog/<slug>`) exist too but start empty
-and stay hidden (noindex, no sitemap, no links) until their first post; see "Spanish, French, German and Chinese posts"
-in `content/blog/README.md`. Before writing or
+German and Chinese blogs (`content/blog/<es|fr|de|zh>/`, published at `/<code>/blog/<slug>`) already have posts.
+`/es/blog` and `/fr/blog` are live and indexable. `/de/blog` and `/zh/blog` are live, but they stay noindex
+(and out of the sitemap and hreflang) because those locales are in `NOINDEX_LOCALES` (`src/lib/noindex-locales.ts`:
+km, my, zh, de). An empty blog still stays hidden (noindex, no sitemap, no links) until its first post;
+see "Spanish, French, German and Chinese posts" in `content/blog/README.md`. Before writing or
 editing a post, read `content/blog/README.md`: it defines the file name, frontmatter, categories,
 allowed components and the health-content rules. `npm run build` validates every post.
 

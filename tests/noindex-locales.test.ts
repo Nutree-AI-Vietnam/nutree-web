@@ -17,13 +17,16 @@ function pathOf(url: string): string {
   return url.startsWith(SITE_CONFIG.url) ? url.slice(SITE_CONFIG.url.length) || '/' : url;
 }
 
-test('zh-tw stays indexed while simplified Chinese and the other low-value locales do not', () => {
-  assert.deepEqual([...NOINDEX_LOCALES], ['ar', 'km', 'my', 'zh', 'de']);
+test('zh-tw and Arabic stay indexed while simplified Chinese and the other low-value locales do not', () => {
+  assert.deepEqual([...NOINDEX_LOCALES], ['km', 'my', 'zh', 'de']);
+  assert.equal((NOINDEX_LOCALES as readonly string[]).includes('ar'), false);
   assert.equal(isNoindexLocalePath('/zh'), true);
   assert.equal(isNoindexLocalePath('/zh/'), true);
   assert.equal(isNoindexLocalePath('/zh/tdee-calculator'), true);
   assert.equal(isNoindexLocalePath('/zh-tw'), false);
   assert.equal(isNoindexLocalePath('/zh-tw/tdee-calculator'), false);
+  assert.equal(isNoindexLocalePath('/ar'), false);
+  assert.equal(isNoindexLocalePath('/ar/tdee-calculator'), false);
   assert.equal(isNoindexLocalePath('/'), false);
   assert.equal(isNoindexLocalePath('/en'), false);
   assert.equal(isNoindexLocalePath('/tinh-tdee'), false);
@@ -36,6 +39,7 @@ test('indexed pages keep hreflang for the other indexed locales and x-default on
     assert.ok(alternates.en);
     assert.ok(alternates.es);
     assert.ok(alternates.ja);
+    assert.ok(alternates.ar);
     assert.ok(alternates['zh-tw']);
     assert.equal(alternates['x-default'], alternates.en);
   }
@@ -45,7 +49,7 @@ test('indexed pages keep hreflang for the other indexed locales and x-default on
 });
 
 test('a noindexed page is noindex,follow and keeps its own canonical', () => {
-  for (const path of ['/ar', '/km/tdee-calculator', '/zh', '/de', '/my/blog']) {
+  for (const path of ['/km', '/km/tdee-calculator', '/zh', '/de', '/my/blog']) {
     const meta = createPageMetadata({
       title: 'Nutree',
       description: 'Nutrition assistant',
@@ -83,6 +87,8 @@ test('the sitemap has no URL and no hreflang for a noindexed locale', () => {
   assert.ok(entries.some((entry) => entry.url === `${SITE_CONFIG.url}/en`));
   assert.ok(entries.some((entry) => entry.url === `${SITE_CONFIG.url}/tinh-tdee`));
   assert.ok(entries.some((entry) => entry.url === `${SITE_CONFIG.url}/zh-tw`));
+  assert.ok(entries.some((entry) => entry.url === `${SITE_CONFIG.url}/ar`));
+  assert.ok(entries.some((entry) => entry.url === `${SITE_CONFIG.url}/ar/tdee-calculator`));
   const home = entries.find((entry) => entry.url === `${SITE_CONFIG.url}/`);
   assert.equal(home?.alternates?.languages?.['x-default'], `${SITE_CONFIG.url}/en`);
   assert.equal(home?.alternates?.languages?.['zh-tw'], `${SITE_CONFIG.url}/zh-tw`);

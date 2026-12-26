@@ -10,16 +10,42 @@
 | **Animation** | Framer Motion 11 |
 | **Package Manager** | npm |
 
+## SEO rules (every page)
+
+Before creating or editing any page, read `seo-process.md` and `content-pillars.md` and follow them:
+they apply every time, without being asked, and win over `content/blog/README.md` where stricter.
+Business context (audience, competitors, tone, what never to claim) is in `site-context.md`;
+campaign status and next steps are in `seo-roadmap.md`.
+
 ## Blog content (MDX)
 
-Articles live in `content/blog/<slug>.mdx` and are published at `/blog/<slug>`. Before writing or
-editing a post, read `content/blog/README.md`: it defines the file name, frontmatter, categories,
+Vietnamese articles live in `content/blog/<slug>.mdx` and are published at `/blog/<slug>`; English
+articles live in `content/blog/en/<slug>.mdx` and are published at `/en/blog/<slug>`, a separate blog
+paired with the Vietnamese one by `hreflang`. Japanese articles live in `content/blog/ja/<slug>.mdx` and
+are published at `/ja/blog/<slug>`, a third blog (see "Japanese posts" in `content/blog/README.md`). Spanish, French,
+German and Chinese blogs (`content/blog/<es|fr|de|zh>/`, published at `/<code>/blog/<slug>`) already have posts.
+`/es/blog` and `/fr/blog` are live and indexable. `/de/blog` and `/zh/blog` are live, but they stay noindex
+(and out of the sitemap and hreflang) because those locales are in `NOINDEX_LOCALES` (`src/lib/noindex-locales.ts`:
+km, my, zh, de). An empty blog still stays hidden (noindex, no sitemap, no links) until its first post;
+see "Spanish, French, German and Chinese posts" in `content/blog/README.md`. Before writing or
+editing a post, read `content-pillars.md` (6 Content Pillars, writing craft, anti-AI-slop rules &
+10-point QA gate), `seo-process.md`, and `content/blog/README.md`: it defines the file name, frontmatter, categories,
 allowed components and the health-content rules. `npm run build` validates every post.
 
 - Loading and validation: `src/lib/blog.ts`
+- Languages (URLs, UI text): `src/lib/blog-locales.ts`
 - Categories: `src/lib/blog-categories.ts`
 - MDX components and styles: `src/components/blog/` (allowed in posts: `<Callout>`, `<AppCta />`, `<DishCalorieBuilder />` — see `content/blog/README.md`)
-- Routes, including the RSS feed at `/blog/feed.xml`: `src/app/blog/`
+- Routes: `src/components/blog/blog-routes.tsx`, re-exported by `src/app/(vi-static)/blog/` and
+  `src/app/(en)/en/blog/`; the languages under `/<lang>/` (`/es`, `/fr`, `/de`, `/ja`, `/zh` blogs) go through
+  `src/components/blog/intl-blog-routes.tsx` and `src/app/(intl)/[lang]/blog/`
+  (RSS feeds at `/blog/feed.xml` and `/<code>/blog/feed.xml`)
+- Empty blogs: `blogHasPosts(locale)` in `src/lib/blog.ts` is the one test for "this blog has a post" (sitemap, index
+  metadata, home page). Client components use `src/lib/blog-live.ts`, filled by `next.config.js` from the same folders
+- Adding a language: add its code to `BlogLocale` and `BLOG_LOCALE_LIST`, add one entry to `BLOG_LOCALES`
+  in `src/lib/blog-locales.ts` (text and categories included; `blog-locale-ja.ts` is the model) and put
+  its posts in the `contentDir` folder (keep a `.gitkeep` there until the first post)
+- **Blog images rule:** Do NOT use Cloudflare Workers AI to generate blog images; use free commercial-license photos (Unsplash, Pexels, or Openverse CC0/CC-BY) processed via `npm run blog:image`.
 
 ## Architecture
 

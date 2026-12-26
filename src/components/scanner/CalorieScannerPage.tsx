@@ -21,13 +21,13 @@ import { FinalCTA } from '@/components/sections/FinalCTA';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { RelatedToolLinks } from '@/components/tools/RelatedCalculators';
 import { StoreBadges } from '@/components/ui/StoreBadges';
+import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
 import {
   CALORIE_SCANNER_CONTENT,
   calorieScannerStructuredData,
   type ScannerLocale,
   type ScannerModeCard,
 } from '@/lib/calorie-scanner-content';
-import { quizEntryUrl } from '@/lib/constants';
 import { VIETNAMESE_RELATED_TOOLS_HEADING, vietnameseScannerRelatedLinks } from '@/lib/vietnamese-tool-links';
 
 function ModeIcon({ id }: { id: ScannerModeCard['id'] }) {
@@ -64,7 +64,7 @@ function RelatedIcon({ kind }: { kind: 'blog' | 'tools' | 'compare' | 'faq' }) {
 export function CalorieScannerPage({ locale }: { locale: ScannerLocale }) {
   const content = CALORIE_SCANNER_CONTENT[locale];
   const homeHref = locale === 'vi' ? '/' : `/${locale}`;
-  const quizLocale = locale === 'vi' ? 'vi' : 'en';
+  const downloadCta = CALCULATOR_DOWNLOAD_CTA[locale];
 
   return (
     <>
@@ -107,25 +107,11 @@ export function CalorieScannerPage({ locale }: { locale: ScannerLocale }) {
               <span>{content.badge}</span>
             </p>
 
-            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <a
-                href={quizEntryUrl(quizLocale)}
-                className="cta-primary group inline-flex h-[52px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary-forest px-8 text-base font-semibold text-white shadow-[0_18px_38px_-14px_rgba(26,71,57,0.55)] transition duration-200 hover:bg-primary-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 active:scale-[0.98] sm:w-auto"
-              >
-                <Sparkle size={18} weight="fill" className="text-energy-lime" aria-hidden="true" />
-                <span>{content.primaryCta}</span>
-                <ArrowRight
-                  size={18}
-                  weight="bold"
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
-                />
-              </a>
-            </div>
-
             <div className="mt-5">
-              <p className="mb-2 text-xs font-medium text-[#6B655F]">{content.orDownload}</p>
-              <StoreBadges size="sm" className="justify-start" />
+              <p className="font-display text-lg font-bold text-primary-forest">{downloadCta.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#3F4A45]">{downloadCta.text}</p>
+              <p className="mb-2 mt-4 text-xs font-medium text-[#6B655F]">{downloadCta.button}</p>
+              <StoreBadges size="sm" className="justify-start" placement="scanner_hero" />
             </div>
 
             <ul className="mt-6 space-y-2 text-sm font-medium text-[#3F4A45]">
@@ -360,7 +346,7 @@ export function CalorieScannerPage({ locale }: { locale: ScannerLocale }) {
       </section>
 
       {/* 6. Shared FinalCTA with interactive dark-forest WaveRibbonCard + MacroBeakerCard */}
-      <FinalCTA />
+      <FinalCTA storePlacement="scanner_bottom" storePrimary />
     </>
   );
 }

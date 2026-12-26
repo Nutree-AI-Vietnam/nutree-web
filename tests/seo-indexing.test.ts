@@ -19,7 +19,7 @@ import { newestContentDate, sourceFilesForSitemapPath } from '../src/lib/sitemap
 import { SITEMAP_FILE_DATES } from '../src/lib/sitemap-lastmod-map';
 import { homeStructuredData } from '../src/lib/structured-data';
 
-test('every sitemap URL has a lastmod, and /about is a Vietnamese/English pair', () => {
+test('every sitemap URL has a lastmod, and /about is a Vietnamese/English/Spanish set', () => {
   const entries = sitemap();
   assert.ok(entries.length > 100);
   const days = entries.map((entry) => {
@@ -35,7 +35,7 @@ test('every sitemap URL has a lastmod, and /about is a Vietnamese/English pair',
   assert.equal(String(postEntry?.lastModified).slice(0, 10), post.updated);
   for (const entry of entries) {
     const pathname = new URL(entry.url).pathname;
-    assert.equal(pathname.startsWith('/embed'), false, entry.url);
+    assert.equal(pathname === '/embed/tdee' || pathname === '/embed/bmi' || pathname === '/embed/macro', false, entry.url);
     assert.equal(pathname.startsWith('/api'), false, entry.url);
     assert.equal(pathname.includes('opengraph-image') || pathname.includes('twitter-image'), false, entry.url);
     const locale = pathname.split('/')[1];
@@ -48,8 +48,10 @@ test('every sitemap URL has a lastmod, and /about is a Vietnamese/English pair',
   assert.equal(loggedPost.updated, '2026-12-14');
   const vi = entries.find((entry) => entry.url === `https://nutreeai.com${ABOUT_PATH.vi}`);
   const en = entries.find((entry) => entry.url === `https://nutreeai.com${ABOUT_PATH.en}`);
-  assert.ok(vi && en);
+  const es = entries.find((entry) => entry.url === `https://nutreeai.com${ABOUT_PATH.es}`);
+  assert.ok(vi && en && es);
   assert.equal(vi.alternates?.languages?.en, `https://nutreeai.com${ABOUT_PATH.en}`);
+  assert.equal(vi.alternates?.languages?.es, `https://nutreeai.com${ABOUT_PATH.es}`);
   assert.equal(en.alternates?.languages?.vi, `https://nutreeai.com${ABOUT_PATH.vi}`);
   assert.equal(getRouteLocale('/about'), 'vi');
   assert.equal(getRouteLocale('/en/about'), 'en');

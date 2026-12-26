@@ -23,8 +23,8 @@ export const CAL_AI_VI: ComparePageCopy = {
       sourceIds: ['app-store'],
     },
     {
-      title: 'Nhiều ngôn ngữ ứng dụng hơn',
-      text: 'Trang App Store của họ nêu mười lăm ngôn ngữ, gồm Ả Rập, Hindi, Ý, Hàn, Bồ Đào Nha và Nga bên cạnh tiếng Anh, Nhật và Trung. Nutree có bảy ngôn ngữ; nếu ngôn ngữ của bạn không nằm trong đó, Cal AI có thể dùng được. Tiếng Việt không có trong danh sách của họ.',
+      title: 'Những ngôn ngữ Nutree không có',
+      text: 'Trang App Store của họ nêu mười lăm ngôn ngữ, gồm Hindi, Ý, Bồ Đào Nha, Hà Lan, Azerbaijan và Romania bên cạnh tiếng Anh, Nhật, Trung, Ả Rập, Hàn và Nga. Nutree có 16 ngôn ngữ; nếu ngôn ngữ của bạn là Hindi, Ý hoặc Bồ Đào Nha, Cal AI có thể dùng được. Tiếng Việt không có trong danh sách của họ.',
       sourceIds: ['app-store'],
     },
     {
@@ -36,7 +36,7 @@ export const CAL_AI_VI: ComparePageCopy = {
   suits: {
     competitor: [
       'muốn một thói quen ngắn gọn, chụp ảnh là chính, không có nhiều thứ xung quanh',
-      'cần một ngôn ngữ mà Nutree không có, như Hàn, Ý hoặc Bồ Đào Nha',
+      'cần một ngôn ngữ mà Nutree không có, như Hindi, Ý hoặc Bồ Đào Nha',
       'tự thêm món ăn và công thức, và muốn ứng dụng nhớ những bữa hay ăn',
       'thích dùng thử một ứng dụng trước khi quyết định',
     ],
@@ -67,7 +67,7 @@ export const CAL_AI_VI: ComparePageCopy = {
     {
       question: 'Cal AI và Nutree hỗ trợ những ngôn ngữ nào?',
       answer:
-        'Nutree dùng được bằng tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật và Trung giản thể. Trang App Store của Cal AI nêu mười lăm ngôn ngữ, gồm tiếng Anh, Tây Ban Nha, Pháp, Đức, Nhật và Trung, cùng Ả Rập, Hindi, Ý, Hàn, Bồ Đào Nha và một số khác, nhưng không có tiếng Việt.',
+        'Nutree dùng được bằng 16 ngôn ngữ: tiếng Anh, Việt, Tây Ban Nha, Pháp, Đức, Nhật, Trung giản thể, Trung phồn thể, Hàn, Thái, Indonesia, Mã Lai, Nga, Khmer, Miến Điện và Ả Rập. Trang App Store của Cal AI nêu mười lăm ngôn ngữ, gồm tiếng Anh, Tây Ban Nha, Pháp, Đức, Nhật, Trung, Ả Rập, Hàn và Nga, cùng Hindi, Ý, Bồ Đào Nha và một số khác, nhưng không có tiếng Việt.',
     },
   ],
   trademark: 'Cal AI là nhãn hiệu của chủ sở hữu. Nutree không có liên kết với Cal AI và không được Cal AI bảo trợ.',

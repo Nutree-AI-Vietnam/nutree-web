@@ -14,6 +14,7 @@ import { INTL_PAGES_UI } from '@/lib/intl-pages-ui';
 import { INTL_LEGAL_SLUGS } from '@/lib/intl-pages/types';
 import { useLocale } from '@/lib/locale-context';
 import { ABOUT_LINK_LABEL, aboutPath } from '@/lib/about-content';
+import { AFFILIATE_LINK_LABEL, affiliatePath, isAffiliateLanguage } from '@/lib/affiliate-content';
 import { calculatorName } from '@/lib/calculator-content';
 import { ALL_TOOLS_LABEL } from '@/lib/calculator-labels';
 import { CALCULATOR_PATHS, CALCULATOR_TOOLS, toolsIndexPath } from '@/lib/calculator-tools';
@@ -163,6 +164,13 @@ export function Footer() {
                   {ABOUT_LINK_LABEL[language]}
                 </Link>
               </li>
+              {isAffiliateLanguage(language) && (
+                <li>
+                  <Link href={affiliatePath(language)} className={linkClass}>
+                    {AFFILIATE_LINK_LABEL[language]}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -188,11 +196,28 @@ export function Footer() {
                 </li>
               ))}
               {language === 'vi' ? (
-                <li>
-                  <Link href="/thuc-don-giam-can" className={linkClass}>
-                    Thực đơn giảm cân
-                  </Link>
-                </li>
+                <>
+                  <li>
+                    <Link href="/thuc-don-giam-can" className={linkClass}>
+                      Thực đơn giảm cân
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/bang-calo-mon-viet" className={linkClass}>
+                      Bảng calo món ăn Việt Nam
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/ngan-sach-calo-tuan" className={linkClass}>
+                      Mô phỏng ngân sách calo tuần
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/bao-cao-an-uong-2026" className={linkClass}>
+                      Báo cáo ăn uống 2026
+                    </Link>
+                  </li>
+                </>
               ) : null}
             </ul>
           </div>

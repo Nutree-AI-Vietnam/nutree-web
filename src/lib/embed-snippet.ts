@@ -147,9 +147,10 @@ const EMBED_TOOL_LABEL: Record<EmbedTool, Record<CalculatorLanguage, string>> = 
 /**
  * The only clickable credit. Brand text only: a keyword such as "TDEE calculator" as the
  * anchor would look like a widget link scheme. The tool name stays in the iframe title.
+ * Every locale uses the brand name Nutree.
  */
 export const EMBED_CREDIT_ANCHOR: Record<CalculatorLanguage, string> = {
-  vi: 'Công cụ của Nutree',
+  vi: 'Nutree',
   en: 'Nutree',
   es: 'Nutree',
   fr: 'Nutree',
@@ -167,6 +168,11 @@ export const EMBED_CREDIT_ANCHOR: Record<CalculatorLanguage, string> = {
   ar: 'Nutree',
 };
 
+/** Brand homepage used by the widget credit. Never a keyword URL. */
+export const EMBED_CREDIT_HREF = SITE_CONFIG.url;
+
+export const EMBED_CREDIT_REL = 'nofollow noopener noreferrer';
+
 export function embedToolLabel(tool: EmbedTool, language: CalculatorLanguage): string {
   return EMBED_TOOL_LABEL[tool][language];
 }
@@ -183,12 +189,13 @@ export function embedIframeSrc(tool: EmbedTool, language: CalculatorLanguage): s
 }
 
 /**
- * HTML publishers paste on their site. One dofollow credit link, outside the iframe, with
- * branded anchor text. No rel=nofollow/sponsored/ugc.
+ * HTML publishers paste on their site. One credit link, outside the iframe, with brand-only
+ * anchor text pointing at the homepage. rel=nofollow keeps the widget credit inside Google's
+ * widget-link guidance.
  */
 export function buildEmbedSnippet(tool: EmbedTool, language: CalculatorLanguage): string {
   const label = embedToolLabel(tool, language);
-  const credit = `<a href="${embedCanonicalUrl(tool, language)}">${EMBED_CREDIT_ANCHOR[language]}</a>`;
+  const credit = `<a href="${EMBED_CREDIT_HREF}" rel="${EMBED_CREDIT_REL}">${EMBED_CREDIT_ANCHOR[language]}</a>`;
 
   return [
     `<iframe src="${embedIframeSrc(tool, language)}" width="100%" height="520" loading="lazy" title="${label}"></iframe>`,

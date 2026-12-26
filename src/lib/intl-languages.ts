@@ -59,9 +59,17 @@ export function intlLanguageFromPath(pathname: string | null | undefined): IntlL
   if (
     segment === 'es' &&
     rest.length === 0 &&
-    (subpage === 'ai-calorie-scanner' || subpage === 'politica-editorial')
+    (subpage === 'ai-calorie-scanner' ||
+      subpage === 'politica-editorial' ||
+      subpage === 'about' ||
+      subpage === 'embed' ||
+      subpage === 'affiliate')
   ) {
     return 'es';
+  }
+  // Indonesian and Thai creator affiliate pages. Other languages keep using /en/affiliate.
+  if ((segment === 'id' || segment === 'th') && rest.length === 0 && subpage === 'affiliate') {
+    return segment;
   }
   // The comparison index and the comparison pages that exist in this language.
   if (isIntlComparePath(segments)) return segment;

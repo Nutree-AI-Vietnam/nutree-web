@@ -6,6 +6,8 @@ import {
   buildEmbedSnippet,
   EMBED_BUTTON_LABEL,
   EMBED_CREDIT_ANCHOR,
+  EMBED_CREDIT_HREF,
+  EMBED_CREDIT_REL,
   EMBED_TOOLS,
   embedCanonicalUrl,
   embedIframeSrc,
@@ -13,6 +15,7 @@ import {
   isEmbedTool,
   parseEmbedLang,
 } from '../src/lib/embed-snippet';
+import { EMBED_LANDING_PATH } from '../src/lib/embed-landing-content';
 
 test('embed tools are the three Phase-1 calculators', () => {
   assert.deepEqual([...EMBED_TOOLS], ['tdee', 'bmi', 'macro']);
@@ -22,18 +25,23 @@ test('embed tools are the three Phase-1 calculators', () => {
 
 const KEYWORD_ANCHOR = /tdee|bmi|macro|calo|calorie|calculator|calculadora|calculateur|rechner|계산|คำนวณ|kalkulator|калькулятор/i;
 
+function creditFromSnippet(snippet: string): string {
+  const creditOpen = snippet.indexOf('<a href=');
+  return snippet.slice(creditOpen, snippet.indexOf('</a>', creditOpen) + 4);
+}
+
 test('vi TDEE snippet is one branded credit link after the iframe', () => {
   const snippet = buildEmbedSnippet('tdee', 'vi');
   assert.equal(
     snippet,
     [
       '<iframe src="https://nutreeai.com/embed/tdee?lang=vi&ref=embed" width="100%" height="520" loading="lazy" title="Công cụ tính TDEE"></iframe>',
-      '<p><a href="https://nutreeai.com/tinh-tdee">Công cụ của Nutree</a></p>',
+      '<p><a href="https://nutreeai.com" rel="nofollow noopener noreferrer">Nutree</a></p>',
     ].join('\n')
   );
 });
 
-test('credit link stays outside the iframe, is dofollow, and uses one branded anchor', () => {
+test('credit link stays outside the iframe, is brand-only, and uses nofollow', () => {
   for (const tool of EMBED_TOOLS) {
     for (const language of CALCULATOR_LANGUAGES) {
       const snippet = buildEmbedSnippet(tool, language);
@@ -43,22 +51,28 @@ test('credit link stays outside the iframe, is dofollow, and uses one branded an
       assert.ok(creditOpen > iframeClose, `${tool}/${language}: credit link must follow the iframe`);
       assert.equal(snippet.match(/<a\s/g)?.length, 1, `${tool}/${language}: one credit link`);
 
-      const credit = snippet.slice(creditOpen, snippet.indexOf('</a>', creditOpen) + 4);
-      assert.match(credit, /href="https:\/\/nutreeai\.com\//);
-      assert.doesNotMatch(credit, /\brel=/i);
-      assert.doesNotMatch(credit, /nofollow|sponsored|ugc/i);
+      const credit = creditFromSnippet(snippet);
+      const href = credit.match(/href="([^"]+)"/)?.[1];
+      assert.ok(href, `${tool}/${language}: missing href`);
+      assert.equal(new URL(href, 'https://nutreeai.com').hostname, 'nutreeai.com');
+      assert.equal(href, EMBED_CREDIT_HREF);
+      assert.match(credit, new RegExp(`rel="${EMBED_CREDIT_REL}"`));
       assert.match(credit, new RegExp(`>${EMBED_CREDIT_ANCHOR[language]}<`));
+      assert.equal(EMBED_CREDIT_ANCHOR[language], 'Nutree');
       assert.doesNotMatch(EMBED_CREDIT_ANCHOR[language], KEYWORD_ANCHOR, `${language} anchor`);
     }
   }
 });
 
-test('embed routes are absent from the sitemap', () => {
+test('embed landing pages are in the sitemap and widget routes stay out', () => {
   const urls = sitemap().map((entry) => entry.url);
-  assert.equal(
-    urls.some((url) => url.includes('/embed')),
-    false
-  );
+  const paths = urls.map((url) => new URL(url).pathname);
+  assert.equal(paths.includes(EMBED_LANDING_PATH.vi), true);
+  assert.equal(paths.includes(EMBED_LANDING_PATH.en), true);
+  assert.equal(paths.includes(EMBED_LANDING_PATH.es), true);
+  assert.equal(paths.includes('/embed/tdee'), false);
+  assert.equal(paths.includes('/embed/bmi'), false);
+  assert.equal(paths.includes('/embed/macro'), false);
 });
 
 test('snippet and button strings exist for every locale', () => {
@@ -82,8 +96,8 @@ test('parseEmbedLang falls back to Vietnamese', () => {
   assert.equal(parseEmbedLang(undefined), 'vi');
 });
 
-test('English and non-vi locales use prefixed calculator URLs in the credit link', () => {
-  assert.match(buildEmbedSnippet('bmi', 'en'), /href="https:\/\/nutreeai\.com\/en\/bmi-calculator"/);
-  assert.match(buildEmbedSnippet('macro', 'ja'), /href="https:\/\/nutreeai\.com\/ja\/macro-calculator"/);
-  assert.match(buildEmbedSnippet('tdee', 'vi'), /href="https:\/\/nutreeai\.com\/tinh-tdee"/);
+test('credit href is the brand homepage in every locale', () => {
+  assert.match(buildEmbedSnippet('bmi', 'en'), /href="https:\/\/nutreeai\.com"/);
+  assert.match(buildEmbedSnippet('macro', 'ja'), /href="https:\/\/nutreeai\.com"/);
+  assert.match(buildEmbedSnippet('tdee', 'vi'), /href="https:\/\/nutreeai\.com"/);
 });

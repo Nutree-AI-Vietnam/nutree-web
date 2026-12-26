@@ -2,13 +2,18 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import { SITE_CONFIG } from '@/lib/constants';
-import { readConsentCookie } from '@/lib/cookie-consent';
+import {
+  COOKIE_CONSENT_NAME,
+  posthogCaptureAllowed,
+  readConsentCookie,
+  resolveStoredConsent,
+} from '@/lib/cookie-consent';
 import {
   getCookieConsentServerSnapshot,
   getCookieConsentSnapshot,
   subscribeCookieConsent,
 } from '@/lib/cookie-consent-store';
-import { armGoogleAds } from '@/lib/optional-analytics';
+import { armGa4, armGoogleTags } from '@/lib/optional-analytics';
 import { applyQuizAttribution } from '@/lib/quiz-attribution';
 import {
   localeFromDocumentLang,
@@ -45,8 +50,10 @@ const ATTRIBUTION_PARAMS = [
 
 const STORAGE_KEY = 'nutree-ad-attribution';
 
-// Google Ads stays off until the team sets these; there is no placeholder account.
+// Google tags stay off until the team sets these; there is no placeholder account.
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+const GA4_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA4_ID;
+const GOOGLE_ADS_TAG_IDS = [GOOGLE_ADS_ID].filter((id): id is string => Boolean(id));
 /** Conversion label for "clicked through to the quiz", from the Google Ads conversion action. */
 const GOOGLE_ADS_QUIZ_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_QUIZ_LABEL;
 const QUIZ_HOST = new URL(SITE_CONFIG.quizUrl).host;
@@ -88,17 +95,28 @@ function captureLandingAttribution() {
   }
 }
 
-/** Reports a click through to the quiz only after optional measurement was allowed. */
+function currentConsent() {
+  try {
+    return resolveStoredConsent(
+      document.cookie,
+      window.localStorage.getItem(COOKIE_CONSENT_NAME)
+    );
+  } catch {
+    return resolveStoredConsent(document.cookie, null);
+  }
+}
+
+/** Reports a quiz click to PostHog unless the visitor rejected cookies. Google Ads still waits for Allow. */
 function reportQuizClick(attribution: Attribution) {
-  if (readConsentCookie(document.cookie) !== 'accepted') return;
-  if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
+  const choice = currentConsent();
+  if (posthogCaptureAllowed(choice) && process.env.NEXT_PUBLIC_POSTHOG_KEY) {
     void import('posthog-js').then(({ default: posthog }) => {
       if (posthog.__loaded) {
         posthog.capture('quiz_cta_click', { from_path: window.location.pathname, ...attribution });
       }
     });
   }
-  if (GOOGLE_ADS_ID && GOOGLE_ADS_QUIZ_LABEL) {
+  if (readConsentCookie(document.cookie) === 'accepted' && GOOGLE_ADS_ID && GOOGLE_ADS_QUIZ_LABEL) {
     window.gtag?.('event', 'conversion', {
       send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_QUIZ_LABEL}`,
       transport_type: 'beacon',
@@ -106,27 +124,31 @@ function reportQuizClick(attribution: Attribution) {
   }
 }
 
-/** Reports a click to App Store or Google Play only after optional measurement was allowed. */
+/** Reports a click to App Store or Google Play unless the visitor rejected cookies. */
 function reportStoreClick(
   store: StorePlatform,
   href: string,
   attribution: Attribution,
   anchor: HTMLAnchorElement
 ) {
-  if (readConsentCookie(document.cookie) !== 'accepted') return;
+  if (!posthogCaptureAllowed(currentConsent())) return;
+  const eventProps = {
+    store,
+    from_path: window.location.pathname,
+    href,
+    placement: placementFromAnchor(anchor),
+    locale: localeFromDocumentLang(document.documentElement.lang),
+    page_type: pageTypeFromPathname(window.location.pathname),
+    cta_target: store,
+    ...attribution,
+  };
+  if (GA4_MEASUREMENT_ID?.startsWith('G-')) {
+    window.gtag?.('event', 'store_link_click', eventProps);
+  }
   if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
   void import('posthog-js').then(({ default: posthog }) => {
     if (posthog.__loaded) {
-      posthog.capture('store_link_click', {
-        store,
-        from_path: window.location.pathname,
-        href,
-        placement: placementFromAnchor(anchor),
-        locale: localeFromDocumentLang(document.documentElement.lang),
-        page_type: pageTypeFromPathname(window.location.pathname),
-        cta_target: store,
-        ...attribution,
-      });
+      posthog.capture('store_link_click', eventProps);
     }
   });
 }
@@ -141,12 +163,16 @@ export function AdAttribution() {
   useEffect(() => {
     captureLandingAttribution();
 
+    if (GA4_MEASUREMENT_ID && posthogCaptureAllowed(choice) && readConsentCookie(document.cookie) !== 'denied') {
+      armGa4(GA4_MEASUREMENT_ID);
+    }
+
     let idleHandle: number | undefined;
     const timer =
-      GOOGLE_ADS_ID && choice === 'accepted'
+      GOOGLE_ADS_TAG_IDS.length > 0 && choice === 'accepted'
         ? window.setTimeout(() => {
-            if (readConsentCookie(document.cookie) !== 'accepted' || !GOOGLE_ADS_ID) return;
-            const load = () => armGoogleAds(GOOGLE_ADS_ID);
+            if (readConsentCookie(document.cookie) !== 'accepted' || GOOGLE_ADS_TAG_IDS.length === 0) return;
+            const load = () => armGoogleTags(GOOGLE_ADS_TAG_IDS);
             if ('requestIdleCallback' in window) idleHandle = window.requestIdleCallback(load, { timeout: 3000 });
             else load();
           }, TAG_DELAY_MS)
