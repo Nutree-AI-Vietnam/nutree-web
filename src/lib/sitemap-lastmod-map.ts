@@ -308,5 +308,9 @@ export const SITEMAP_FILE_DATES: Record<string, string> = {
   "src/lib/food-db/data-en.ts": "2026-12-26",
   "src/lib/food-db/data-ja.ts": "2026-12-26",
   "src/lib/food-db/data-ko.ts": "2026-12-26",
-  "src/lib/food-db/data-es.ts": "2026-12-26"
+  "src/lib/food-db/data-es.ts": "2026-12-26",
+  "src/lib/compare/competitors/welmi/facts.ts": "2026-12-26",
+  "src/lib/compare/competitors/welmi/en.ts": "2026-12-26",
+  "src/lib/compare/competitors/welmi/es.ts": "2026-12-26",
+  "src/lib/compare/competitors/welmi/vi.ts": "2026-12-26"
 };

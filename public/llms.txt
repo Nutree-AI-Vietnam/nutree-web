@@ -47,7 +47,7 @@ Calorie and macro figures in the app are AI estimates, not medical advice.
 ## Comparisons
 
 - [Comparisons index, English](https://nutreeai.com/en/compare) | [Vietnamese](https://nutreeai.com/so-sanh)
-- Global apps: [MyFitnessPal](https://nutreeai.com/en/compare/myfitnesspal-alternative), [Cal AI](https://nutreeai.com/en/compare/cal-ai-alternative), [Lose It!](https://nutreeai.com/en/compare/lose-it-alternative), [Cronometer](https://nutreeai.com/en/compare/cronometer-alternative), [MacroFactor](https://nutreeai.com/en/compare/macrofactor-alternative), [Yazio](https://nutreeai.com/en/compare/yazio-alternative), [Lifesum](https://nutreeai.com/en/compare/lifesum-alternative), [Foodvisor](https://nutreeai.com/en/compare/foodvisor-alternative)
+- Global apps: [MyFitnessPal](https://nutreeai.com/en/compare/myfitnesspal-alternative), [Cal AI](https://nutreeai.com/en/compare/cal-ai-alternative), [Welmi](https://nutreeai.com/en/compare/welmi-alternative), [Lose It!](https://nutreeai.com/en/compare/lose-it-alternative), [Cronometer](https://nutreeai.com/en/compare/cronometer-alternative), [MacroFactor](https://nutreeai.com/en/compare/macrofactor-alternative), [Yazio](https://nutreeai.com/en/compare/yazio-alternative), [Lifesum](https://nutreeai.com/en/compare/lifesum-alternative), [Foodvisor](https://nutreeai.com/en/compare/foodvisor-alternative)
 - Regional apps: [Asken](https://nutreeai.com/en/compare/asken-alternative), [CaloMeal](https://nutreeai.com/en/compare/calomeal-alternative), [Fitia](https://nutreeai.com/en/compare/fitia-alternative), [Boohee](https://nutreeai.com/en/compare/boohee-alternative)
 
 ## Policies
