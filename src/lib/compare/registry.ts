@@ -38,6 +38,7 @@ export const COMPARE_REGISTRY = [
   { id: 'calomeal', slug: 'calomeal-alternative', languages: ['ja', 'en'] },
   { id: 'fitia', slug: 'fitia-alternative', languages: ['es', 'en'] },
   { id: 'boohee', slug: 'boohee-alternative', languages: ['zh', 'en'] },
+  { id: 'welmi', slug: 'welmi-alternative', languages: ['vi', 'en', 'es'] },
   // --- add new competitors above this line ---
 ] as const satisfies readonly CompareEntry[];
 

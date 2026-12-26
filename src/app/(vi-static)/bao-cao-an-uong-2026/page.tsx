@@ -68,8 +68,19 @@ export default function BaoCaoAnUong2026Page() {
         url,
         inLanguage: 'vi',
         temporalCoverage: '2026-02-19/2026-12-14',
-        creator: { '@id': ORGANIZATION_ID },
-        publisher: { '@id': ORGANIZATION_ID },
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        creator: {
+          '@type': 'Organization',
+          '@id': ORGANIZATION_ID,
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+        },
+        publisher: {
+          '@type': 'Organization',
+          '@id': ORGANIZATION_ID,
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+        },
         isAccessibleForFree: true,
       },
       {

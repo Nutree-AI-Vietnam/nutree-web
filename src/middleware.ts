@@ -9,6 +9,7 @@ import {
   visitorCountry,
 } from '@/lib/home-language';
 import { localePreferenceCookie, readLocaleCookie } from '@/lib/locale-preference';
+import { consentRegionCookie, isEeaOrUkCountry, readConsentRegion } from '@/lib/cookie-consent';
 import { isNoindexLocalePath, NOINDEX_ROBOTS_TAG } from '@/lib/noindex-locales';
 import { pageLanguageDependsOnCookie } from '@/lib/route-locale';
 
@@ -34,6 +35,16 @@ function nextWithPath(request: NextRequest) {
   }
   if (isNoindexLocalePath(request.nextUrl.pathname)) {
     response.headers.set('X-Robots-Tag', NOINDEX_ROBOTS_TAG);
+  }
+  const country = visitorCountry(request.headers);
+  if (country) {
+    const region = isEeaOrUkCountry(country) ? 'eea' : 'row';
+    if (readConsentRegion(request.headers.get('cookie')) !== region) {
+      response.headers.append(
+        'Set-Cookie',
+        consentRegionCookie(region, request.nextUrl.protocol === 'https:')
+      );
+    }
   }
   return response;
 }

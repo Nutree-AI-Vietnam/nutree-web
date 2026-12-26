@@ -10,6 +10,7 @@ import { editorialFromPath } from './editorial-paths';
 import { calculatorFromPath, toolsIndexFromPath, type CalculatorLanguage, type CalculatorTool } from './calculator-tools';
 import { compareFromPath, compareIndexFromPath } from './compare/registry';
 import { HOME_PATH } from './home-language';
+import { isFoodDbPath } from './food-db';
 import { intlLanguageFromPath } from './intl-languages';
 import { pageFamilyFromPath, type PageFamily } from './intl-page-paths';
 
@@ -150,6 +151,13 @@ export function sourceFilesForSitemapPath(pathname: string): string[] {
   }
   if (pathname === '/bao-cao-an-uong-2026') {
     return existing(['src/app/(vi-static)/bao-cao-an-uong-2026/page.tsx']);
+  }
+  if (isFoodDbPath(pathname)) {
+    if (pathname.startsWith('/en/')) return existing(['src/lib/food-db/data-en.ts']);
+    if (pathname.startsWith('/ja/')) return existing(['src/lib/food-db/data-ja.ts']);
+    if (pathname.startsWith('/ko/')) return existing(['src/lib/food-db/data-ko.ts']);
+    if (pathname.startsWith('/es/')) return existing(['src/lib/food-db/data-es.ts']);
+    return existing(['src/lib/food-db/data-vi.ts']);
   }
 
   const page = pageFamilyFromPath(pathname);

@@ -1,8 +1,26 @@
 # SEO roadmap
 
 Where nutreeai.com stands on each part of the campaign process in `seo-process.md` (rules 10 to 20,
-from Paul Vengeons' 20-prompt guide). Last updated 2026-10-25. Every number here comes from
+from Paul Vengeons' 20-prompt guide). Last updated 2026-12-26. Every number here comes from
 `site-context.md` or the repo. Anything that needs data we don't have yet is marked **Needs data**.
+
+## 1M Impressions/Day pSEO Scale Roadmap (Active Executive Plan)
+
+> **Handoff note for all future agents (Antigravity, Claude, Codex, John - SEO):**
+> This is the founder-approved 3-stage scaling schedule from `~11.6k imp/day` (baseline 2026-12-26) toward `1,000,000 imp/day`.
+> **Hard guardrails:** zero AI tokens on user-facing web tools, primary-source verified nutrition numbers only (USDA FoodData Central, Viện Dinh dưỡng Quốc gia, MEXT, KFCT, or Nutree 340k+ anonymized aggregates), App Store / Google Play CTAs only (no `quiz.nutreeai.com`), and NEVER generate thin AI-filler paragraphs (avoid Google Scaled Content Abuse).
+
+| Stage | Target Date | Scope & Concrete Deliverables | Go/No-Go Gate Before Next Stage | Status |
+|---|---|---|---|---|
+| **Chặng 1 (Stage 1)** | **2026-12-26** | **Food Calorie Database pSEO v1** (`src/lib/food-db/`): 5 interactive hubs + 165 verified foods (**VI** `/calo` 50 · **EN** `/en/calories` 40 · **JA** `/ja/calories` 25 · **KO** `/ko/calories` 25 · **ES** `/es/calories` 25 = **170 new static pages**, site total **923 pages**). Interactive gram/serving calculator, MET burn time, `NutritionInformation` + `FAQPage` JSON-LD, Footer/Sitemap/llms.txt wired. | Wait 30 days & verify **>80% indexation** of `/calo/*` and `/*/calories/*` in GSC with zero manual actions or quality drop. | **DONE** (`09e2dca`) |
+| **Chặng 2 (Stage 2)** | **2027-01-26** | **Scale Food DB to 1,500–5,000 pages + Expand Global Calculators:**<br>1. Expand `src/lib/food-db/data-{vi,en,ja,ko,es}.ts` (or structured JSON import from USDA FoodData Central / MEXT / KFCT / Viện Dinh dưỡng) to **300–1,000 verified foods per locale**.<br>2. Add `id`, `ru`, `th`, `fr` food hubs if Stage 1 indexation & CTR are healthy.<br>3. Add **5 high-volume global calculators × 12+ indexed locales** (`steps-to-calories`, `intermittent-fasting-16-8`, `walking-calories`, `running-pace`, `caffeine-half-life`).<br>4. Push **PR & Embed Backlinks** (`/embed` + Q1 Seasonal Eating Report) to lift Domain Authority (DR). | Verify GSC impressions reach `50k–150k/day`, Stage 2 indexation >80%, and Core Web Vitals remain green. | **SCHEDULED (2027-01-26)** |
+| **Chặng 3 (Stage 3)** | **2027-02-26** | **Scale Food DB to 15,000–30,000+ pages (Global FatSecret-grade):**<br>1. Automate verified USDA/MEXT/KFCT/VDD food catalog ingestion into partitioned static/ISR food pages (avoid Next.js static build timeout by switching `/calo/[slug]` and `/[lang]/calories/[slug]` to **ISR / on-demand `generateStaticParams` for top 500 + `dynamicParams = true` + `revalidate = 604800`** once total foods > 3,000).<br>2. Add **Food-vs-Food Comparison pSEO** (e.g., `/calo/so-sanh/com-trang-vs-khoai-lang`, `/en/calories/compare/white-rice-vs-brown-rice`) for top-searched pairs.<br>3. Double down on **PR Data Reports & Widget Backlinks** to push DR 50–60+ so Top 7 pages move into Top 1–3. | Target trajectory: `300k → 1,000,000+ impressions/day`. | **SCHEDULED (2027-02-26)** |
+
+### Quick Agent Checklist When Executing Stage 2 (2027-01-26) or Stage 3 (2027-02-26)
+1. Run `node scripts/seo-report.mjs --days 28 --ga4 540566618` first and record impressions, clicks, CTR, and `/calo` + `/*/calories` performance.
+2. Verify `sitemap-lastmod.ts` & `sitemap-lastmod-map.ts` stay updated (`tests/seo-indexing.test.ts` must pass 10/10).
+3. Respect `NOINDEX_LOCALES` (`km`, `my`, `zh`, `de`) — never put noindex locales in `sitemap.ts`.
+4. After `npm run type-check && npm run lint && npm run build`, submit `sitemap.xml` via GSC API and ping IndexNow.
 
 ## Site audit (2026-12-02)
 

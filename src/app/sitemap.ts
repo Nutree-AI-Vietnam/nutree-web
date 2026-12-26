@@ -48,6 +48,7 @@ import { EDITORIAL_ALTERNATES, EDITORIAL_PATH, editorialFromPath } from '@/lib/e
 import { MEAL_PLAN_PRESETS, mealPlanPresetPath } from '@/lib/meal-plan-presets';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
 import { VN_CALORIE_TABLE_PATH } from '@/lib/vn-calorie-table';
+import { foodHubAlternates, foodHubPath, FOOD_LOCALES, getAllFoodSitemapPaths } from '@/lib/food-db';
 import { isNoindexLocalePath } from '@/lib/noindex-locales';
 import { contentLastModified, sourceFilesForSitemapPath } from '@/lib/sitemap-lastmod';
 
@@ -105,6 +106,11 @@ const ROUTES: Array<Pick<SitemapEntry, 'changeFrequency' | 'priority'> & { path:
   { path: VN_CALORIE_TABLE_PATH, changeFrequency: 'weekly', priority: 0.9 },
   { path: '/ngan-sach-calo-tuan', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/bao-cao-an-uong-2026', changeFrequency: 'monthly', priority: 0.9 },
+  ...getAllFoodSitemapPaths().map((path) => ({
+    path,
+    changeFrequency: 'monthly' as const,
+    priority: FOOD_LOCALES.some((locale) => foodHubPath(locale) === path) ? 0.9 : 0.75,
+  })),
   { path: '/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/en/research', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },
@@ -233,6 +239,9 @@ function languagesForSitemapPath(path: string) {
   if (affiliateFromPath(path)) return absoluteAll(AFFILIATE_ALTERNATES);
   if (embedLandingFromPath(path)) return absoluteAll(EMBED_LANDING_ALTERNATES);
   if (editorialFromPath(path)) return absoluteAll(EDITORIAL_ALTERNATES);
+  if (FOOD_LOCALES.some((locale) => foodHubPath(locale) === path)) {
+    return absoluteAll(foodHubAlternates());
+  }
   if (path === HOME_PATH.vi || path === HOME_PATH.en || intlLanguageFromPath(path)) return homeLanguages;
   return undefined;
 }
