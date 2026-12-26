@@ -83,7 +83,7 @@ export const pricing: LegalPageContent = {
     {
       title: 'Kuat kuasa dan kemas kini',
       body: [
-        `Dasar ini berkuat kuasa pada ${LEGAL_COMPANY.effectiveDate}, versi ${LEGAL_COMPANY.version}, bagi produk Nutree yang disediakan oleh ${LEGAL_COMPANY.tradeName}.`,
+        `Dasar ini berkuat kuasa pada ${LEGAL_COMPANY.effectiveDate}, versi 1.1, bagi produk Nutree yang disediakan oleh ${LEGAL_COMPANY.tradeName}.`,
         'Kami menerbitkan dasar ini di laman web rasmi kami dan/atau dalam aplikasi. Bagi perubahan material, kami akan mengemas kini tarikh berkuat kuasa dan memaklumkan anda dengan cara yang sesuai sebelum perubahan itu terpakai, melainkan undang-undang memerlukan kuat kuasa serta-merta.',
         'Apabila persembahan harga atau terma pengebilan berubah secara material, kami mengemas kini dasar ini dan skrin pembelian dalam aplikasi mengikut keperluan.',
       ],

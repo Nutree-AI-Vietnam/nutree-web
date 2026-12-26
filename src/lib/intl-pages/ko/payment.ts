@@ -11,7 +11,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. All rights reserved.',
   links: { privacy: '개인정보 처리방침', terms: '서비스 이용약관' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -23,10 +23,10 @@ export const payment: LegalPageContent = {
     {
       title: '결제 수단',
       body: [
-        'Apple 인앱 결제: Apple 계정에 등록된 결제 수단으로 결제합니다. Apple은 확인하기 전에 금액을 표시합니다.',
-        'Google Play 인앱 결제: Google Play 계정에 등록된 결제 수단으로 결제합니다. Google Play는 확인하기 전에 금액을 표시합니다.',
-        'Paddle 웹 결제: Paddle이 판매 대행사(Merchant of Record)이며 결제 화면에 금액을 표시합니다. Nutree는 해당 결제에 대해 자체 환불 약속을 게시하지 않습니다. [Paddle 구매자 약관](https://www.paddle.com/legal/buyer-terms)을 참고하세요. 이는 관련 법률이 포기를 허용하지 않는 소비자 권리를 포기하게 하지 않습니다.',
-        'VietQR: 결제 화면에 표시된 1회성 금액을 송금합니다. 자동으로 갱신되지 않습니다.',
+        'Apple 인앱 결제: Apple 계정에 등록된 결제 수단으로 결제합니다. Apple은 확인하기 전에 금액을 표시합니다. 구매 후 14일 이내 환불을 지원합니다. Apple이 자체 절차에 따라 환불을 결정합니다.',
+        'Google Play 인앱 결제: Google Play 계정에 등록된 결제 수단으로 결제합니다. Google Play는 확인하기 전에 금액을 표시합니다. 구매 후 14일 이내 환불을 지원합니다.',
+        'Paddle 웹 결제: Paddle은 판매 대행사이며 결제 화면에서 금액을 표시합니다. 웹 결제 구매 후 14일 이내 환불을 지원합니다. [Paddle 구매자 약관](https://www.paddle.com/legal/buyer-terms) 및 [취소 및 환불 정책](/ko/cancellation)을 확인하세요. 이는 관련 법률이 포기를 허용하지 않는 소비자 권리를 포기하게 하지 않습니다.',
+        'VietQR: 결제 화면에 표시된 1회성 금액을 송금합니다. 자동으로 갱신되지 않습니다. VietQR 구매 후 14일 이내 환불을 지원합니다.',
         `${LEGAL_COMPANY.tradeName}는 이 웹사이트에 전체 카드 번호를 저장하지 않습니다.`,
       ],
     },

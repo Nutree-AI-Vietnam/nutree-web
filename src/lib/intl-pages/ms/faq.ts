@@ -97,7 +97,7 @@ export const faq: TranslationStrings['faq'] = {
       items: [
         {
           question: 'Adakah Nutree mempunyai pelan percuma?',
-          answer: 'Nutree tersedia melalui pelan Premium yang diperibadikan. Harga dan terma pengebilan anda ditunjukkan sebelum anda melanggan.',
+          answer: 'Tidak. Nutree tidak mempunyai pelan percuma. Nutree tersedia melalui pelan Premium yang diperibadikan. Harga dan terma pengebilan anda ditunjukkan sebelum anda melanggan.',
         },
         {
           question: 'Apakah yang termasuk dalam pelan yang diperibadikan?',
@@ -116,7 +116,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'Bagaimanakah saya meminta bayaran balik?',
           answer:
-            'Apple menyemak permintaan bayaran balik App Store di reportaproblem.apple.com. Dalam tempoh 48 jam selepas caj Google Play, minta bayaran balik dalam Google Play, dan Google yang membuat keputusan. Selepas 48 jam, hubungi Nutree, dan kami akan menyemak setiap permintaan. Membatalkan langganan Google Play menghentikan pembaharuan tetapi tidak membayar balik caj yang telah dibuat. Untuk pembayaran web Paddle, Nutree tidak menerbitkan janji bayaran baliknya sendiri. Paddle ialah merchant of record, dan terma pembeli terdapat di https://www.paddle.com/legal/buyer-terms. Rujukan itu tidak mengetepikan hak pengguna yang tidak dibenarkan oleh undang-undang untuk diketepikan. VietQR tidak diperbaharui secara automatik, dan jawapan ini tidak menambah janji bayaran balik Nutree untuknya. Bantuan: https://m.me/1019820571221637 atau support@nutreeai.com. Langkah yang diterbitkan: nutreeai.com/cancellation.',
+            'Nutree menyokong bayaran balik dalam tempoh 14 hari selepas pembelian. Ini merangkumi pembelian VietQR dan web, Google Play serta App Store. Bagi pembelian App Store, Apple memutuskan bayaran balik mengikut prosesnya sendiri di reportaproblem.apple.com. Bagi Google Play, minta bayaran balik dalam Google Play; dalam tempoh 48 jam selepas caj, Google menyemak permintaan itu. Selepas 48 jam, hubungi Nutree. Membatalkan langganan Google Play menghentikan pembaharuan, tetapi tidak dengan sendirinya membayar balik caj yang telah dibuat. Paddle ialah merchant of record bagi pembayaran web, dan terma pembeli ada di https://www.paddle.com/legal/buyer-terms. Rujukan itu tidak mengetepikan hak pengguna yang undang-undang tidak membenarkan diketepikan. VietQR tidak diperbaharui secara automatik. Bantuan: https://m.me/1019820571221637 atau support@nutreeai.com. Langkah yang diterbitkan: nutreeai.com/ms/cancellation.',
         },
         {
           question: 'Bagaimanakah saya memulihkan pembelian saya pada peranti baharu?',
@@ -130,7 +130,7 @@ export const faq: TranslationStrings['faq'] = {
       items: [
         {
           question: 'Adakah data makanan saya peribadi?',
-          answer: 'Ya. Data anda disimpan dengan selamat di pelayan awan kami dan tidak sekali-kali dikongsi dengan pihak ketiga.',
+          answer: 'Ya. Data anda disimpan dengan selamat di pelayan awan kami. Nutree tidak menjual data peribadi. Data hanya dikongsi dengan penyedia perkhidmatan yang diperlukan untuk mengendalikan Nutree, seperti yang disenaraikan dalam Dasar Privasi: https://nutreeai.com/ms/privacy.',
         },
         {
           question: 'Adakah anda menyimpan gambar hidangan saya?',

@@ -11,7 +11,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. Alle Rechte vorbehalten.',
   links: { privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -23,10 +23,10 @@ export const payment: LegalPageContent = {
     {
       title: 'Zahlungsmethode',
       body: [
-        'In-App-Kauf bei Apple: Sie bezahlen mit der Zahlungsmethode, die im Apple-Konto hinterlegt ist. Apple zeigt den Betrag an, bevor Sie bestätigen.',
-        'In-App-Kauf bei Google Play: Sie bezahlen mit der Zahlungsmethode, die im Google-Play-Konto hinterlegt ist. Google Play zeigt den Betrag an, bevor Sie bestätigen.',
-        'Paddle-Webcheckout: Paddle ist der Merchant of Record und zeigt den Betrag in seinem Checkout an. Nutree veröffentlicht für diesen Checkout kein eigenes Erstattungsversprechen. Siehe die [Paddle-Käuferbedingungen](https://www.paddle.com/legal/buyer-terms). Dies hebt kein Verbraucherrecht auf, auf das nach anwendbarem Recht nicht verzichtet werden kann.',
-        'VietQR: Sie überweisen den einmaligen Betrag, der im Checkout angezeigt wird. Er verlängert sich nicht automatisch.',
+        'In-App-Kauf bei Apple: Sie bezahlen mit der Zahlungsmethode, die im Apple-Konto hinterlegt ist. Apple zeigt den Betrag an, bevor Sie bestätigen. Eine Erstattung innerhalb von 14 Tagen wird unterstützt. Apple entscheidet über die Erstattung nach seinem eigenen Verfahren.',
+        'In-App-Kauf bei Google Play: Sie bezahlen mit der Zahlungsmethode, die im Google-Play-Konto hinterlegt ist. Google Play zeigt den Betrag an, bevor Sie bestätigen. Eine Erstattung innerhalb von 14 Tagen wird unterstützt.',
+        'Paddle-Webcheckout: Paddle ist der Merchant of Record und zeigt den Betrag in seinem Checkout an. Eine Erstattung innerhalb von 14 Tagen nach einem Webcheckout-Kauf wird unterstützt. Siehe die [Paddle-Käuferbedingungen](https://www.paddle.com/legal/buyer-terms) und die [Kündigungs- und Erstattungsrichtlinie](/de/cancellation). Dies hebt kein Verbraucherrecht auf, auf das nach anwendbarem Recht nicht verzichtet werden kann.',
+        'VietQR: Sie überweisen den einmaligen Betrag, der im Checkout angezeigt wird. Er verlängert sich nicht automatisch. Eine Erstattung innerhalb von 14 Tagen nach einem VietQR-Kauf wird unterstützt.',
         `${LEGAL_COMPANY.tradeName} speichert auf dieser Website keine vollständigen Kartennummern.`,
       ],
     },

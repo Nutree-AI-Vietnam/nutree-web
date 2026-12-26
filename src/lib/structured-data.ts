@@ -109,9 +109,10 @@ function buildMobileApplication(language: HomeLanguage) {
       ? `${SITE_CONFIG.url}/images/vi/dashboard.webp`
       : `${SITE_CONFIG.url}/images/dashboard.webp`;
 
-  // The rating is the App Store figure the home page shows next to the count and an App Store
-  // link (STORE_RATING). It sits on MobileApplication, not on Organization. The offer is the store
-  // price of the download: the listing is free to install and sells plans inside the app.
+  // The rating is the App Store figure the home page shows next to the Vietnam storefront and an
+  // App Store link (STORE_RATING). It sits on MobileApplication, not on Organization. The offer is
+  // the store price of the download: the listing is free to install and sells plans inside the app.
+  // ratingCount is omitted so a stale hard-coded count is not published.
   return {
     '@type': 'MobileApplication',
     name: SITE_CONFIG.name,
@@ -137,7 +138,6 @@ function buildMobileApplication(language: HomeLanguage) {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: STORE_RATING.value,
-      ratingCount: STORE_RATING.appStoreRatingCount,
       bestRating: '5',
     },
     offers: {

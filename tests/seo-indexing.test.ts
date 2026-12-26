@@ -71,15 +71,15 @@ test('blog page 2 is noindex, follow', () => {
   assert.deepEqual(meta.robots, { index: false, follow: true });
 });
 
-test('homepage rating stays on MobileApplication and matches the App Store count', () => {
+test('homepage rating stays on MobileApplication and does not publish a stale count', () => {
   const graph = homeStructuredData('vi')['@graph'] as Array<Record<string, unknown>>;
   const organization = graph.find((node) => node['@type'] === 'Organization');
   const app = graph.find((node) => node['@type'] === 'MobileApplication');
   assert.ok(organization && app);
   assert.equal(organization.aggregateRating, undefined);
-  const rating = app.aggregateRating as { ratingValue: string; ratingCount: number };
+  const rating = app.aggregateRating as { ratingValue: string; ratingCount?: number };
   assert.equal(rating.ratingValue, STORE_RATING.value);
-  assert.equal(rating.ratingCount, STORE_RATING.appStoreRatingCount);
+  assert.equal(rating.ratingCount, undefined);
 });
 
 test('the calorie scanner page does not mark up a rating it does not show', () => {

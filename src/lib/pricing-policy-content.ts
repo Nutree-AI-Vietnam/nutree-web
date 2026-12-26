@@ -100,7 +100,7 @@ export const pricingPolicyContent: Record<Locale, LegalPageContent> = {
       {
         title: 'Effectiveness and updates',
         body: [
-          `This policy takes effect on ${LEGAL_COMPANY.effectiveDate}, version ${LEGAL_COMPANY.version}, for the Nutree product provided by ${LEGAL_COMPANY.tradeName}.`,
+          `This policy takes effect on ${LEGAL_COMPANY.effectiveDate}, version 1.1, for the Nutree product provided by ${LEGAL_COMPANY.tradeName}.`,
           'We publish this policy on our official website and/or in the app. For material changes, we will update the effective date and notify you in an appropriate way before the change applies, unless law requires immediate effect.',
           'When pricing presentation or billing terms change in a material way, we update this policy and the in-app purchase screens as needed.',
         ],
@@ -187,7 +187,7 @@ export const pricingPolicyContent: Record<Locale, LegalPageContent> = {
       {
         title: 'Điều khoản thi hành',
         body: [
-          `Chính sách này có hiệu lực từ ngày ${LEGAL_COMPANY.effectiveDate}, phiên bản ${LEGAL_COMPANY.version}, và áp dụng cho sản phẩm Nutree do ${LEGAL_COMPANY.tradeName} cung cấp.`,
+          `Chính sách này có hiệu lực từ ngày ${LEGAL_COMPANY.effectiveDate}, phiên bản 1.1, và áp dụng cho sản phẩm Nutree do ${LEGAL_COMPANY.tradeName} cung cấp.`,
           'Chúng tôi công khai chính sách tại kênh pháp lý chính thức trên website và/hoặc trong ứng dụng. Khi có thay đổi quan trọng, sẽ cập nhật ngày hiệu lực và thông báo theo phương thức phù hợp trước khi áp dụng, trừ trường hợp pháp luật yêu cầu áp dụng ngay.',
           'Khi cách trình bày giá hoặc điều khoản thanh toán thay đổi đáng kể, chúng tôi cập nhật chính sách này và màn hình mua trong ứng dụng cho phù hợp.',
         ],

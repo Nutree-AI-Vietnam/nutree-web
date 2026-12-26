@@ -90,7 +90,7 @@ export const faq: TranslationStrings['faq'] = {
       items: [
         {
           question: 'Gibt es bei Nutree einen kostenlosen Tarif?',
-          answer: 'Nutree ist über personalisierte Premium-Tarife verfügbar. Dein Preis und die Abrechnungsbedingungen werden angezeigt, bevor du ein Abonnement abschließt.',
+          answer: 'Nein. Nutree hat keinen kostenlosen Tarif. Nutree ist über personalisierte Premium-Tarife verfügbar. Dein Preis und die Abrechnungsbedingungen werden angezeigt, bevor du ein Abonnement abschließt.',
         },
         {
           question: 'Was ist in einem personalisierten Tarif enthalten?',
@@ -106,7 +106,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Wie beantrage ich eine Erstattung?',
-          answer: 'Apple prüft Erstattungsanträge für den App Store unter reportaproblem.apple.com. Innerhalb von 48 Stunden nach einer Belastung über Google Play beantragst du die Erstattung in Google Play, und Google entscheidet. Nach 48 Stunden wendest du dich an Nutree, und wir prüfen jeden Antrag. Die Kündigung eines Google-Play-Abonnements beendet die Verlängerungen, erstattet aber keine bereits erfolgte Belastung. Für den Paddle-Webcheckout veröffentlicht Nutree kein eigenes Erstattungsversprechen. Paddle ist der Merchant of Record, und die Käuferbedingungen findest du unter https://www.paddle.com/legal/buyer-terms. Dieser Verweis hebt kein Verbraucherrecht auf, auf das nach dem Gesetz nicht verzichtet werden kann. VietQR verlängert sich nicht automatisch, und diese Antwort fügt dafür kein Erstattungsversprechen von Nutree hinzu. Hilfe: https://m.me/1019820571221637 oder support@nutreeai.com. Veröffentlichte Schritte: nutreeai.com/de/cancellation.',
+          answer: 'Nutree unterstützt eine Erstattung innerhalb von 14 Tagen nach dem Kauf. Das gilt für VietQR- und Webkäufe, Google Play und den App Store. Bei App-Store-Käufen entscheidet Apple über die Erstattung nach seinem eigenen Verfahren unter reportaproblem.apple.com. Bei Google Play beantragen Sie die Erstattung in Google Play; innerhalb von 48 Stunden nach einer Belastung prüft Google diese Anträge. Nach 48 Stunden wenden Sie sich an Nutree. Die Kündigung eines Google-Play-Abonnements beendet die Verlängerungen, erstattet aber nicht allein eine bereits erfolgte Belastung. Paddle ist der Merchant of Record für den Webcheckout, und die Käuferbedingungen finden Sie unter https://www.paddle.com/legal/buyer-terms. Dieser Verweis hebt kein Verbraucherrecht auf, auf das nach dem Gesetz nicht verzichtet werden kann. VietQR verlängert sich nicht automatisch. Hilfe: https://m.me/1019820571221637 oder support@nutreeai.com. Veröffentlichte Schritte: nutreeai.com/de/cancellation.',
         },
         {
           question: 'Wie stelle ich meinen Kauf auf einem neuen Gerät wieder her?',
@@ -119,7 +119,7 @@ export const faq: TranslationStrings['faq'] = {
       items: [
         {
           question: 'Sind meine Ernährungsdaten privat?',
-          answer: 'Ja. Deine Daten werden sicher auf unseren Cloud-Servern gespeichert und nie an Dritte weitergegeben.',
+          answer: 'Ja. Deine Daten werden sicher auf unseren Cloud-Servern gespeichert. Nutree verkauft keine personenbezogenen Daten. Daten werden nur mit den Dienstleistern geteilt, die für den Betrieb von Nutree nötig sind, wie in der Datenschutzerklärung aufgeführt: https://nutreeai.com/de/privacy.',
         },
         {
           question: 'Speichert ihr meine Mahlzeitenfotos?',

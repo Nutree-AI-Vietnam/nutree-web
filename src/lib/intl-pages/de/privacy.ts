@@ -11,7 +11,7 @@ export const privacy: LegalPageContent = {
   links: { privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen' },
   tableHeaders: ['Empfänger', 'Zweck', 'Betroffene Daten'],
   effectiveDate: '13. Juli 2026',
-  updatedDate: '13. Juli 2026',
+  updatedDate: '26. Dezember 2026',
   version: '3.0',
   sections: [
     {
@@ -94,9 +94,9 @@ export const privacy: LegalPageContent = {
     {
       title: 'Datenschutz für Kinder',
       body: [
-        'Nutree richtet sich an Nutzer ab 12 Jahren. Nach vietnamesischem Recht gilt eine Person unter 16 Jahren als Kind. Bevor Nutree ein Konto für einen Nutzer im Alter von 12 bis unter 16 Jahren aktiviert oder dessen Gesundheits-, Ernährungs-, Mahlzeitenfoto- oder sonstige damit zusammenhängende personenbezogene Daten verarbeitet, verlangt Nutree die überprüfbare Einwilligung eines Elternteils oder gesetzlichen Vertreters und holt – soweit erforderlich – die altersgerechte Zustimmung des Kindes ein.',
-        'Nutree protokolliert, wer eingewilligt hat, wann die Einwilligung erteilt wurde, welchen Inhalt und welche Richtlinienversion akzeptiert wurden, den jeweiligen Umfang und die Verifizierungsmethode. Ein Elternteil oder gesetzlicher Vertreter kann über die App oder unter privacy@nutreeai.com Auskunft, Berichtigung, Export, Einschränkung oder Löschung der Daten des Kindes verlangen, die Einwilligung widerrufen oder die Schließung des Kontos beantragen.',
-        'Bis der Einwilligungsprozess abgeschlossen ist, verarbeitet Nutree nur die Mindestinformationen, die erforderlich sind, um die Altersgruppe des Nutzers zu bestimmen und einen Elternteil oder gesetzlichen Vertreter zu kontaktieren. Nutree erlaubt für ein Konto, das diesen Prozess nicht abgeschlossen hat, weder das Hochladen von Mahlzeitenfotos noch das Anlegen eines Gesundheitsprofils noch die Sitzungsaufzeichnung.',
+        'Nutree richtet sich an Nutzer ab 16 Jahren. Nutree erlaubt Nutzern unter 16 Jahren nicht, ein Konto zu erstellen oder die App zu nutzen. Nach vietnamesischem Recht gilt eine Person unter 16 Jahren als Kind.',
+        'Ein Elternteil oder gesetzlicher Vertreter kann über die App oder unter privacy@nutreeai.com Auskunft, Berichtigung, Export, Einschränkung oder Löschung der Daten einer minderjährigen Person verlangen, die Einwilligung widerrufen oder die Schließung des Kontos beantragen.',
+        'Stellt Nutree fest, dass es Daten eines Nutzers unter 16 Jahren erhoben hat, wird Nutree die Verarbeitung einschränken oder einstellen und die Daten nach Maßgabe des anwendbaren Rechts löschen.',
         'Für Nutzer außerhalb Vietnams wendet Nutree die örtlichen Altersgrenzen und Anforderungen an die Einwilligung der Eltern an. Stellt Nutree fest, dass es Daten eines nicht berechtigten Nutzers ohne die erforderliche Genehmigung erhoben hat, wird Nutree die Verarbeitung einschränken oder einstellen und die Daten nach Maßgabe des anwendbaren Rechts löschen.',
       ],
     },
@@ -128,8 +128,20 @@ export const privacy: LegalPageContent = {
       title: 'Internationale Nutzer und Datenübermittlungen',
       body: [
         'Nutree wird von der NUTREE AI VIETNAM JOINT STOCK COMPANY betrieben. Daten können in Vietnam und in anderen Regionen verarbeitet werden, in denen unsere Anbieter für Cloud, KI, Analysen, Zahlungen, Support oder Infrastruktur tätig sind.',
-        'Für Nutzer außerhalb Vietnams wendet Nutree die örtlichen Datenschutz- und Einwilligungsanforderungen für Kinder an, soweit dies erforderlich ist. Nutzern in der EU/im EWR können Rechte nach der DSGVO zustehen, und bei Kindern in den Vereinigten Staaten kann nach dem COPPA, soweit anwendbar, eine überprüfbare Einwilligung der Eltern erforderlich sein.',
-        'Wo Schutzmaßnahmen für grenzüberschreitende Übermittlungen, Unterauftragsverarbeiter oder örtliche Hinweise erforderlich sind, wird Nutree die entsprechenden Unterlagen und Offenlegungen vorhalten.',
+        'Wenn Sie sich in der EU/im EWR oder im Vereinigten Königreich befinden, gilt die DSGVO bzw. die UK GDPR. Nutree verarbeitet personenbezogene Daten auf diesen Rechtsgrundlagen, wie in dieser Erklärung beschrieben: Vertragserfüllung zur Bereitstellung des Dienstes und der Abonnements; Einwilligung, soweit diese Erklärung sie einholt; berechtigte Interessen an Sicherheit und Produktbetrieb, soweit gesetzlich zulässig; und rechtliche Verpflichtung. Gesundheits-, Ernährungs- und damit zusammenhängende Daten sind besondere Kategorien personenbezogener Daten und werden auf Grundlage Ihrer ausdrücklichen Einwilligung verarbeitet, die Sie widerrufen können. Sie können Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit oder Widerspruch verlangen und die Einwilligung widerrufen. Sie können sich außerdem bei Ihrer örtlichen Aufsichtsbehörde beschweren. Übermittlungen personenbezogener Daten außerhalb des EWR oder des Vereinigten Königreichs stützen sich auf geeignete Garantien wie Standardvertragsklauseln.',
+        'Das Alter, ab dem eine Person digitalen Diensten zustimmen darf, unterscheidet sich je nach Land und liegt in der Regel zwischen 13 und 16 Jahren. Soweit örtliches Recht unterhalb dieses Alters die Einwilligung der Eltern verlangt, ist diese Einwilligung erforderlich. Das eigene Mindestalter von Nutree zum Anlegen eines Kontos oder zur Nutzung der App beträgt 16 Jahre.',
+        'Wenn Sie sich in einem anderen Land befinden, einschließlich Singapur, Thailand, Australien, Kanada, Japan, Korea oder Brasilien, können Ihnen Rechte nach örtlichem Recht zustehen, einschließlich des PDPA von Singapur, des PDPA von Thailand, der LGPD oder ähnlicher Vorschriften. Sie können diese Rechte über die App oder per E-Mail an privacy@nutreeai.com ausüben.',
+        'Bei Kindern in den Vereinigten Staaten kann nach dem COPPA, soweit anwendbar, eine überprüfbare Einwilligung der Eltern erforderlich sein. Soweit Garantien für grenzüberschreitende Übermittlungen, Unterauftragsverarbeiter oder örtliche Hinweise erforderlich sind, wird Nutree geeignete Dokumentation und Offenlegungen bereithalten.',
+      ],
+    },
+    {
+      title: 'Verbrauchergesundheitsdaten in den USA',
+      body: [
+        'Dieser Abschnitt gilt für Nutzer in den Vereinigten Staaten, einschließlich nach dem My Health My Data Act von Washington und ähnlichen Gesetzen zu Verbrauchergesundheitsdaten in Nevada, Connecticut und anderen Bundesstaaten.',
+        'Zu den gesundheitsbezogenen Daten, die Nutree erhebt, gehören Ernährungsprotokolle, Mahlzeitenfotos, Gewicht und andere Körpermaße, Aktivitätsniveau, Gesundheits- oder Ernährungsziele, Ernährungsvorlieben und -einschränkungen, Ernährungsverlauf, Fortschrittsdaten und Gesundheitsinformationen, die Sie eingeben, einschließlich Apple-Health- oder ähnlicher Plattformdaten, die Sie freigeben.',
+        'Nutree verwendet diese Daten, um Mahlzeitenanalyse, Ernährungsprotokollierung, Nährwertschätzungen, Fortschrittsverfolgung, personalisierte Mahlzeitenvorschläge, Konto- und Abonnementvorgänge, Support, Sicherheit und die Einhaltung von Rechtspflichten bereitzustellen, wie in dieser Erklärung beschrieben.',
+        'Nutree gibt diese Daten nur an die in Dienste Dritter genannten Kategorien von Dienstleistern weiter: Authentifizierung, KI-Mahlzeitenanalyse, Bildspeicherung, Abonnement- und Zahlungsabwicklung, Produktanalyse, Fehlerüberwachung, von Ihnen freigegebene Plattform-Gesundheits-APIs sowie Anbieter für Lebensmittel, Übersetzung, Backend, Cloud und Datenbanken. Die Weitergabe beschränkt sich auf das, was für den Betrieb von Nutree nötig ist. Nutree verkauft keine Verbrauchergesundheitsdaten und keine anderen personenbezogenen Daten.',
+        'Sie können Auskunft oder Löschung dieser Daten verlangen oder die Einwilligung widerrufen, über die App, per E-Mail an privacy@nutreeai.com oder anhand der Schritte zur Kontolöschung unter https://nutreeai.com/de/delete-account.',
       ],
     },
     {

@@ -11,7 +11,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. Tous droits réservés.',
   links: { privacy: 'Politique de confidentialité', terms: 'Conditions d’utilisation' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -23,10 +23,10 @@ export const payment: LegalPageContent = {
     {
       title: 'Moyen de paiement',
       body: [
-        'Achat intégré Apple : vous payez avec le moyen de paiement associé au compte Apple. Apple affiche le montant avant que vous ne confirmiez.',
-        'Achat intégré Google Play : vous payez avec le moyen de paiement associé au compte Google Play. Google Play affiche le montant avant que vous ne confirmiez.',
-        'Paiement web Paddle : Paddle est le commerçant de référence et affiche le montant dans son paiement. Nutree ne publie pas de promesse de remboursement qui lui soit propre pour ce paiement. Voir les [Conditions d’achat de Paddle](https://www.paddle.com/legal/buyer-terms). Cela ne constitue pas une renonciation à un droit du consommateur auquel la loi applicable ne permet pas de renoncer.',
-        'VietQR : vous virez le montant unique affiché lors du paiement. Il ne se renouvelle pas automatiquement.',
+        'Achat intégré Apple : vous payez avec le moyen de paiement associé au compte Apple. Apple affiche le montant avant que vous ne confirmiez. Un remboursement dans les 14 jours est pris en charge. Apple décide du remboursement selon sa propre procédure.',
+        'Achat intégré Google Play : vous payez avec le moyen de paiement associé au compte Google Play. Google Play affiche le montant avant que vous ne confirmiez. Un remboursement dans les 14 jours est pris en charge.',
+        'Paiement web via Paddle : Paddle est le commerçant de référence et affiche le montant dans son paiement. Un remboursement dans les 14 jours suivant un achat par paiement web est pris en charge. Voir les [Conditions acheteur de Paddle](https://www.paddle.com/legal/buyer-terms) et la [politique d’annulation et de remboursement](/fr/cancellation). Cela ne renonce pas à un droit du consommateur auquel le droit applicable n’autorise pas à renoncer.',
+        'VietQR : vous virez le montant unique affiché lors du paiement. Il ne se renouvelle pas automatiquement. Un remboursement dans les 14 jours suivant un achat VietQR est pris en charge.',
         `${LEGAL_COMPANY.tradeName} ne conserve pas les numéros de carte complets sur ce site web.`,
       ],
     },

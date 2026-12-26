@@ -58,7 +58,7 @@ export const complaints: LegalPageContent = {
     {
       title: '處理結果與後續處理',
       body: [
-        '處理結果可能包括指引、修正錯誤、協助處理使用權限，或書面回覆。App Store 的退款申請由 Apple 審核。扣款後 48 小時內提出的退款申請由 Google Play 審核，之後則由 Nutree 審核。Nutree 不為 Paddle 另外公布自己的退款承諾，請參閱 Paddle 買方條款。本頁不為 VietQR 增加 Nutree 的退款承諾。',
+        '處理結果可能包括指引、修復錯誤、協助解決權限問題或書面回覆。Nutree 支援購買後 14 天內退款，範圍包括 VietQR 與網頁購買、Google Play 以及 App Store。對於 App Store 購買，由 Apple 依其自身流程決定退款。Google Play 審核在扣款後 48 小時內提出的退款申請，其後由 Nutree 審核。請參閱取消與退款政策。',
         '您可以提出新證據請求重新審議。您也可以依越南法律聯絡消費者保護主管機關或法院。本政策不限制不可拋棄的消費者權利。',
       ],
     },

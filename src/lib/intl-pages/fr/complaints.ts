@@ -59,7 +59,7 @@ export const complaints: LegalPageContent = {
     {
       title: 'Issues et escalade',
       body: [
-        'Les issues possibles comprennent des conseils, des corrections de bogues, une aide relative aux droits d’accès ou une réponse écrite. Apple examine les demandes de remboursement de l’App Store. Google Play examine les demandes de remboursement effectuées dans les 48 heures suivant un prélèvement. Passé ce délai, c’est Nutree qui les examine. Nutree ne publie pas de promesse de remboursement qui lui soit propre pour Paddle ; voir les Conditions d’achat de Paddle. La présente page n’ajoute pas de promesse de remboursement de Nutree pour VietQR.',
+        'Les résultats peuvent comprendre des conseils, des corrections de bugs, une aide sur l’accès ou une réponse écrite. Nutree prend en charge un remboursement dans les 14 jours suivant l’achat, pour les achats VietQR et web, Google Play et l’App Store. Pour les achats App Store, Apple décide du remboursement selon sa propre procédure. Google Play examine les demandes de remboursement faites dans les 48 heures suivant un prélèvement. Ensuite, Nutree les examine. Voir la politique d’annulation et de remboursement.',
         'Vous pouvez demander un réexamen en présentant de nouveaux éléments. Vous pouvez également saisir les autorités de protection des consommateurs ou les tribunaux conformément au droit vietnamien. Les droits des consommateurs auxquels il est impossible de renoncer ne sont pas limités par la présente politique.',
       ],
     },

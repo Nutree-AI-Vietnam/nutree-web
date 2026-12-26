@@ -10,7 +10,7 @@ export const terms: LegalPageContent = {
   copyright: 'Nutree AI. Alle Rechte vorbehalten.',
   links: { privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen' },
   effectiveDate: '13. Juli 2026',
-  updatedDate: '13. Juli 2026',
+  updatedDate: '26. Dezember 2026',
   version: '3.0',
   sections: [
     {
@@ -23,7 +23,7 @@ export const terms: LegalPageContent = {
     {
       title: 'Teilnahmeberechtigung',
       body: [
-        'Sie müssen mindestens 12 Jahre alt sein, um Nutree zu nutzen. Wenn Sie unter 16 Jahre alt sind, darf Ihr Konto erst aktiviert und dürfen Ihre Gesundheits-, Ernährungs- oder Inhaltsdaten erst verarbeitet werden, nachdem Nutree die überprüfbare Einwilligung Ihres Elternteils oder gesetzlichen Vertreters erhalten hat. Nutree kann zusätzlich Ihre altersgerechte Zustimmung einholen.',
+        'Sie müssen mindestens 16 Jahre alt sein, um Nutree zu nutzen. Nutree erlaubt Nutzern unter 16 Jahren nicht, ein Konto zu erstellen oder die App zu nutzen.',
         'Wenn Sie zwischen 16 und 18 Jahre alt sind, bestätigen Sie, dass Ihr Elternteil oder gesetzlicher Vertreter Ihre Nutzung von Nutree und jeden Kauf genehmigt hat, soweit dies nach anwendbarem Recht oder der Zahlungsplattform erforderlich ist.',
         'Eine Altersfreigabe von 12+ im App Store weist lediglich auf die Eignung der Inhalte hin. Sie ersetzt nicht die Anforderungen an Einwilligung, Geschäftsfähigkeit oder Datenschutz nach anwendbarem Recht. Nutree kann angemessene Angaben verlangen, um Alter und Vertretungsbefugnis zu überprüfen.',
       ],
@@ -52,7 +52,7 @@ export const terms: LegalPageContent = {
         'Wenn Sie unter 18 Jahre alt sind, muss jeder Kauf und jedes Abonnement von Ihrem Elternteil oder gesetzlichen Vertreter genehmigt werden, soweit dies gesetzlich oder von der Zahlungsplattform vorgeschrieben ist. Preise, Abrechnungszeiträume und Bedingungen der automatischen Verlängerung werden angezeigt, bevor Sie einen Kauf bestätigen.',
         'Käufe über Apple, Google Play und Paddle können sich verlängern, bis Sie das Abonnement in dem jeweiligen Kanal kündigen. VietQR ist eine Einmalzahlung und verlängert sich nicht automatisch. Der Zeitpunkt der Verlängerung, falls vorhanden, ist der Zeitpunkt, den der jeweilige Kanal vor Ihrer Zahlung anzeigt.',
         'Das Löschen Ihres Nutree-Kontos kündigt ein Abonnement bei Apple, Google Play oder Paddle nicht automatisch. Kündigen Sie es in dem jeweiligen Kanal. Bei einer VietQR-Überweisung gibt es keine spätere Verlängerung, die gekündigt werden müsste.',
-        'Nutree veröffentlicht für den Paddle-Checkout kein eigenes Erstattungsversprechen. Paddle ist der Merchant of Record für diesen Checkout. Die Abwicklung von Erstattungen ist in den [Paddle-Käuferbedingungen](https://www.paddle.com/legal/buyer-terms) beschrieben. Nichts hierin verzichtet auf ein Verbraucherrecht, auf das nach anwendbarem Recht nicht verzichtet werden kann. Apple und Google Play bearbeiten ihre eigenen Erstattungsanfragen. Dieser Abschnitt enthält kein gesondertes Erstattungsversprechen von Nutree für VietQR.',
+        'Nutree unterstützt eine Erstattung innerhalb von 14 Tagen nach dem Kauf. Das gilt für VietQR- und Webkäufe, Google Play und den App Store. Bei App-Store-Käufen entscheidet Apple über die Erstattung nach seinem eigenen Verfahren. Paddle ist der Merchant of Record für den Webcheckout. Die Abwicklung von Erstattungen ist außerdem in den [Paddle-Käuferbedingungen](https://www.paddle.com/legal/buyer-terms) beschrieben. Nichts hierin verzichtet auf ein Verbraucherrecht, auf das nach anwendbarem Recht nicht verzichtet werden kann. Erstattungsanträge bei Google Play folgen den Schritten der Kündigungs- und Erstattungsrichtlinie.',
       ],
     },
     {

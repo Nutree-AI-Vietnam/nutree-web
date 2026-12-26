@@ -94,5 +94,5 @@ export const NUTREE_EXTRA_FACTS: Record<ExtraFactKey, NutreeFact> = {
  */
 export const NUTREE_PLAN = {
   model: 'subscription',
-  source: `${SITE_CONTEXT} section 2: "Nutree, a paid mobile app. There is no free tier." and "We sell at several price variants. Never state a specific price in content."; ${STORE_LISTINGS}, Español description: "Todas las funciones descritas arriba requieren una suscripción a Nutree con renovación automática. Los planes y los precios se muestran en la app antes de comprar."; ${TRANSLATIONS}, en.faq "Does Nutree have a free plan?": "Nutree is available through personalized Premium plans. Your price and billing terms are shown before you subscribe."`,
+  source: `${SITE_CONTEXT} section 2: "Nutree, a paid mobile app. There is no free tier." and "We sell at several price variants. Never state a specific price in content."; ${STORE_LISTINGS}, Español description: "Todas las funciones descritas arriba requieren una suscripción a Nutree con renovación automática. Los planes y los precios se muestran en la app antes de comprar."; ${TRANSLATIONS}, en.faq "Does Nutree have a free plan?": "No. Nutree has no free plan. Nutree is available through personalized Premium plans. Your price and billing terms are shown before you subscribe."`,
 } as const;

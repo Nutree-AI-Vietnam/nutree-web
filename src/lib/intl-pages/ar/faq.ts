@@ -106,7 +106,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'هل لدى Nutree خطة مجانية؟',
           answer:
-            'يتوفر Nutree من خلال خطط Premium مخصصة. يُعرض سعرك وشروط الفوترة قبل أن تشترك.',
+            'لا. ليس لدى Nutree خطة مجانية. يتوفر Nutree من خلال خطط Premium مخصصة. يُعرض سعرك وشروط الفوترة قبل أن تشترك.',
         },
         {
           question: 'ماذا تشمل الخطة المخصصة؟',
@@ -126,7 +126,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'كيف أطلب استردادًا؟',
           answer:
-            'تراجع Apple طلبات استرداد App Store على reportaproblem.apple.com. خلال 48 ساعة من خصم Google Play، اطلب الاسترداد في Google Play، وتبت Google في الطلب. بعد 48 ساعة، تواصل مع Nutree، ونراجع كل طلب. إلغاء اشتراك Google Play يوقف التجديدات لكنه لا يسترد خصمًا تم بالفعل. بالنسبة إلى الدفع عبر ويب Paddle، لا ينشر Nutree وعدًا خاصًا به بالاسترداد. Paddle هو التاجر المسجَّل، وشروط المشتري على https://www.paddle.com/legal/buyer-terms. لا يُعد ذلك المرجع تنازلًا عن حق للمستهلك لا يجيز القانون التنازل عنه. لا يتجدد VietQR تلقائيًا، ولا تضيف هذه الإجابة وعد استرداد من Nutree له. المساعدة: https://m.me/1019820571221637 أو support@nutreeai.com. الخطوات المنشورة: nutreeai.com/ar/cancellation.',
+            'يدعم Nutree الاسترداد خلال 14 يومًا من الشراء. يشمل ذلك مشتريات VietQR والدفع عبر الويب وGoogle Play وApp Store. بالنسبة إلى مشتريات App Store، تقرر Apple الاسترداد وفق إجراءاتها الخاصة على reportaproblem.apple.com. بالنسبة إلى Google Play، اطلب الاسترداد في Google Play؛ خلال 48 ساعة من الخصم تراجع Google تلك الطلبات. بعد 48 ساعة، تواصل مع Nutree. إلغاء اشتراك Google Play يوقف التجديدات لكنه لا يسترد وحده خصمًا تم بالفعل. Paddle هو التاجر المسجَّل للدفع عبر الويب، وشروط المشتري على https://www.paddle.com/legal/buyer-terms. لا يُعد ذلك المرجع تنازلًا عن حق للمستهلك لا يجيز القانون التنازل عنه. لا يتجدد VietQR تلقائيًا. المساعدة: https://m.me/1019820571221637 أو support@nutreeai.com. الخطوات المنشورة: nutreeai.com/ar/cancellation.',
         },
         {
           question: 'كيف أستعيد شرائي على جهاز جديد؟',
@@ -141,7 +141,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'هل بيانات طعامي خاصة؟',
           answer:
-            'نعم. تُخزَّن بياناتك بشكل آمن على خوادمنا السحابية ولا تُشارَك مع أطراف ثالثة.',
+            'نعم. تُخزَّن بياناتك بشكل آمن على خوادمنا السحابية. لا يبيع Nutree البيانات الشخصية. تُشارَك البيانات فقط مع مزوّدي الخدمة اللازمين لتشغيل Nutree، كما هو مبيَّن في سياسة الخصوصية: https://nutreeai.com/ar/privacy.',
         },
         {
           question: 'هل تخزّنون صور وجباتي؟',

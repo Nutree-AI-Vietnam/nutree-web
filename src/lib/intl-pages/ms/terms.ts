@@ -10,7 +10,7 @@ export const terms: LegalPageContent = {
   copyright: 'Nutree AI. Hak cipta terpelihara.',
   links: { privacy: 'Dasar Privasi', terms: 'Terma Perkhidmatan' },
   effectiveDate: '13 Julai 2026',
-  updatedDate: '13 Julai 2026',
+  updatedDate: '26 Disember 2026',
   version: '3.0',
   sections: [
     {
@@ -23,7 +23,7 @@ export const terms: LegalPageContent = {
     {
       title: 'Kelayakan',
       body: [
-        'Anda mesti berumur sekurang-kurangnya 12 tahun untuk menggunakan Nutree. Jika anda berumur bawah 16 tahun, akaun anda hanya boleh diaktifkan dan data kesihatan, pemakanan atau kandungan anda hanya boleh diproses selepas Nutree menerima persetujuan yang boleh disahkan daripada ibu bapa atau penjaga sah anda. Nutree juga mungkin meminta persetujuan anda yang sesuai dengan umur.',
+        'Anda mesti berumur sekurang-kurangnya 16 tahun untuk menggunakan Nutree. Nutree tidak membenarkan pengguna bawah 16 tahun mencipta akaun atau menggunakan Aplikasi.',
         'Jika anda berumur antara 16 dan 18 tahun, anda mengesahkan bahawa ibu bapa atau penjaga sah anda telah membenarkan penggunaan Nutree oleh anda dan sebarang pembelian apabila dikehendaki oleh undang-undang yang terpakai atau platform pembayaran.',
         'Penarafan umur App Store 12+ hanya menunjukkan kesesuaian kandungan. Ia tidak menggantikan keperluan persetujuan, keupayaan berkontrak atau perlindungan data di bawah undang-undang yang terpakai. Nutree mungkin meminta maklumat yang munasabah untuk mengesahkan umur dan kuasa undang-undang.',
       ],
@@ -52,7 +52,7 @@ export const terms: LegalPageContent = {
         'Jika anda berumur bawah 18 tahun, sebarang pembelian atau langganan mesti dibenarkan oleh ibu bapa atau penjaga sah anda apabila dikehendaki oleh undang-undang atau platform pembayaran. Harga, kitaran pengebilan dan terma pembaharuan automatik ditunjukkan sebelum anda mengesahkan pembelian.',
         'Pembelian Apple, Google Play dan Paddle mungkin diperbaharui sehingga anda membatalkannya pada saluran tersebut. VietQR ialah pembayaran sekali bayar dan tidak diperbaharui secara automatik. Masa pembaharuan, jika ada, ialah masa yang ditunjukkan oleh saluran tersebut sebelum anda membayar.',
         'Memadam akaun Nutree anda tidak membatalkan langganan Apple, Google Play atau Paddle secara automatik. Batalkannya pada saluran tersebut. Pemindahan VietQR tiada pembaharuan kemudian untuk dibatalkan.',
-        'Nutree tidak menerbitkan janji bayaran baliknya sendiri untuk pembayaran Paddle. Paddle ialah merchant of record (peniaga rekod) bagi pembayaran tersebut. Pengendalian bayaran balik diterangkan dalam [Terma Pembeli Paddle](https://www.paddle.com/legal/buyer-terms). Tiada apa-apa di sini yang mengetepikan hak pengguna yang tidak dibenarkan oleh undang-undang yang terpakai untuk diketepikan. Apple dan Google Play mengendalikan permintaan bayaran balik mereka sendiri. Bahagian ini tidak menambah janji bayaran balik Nutree yang berasingan untuk VietQR.',
+        'Nutree menyokong bayaran balik dalam tempoh 14 hari selepas pembelian. Ini merangkumi pembelian VietQR dan web, Google Play serta App Store. Bagi pembelian App Store, Apple memutuskan bayaran balik mengikut prosesnya sendiri. Paddle ialah merchant of record bagi pembayaran web. Pengendalian bayaran balik juga diterangkan dalam [Terma Pembeli Paddle](https://www.paddle.com/legal/buyer-terms). Tiada apa-apa di sini mengetepikan hak pengguna yang undang-undang terpakai tidak membenarkan diketepikan. Permintaan bayaran balik Google Play mengikut langkah dalam dasar Pembatalan dan Bayaran Balik.',
       ],
     },
     {

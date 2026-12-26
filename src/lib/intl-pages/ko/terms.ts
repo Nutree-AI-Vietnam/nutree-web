@@ -10,7 +10,7 @@ export const terms: LegalPageContent = {
   copyright: 'Nutree AI. All rights reserved.',
   links: { privacy: '개인정보 처리방침', terms: '서비스 이용약관' },
   effectiveDate: '2026년 7월 13일',
-  updatedDate: '2026년 7월 13일',
+  updatedDate: '2026년 12월 26일',
   version: '3.0',
   sections: [
     {
@@ -23,7 +23,7 @@ export const terms: LegalPageContent = {
     {
       title: '이용 자격',
       body: [
-        'Nutree를 이용하려면 만 12세 이상이어야 합니다. 16세 미만인 경우, Nutree가 귀하의 부모 또는 법정대리인으로부터 확인 가능한 동의를 받은 후에만 계정이 활성화되고 귀하의 건강, 영양 또는 콘텐츠 데이터가 처리될 수 있습니다. Nutree는 귀하의 연령에 맞는 승낙을 요청할 수도 있습니다.',
+        'Nutree를 이용하려면 만 16세 이상이어야 합니다. Nutree는 16세 미만 이용자가 계정을 만들거나 앱을 이용하도록 허용하지 않습니다.',
         '16세 이상 18세 미만인 경우, 귀하는 부모 또는 법정대리인이 귀하의 Nutree 이용과, 관련 법률이나 결제 플랫폼이 요구하는 경우 구매를 승인했음을 확인합니다.',
         'App Store의 12+ 연령 등급은 콘텐츠 적합성만을 나타냅니다. 이는 관련 법률에 따른 동의, 계약 능력 또는 데이터 보호 요건을 대신하지 않습니다. Nutree는 연령과 법적 권한을 확인하기 위해 합리적인 정보를 요청할 수 있습니다.',
       ],
@@ -52,7 +52,7 @@ export const terms: LegalPageContent = {
         '18세 미만인 경우, 법률이나 결제 플랫폼이 요구하는 때에는 모든 구매 또는 구독이 부모 또는 법정대리인의 승인을 받아야 합니다. 가격, 결제 주기, 자동 갱신 조건은 구매를 확인하기 전에 표시됩니다.',
         'Apple, Google Play, Paddle 구매는 해당 채널에서 해지할 때까지 갱신될 수 있습니다. VietQR은 1회성 결제이며 자동으로 갱신되지 않습니다. 갱신 시점이 있는 경우, 그 시점은 결제하기 전에 해당 채널이 표시하는 시점입니다.',
         'Nutree 계정을 삭제해도 Apple, Google Play, Paddle 구독은 자동으로 해지되지 않습니다. 해당 채널에서 해지하십시오. VietQR 송금에는 이후 해지할 갱신이 없습니다.',
-        'Nutree는 Paddle 결제에 대해 자체 환불 약속을 게시하지 않습니다. Paddle은 해당 결제의 판매 대행사(Merchant of Record)입니다. 환불 처리는 [Paddle 구매자 약관](https://www.paddle.com/legal/buyer-terms)에 설명되어 있습니다. 여기의 어떠한 내용도 관련 법률이 포기를 허용하지 않는 소비자 권리를 포기하게 하지 않습니다. Apple과 Google Play는 각자의 환불 요청을 처리합니다. 본 조항은 VietQR에 대해 별도의 Nutree 환불 약속을 추가하지 않습니다.',
+        'Nutree는 구매 후 14일 이내 환불을 지원합니다. 대상은 VietQR 및 웹 구매, Google Play, App Store입니다. App Store 구매의 경우 Apple이 자체 절차에 따라 환불을 결정합니다. Paddle은 웹 결제의 판매 대행사입니다. 환불 처리는 [Paddle 구매자 약관](https://www.paddle.com/legal/buyer-terms)에도 설명되어 있습니다. 여기의 어떠한 내용도 관련 법률이 포기를 허용하지 않는 소비자 권리를 포기하게 하지 않습니다. Google Play 환불 요청은 취소 및 환불 정책의 절차를 따릅니다.',
       ],
     },
     {

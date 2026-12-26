@@ -11,7 +11,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. All rights reserved.',
   links: { privacy: 'ကိုယ်ရေးအချက်အလက် မူဝါဒ', terms: 'ဝန်ဆောင်မှု စည်းမျဉ်းများ' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -23,10 +23,10 @@ export const payment: LegalPageContent = {
     {
       title: 'ငွေပေးချေနည်း',
       body: [
-        'Apple in-app purchase: Apple အကောင့်ရှိ ငွေပေးချေနည်းဖြင့် ပေးချေပါသည်။ Apple သည် သင် မအတည်ပြုမီ ပမာဏကို ပြသပါသည်။',
-        'Google Play in-app purchase: Google Play အကောင့်ရှိ ငွေပေးချေနည်းဖြင့် ပေးချေပါသည်။ Google Play သည် သင် မအတည်ပြုမီ ပမာဏကို ပြသပါသည်။',
-        'Paddle ဝဘ် checkout: Paddle သည် merchant of record ဖြစ်ပြီး ၎င်း၏ checkout တွင် ပမာဏကို ပြသပါသည်။ Nutree သည် ထို checkout အတွက် ၎င်း၏ကိုယ်ပိုင် ငွေပြန်အမ်းမည့် ကတိကို မထုတ်ပြန်ပါ။ [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) ကို ကြည့်ပါ။ ၎င်းသည် သက်ဆိုင်သော ဥပဒေက စွန့်လွှတ်ခွင့် မပြုသော စားသုံးသူ အခွင့်အရေးကို စွန့်လွှတ်ခြင်း မဟုတ်ပါ။',
-        'VietQR: checkout တွင် ပြသထားသော တစ်ကြိမ်တည်း ပမာဏကို လွှဲပါသည်။ ၎င်းသည် အလိုအလျောက် သက်တမ်းမတိုးပါ။',
+        'Apple in-app purchase: Apple အကောင့်ရှိ ငွေပေးချေနည်းဖြင့် ပေးချေပါသည်။ Apple သည် သင် မအတည်ပြုမီ ပမာဏကို ပြသပါသည်။ ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။ Apple က ၎င်း၏ကိုယ်ပိုင် လုပ်ငန်းစဉ်အရ ငွေပြန်အမ်းမှုကို ဆုံးဖြတ်ပါသည်။',
+        'Google Play in-app purchase: Google Play အကောင့်ရှိ ငွေပေးချေနည်းဖြင့် ပေးချေပါသည်။ Google Play သည် သင် မအတည်ပြုမီ ပမာဏကို ပြသပါသည်။ ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။',
+        'Paddle ဝဘ်ငွေပေးချေမှု- Paddle သည် merchant of record ဖြစ်ပြီး ၎င်း၏ ငွေပေးချေမှုတွင် ပမာဏကို ပြပါသည်။ ဝဘ်ငွေပေးချေမှု ဝယ်ယူပြီး ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။ [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) နှင့် [ပယ်ဖျက်ခြင်းနှင့် ငွေပြန်အမ်းခြင်း မူဝါဒ](/my/cancellation) ကို ကြည့်ပါ။ ၎င်းသည် သက်ဆိုင်ရာ ဥပဒေက စွန့်လွှတ်ခွင့်မပြုသော စားသုံးသူ အခွင့်အရေးကို မစွန့်လွှတ်ပါ။',
+        'VietQR: checkout တွင် ပြသထားသော တစ်ကြိမ်တည်း ပမာဏကို လွှဲပါသည်။ ၎င်းသည် အလိုအလျောက် သက်တမ်းမတိုးပါ။ VietQR ဝယ်ယူပြီး ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။',
         `${LEGAL_COMPANY.tradeName} သည် ဤဝဘ်ဆိုက်တွင် ကတ်နံပါတ် အပြည့်အစုံကို မသိမ်းဆည်းပါ။`,
       ],
     },

@@ -23,6 +23,29 @@ function ChevronIcon() {
   );
 }
 
+const PRIVACY_URL = /(https:\/\/nutreeai\.com\/(?:[a-z-]+\/)?privacy)/g;
+
+function FaqAnswer({ answer }: { answer: string }) {
+  const parts = answer.split(PRIVACY_URL);
+  return (
+    <p className="pb-4 text-sm leading-relaxed text-muted">
+      {parts.map((part, index) =>
+        /^https:\/\/nutreeai\.com\/(?:[a-z-]+\/)?privacy$/.test(part) ? (
+          <a
+            key={`${part}-${index}`}
+            href={part}
+            className="text-primary-forest underline underline-offset-2 hover:text-primary-teal"
+          >
+            {part}
+          </a>
+        ) : (
+          <span key={`${index}-${part.slice(0, 12)}`}>{part}</span>
+        )
+      )}
+    </p>
+  );
+}
+
 export function FaqAccordion({ sections }: FaqAccordionProps) {
   return (
     <div className="space-y-6">
@@ -46,7 +69,7 @@ export function FaqAccordion({ sections }: FaqAccordionProps) {
                   <span>{item.question}</span>
                   <ChevronIcon />
                 </summary>
-                <p className="pb-4 text-sm leading-relaxed text-muted">{item.answer}</p>
+                <FaqAnswer answer={item.answer} />
               </details>
             ))}
           </div>

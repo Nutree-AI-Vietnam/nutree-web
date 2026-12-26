@@ -82,7 +82,7 @@ export const pricing: LegalPageContent = {
     {
       title: '生效與更新',
       body: [
-        `本政策自 ${LEGAL_COMPANY.effectiveDate} 起生效，版本 ${LEGAL_COMPANY.version}，適用於 ${LEGAL_COMPANY.tradeName} 提供的 Nutree 產品。`,
+        `本政策自 ${LEGAL_COMPANY.effectiveDate} 起生效，版本 1.1，適用於 ${LEGAL_COMPANY.tradeName} 提供的 Nutree 產品。`,
         '我們會在官方網站和／或 App 中公布本政策。如有重大變更，我們會更新生效日期，並在變更適用前以適當方式通知您，除非法律要求立即生效。',
         '當價格呈現方式或計費條款有重大變更時，我們會視需要更新本政策及 App 內的購買畫面。',
       ],

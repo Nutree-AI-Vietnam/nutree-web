@@ -2,8 +2,8 @@ import type { Locale } from './translations';
 import type { LegalPageContent } from './legal-content';
 
 const dates = {
-  en: { effectiveDate: 'July 13, 2026', updatedDate: 'July 13, 2026', version: '3.0' },
-  vi: { effectiveDate: '13 tháng 7, 2026', updatedDate: '13 tháng 7, 2026', version: '3.0' },
+  en: { effectiveDate: 'July 13, 2026', updatedDate: 'December 26, 2026', version: '3.0' },
+  vi: { effectiveDate: '13 tháng 7, 2026', updatedDate: '26 tháng 12, 2026', version: '3.0' },
 };
 
 export const termsContent: Record<Locale, LegalPageContent> = {
@@ -28,7 +28,7 @@ export const termsContent: Record<Locale, LegalPageContent> = {
       {
         title: 'Eligibility',
         body: [
-          'You must be at least 12 years old to use Nutree. If you are under 16, your account may be activated and your health, nutrition, or content data may be processed only after Nutree receives verifiable consent from your parent or legal guardian. Nutree may also request your age-appropriate assent.',
+          'You must be at least 16 years old to use Nutree. Nutree does not permit users under 16 to create an account or use the App.',
           'If you are between 16 and 18, you confirm that your parent or legal guardian has authorized your use of Nutree and any purchase where required by applicable law or the payment platform.',
           'An App Store age rating of 12+ indicates content suitability only. It does not replace consent, contractual-capacity, or data-protection requirements under applicable law. Nutree may request reasonable information to verify age and legal authority.',
         ],
@@ -57,7 +57,7 @@ export const termsContent: Record<Locale, LegalPageContent> = {
           'If you are under 18, any purchase or subscription must be authorized by your parent or legal guardian where required by law or the payment platform. Prices, billing cycles, and automatic-renewal terms are shown before you confirm a purchase.',
           'Apple, Google Play, and Paddle purchases may renew until you cancel that channel. VietQR is a one-time payment and does not renew automatically. The renewal timing, if any, is the timing shown by that channel before you pay.',
           'Deleting your Nutree account does not automatically cancel an Apple, Google Play, or Paddle subscription. Cancel it in that channel. A VietQR transfer has no later renewal to cancel.',
-          'Nutree does not publish its own refund promise for Paddle checkout. Paddle is the merchant of record for that checkout. Refund handling is described in the [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms). Nothing here waives a consumer right that applicable law does not allow to be waived. Apple and Google Play handle their own refund requests. This section does not add a separate Nutree refund promise for VietQR.',
+          'Nutree supports a refund within 14 days of purchase. This covers VietQR and web purchases, Google Play, and the App Store. For App Store purchases, Apple decides the refund under its own process. Paddle is the merchant of record for web checkout. Refund handling is also described in the [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms). Nothing here waives a consumer right that applicable law does not allow to be waived. Google Play refund requests follow the steps on the Cancellation & Refund policy.',
         ],
       },
       {
@@ -157,7 +157,7 @@ export const termsContent: Record<Locale, LegalPageContent> = {
       {
         title: 'Điều kiện sử dụng',
         body: [
-          'Bạn phải từ đủ 12 tuổi trở lên để sử dụng Nutree. Nếu bạn chưa đủ 16 tuổi, việc tạo tài khoản và xử lý dữ liệu sức khỏe, dinh dưỡng hoặc nội dung của bạn chỉ được thực hiện sau khi Nutree nhận được sự đồng ý có thể kiểm chứng của cha mẹ hoặc người giám hộ hợp pháp, đồng thời có thể yêu cầu sự xác nhận phù hợp của chính bạn.',
+          'Bạn phải từ đủ 16 tuổi trở lên để sử dụng Nutree. Nutree không cho phép người dưới 16 tuổi tạo tài khoản hoặc sử dụng Ứng dụng.',
           'Nếu bạn từ đủ 16 tuổi đến dưới 18 tuổi, bạn xác nhận rằng bạn đã được cha mẹ hoặc người giám hộ cho phép sử dụng Nutree và thực hiện giao dịch mua hàng khi pháp luật hoặc nền tảng thanh toán yêu cầu.',
           'Xếp hạng 12+ trên cửa hàng ứng dụng chỉ phản ánh mức độ phù hợp của nội dung. Xếp hạng này không thay thế yêu cầu về sự đồng ý, năng lực giao kết hoặc bảo vệ dữ liệu theo pháp luật áp dụng. Nutree có thể yêu cầu thông tin hợp lý để xác minh độ tuổi và quyền đại diện.',
         ],
@@ -186,7 +186,7 @@ export const termsContent: Record<Locale, LegalPageContent> = {
           'Nếu bạn chưa đủ 18 tuổi, mọi giao dịch mua hoặc đăng ký phải được cha mẹ/người giám hộ cho phép khi pháp luật hoặc nền tảng thanh toán yêu cầu. Giá, thời gian dùng thử, chu kỳ thanh toán và điều kiện tự động gia hạn được hiển thị trước khi bạn xác nhận giao dịch.',
           'Giao dịch Apple, Google Play và Paddle có thể gia hạn cho đến khi bạn hủy đúng kênh đó. VietQR là thanh toán một lần và không tự động gia hạn. Thời điểm gia hạn, nếu có, là thời điểm kênh đó hiển thị trước khi bạn trả tiền.',
           'Xóa tài khoản Nutree không tự động hủy gói Apple, Google Play hoặc Paddle. Hãy hủy trên đúng kênh đó. Chuyển khoản VietQR không có lần gia hạn sau để hủy.',
-          'Nutree không đưa ra cam kết hoàn tiền riêng cho thanh toán Paddle. Paddle là đơn vị bán hàng (merchant of record) của thanh toán đó. Việc hoàn tiền được nêu trong [Điều khoản người mua của Paddle](https://www.paddle.com/legal/buyer-terms). Nội dung này không từ bỏ quyền người tiêu dùng mà pháp luật áp dụng không cho phép từ bỏ. Apple và Google Play tự xử lý yêu cầu hoàn tiền của họ. Mục này không thêm cam kết hoàn tiền riêng của Nutree cho VietQR.',
+          'Nutree hỗ trợ hoàn tiền trong vòng 14 ngày kể từ ngày mua. Phạm vi gồm giao dịch VietQR và thanh toán web, Google Play và App Store. Với giao dịch App Store, Apple quyết định việc hoàn tiền theo quy trình riêng của Apple. Paddle là đơn vị bán hàng (merchant of record) của thanh toán web. Việc hoàn tiền cũng được nêu trong [Điều khoản người mua của Paddle](https://www.paddle.com/legal/buyer-terms). Nội dung này không từ bỏ quyền người tiêu dùng mà pháp luật áp dụng không cho phép từ bỏ. Yêu cầu hoàn tiền Google Play theo các bước trên trang Hủy & hoàn tiền.',
         ],
       },
       {

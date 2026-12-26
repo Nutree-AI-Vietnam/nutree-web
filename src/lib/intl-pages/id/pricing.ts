@@ -83,7 +83,7 @@ export const pricing: LegalPageContent = {
     {
       title: 'Keberlakuan dan pembaruan',
       body: [
-        `Kebijakan ini berlaku mulai ${LEGAL_COMPANY.effectiveDate}, versi ${LEGAL_COMPANY.version}, untuk produk Nutree yang disediakan oleh ${LEGAL_COMPANY.tradeName}.`,
+        `Kebijakan ini berlaku mulai ${LEGAL_COMPANY.effectiveDate}, versi 1.1, untuk produk Nutree yang disediakan oleh ${LEGAL_COMPANY.tradeName}.`,
         'Kami memublikasikan kebijakan ini di situs web resmi kami dan/atau di aplikasi. Untuk perubahan material, kami akan memperbarui tanggal berlaku dan memberi tahu Anda dengan cara yang sesuai sebelum perubahan berlaku, kecuali hukum mewajibkan perubahan berlaku seketika.',
         'Jika penyajian harga atau ketentuan penagihan berubah secara material, kami memperbarui kebijakan ini dan layar pembelian dalam aplikasi sesuai kebutuhan.',
       ],

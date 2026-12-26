@@ -11,13 +11,31 @@ import { translations } from '../src/lib/translations';
 import { usagePolicyContent } from '../src/lib/usage-policy-content';
 
 const AGE_EN =
-  'Nutree is intended for users aged 12 and older. Under Vietnamese law, a person under 16 is a child. Before activating an account for a user aged 12 to under 16, or processing the user’s health, nutrition, meal-photo, or related personal data, Nutree requires verifiable consent from a parent or legal guardian and obtains the child’s age-appropriate assent where required.';
+  'Nutree is intended for users aged 16 and older. Nutree does not permit users under 16 to create an account or use the App. Under Vietnamese law, a person under 16 is a child.';
 const AGE_VI =
-  'Nutree dành cho người dùng từ đủ 12 tuổi trở lên. Theo pháp luật Việt Nam, người dưới 16 tuổi là trẻ em. Trước khi kích hoạt tài khoản của người dùng từ 12 đến dưới 16 tuổi hoặc xử lý dữ liệu sức khỏe, dinh dưỡng, ảnh bữa ăn và dữ liệu cá nhân liên quan, Nutree yêu cầu sự đồng ý có thể kiểm chứng của cha mẹ hoặc người giám hộ hợp pháp và ghi nhận sự xác nhận phù hợp của trẻ khi cần.';
+  'Nutree dành cho người dùng từ đủ 16 tuổi trở lên. Nutree không cho phép người dưới 16 tuổi tạo tài khoản hoặc sử dụng Ứng dụng. Theo pháp luật Việt Nam, người dưới 16 tuổi là trẻ em.';
 const TERMS_AGE_EN =
-  'You must be at least 12 years old to use Nutree. If you are under 16, your account may be activated and your health, nutrition, or content data may be processed only after Nutree receives verifiable consent from your parent or legal guardian. Nutree may also request your age-appropriate assent.';
+  'You must be at least 16 years old to use Nutree. Nutree does not permit users under 16 to create an account or use the App.';
 const TERMS_AGE_VI =
-  'Bạn phải từ đủ 12 tuổi trở lên để sử dụng Nutree. Nếu bạn chưa đủ 16 tuổi, việc tạo tài khoản và xử lý dữ liệu sức khỏe, dinh dưỡng hoặc nội dung của bạn chỉ được thực hiện sau khi Nutree nhận được sự đồng ý có thể kiểm chứng của cha mẹ hoặc người giám hộ hợp pháp, đồng thời có thể yêu cầu sự xác nhận phù hợp của chính bạn.';
+  'Bạn phải từ đủ 16 tuổi trở lên để sử dụng Nutree. Nutree không cho phép người dưới 16 tuổi tạo tài khoản hoặc sử dụng Ứng dụng.';
+
+test('privacy international section covers regional notices and drops the 12-to-16 consent flow', () => {
+  const privacyEn = privacyContent.en.sections.flatMap((section) => section.body ?? []).join('\n');
+  const privacyVi = privacyContent.vi.sections.flatMap((section) => section.body ?? []).join('\n');
+  const termsEn = termsContent.en.sections.flatMap((section) => section.body ?? []).join('\n');
+  const termsVi = termsContent.vi.sections.flatMap((section) => section.body ?? []).join('\n');
+  assert.match(privacyEn, /UK GDPR/);
+  assert.match(privacyEn, /Standard Contractual Clauses/);
+  assert.match(privacyEn, /Singapore PDPA/);
+  assert.ok(privacyContent.en.sections.some((section) => section.title === 'United States consumer health data'));
+  assert.match(privacyVi, /UK GDPR/);
+  assert.match(privacyVi, /Standard Contractual Clauses/);
+  assert.match(privacyVi, /PDPA Singapore/);
+  assert.ok(privacyContent.vi.sections.some((section) => section.title === 'Dữ liệu sức khỏe người tiêu dùng tại Hoa Kỳ'));
+  for (const text of [privacyEn, privacyVi, termsEn, termsVi]) {
+    assert.equal(/12 to under 16|12 đến dưới 16|aged 12 and older|từ đủ 12 tuổi/.test(text), false);
+  }
+});
 
 test('age and parent-consent sentences stay exact', () => {
   const privacyEn = privacyContent.en.sections.flatMap((section) => section.body ?? []).join('\n');
@@ -30,16 +48,19 @@ test('age and parent-consent sentences stay exact', () => {
   assert.ok(termsVi.includes(TERMS_AGE_VI));
 });
 
-test('payment draft names four channels and does not promise a Paddle refund window', () => {
+test('payment draft names four channels and states the 14-day refund', () => {
   const blob = JSON.stringify({
     cancellation: cancellationPolicyContent,
     payment: paymentPolicyContent,
     terms: termsContent,
   });
   assert.equal(blob.includes('14 calendar days'), false);
-  assert.equal(blob.includes('14 ngày'), false);
+  assert.match(blob, /refund within 14 days/);
+  assert.match(blob, /hoàn tiền trong vòng 14 ngày/);
   assert.equal(blob.includes('no refunds'), false);
   assert.equal(blob.includes('không hoàn tiền'), false);
+  assert.equal(blob.includes('does not publish its own refund promise'), false);
+  assert.equal(blob.includes('không công bố cam kết hoàn tiền riêng'), false);
   const urlsInBlob = (blob.match(/https?:\/\/[^\s"']+/g) ?? []).flatMap((rawUrl) => {
     // Markdown links are written ](url). The match keeps the closing ")" and the sentence ".".
     const candidate = rawUrl.endsWith(').') ? rawUrl.slice(0, -2) : rawUrl.endsWith(')') ? rawUrl.slice(0, -1) : rawUrl;
@@ -116,14 +137,15 @@ test('store refunds, restore, and the privacy processor row stay channel-specifi
   const google = sectionText(cancellationPolicyContent.en, 'Google Play in-app refunds');
   const googleVi = sectionText(cancellationPolicyContent.vi, 'Hoàn tiền trong ứng dụng Google Play');
   assert.match(google, /Within 48 hours of a Google Play charge, you can request a refund in Google Play/);
+  assert.match(google, /A refund within 14 days of a Google Play purchase is supported/);
   assert.match(google, /After 48 hours, contact Nutree\. We review each request/);
-  assert.match(google, /a refund is not guaranteed/);
+  assert.equal(google.includes('a refund is not guaranteed'), false);
   assert.match(google, /does not refund a charge already made/);
   assert.equal(google.includes('14 calendar'), false);
   assert.match(googleVi, /Trong 48 giờ kể từ khi Google Play trừ tiền, bạn có thể gửi yêu cầu hoàn tiền trong Google Play/);
+  assert.match(googleVi, /Nutree hỗ trợ hoàn tiền trong vòng 14 ngày kể từ giao dịch Google Play/);
   assert.match(googleVi, /Sau 48 giờ, liên hệ Nutree/);
   assert.match(googleVi, /không hoàn lại số tiền đã trừ/);
-  assert.equal(googleVi.includes('14 ngày'), false);
   for (const page of [cancellationPolicyContent.en, cancellationPolicyContent.vi]) {
     assert.ok(JSON.stringify(page).includes(LEGAL_COMPANY.email));
   }
@@ -140,9 +162,13 @@ test('store refunds, restore, and the privacy processor row stay channel-specifi
   const refund = translations.en.faq.sections.flatMap((section) => section.items).find((item) => item.question === 'How do I request a refund?');
   const refundVi = translations.vi.faq.sections.flatMap((section) => section.items).find((item) => item.question === 'Làm sao yêu cầu hoàn tiền?');
   assert.ok(refund && refundVi);
-  assert.match(refund.answer, /Within 48 hours of a Google Play charge/);
+  assert.match(refund.answer, /refund within 14 days/);
+  assert.match(refund.answer, /Apple decides the refund under its own process/);
+  assert.match(refund.answer, /Within 48 hours of a Google Play charge|within 48 hours of a charge, Google reviews/);
   assert.match(refund.answer, /After 48 hours, contact Nutree/);
-  assert.match(refundVi.answer, /Trong 48 giờ kể từ khi Google Play trừ tiền/);
+  assert.match(refundVi.answer, /hoàn tiền trong vòng 14 ngày/);
+  assert.match(refundVi.answer, /Apple quyết định việc hoàn tiền theo quy trình riêng của Apple/);
+  assert.match(refundVi.answer, /trong 48 giờ kể từ khi trừ tiền/);
   assert.match(refundVi.answer, /Sau 48 giờ, liên hệ Nutree/);
 
   const cancel = translations.en.faq.sections.flatMap((section) => section.items).find((item) => item.question === 'How do I cancel my subscription?');

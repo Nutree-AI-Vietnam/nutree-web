@@ -59,7 +59,7 @@ export const complaints: LegalPageContent = {
     {
       title: 'Resultados y escalamiento',
       body: [
-        'Los resultados pueden incluir orientación, corrección de errores, ayuda con el derecho de acceso o una respuesta por escrito. Apple revisa las solicitudes de reembolso de la App Store. Google Play revisa las solicitudes de reembolso realizadas dentro de las 48 horas siguientes a un cargo. Pasado ese plazo, las revisa Nutree. Nutree no publica una promesa de reembolso propia para Paddle; consulte los Términos del comprador de Paddle. Esta página no añade una promesa de reembolso de Nutree para VietQR.',
+        'Los resultados pueden incluir orientación, corrección de errores, ayuda con el derecho de acceso o una respuesta por escrito. Nutree admite un reembolso dentro de los 14 días posteriores a la compra, que cubre las compras por VietQR y web, Google Play y la App Store. En las compras de la App Store, Apple decide el reembolso según su propio proceso. Google Play revisa las solicitudes de reembolso realizadas dentro de las 48 horas siguientes a un cargo. Pasado ese plazo, las revisa Nutree. Consulte la política de Cancelación y reembolsos.',
         'Puede solicitar una reconsideración aportando nuevas pruebas. También puede dirigirse a las autoridades de consumo o a los tribunales conforme a la legislación vietnamita. Esta política no limita los derechos del consumidor a los que no se pueda renunciar.',
       ],
     },
