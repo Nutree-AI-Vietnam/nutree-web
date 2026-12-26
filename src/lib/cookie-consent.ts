@@ -4,8 +4,48 @@
  * A missing or outdated value stays denied for TikTok and Google.
  */
 export const COOKIE_CONSENT_NAME = 'nutree-cookie-consent';
+export const CONSENT_REGION_COOKIE = 'nutree-consent-region';
 export const COOKIE_CONSENT_VERSION = '1';
 export const TIKTOK_PIXEL_ID = 'D9DG1BJC77UD5IE51T1G';
+
+/** EEA (EU27 + IS, LI, NO) + UK (GB) + Switzerland (CH). */
+const EEA_UK_CH_COUNTRIES: ReadonlySet<string> = new Set([
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+  'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU',
+  'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+  'GB', 'CH',
+]);
+
+export function isEeaOrUkCountry(country: string | null | undefined): boolean {
+  if (!country) return false;
+  return EEA_UK_CH_COUNTRIES.has(country.trim().toUpperCase());
+}
+
+export function consentRegionCookie(region: 'eea' | 'row', secure = false): string {
+  const securePart = secure ? '; Secure' : '';
+  return `${CONSENT_REGION_COOKIE}=${region}; Path=/; Max-Age=86400; SameSite=Lax${securePart}`;
+}
+
+export function readConsentRegion(cookieHeader: string | null | undefined): 'eea' | 'row' | null {
+  if (!cookieHeader) return null;
+  for (const part of cookieHeader.split(';')) {
+    const [name, ...rest] = part.trim().split('=');
+    if (name === CONSENT_REGION_COOKIE) {
+      const value = rest.join('=').trim();
+      if (value === 'eea' || value === 'row') return value;
+    }
+  }
+  return null;
+}
+
+/** Auto-show the cookie banner only in EEA/UK/CH (or when region is unknown). */
+export function shouldShowConsentBanner(
+  cookieHeader: string | null | undefined,
+  choice: CookieConsentChoice | null
+): boolean {
+  if (choice !== null) return false;
+  return readConsentRegion(cookieHeader) !== 'row';
+}
 
 export type CookieConsentChoice = 'accepted' | 'denied';
 

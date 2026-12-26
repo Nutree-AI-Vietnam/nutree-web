@@ -6,6 +6,7 @@ import {
   consentCookie,
   consentValue,
   resolveStoredConsent,
+  shouldShowConsentBanner,
 } from './cookie-consent';
 import { armTikTokPixel, withdrawTikTokPixel } from './tiktok-pixel';
 import { stopOptionalAnalytics } from './optional-analytics';
@@ -60,7 +61,7 @@ export function hydrateCookieConsent() {
   );
   choice = stored;
   if (stored && !document.cookie.includes(`${COOKIE_CONSENT_NAME}=`)) persist(stored);
-  bannerOpen = stored === null;
+  bannerOpen = shouldShowConsentBanner(document.cookie, stored);
   hydrated = true;
   emit();
   if (stored === 'accepted') armTikTokPixel();

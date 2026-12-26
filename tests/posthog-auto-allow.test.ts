@@ -2,10 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import {
+  consentRegionCookie,
   consentValue,
+  isEeaOrUkCountry,
   posthogCaptureAllowed,
   readConsentCookie,
   resolveStoredConsent,
+  shouldShowConsentBanner,
 } from '../src/lib/cookie-consent';
 import { optionalAnalyticsCalls } from '../src/lib/optional-analytics-gate';
 
@@ -56,4 +59,21 @@ test('store_link_click still sends placement, locale, page_type, cta_target, sto
   const storeClick = attribution.slice(start, end);
   assert.ok(storeClick.includes('posthogCaptureAllowed'));
   assert.equal(storeClick.includes('accepted'), false);
+});
+
+test('cookie banner auto-opens only in EEA/UK/CH and stays hidden for VN/JP/KR/US', () => {
+  assert.equal(isEeaOrUkCountry('FR'), true);
+  assert.equal(isEeaOrUkCountry('ES'), true);
+  assert.equal(isEeaOrUkCountry('GB'), true);
+  assert.equal(isEeaOrUkCountry('CH'), true);
+  assert.equal(isEeaOrUkCountry('VN'), false);
+  assert.equal(isEeaOrUkCountry('JP'), false);
+  assert.equal(isEeaOrUkCountry('KR'), false);
+  assert.equal(isEeaOrUkCountry('US'), false);
+
+  assert.equal(shouldShowConsentBanner(consentRegionCookie('row'), null), false);
+  assert.equal(shouldShowConsentBanner(consentRegionCookie('eea'), null), true);
+  assert.equal(shouldShowConsentBanner(consentRegionCookie('eea'), 'accepted'), false);
+  assert.equal(shouldShowConsentBanner(consentRegionCookie('eea'), 'denied'), false);
+  assert.equal(shouldShowConsentBanner('', null), true);
 });
