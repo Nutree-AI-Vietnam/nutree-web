@@ -39,6 +39,9 @@ export const STORE_RATING = {
   readOn: '2026-12-02',
 } as const;
 
+/** Set to true to re-enable public quiz.nutreeai.com CTAs across the marketing site. */
+export const SHOW_QUIZ_CTA = false;
+
 /** English quiz entry is an explicit path. Vietnamese keeps the quiz root, which the quiz localizes itself. */
 export function quizEntryUrl(locale: 'vi' | 'en'): string {
   return locale === 'en' ? SITE_CONFIG.quizEnglishUrl : SITE_CONFIG.quizUrl;

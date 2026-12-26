@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle, GlobeHemisphereWest, Sparkle } from '@phosphor
 import { HeroScanShowcase } from '@/components/sections/HeroScanShowcase';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { cn } from '@/lib/cn';
-import { quizEntryUrl } from '@/lib/constants';
+import { quizEntryUrl, SHOW_QUIZ_CTA } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 
 export function HeroV2() {
@@ -51,29 +51,33 @@ export function HeroV2() {
               {t.hero.subheadline}
             </p>
 
-            {/* Primary CTA: quiz funnel */}
-            <div className="hero-fade-up" style={{ animationDelay: '500ms' }}>
-              <a
-                href={quizEntryUrl(locale)}
-                className="cta-primary group inline-flex h-[52px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary-forest px-8 text-base font-semibold text-white shadow-[0_18px_38px_-14px_rgba(26,71,57,0.6)] transition duration-200 hover:bg-primary-emerald hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none sm:w-auto"
-              >
-                <Sparkle size={18} weight="fill" className="text-energy-lime" />
-                <span>{t.hero.primaryCta}</span>
-                <ArrowRight
-                  size={18}
-                  weight="bold"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                />
-              </a>
-              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#5C5652]">
-                {t.hero.primaryCtaHint}
-              </p>
-            </div>
+            {/* Primary CTA: quiz funnel (hidden while SHOW_QUIZ_CTA is false) */}
+            {SHOW_QUIZ_CTA && (
+              <div className="hero-fade-up" style={{ animationDelay: '500ms' }}>
+                <a
+                  href={quizEntryUrl(locale)}
+                  className="cta-primary group inline-flex h-[52px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary-forest px-8 text-base font-semibold text-white shadow-[0_18px_38px_-14px_rgba(26,71,57,0.6)] transition duration-200 hover:bg-primary-emerald hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none sm:w-auto"
+                >
+                  <Sparkle size={18} weight="fill" className="text-energy-lime" />
+                  <span>{t.hero.primaryCta}</span>
+                  <ArrowRight
+                    size={18}
+                    weight="bold"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
+                </a>
+                <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#5C5652]">
+                  {t.hero.primaryCtaHint}
+                </p>
+              </div>
+            )}
 
-            {/* Quiet direct-install store route */}
-            <div className="hero-fade-up mt-5" style={{ animationDelay: '580ms' }}>
-              <p className="mb-2 text-xs font-medium text-[#6B655F]">{t.hero.orDownload}</p>
-              <StoreBadges size="sm" className="justify-start" placement="home_hero" />
+            {/* Direct-install store route */}
+            <div className={SHOW_QUIZ_CTA ? 'hero-fade-up mt-5' : 'hero-fade-up mt-2'} style={{ animationDelay: '540ms' }}>
+              {SHOW_QUIZ_CTA && (
+                <p className="mb-2 text-xs font-medium text-[#6B655F]">{t.hero.orDownload}</p>
+              )}
+              <StoreBadges size={SHOW_QUIZ_CTA ? 'sm' : 'md'} className="justify-start" placement="home_hero" />
             </div>
 
             {/* Quiet product scope anchors */}

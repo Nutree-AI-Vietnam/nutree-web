@@ -6,7 +6,7 @@ import { MacroBeakerCard, type MacroDaySnapshot } from '@/components/dart/MacroB
 import { WaveRibbonCard } from '@/components/dart/WaveRibbonCard';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { CALCULATOR_DOWNLOAD_CTA } from '@/lib/calculator-download-cta';
-import { quizEntryUrl } from '@/lib/constants';
+import { quizEntryUrl, SHOW_QUIZ_CTA } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 
 const CTA_SNAPSHOT: MacroDaySnapshot = {
@@ -56,10 +56,10 @@ export function FinalCTA({ storePlacement, storePrimary = false }: FinalCTAProps
               </h2>
 
               <p className="mb-8 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">
-                {storePrimary ? downloadCta.text : t.finalCta.subtext}
+                {storePrimary || !SHOW_QUIZ_CTA ? downloadCta.text : t.finalCta.subtext}
               </p>
 
-              {storePrimary ? (
+              {storePrimary || !SHOW_QUIZ_CTA ? (
                 <div>
                   <p className="mb-2.5 text-sm font-medium text-white/90">{downloadCta.button}</p>
                   <StoreBadges size="sm" className="justify-start" placement={storePlacement} />

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { BankTransferCheckout } from '@/components/sections/BankTransferCheckout';
 import { PricingCard } from '@/components/sections/PricingCard';
 import { WebFunnelCheckout } from '@/components/sections/WebFunnelCheckout';
-import { quizEntryUrl, SITE_CONFIG } from '@/lib/constants';
+import { quizEntryUrl, SHOW_QUIZ_CTA, SITE_CONFIG } from '@/lib/constants';
 import { useLocale } from '@/lib/locale-context';
 import { payPageContent } from '@/lib/pay-page-content';
 import { translations, type Locale } from '@/lib/translations';
@@ -94,13 +94,17 @@ export function MuaGoiPageClient({ serverLocale }: { serverLocale: Locale }) {
             )
           ) : (
             <div className="mx-auto mt-12 flex max-w-xl flex-col items-center gap-4 text-center">
-              <a
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary-forest px-6 text-base font-semibold text-white"
-                href={quizEntryUrl('en')}
-              >
-                {translations.en.hero.primaryCta}
-              </a>
-              <p className="text-base text-muted">{translations[displayLocale].hero.orDownload}</p>
+              {SHOW_QUIZ_CTA && (
+                <>
+                  <a
+                    className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary-forest px-6 text-base font-semibold text-white"
+                    href={quizEntryUrl('en')}
+                  >
+                    {translations.en.hero.primaryCta}
+                  </a>
+                  <p className="text-base text-muted">{translations[displayLocale].hero.orDownload}</p>
+                </>
+              )}
               <a
                 className="font-semibold text-primary-forest underline-offset-4 hover:underline"
                 href={SITE_CONFIG.stores.appStore}
