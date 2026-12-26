@@ -19,6 +19,24 @@ const TERMS_AGE_EN =
 const TERMS_AGE_VI =
   'Bạn phải từ đủ 16 tuổi trở lên để sử dụng Nutree. Nutree không cho phép người dưới 16 tuổi tạo tài khoản hoặc sử dụng Ứng dụng.';
 
+test('privacy international section covers regional notices and drops the 12-to-16 consent flow', () => {
+  const privacyEn = privacyContent.en.sections.flatMap((section) => section.body ?? []).join('\n');
+  const privacyVi = privacyContent.vi.sections.flatMap((section) => section.body ?? []).join('\n');
+  const termsEn = termsContent.en.sections.flatMap((section) => section.body ?? []).join('\n');
+  const termsVi = termsContent.vi.sections.flatMap((section) => section.body ?? []).join('\n');
+  assert.match(privacyEn, /UK GDPR/);
+  assert.match(privacyEn, /Standard Contractual Clauses/);
+  assert.match(privacyEn, /Singapore PDPA/);
+  assert.ok(privacyContent.en.sections.some((section) => section.title === 'United States consumer health data'));
+  assert.match(privacyVi, /UK GDPR/);
+  assert.match(privacyVi, /Standard Contractual Clauses/);
+  assert.match(privacyVi, /PDPA Singapore/);
+  assert.ok(privacyContent.vi.sections.some((section) => section.title === 'Dữ liệu sức khỏe người tiêu dùng tại Hoa Kỳ'));
+  for (const text of [privacyEn, privacyVi, termsEn, termsVi]) {
+    assert.equal(/12 to under 16|12 đến dưới 16|aged 12 and older|từ đủ 12 tuổi/.test(text), false);
+  }
+});
+
 test('age and parent-consent sentences stay exact', () => {
   const privacyEn = privacyContent.en.sections.flatMap((section) => section.body ?? []).join('\n');
   const privacyVi = privacyContent.vi.sections.flatMap((section) => section.body ?? []).join('\n');
