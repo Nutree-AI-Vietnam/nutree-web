@@ -39,6 +39,7 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   // The twelve page families that exist in all seven languages: /en/terms, /en/faq, /en/why, …
   if (pageFamilyFromPath(pathname)?.language === 'en') return 'en';
   if (pathname === '/en/blog' || pathname.startsWith('/en/blog/')) return 'en';
+  if (pathname === '/en/calories' || pathname.startsWith('/en/calories/')) return 'en';
   if (pathname === CALORIE_SCANNER_PATH.en) return 'en';
   if (calculatorFromPath(pathname)?.language === 'en') return 'en';
   if (toolsIndexFromPath(pathname) === 'en') return 'en';
@@ -58,6 +59,7 @@ export function getRouteLocale(pathname: string | null): Locale | undefined {
   if (pathname === '/thuc-don-giam-can' || pathname.startsWith('/thuc-don-giam-can/')) return 'vi';
   if (pathname === '/bang-calo-mon-viet') return 'vi';
   if (pathname === '/ngan-sach-calo-tuan' || pathname === '/bao-cao-an-uong-2026') return 'vi';
+  if (pathname === '/calo' || pathname.startsWith('/calo/')) return 'vi';
   if (pathname.startsWith(`${EMAIL_QUIZ_BASE_PATH}/`)) return 'vi';
   if (calculatorFromPath(pathname)?.language === 'vi') return 'vi';
   if (toolsIndexFromPath(pathname) === 'vi') return 'vi';
@@ -77,6 +79,7 @@ const LANGUAGE_PAIRS: Array<readonly [string, string]> = [
   ['/complaints', '/en/complaints'],
   ['/faq', '/en/faq'],
   ['/blog', '/en/blog'],
+  ['/calo', '/en/calories'],
   ['/delete-account', '/en/delete-account'],
   ['/why', '/en/why'],
   ['/research', '/en/research'],

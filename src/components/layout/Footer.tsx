@@ -217,7 +217,36 @@ export function Footer() {
                       Báo cáo ăn uống 2026
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/calo" className={linkClass}>
+                      Tra cứu calo thực phẩm (50+ món)
+                    </Link>
+                  </li>
                 </>
+              ) : language === 'en' ? (
+                <li>
+                  <Link href="/en/calories" className={linkClass}>
+                    Food Calorie Database
+                  </Link>
+                </li>
+              ) : language === 'ja' ? (
+                <li>
+                  <Link href="/ja/calories" className={linkClass}>
+                    食品カロリー一覧
+                  </Link>
+                </li>
+              ) : language === 'ko' ? (
+                <li>
+                  <Link href="/ko/calories" className={linkClass}>
+                    음식 칼로리 데이터베이스
+                  </Link>
+                </li>
+              ) : language === 'es' ? (
+                <li>
+                  <Link href="/es/calories" className={linkClass}>
+                    Tabla de calorías de alimentos
+                  </Link>
+                </li>
               ) : null}
             </ul>
           </div>
