@@ -34,6 +34,7 @@ const ALL_APP_LANGUAGES = [
   'ru',
   'km',
   'my',
+  'lo',
   'ar',
 ] as const;
 

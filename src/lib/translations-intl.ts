@@ -47,7 +47,7 @@ const es: HomeOverrides = {
     primaryCta: 'Crear mi plan',
     primaryCtaHint: 'Responde unas preguntas y recibe un plan hecho para tu cuerpo y tu objetivo.',
     orDownload: 'o descarga la app',
-    trustBadges: { personalizedPlan: 'Planes Premium personalizados', languages: '16 idiomas' },
+    trustBadges: { personalizedPlan: 'Planes Premium personalizados', languages: '17 idiomas' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -89,7 +89,7 @@ const es: HomeOverrides = {
       { id: 'edit', title: 'Objetivos basados en la ciencia', description: 'Definición, volumen o recomposición: macros según tu peso (g/kg) y un TDEE personalizado para tu cuerpo.' },
       {
         id: 'languages',
-        title: '16 idiomas',
+        title: '17 idiomas',
         description:
           'Usa Nutree en inglés, vietnamita, español, francés, alemán, japonés, chino simplificado, chino tradicional, coreano, tailandés, indonesio, malayo, ruso, jemer, birmano o árabe, con tema claro u oscuro y unidades métricas o imperiales.',
       },
@@ -439,7 +439,7 @@ const ja: HomeOverrides = {
     primaryCta: 'プランを作成する',
     primaryCtaHint: 'いくつかの質問に答えるだけで、体と目標に合わせたプランが届きます。',
     orDownload: 'またはアプリを入手',
-    trustBadges: { personalizedPlan: 'あなた専用のPremiumプラン', languages: '16言語対応' },
+    trustBadges: { personalizedPlan: 'あなた専用のPremiumプラン', languages: '17言語対応' },
   },
   socialProof: {
     appStore: 'App Store',
@@ -480,7 +480,7 @@ const ja: HomeOverrides = {
       { id: 'edit', title: '科学に基づく目標設定', description: '減量・増量・リコンプ。体重あたり（g/kg）のPFCと、あなたの体に合わせたTDEEで設定します。' },
       {
         id: 'languages',
-        title: '16言語対応',
+        title: '17言語対応',
         description: '英語、ベトナム語、スペイン語、フランス語、ドイツ語、日本語、簡体字中国語、繁体字中国語、韓国語、タイ語、インドネシア語、マレー語、ロシア語、クメール語、ミャンマー語、アラビア語で使えます。ダーク／ライトテーマ、メートル法／ヤード・ポンド法にも対応。',
       },
     ],

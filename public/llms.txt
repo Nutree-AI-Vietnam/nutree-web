@@ -1,6 +1,6 @@
 # Nutree
 
-> Nutree is a global AI nutrition assistant for iOS and Android. It logs meals from a photo, a barcode, voice or a sentence across global cuisines in 16 languages, tracks calories, macros and micronutrients, suggests meals, and adjusts daily targets from a weekly calorie budget. The site defaults to English (https://nutreeai.com/en) and supports 16 languages worldwide.
+> Nutree is a global AI nutrition assistant for iOS and Android. It logs meals from a photo, a barcode, voice or a sentence across global cuisines in 17 languages, tracks calories, macros and micronutrients, suggests meals, and adjusts daily targets from a weekly calorie budget. The site defaults to English (https://nutreeai.com/en) and supports 16 web languages worldwide.
 
 Calorie and macro figures in the app are AI estimates, not medical advice.
 

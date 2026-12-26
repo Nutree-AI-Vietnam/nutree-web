@@ -62,7 +62,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Nutree có nhận diện được món ăn Việt Nam và đồng bộ Apple Health không?',
         answer:
-          'Có. Nutree nhận diện tốt các món ăn quen thuộc như phở, bún bò, cơm tấm, bánh mì cùng nhiều món quốc tế trên 16 ngôn ngữ, đồng thời đồng bộ vận động và số bước chân với Apple Health và Health Connect.',
+          'Có. Nutree nhận diện đa dạng các món ăn từ khắp nơi trên thế giới trên 17 ngôn ngữ, đồng thời đồng bộ vận động và số bước chân với Apple Health và Health Connect.',
       },
     ],
   },
@@ -91,7 +91,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Does Nutree support international cuisines and Apple Health or Health Connect?',
         answer:
-          'Yes. Nutree recognizes everyday home cooking, Vietnamese dishes, and international meals across 16 languages, and syncs steps and workout activity with Apple Health and Android Health Connect.',
+          'Yes. Nutree recognizes everyday home cooking and international cuisines across 17 languages, and syncs steps and workout activity with Apple Health and Android Health Connect.',
       },
     ],
   },
@@ -120,7 +120,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: '¿Reconoce platos locales y se sincroniza con Apple Health o Health Connect?',
         answer:
-          'Sí. Nutree trabaja en 16 idiomas con cocina cotidiana e internacional, y sincroniza actividad y pasos con Apple Health y Health Connect.',
+          'Sí. Nutree trabaja en 17 idiomas con cocina cotidiana e internacional, y sincroniza actividad y pasos con Apple Health y Health Connect.',
       },
     ],
   },
@@ -207,7 +207,7 @@ export const HOME_FAQ_CONTENT: Record<HomeLanguage, HomeFaqLocaleContent> = {
       {
         question: 'Apple HealthやHealth Connectとの連携はできますか？',
         answer:
-          'はい。16言語と幅広い日常食に対応し、歩数やワークアウト消費カロリーをApple HealthおよびHealth Connectと同期できます。',
+          'はい。17言語と幅広い日常食・世界の料理に対応し、歩数やワークアウト消費カロリーをApple HealthおよびHealth Connectと同期できます。',
       },
     ],
   },
