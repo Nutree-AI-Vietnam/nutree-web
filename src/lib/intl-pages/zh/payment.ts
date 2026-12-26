@@ -10,7 +10,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. 保留所有权利。',
   links: { privacy: '隐私政策', terms: '服务条款' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -22,10 +22,10 @@ export const payment: LegalPageContent = {
     {
       title: '付款方式',
       body: [
-        'Apple 应用内购买：您使用 Apple 账户上的付款方式付款。Apple 会在您确认之前显示金额。',
-        'Google Play 应用内购买：您使用 Google Play 账户上的付款方式付款。Google Play 会在您确认之前显示金额。',
-        'Paddle 网页结账：Paddle 是商户记录方，并在其结账页面中显示金额。Nutree 不对该结账另行作出退款承诺。请参阅 [Paddle 买家条款](https://www.paddle.com/legal/buyer-terms)。这并不放弃适用法律不允许放弃的消费者权利。',
-        'VietQR：您转入结账时显示的一次性金额。它不会自动续订。',
+        'Apple 应用内购买：您使用 Apple 账户上的付款方式付款。Apple 会在您确认之前显示金额。支持购买后 14 天内退款。由 Apple 按其自身流程决定退款。',
+        'Google Play 应用内购买：您使用 Google Play 账户上的付款方式付款。Google Play 会在您确认之前显示金额。支持购买后 14 天内退款。',
+        'Paddle 网页结账：Paddle 是商户记录方，并在其结账页面中显示金额。支持网页结账购买后 14 天内退款。请参阅 [Paddle 买家条款](https://www.paddle.com/legal/buyer-terms) 和 [取消与退款政策](/zh/cancellation)。这并不放弃适用法律不允许放弃的消费者权利。',
+        'VietQR：您转入结账时显示的一次性金额。它不会自动续订。支持 VietQR 购买后 14 天内退款。',
         `${LEGAL_COMPANY.tradeName} 不会在本网站上存储完整的银行卡号。`,
       ],
     },

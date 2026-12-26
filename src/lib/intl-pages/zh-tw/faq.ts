@@ -94,7 +94,7 @@ export const faq: TranslationStrings['faq'] = {
       items: [
         {
           question: 'Nutree 有免費方案嗎？',
-          answer: 'Nutree 以個人化 Premium 方案提供。你的價格和計費條款會在你訂閱前顯示。',
+          answer: '沒有。Nutree 沒有免費方案。Nutree 以個人化 Premium 方案提供。你的價格和計費條款會在你訂閱前顯示。',
         },
         {
           question: '個人化方案包含什麼？',
@@ -113,7 +113,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: '如何申請退款？',
           answer:
-            'App Store 的退款申請由 Apple 在 reportaproblem.apple.com 審核。Google Play 扣款後 48 小時內，請在 Google Play 申請退款，由 Google 決定。超過 48 小時後，請聯絡 Nutree，我們會逐一審核每項申請。取消 Google Play 訂閱會停止續訂，但不會退還已經發生的扣款。對於 Paddle 網頁結帳，Nutree 不另外公布自己的退款承諾。Paddle 是記錄商家（merchant of record），買方條款請見 https://www.paddle.com/legal/buyer-terms 。此引用並不放棄法律不允許放棄的消費者權利。VietQR 不會自動續訂，本回答也不為其增加 Nutree 的退款承諾。協助：https://m.me/1019820571221637 或 support@nutreeai.com 。已公布的步驟：nutreeai.com/zh-tw/cancellation 。',
+            'Nutree 支援購買後 14 天內退款。範圍包括 VietQR 與網頁購買、Google Play 以及 App Store。對於 App Store 購買，由 Apple 依其自身流程在 reportaproblem.apple.com 決定退款。對於 Google Play，請在 Google Play 申請退款；扣款後 48 小時內由 Google 審核這些申請。超過 48 小時後，請聯絡 Nutree。取消 Google Play 訂閱會停止續訂，但不會僅因此退還已經發生的扣款。Paddle 是網頁結帳的記錄商家，買方條款見 https://www.paddle.com/legal/buyer-terms。該引用並不放棄法律不允許放棄的消費者權利。VietQR 不會自動續訂。協助：https://m.me/1019820571221637 或 support@nutreeai.com。已公布步驟：nutreeai.com/zh-tw/cancellation。',
         },
         {
           question: '如何在新裝置上恢復購買？',
@@ -127,7 +127,7 @@ export const faq: TranslationStrings['faq'] = {
       items: [
         {
           question: '我的飲食資料是私密的嗎？',
-          answer: '是的。你的資料安全地儲存在我們的雲端伺服器上，絕不會與第三方分享。',
+          answer: '是的。你的資料安全地儲存在我們的雲端伺服器上。Nutree 不出售個人資料。資料只會與營運 Nutree 所需的服務供應商分享，詳見隱私權政策：https://nutreeai.com/zh-tw/privacy。',
         },
         {
           question: '你們會儲存我的餐點照片嗎？',

@@ -11,7 +11,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. All rights reserved.',
   links: { privacy: 'プライバシーポリシー', terms: '利用規約' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -23,10 +23,10 @@ export const payment: LegalPageContent = {
     {
       title: '支払方法',
       body: [
-        'Appleのアプリ内課金：Appleアカウントに登録された支払方法でお支払いいただきます。金額は、お客様が確認する前にAppleが表示します。',
-        'Google Playのアプリ内課金：Google Playアカウントに登録された支払方法でお支払いいただきます。金額は、お客様が確認する前にGoogle Playが表示します。',
-        'Paddleのウェブ決済：PaddleはMerchant of Recordであり、決済画面で金額を表示します。Nutreeは、この決済について独自の返金の約束を公表していません。[Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms)をご覧ください。これは、適用法令により放棄が認められない消費者の権利を放棄するものではありません。',
-        'VietQR：決済時に表示される1回限りの金額を振り込みます。自動更新されません。',
+        'Appleのアプリ内課金：Appleアカウントに登録された支払方法でお支払いいただきます。金額は、お客様が確認する前にAppleが表示します。購入から14日以内の返金に対応しています。Appleが独自の手続により返金を判断します。',
+        'Google Playのアプリ内課金：Google Playアカウントに登録された支払方法でお支払いいただきます。金額は、お客様が確認する前にGoogle Playが表示します。購入から14日以内の返金に対応しています。',
+        'Paddleのウェブ決済：PaddleはMerchant of Recordであり、決済画面で金額を表示します。ウェブ決済での購入から14日以内の返金に対応しています。[Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms)および[解約および返金ポリシー](/ja/cancellation)をご覧ください。これは、適用法令により放棄が認められない消費者の権利を放棄するものではありません。',
+        'VietQR：決済時に表示される1回限りの金額を振り込みます。自動更新されません。VietQRでの購入から14日以内の返金に対応しています。',
         `${LEGAL_COMPANY.tradeName}は、本ウェブサイト上でカード番号の全桁を保存しません。`,
       ],
     },

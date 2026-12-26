@@ -83,7 +83,7 @@ export const pricing: LegalPageContent = {
     {
       title: '効力発生と更新',
       body: [
-        `本ポリシーは、${LEGAL_COMPANY.tradeName}が提供するNutree製品について、${LEGAL_COMPANY.effectiveDate}に、バージョン${LEGAL_COMPANY.version}として効力を生じます。`,
+        `本ポリシーは、${LEGAL_COMPANY.tradeName}が提供するNutree製品について、${LEGAL_COMPANY.effectiveDate}に、バージョン1.1として効力を生じます。`,
         '当社は、本ポリシーを公式ウェブサイトまたはアプリ内（あるいはその両方）で公表します。重要な変更については、法令により直ちに効力を生じさせる必要がある場合を除き、変更が適用される前に、効力発生日を更新し、適切な方法でお客様にお知らせします。',
         '価格の提示方法または請求条件に重要な変更がある場合、当社は、必要に応じて、本ポリシーおよびアプリ内の購入画面を更新します。',
       ],

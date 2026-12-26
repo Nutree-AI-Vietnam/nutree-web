@@ -59,7 +59,7 @@ export const complaints: LegalPageContent = {
     {
       title: 'Ergebnisse und Eskalation',
       body: [
-        'Zu den Ergebnissen können Hinweise, Fehlerbehebungen, Hilfe bei Zugangsberechtigungen oder eine schriftliche Antwort gehören. Apple prüft Erstattungsanträge für den App Store. Google Play prüft Erstattungsanträge, die innerhalb von 48 Stunden nach einer Belastung gestellt werden. Danach prüft Nutree sie. Nutree veröffentlicht für Paddle kein eigenes Erstattungsversprechen; siehe die Paddle-Käuferbedingungen. Diese Seite fügt für VietQR kein Erstattungsversprechen von Nutree hinzu.',
+        'Ergebnisse können Hinweise, Fehlerbehebungen, Hilfe beim Zugang oder eine schriftliche Antwort umfassen. Nutree unterstützt eine Erstattung innerhalb von 14 Tagen nach dem Kauf für VietQR- und Webkäufe, Google Play und den App Store. Bei App-Store-Käufen entscheidet Apple über die Erstattung nach seinem eigenen Verfahren. Google Play prüft Erstattungsanträge, die innerhalb von 48 Stunden nach einer Belastung gestellt werden. Danach prüft Nutree sie. Siehe die Kündigungs- und Erstattungsrichtlinie.',
         'Sie können mit neuen Nachweisen eine erneute Prüfung beantragen. Sie können sich außerdem nach vietnamesischem Recht an Verbraucherbehörden oder Gerichte wenden. Unverzichtbare Verbraucherrechte werden durch diese Richtlinie nicht eingeschränkt.',
       ],
     },

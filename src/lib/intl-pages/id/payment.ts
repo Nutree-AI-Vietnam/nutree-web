@@ -11,7 +11,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. Hak cipta dilindungi undang-undang.',
   links: { privacy: 'Kebijakan Privasi', terms: 'Ketentuan Layanan' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -23,10 +23,10 @@ export const payment: LegalPageContent = {
     {
       title: 'Metode pembayaran',
       body: [
-        'Pembelian dalam aplikasi Apple: Anda membayar dengan metode pembayaran di akun Apple. Apple menampilkan jumlahnya sebelum Anda mengonfirmasi.',
-        'Pembelian dalam aplikasi Google Play: Anda membayar dengan metode pembayaran di akun Google Play. Google Play menampilkan jumlahnya sebelum Anda mengonfirmasi.',
-        'Checkout web Paddle: Paddle adalah merchant of record dan menampilkan jumlahnya di halaman checkout-nya. Nutree tidak memublikasikan janji pengembalian dana sendiri untuk checkout tersebut. Lihat [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms). Hal ini tidak menghapus hak konsumen yang menurut hukum yang berlaku tidak boleh dihapuskan.',
-        'VietQR: Anda mentransfer jumlah satu kali yang ditampilkan saat checkout. Pembayaran ini tidak diperpanjang secara otomatis.',
+        'Pembelian dalam aplikasi Apple: Anda membayar dengan metode pembayaran di akun Apple. Apple menampilkan jumlahnya sebelum Anda mengonfirmasi. Pengembalian dana dalam 14 hari didukung. Apple memutuskan pengembalian dana menurut prosesnya sendiri.',
+        'Pembelian dalam aplikasi Google Play: Anda membayar dengan metode pembayaran di akun Google Play. Google Play menampilkan jumlahnya sebelum Anda mengonfirmasi. Pengembalian dana dalam 14 hari didukung.',
+        'Checkout web Paddle: Paddle adalah merchant of record dan menampilkan jumlah di checkout-nya. Pengembalian dana dalam 14 hari sejak pembelian checkout web didukung. Lihat [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) dan [Kebijakan Pembatalan dan Pengembalian Dana](/id/cancellation). Ini tidak melepaskan hak konsumen yang tidak boleh dilepaskan menurut hukum yang berlaku.',
+        'VietQR: Anda mentransfer jumlah satu kali yang ditampilkan saat checkout. Pembayaran ini tidak diperpanjang secara otomatis. Pengembalian dana dalam 14 hari sejak pembelian VietQR didukung.',
         `${LEGAL_COMPANY.tradeName} tidak menyimpan nomor kartu lengkap di situs web ini.`,
       ],
     },

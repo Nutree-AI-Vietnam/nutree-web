@@ -11,7 +11,7 @@ export const privacy: LegalPageContent = {
   links: { privacy: 'Kebijakan Privasi', terms: 'Ketentuan Layanan' },
   tableHeaders: ['Penerima', 'Tujuan', 'Data yang Terlibat'],
   effectiveDate: '13 Juli 2026',
-  updatedDate: '13 Juli 2026',
+  updatedDate: '26 Desember 2026',
   version: '3.0',
   sections: [
     {
@@ -94,9 +94,9 @@ export const privacy: LegalPageContent = {
     {
       title: 'Privasi Anak',
       body: [
-        'Nutree ditujukan untuk pengguna berusia 12 tahun ke atas. Menurut hukum Vietnam, orang yang berusia di bawah 16 tahun adalah anak. Sebelum mengaktifkan akun untuk pengguna berusia 12 hingga di bawah 16 tahun, atau memproses data kesehatan, nutrisi, foto makanan, atau data pribadi terkait milik pengguna tersebut, Nutree mewajibkan persetujuan yang dapat diverifikasi dari orang tua atau wali sah dan memperoleh persetujuan anak yang sesuai dengan usianya jika diperlukan.',
-        'Nutree mencatat siapa yang memberikan persetujuan, kapan persetujuan diberikan, isi dan versi kebijakan yang disetujui, cakupan yang berlaku, dan metode verifikasi. Orang tua atau wali sah dapat meminta akses, koreksi, ekspor, pembatasan, atau penghapusan data anak; menarik persetujuan; atau meminta penutupan akun melalui Aplikasi atau di privacy@nutreeai.com.',
-        'Hingga proses persetujuan selesai, Nutree hanya memproses informasi minimum yang diperlukan untuk menentukan kelompok usia pengguna dan menghubungi orang tua atau wali sah. Nutree tidak mengizinkan unggahan foto makanan, pembuatan profil kesehatan, atau session replay untuk akun yang belum menyelesaikan proses ini.',
+        'Nutree ditujukan untuk pengguna berusia 16 tahun ke atas. Nutree tidak mengizinkan pengguna di bawah 16 tahun membuat akun atau menggunakan Aplikasi. Menurut hukum Vietnam, orang yang berusia di bawah 16 tahun adalah anak.',
+        'Orang tua atau wali sah dapat meminta akses, koreksi, ekspor, pembatasan, atau penghapusan data anak di bawah umur; menarik persetujuan; atau meminta penutupan akun melalui Aplikasi atau di privacy@nutreeai.com.',
+        'Jika Nutree mengetahui bahwa pihaknya telah mengumpulkan data dari pengguna di bawah 16 tahun, Nutree akan membatasi atau menghentikan pemrosesan dan menghapus data sesuai hukum yang berlaku.',
         'Untuk pengguna di luar Vietnam, Nutree menerapkan batas usia dan persyaratan persetujuan orang tua setempat. Jika Nutree mengetahui bahwa pihaknya telah mengumpulkan data dari pengguna yang tidak memenuhi syarat tanpa izin yang diperlukan, Nutree akan membatasi atau menghentikan pemrosesan dan menghapus data tersebut sebagaimana diwajibkan oleh hukum yang berlaku.',
       ],
     },
@@ -128,8 +128,20 @@ export const privacy: LegalPageContent = {
       title: 'Pengguna Internasional dan Transfer Data',
       body: [
         'Nutree dioperasikan oleh NUTREE AI VIETNAM JOINT STOCK COMPANY. Data dapat diproses di Vietnam dan di wilayah lain tempat penyedia cloud, AI, analitik, pembayaran, dukungan, atau infrastruktur kami beroperasi.',
-        'Untuk pengguna di luar Vietnam, Nutree menerapkan persyaratan privasi dan persetujuan anak setempat jika diwajibkan. Pengguna di UE/EEA mungkin memiliki hak berdasarkan GDPR, dan pengguna anak di Amerika Serikat mungkin memerlukan persetujuan orang tua yang dapat diverifikasi berdasarkan COPPA jika berlaku.',
-        'Jika pengamanan lintas batas, subpemroses, atau pemberitahuan setempat diwajibkan, Nutree akan memelihara dokumentasi dan pengungkapan yang sesuai.',
+        'Jika Anda berada di UE/EEA atau Inggris Raya, GDPR atau UK GDPR berlaku. Nutree memproses data pribadi berdasarkan dasar hukum berikut, sebagaimana dijelaskan dalam Kebijakan ini: pelaksanaan kontrak untuk menyediakan layanan dan langganan; persetujuan, jika Kebijakan ini memintanya; kepentingan sah untuk keamanan dan operasional produk jika diizinkan hukum; dan kewajiban hukum. Data kesehatan, nutrisi, dan data terkait adalah data kategori khusus dan diproses berdasarkan persetujuan eksplisit Anda, yang dapat Anda tarik. Anda dapat meminta akses, perbaikan, penghapusan, pembatasan, portabilitas, atau keberatan, dan Anda dapat menarik persetujuan. Anda juga dapat mengajukan keluhan kepada otoritas pengawas setempat. Transfer data pribadi ke luar EEA atau Inggris Raya mengandalkan jaminan yang sesuai seperti Klausul Kontrak Standar.',
+        'Usia seseorang dapat menyetujui layanan digital berbeda menurut negara dan biasanya antara 13 dan 16 tahun. Jika hukum setempat mewajibkan persetujuan orang tua di bawah usia itu, persetujuan tersebut diperlukan. Usia minimum Nutree untuk membuat akun atau menggunakan Aplikasi adalah 16 tahun.',
+        'Jika Anda berada di negara lain, termasuk Singapura, Thailand, Australia, Kanada, Jepang, Korea, atau Brasil, Anda mungkin memiliki hak berdasarkan hukum setempat, termasuk PDPA Singapura, PDPA Thailand, LGPD, atau aturan serupa. Anda dapat menggunakan hak tersebut melalui Aplikasi atau dengan mengirim email ke privacy@nutreeai.com.',
+        'Pengguna anak di Amerika Serikat mungkin memerlukan persetujuan orang tua yang dapat diverifikasi berdasarkan COPPA jika berlaku. Jika diperlukan jaminan lintas batas, subprosesor, atau pemberitahuan setempat, Nutree akan menyimpan dokumentasi dan pengungkapan yang sesuai.',
+      ],
+    },
+    {
+      title: 'Data kesehatan konsumen di Amerika Serikat',
+      body: [
+        'Bagian ini berlaku bagi pengguna di Amerika Serikat, termasuk berdasarkan Undang-Undang My Health My Data Washington serta undang-undang data kesehatan konsumen serupa di Nevada, Connecticut, dan negara bagian lain.',
+        'Data terkait kesehatan yang dikumpulkan Nutree mencakup catatan makanan, foto makanan, berat badan dan ukuran tubuh lainnya, tingkat aktivitas, tujuan kesehatan atau nutrisi, preferensi dan pantangan makanan, riwayat nutrisi, data kemajuan, serta informasi kesehatan yang Anda masukkan, termasuk data Apple Health atau platform serupa yang Anda izinkan.',
+        'Nutree menggunakan data ini untuk menyediakan analisis makanan, pencatatan makanan, perkiraan nutrisi, pelacakan kemajuan, saran makanan yang dipersonalisasi, operasional akun dan langganan, dukungan, keamanan, dan kepatuhan hukum, sebagaimana dijelaskan dalam Kebijakan ini.',
+        'Nutree hanya membagikan data ini kepada kategori penyedia layanan yang tercantum di Layanan Pihak Ketiga: autentikasi, analisis makanan AI, penyimpanan gambar, pemroses langganan dan pembayaran, analitik produk, pemantauan kesalahan, API kesehatan platform yang Anda izinkan, serta penyedia makanan, terjemahan, backend, cloud, dan basis data. Pembagian dibatasi pada yang diperlukan untuk menjalankan Nutree. Nutree tidak menjual data kesehatan konsumen atau data pribadi lainnya.',
+        'Anda dapat meminta akses atau penghapusan data ini, atau menarik persetujuan, melalui Aplikasi, dengan mengirim email ke privacy@nutreeai.com, atau dengan mengikuti langkah penghapusan akun di https://nutreeai.com/id/delete-account.',
       ],
     },
     {

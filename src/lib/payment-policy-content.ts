@@ -5,12 +5,12 @@ import { LEGAL_COMPANY } from './legal-company';
 const dates = {
   en: {
     effectiveDate: LEGAL_COMPANY.effectiveDate,
-    updatedDate: '28/11/2026',
+    updatedDate: '26/12/2026',
     version: '1.1',
   },
   vi: {
     effectiveDate: LEGAL_COMPANY.effectiveDate,
-    updatedDate: '28/11/2026',
+    updatedDate: '26/12/2026',
     version: '1.1',
   },
 };
@@ -36,10 +36,10 @@ export const paymentPolicyContent: Record<Locale, LegalPageContent> = {
       {
         title: 'Payment method',
         body: [
-          'Apple in-app purchase: you pay with the payment method on the Apple account. Apple shows the amount before you confirm.',
-          'Google Play in-app purchase: you pay with the payment method on the Google Play account. Google Play shows the amount before you confirm.',
-          'Paddle web checkout: Paddle is the merchant of record and shows the amount in its checkout. Nutree does not publish its own refund promise for that checkout. See the [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms). This does not waive a consumer right that applicable law does not allow to be waived.',
-          'VietQR: you transfer the one-time amount shown at checkout. It does not renew automatically.',
+          'Apple in-app purchase: you pay with the payment method on the Apple account. Apple shows the amount before you confirm. A refund within 14 days is supported. Apple decides the refund under its own process.',
+          'Google Play in-app purchase: you pay with the payment method on the Google Play account. Google Play shows the amount before you confirm. A refund within 14 days is supported.',
+          'Paddle web checkout: Paddle is the merchant of record and shows the amount in its checkout. A refund within 14 days of a web checkout purchase is supported. See the [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) and the [Cancellation & Refund policy](/cancellation). This does not waive a consumer right that applicable law does not allow to be waived.',
+          'VietQR: you transfer the one-time amount shown at checkout. It does not renew automatically. A refund within 14 days of a VietQR purchase is supported.',
           `${LEGAL_COMPANY.tradeName} does not store full card numbers on this website.`,
         ],
       },
@@ -99,10 +99,10 @@ export const paymentPolicyContent: Record<Locale, LegalPageContent> = {
       {
         title: 'Phương thức thanh toán',
         body: [
-          'Mua trong ứng dụng Apple: thanh toán bằng phương thức của Tài khoản Apple. Apple hiển thị số tiền trước khi bạn xác nhận.',
-          'Mua trong ứng dụng Google Play: thanh toán bằng phương thức của tài khoản Google Play. Google Play hiển thị số tiền trước khi bạn xác nhận.',
-          'Thanh toán web Paddle: Paddle là đơn vị bán hàng (merchant of record) và hiển thị số tiền trong bước thanh toán của Paddle. Nutree không công bố cam kết hoàn tiền riêng cho bước đó. Xem [Điều khoản người mua của Paddle](https://www.paddle.com/legal/buyer-terms). Nội dung này không từ bỏ quyền người tiêu dùng mà pháp luật áp dụng không cho phép từ bỏ.',
-          'VietQR: bạn chuyển số tiền một lần được hiển thị lúc thanh toán. Giao dịch không tự động gia hạn.',
+          'Mua trong ứng dụng Apple: thanh toán bằng phương thức của Tài khoản Apple. Apple hiển thị số tiền trước khi bạn xác nhận. Nutree hỗ trợ hoàn tiền trong vòng 14 ngày. Apple quyết định việc hoàn tiền theo quy trình riêng của Apple.',
+          'Mua trong ứng dụng Google Play: thanh toán bằng phương thức của tài khoản Google Play. Google Play hiển thị số tiền trước khi bạn xác nhận. Nutree hỗ trợ hoàn tiền trong vòng 14 ngày.',
+          'Thanh toán web Paddle: Paddle là đơn vị bán hàng (merchant of record) và hiển thị số tiền trong bước thanh toán của Paddle. Nutree hỗ trợ hoàn tiền trong vòng 14 ngày kể từ giao dịch thanh toán web. Xem [Điều khoản người mua của Paddle](https://www.paddle.com/legal/buyer-terms) và [Chính sách hủy & hoàn tiền](/cancellation). Nội dung này không từ bỏ quyền người tiêu dùng mà pháp luật áp dụng không cho phép từ bỏ.',
+          'VietQR: bạn chuyển số tiền một lần được hiển thị lúc thanh toán. Giao dịch không tự động gia hạn. Nutree hỗ trợ hoàn tiền trong vòng 14 ngày kể từ giao dịch VietQR.',
           `${LEGAL_COMPANY.tradeName} không lưu toàn bộ số thẻ trên website này.`,
         ],
       },

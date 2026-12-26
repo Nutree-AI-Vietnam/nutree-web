@@ -11,7 +11,7 @@ export const cancellation: LegalPageContent = {
   copyright: 'Nutree. រក្សាសិទ្ធិគ្រប់យ៉ាង។',
   links: { privacy: 'គោលការណ៍ឯកជនភាព', terms: 'លក្ខខណ្ឌប្រើប្រាស់សេវាកម្ម' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.2',
   sections: [
     {
@@ -19,7 +19,7 @@ export const cancellation: LegalPageContent = {
       body: [
         `Nutree លក់តាមរយៈបណ្តាញចំនួនបួន៖ ការទិញក្នុងកម្មវិធីរបស់ Apple ការទិញក្នុងកម្មវិធីរបស់ Google Play ការទូទាត់លើគេហទំព័ររបស់ Paddle និងការផ្ទេរប្រាក់តាមធនាគារ VietQR តែម្តង។ អ្នកផ្តល់សេវា៖ ${LEGAL_COMPANY.legalNameEn}។ អាសយដ្ឋាន៖ ${LEGAL_COMPANY.addressEn}។ ជំនួយផ្នែកបោះបង់៖ Facebook Messenger ឬ ${LEGAL_COMPANY.email}។`,
         'ការទិញតាម Apple, Google Play និង Paddle អាចបន្តរហូតដល់ត្រូវបានបោះបង់នៅក្នុងបណ្តាញនោះ។ VietQR គឺតែម្តង ហើយមិនបន្តដោយស្វ័យប្រវត្តិទេ។',
-        'Nutree មិនផ្សព្វផ្សាយការសន្យាសងប្រាក់វិញផ្ទាល់ខ្លួនសម្រាប់ការទូទាត់ Paddle ទេ។ Paddle គឺជាអ្នកលក់ផ្លូវការ (merchant of record)។ សូមមើល [លក្ខខណ្ឌអ្នកទិញរបស់ Paddle](https://www.paddle.com/legal/buyer-terms)។ ការនេះមិនលះបង់សិទ្ធិអ្នកប្រើប្រាស់ដែលច្បាប់ជាធរមានមិនអនុញ្ញាតឱ្យលះបង់នោះទេ។',
+        'Nutree គាំទ្រការសងប្រាក់វិញក្នុងរយៈពេល 14 ថ្ងៃបន្ទាប់ពីការទិញ។ វិសាលភាពរួមមានការទិញ VietQR និងតាមគេហទំព័រ Google Play និង App Store។ សម្រាប់ការទិញ App Store Apple សម្រេចការសងប្រាក់វិញតាមដំណើរការផ្ទាល់ខ្លួន។ Paddle គឺជា merchant of record សម្រាប់ការទូទាត់តាមគេហទំព័រ។ សូមមើល [លក្ខខណ្ឌអ្នកទិញរបស់ Paddle](https://www.paddle.com/legal/buyer-terms)។ នេះមិនបោះបង់សិទ្ធិអ្នកប្រើប្រាស់ដែលច្បាប់ជាធរមានមិនអនុញ្ញាតឱ្យបោះបង់ទេ។',
       ],
     },
     {
@@ -28,7 +28,7 @@ export const cancellation: LegalPageContent = {
         'ការទូទាត់លើគេហទំព័រ Nutree (Paddle)៖ ប្រើតំណ “Manage subscription” នៅក្នុងអ៊ីមែលប្រតិបត្តិការ Paddle របស់អ្នក ឬចូលទៅកាន់ [paddle.net](https://paddle.net)។',
         'ការទិញក្នុងកម្មវិធីរបស់ Apple៖ បើក Settings នៅលើ iPhone ឬ iPad របស់អ្នក ចុចលើឈ្មោះរបស់អ្នក បន្ទាប់មកចុច Subscriptions។ ជ្រើសរើស Nutree ចុច Cancel Subscription ហើយបញ្ជាក់។',
         'ការទិញក្នុងកម្មវិធីរបស់ Google Play៖ Google Play → Profile → Payments & subscriptions → Subscriptions → Nutree → Cancel។',
-        'VietQR៖ គ្មានការបន្តដែលត្រូវបោះបង់ទេ។ ការផ្ទេរប្រាក់គឺតែម្តង។',
+        'VietQR៖ គ្មានការបន្តដែលត្រូវបោះបង់ទេ។ ការផ្ទេរប្រាក់គឺតែម្តង។ Nutree គាំទ្រការសងប្រាក់វិញក្នុងរយៈពេល 14 ថ្ងៃបន្ទាប់ពីការទិញ VietQR។ សូមទាក់ទង Nutree ជាមួយបង្កាន់ដៃផ្ទេរប្រាក់។',
         'ការលុបកម្មវិធី Nutree ឬគណនី Nutree របស់អ្នក មិនបោះបង់ការជាវ Apple, Google Play ឬ Paddle ទេ។',
       ],
     },
@@ -44,7 +44,7 @@ export const cancellation: LegalPageContent = {
       title: 'ការទូទាត់លើគេហទំព័ររបស់ Paddle',
       body: [
         'ការទិញតាមរយៈការទូទាត់លើគេហទំព័ររបស់ Nutree ត្រូវបានដំណើរការដោយ Paddle។ Paddle គឺជាអ្នកលក់ផ្លូវការ (merchant of record) សម្រាប់ការទិញទាំងនោះ។',
-        'Nutree មិនផ្សព្វផ្សាយការសន្យាសងប្រាក់វិញផ្ទាល់ខ្លួនសម្រាប់ការទូទាត់នោះទេ ហើយទំព័រនេះក៏មិននិយាយថាការទិញទាំងនោះមិនអាចសងប្រាក់វិញបានដែរ។ ថាតើការសងប្រាក់វិញអាចធ្វើបានឬអត់ ត្រូវបានគ្របដណ្តប់ដោយ [លក្ខខណ្ឌអ្នកទិញរបស់ Paddle](https://www.paddle.com/legal/buyer-terms)។',
+        'Nutree គាំទ្រការសងប្រាក់វិញក្នុងរយៈពេល 14 ថ្ងៃបន្ទាប់ពីការទិញតាមគេហទំព័រ។ សូមស្នើតាម Paddle ឬទាក់ទង Nutree។ សូមមើល [លក្ខខណ្ឌអ្នកទិញរបស់ Paddle](https://www.paddle.com/legal/buyer-terms)។',
         'ការនេះមិនលះបង់សិទ្ធិអ្នកប្រើប្រាស់ដែលច្បាប់ជាធរមានមិនអនុញ្ញាតឱ្យលះបង់នោះទេ។',
         `សម្រាប់ជំនួយក្នុងការស្វែងរកប្រតិបត្តិការ Paddle សូមប្រើ Facebook Messenger ឬផ្ញើអ៊ីមែលទៅ ${LEGAL_COMPANY.email} ជាមួយអ៊ីមែលគណនី Nutree របស់អ្នក លេខសម្គាល់ប្រតិបត្តិការ កាលបរិច្ឆេទ និងចំនួនទឹកប្រាក់។`,
       ],
@@ -53,7 +53,7 @@ export const cancellation: LegalPageContent = {
       title: 'ការសងប្រាក់វិញសម្រាប់ការទិញក្នុងកម្មវិធី Google Play',
       body: [
         'ក្នុងរយៈពេល 48 ម៉ោងបន្ទាប់ពីការគិតប្រាក់ Google Play អ្នកអាចស្នើសុំការសងប្រាក់វិញនៅក្នុង Google Play ដោយប្រើគណនីដែលបានបង់ប្រាក់។ Google ពិនិត្យ និងសម្រេចលើសំណើទាំងនេះ។ សូមមើល [ស្នើសុំការសងប្រាក់វិញនៅលើ Google Play](https://support.google.com/googleplay/answer/15574897)។',
-        'បន្ទាប់ពី 48 ម៉ោង សូមទាក់ទង Nutree។ យើងពិនិត្យសំណើនីមួយៗ ហើយអាចសងប្រាក់វិញតាមរយៈ Google Play ប៉ុន្តែការសងប្រាក់វិញមិនត្រូវបានធានាទេ។',
+        'Nutree គាំទ្រការសងប្រាក់វិញក្នុងរយៈពេល 14 ថ្ងៃបន្ទាប់ពីការទិញ Google Play។ បន្ទាប់ពី 48 ម៉ោង សូមទាក់ទង Nutree។ យើងពិនិត្យសំណើនីមួយៗ ហើយអាចសងប្រាក់វិញតាម Google Play។',
         'ការបោះបង់ការជាវ Google Play បញ្ឈប់ការបន្តនាពេលអនាគត។ វាមិនសងប្រាក់វិញសម្រាប់ការគិតប្រាក់ដែលបានធ្វើរួចហើយទេ។',
         `ដើម្បីទាក់ទង Nutree សូមប្រើ Facebook Messenger ឬផ្ញើអ៊ីមែលទៅ ${LEGAL_COMPANY.email} ជាមួយអ៊ីមែលគណនី Nutree របស់អ្នក និងលេខបញ្ជាទិញនៅលើបង្កាន់ដៃ Google Play របស់អ្នក។`,
       ],
@@ -61,7 +61,7 @@ export const cancellation: LegalPageContent = {
     {
       title: 'ការសងប្រាក់វិញសម្រាប់ការទិញក្នុងកម្មវិធី iOS (Apple App Store)',
       body: [
-        'សម្រាប់ការទិញដែលដំណើរការដោយ Apple App Store, Apple ដំណើរការសំណើសុំសងប្រាក់វិញ។',
+        'Nutree គាំទ្រការសងប្រាក់វិញក្នុងរយៈពេល 14 ថ្ងៃបន្ទាប់ពីការទិញ App Store។ សម្រាប់ការទិញដែលដំណើរការដោយ Apple App Store Apple សម្រេចការសងប្រាក់វិញតាមដំណើរការផ្ទាល់ខ្លួន។',
         'ចូលទៅកាន់ [reportaproblem.apple.com](https://reportaproblem.apple.com) ចូលគណនីដោយប្រើ Apple ID ដែលបានប្រើសម្រាប់ការទិញ ជ្រើសរើសប្រតិបត្តិការ Nutree ហើយដាក់ស្នើសំណើសុំសងប្រាក់វិញ។',
         `សម្រាប់ជំនួយផ្នែកបើកដំណើរការ ឬសិទ្ធិប្រើប្រាស់ដែលបាត់បន្ទាប់ពីការទូទាត់តាម App Store សូមប្រើ Facebook Messenger ឬផ្ញើអ៊ីមែលទៅ ${LEGAL_COMPANY.email} ជាមួយអ៊ីមែលគណនី Nutree របស់អ្នក និងបង្កាន់ដៃ Apple ឬលេខសម្គាល់ប្រតិបត្តិការ។`,
       ],

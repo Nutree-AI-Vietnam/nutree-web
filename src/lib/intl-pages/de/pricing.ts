@@ -83,7 +83,7 @@ export const pricing: LegalPageContent = {
     {
       title: 'Inkrafttreten und Aktualisierungen',
       body: [
-        `Diese Richtlinie tritt am ${LEGAL_COMPANY.effectiveDate} in Kraft, Version ${LEGAL_COMPANY.version}, für das Produkt Nutree, das von ${LEGAL_COMPANY.tradeName} bereitgestellt wird.`,
+        `Diese Richtlinie tritt am ${LEGAL_COMPANY.effectiveDate} in Kraft, Version 1.1, für das Produkt Nutree, das von ${LEGAL_COMPANY.tradeName} bereitgestellt wird.`,
         'Wir veröffentlichen diese Richtlinie auf unserer offiziellen Website und/oder in der App. Bei wesentlichen Änderungen aktualisieren wir das Datum des Inkrafttretens und informieren Sie in geeigneter Weise, bevor die Änderung gilt, es sei denn, das Gesetz verlangt eine sofortige Wirkung.',
         'Wenn sich die Preisdarstellung oder die Abrechnungsbedingungen wesentlich ändern, aktualisieren wir diese Richtlinie und die Kaufbildschirme in der App bei Bedarf.',
       ],

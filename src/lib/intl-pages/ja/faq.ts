@@ -106,7 +106,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'Nutreeに無料プランはありますか？',
           answer:
-            'Nutreeは、パーソナライズされたプレミアムプランを通じてご利用いただけます。料金と請求条件は、ご登録の前に表示されます。',
+            'いいえ。Nutreeに無料プランはありません。Nutreeは、パーソナライズされたプレミアムプランを通じてご利用いただけます。料金と請求条件は、ご登録の前に表示されます。',
         },
         {
           question: 'パーソナライズされたプランには何が含まれますか？',
@@ -126,7 +126,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: '返金はどのようにリクエストしますか？',
           answer:
-            'App Storeの返金リクエストは、reportaproblem.apple.comでAppleが審査します。Google Playでの請求から48時間以内であれば、Google Playで返金をリクエストでき、判断はGoogleが行います。48時間を過ぎた場合は、Nutreeにご連絡ください。当社が各リクエストを審査します。Google Playのサブスクリプションを解約すると、今後の更新は停止されますが、すでに行われた請求は返金されません。Paddleのウェブ決済については、Nutreeは独自の返金の約束を公表していません。PaddleはMerchant of Recordであり、購入者向け規約は https://www.paddle.com/legal/buyer-terms に掲載されています。この参照は、法律上放棄が認められない消費者の権利を放棄するものではありません。VietQRは自動更新されず、本回答は、それについてNutree独自の返金の約束を追加するものではありません。サポート：https://m.me/1019820571221637 または support@nutreeai.com。公開されている手順：nutreeai.com/ja/cancellation。',
+            'Nutreeは、購入から14日以内の返金に対応しています。対象は、VietQRおよびウェブでの購入、Google Play、App Storeです。App Storeでの購入については、Appleが独自の手続により reportaproblem.apple.com で返金を判断します。Google Playでは、Google Playで返金をリクエストしてください。請求から48時間以内のリクエストはGoogleが審査します。48時間を過ぎた場合は、Nutreeにご連絡ください。Google Playのサブスクリプションを解約すると今後の更新は停止されますが、それだけで既に行われた請求が返金されるわけではありません。Paddleはウェブ決済のMerchant of Recordであり、購入者向け規約は https://www.paddle.com/legal/buyer-terms に掲載されています。この参照は、法律上放棄が認められない消費者の権利を放棄するものではありません。VietQRは自動更新されません。サポート：https://m.me/1019820571221637 または support@nutreeai.com。公開されている手順：nutreeai.com/ja/cancellation。',
         },
         {
           question: '新しいデバイスで購入を復元するにはどうすればよいですか？',
@@ -141,7 +141,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: '食事のデータは非公開ですか？',
           answer:
-            'はい。お客様のデータは、当社のクラウドサーバーに安全に保存され、第三者と共有されることはありません。',
+            'はい。お客様のデータは、当社のクラウドサーバーに安全に保存されます。Nutreeは個人データを販売しません。データは、プライバシーポリシーに記載のとおり、Nutreeの運営に必要なサービス提供者とのみ共有されます：https://nutreeai.com/ja/privacy。',
         },
         {
           question: '食事の写真は保存されますか？',

@@ -5,7 +5,7 @@ import { indexedLanguageAlternates, isNoindexLocalePath, NOINDEX_ROBOTS } from '
 export const SITE_TITLE = 'Nutree | App Đếm Calo Bằng Hình Ảnh AI, Track Macro & Bữa Ăn';
 
 export const SITE_DESCRIPTION =
-  'Không phải app đếm calo bình thường. Nutree tự điều chỉnh mục tiêu hằng ngày, gợi ý bữa ăn và track macro cho bạn bằng AI. Tải miễn phí trên iOS và Android.';
+  'Không phải app đếm calo bình thường. Nutree tự điều chỉnh mục tiêu hằng ngày, gợi ý bữa ăn và track macro cho bạn bằng AI. Ứng dụng tải miễn phí trên iOS và Android. Nutree không có gói miễn phí; cần đăng ký gói để dùng.';
 
 /** English counterpart of SITE_TITLE. No ranking or accuracy claim. */
 export const SITE_TITLE_EN = 'Nutree | AI Calorie Scanner App, Macro Tracker & Meal Assistant';

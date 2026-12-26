@@ -59,7 +59,7 @@ export const complaints: LegalPageContent = {
     {
       title: 'Keputusan dan peningkatan aduan',
       body: [
-        'Keputusan mungkin termasuk panduan, pembaikan pepijat, bantuan hak kelayakan atau balasan bertulis. Apple menyemak permintaan bayaran balik App Store. Google Play menyemak permintaan bayaran balik yang dibuat dalam tempoh 48 jam selepas caj. Selepas itu, Nutree yang menyemaknya. Nutree tidak menerbitkan janji bayaran baliknya sendiri untuk Paddle; lihat Terma Pembeli Paddle. Halaman ini tidak menambah janji bayaran balik Nutree untuk VietQR.',
+        'Hasil boleh merangkumi panduan, pembetulan pepijat, bantuan hak akses atau balasan bertulis. Nutree menyokong bayaran balik dalam tempoh 14 hari selepas pembelian, merangkumi pembelian VietQR dan web, Google Play serta App Store. Bagi pembelian App Store, Apple memutuskan bayaran balik mengikut prosesnya sendiri. Google Play menyemak permintaan bayaran balik yang dibuat dalam tempoh 48 jam selepas caj. Selepas itu, Nutree menyemaknya. Lihat dasar Pembatalan dan Bayaran Balik.',
         'Anda boleh meminta pertimbangan semula dengan bukti baharu. Anda juga boleh menghubungi pihak berkuasa pengguna atau mahkamah di bawah undang-undang Vietnam. Hak pengguna yang tidak boleh diketepikan tidak dihadkan oleh dasar ini.',
       ],
     },

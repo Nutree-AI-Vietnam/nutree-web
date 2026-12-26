@@ -59,7 +59,7 @@ export const complaints: LegalPageContent = {
     {
       title: 'Hasil dan eskalasi',
       body: [
-        'Hasilnya dapat berupa panduan, perbaikan bug, bantuan hak akses, atau balasan tertulis. Apple meninjau permintaan pengembalian dana App Store. Google Play meninjau permintaan pengembalian dana yang diajukan dalam 48 jam setelah tagihan. Setelah itu, Nutree yang meninjaunya. Nutree tidak memublikasikan janji pengembalian dana sendiri untuk Paddle; lihat Paddle Buyer Terms. Halaman ini tidak menambahkan janji pengembalian dana Nutree untuk VietQR.',
+        'Hasil dapat mencakup panduan, perbaikan bug, bantuan hak akses, atau balasan tertulis. Nutree mendukung pengembalian dana dalam 14 hari sejak pembelian, mencakup pembelian VietQR dan web, Google Play, dan App Store. Untuk pembelian App Store, Apple memutuskan pengembalian dana menurut prosesnya sendiri. Google Play meninjau permintaan pengembalian dana yang diajukan dalam 48 jam setelah tagihan. Setelah itu, Nutree meninjaunya. Lihat kebijakan Pembatalan dan Pengembalian Dana.',
         'Anda dapat meminta peninjauan ulang dengan bukti baru. Anda juga dapat menghubungi otoritas perlindungan konsumen atau pengadilan berdasarkan hukum Vietnam. Hak konsumen yang tidak dapat dihapuskan tidak dibatasi oleh kebijakan ini.',
       ],
     },

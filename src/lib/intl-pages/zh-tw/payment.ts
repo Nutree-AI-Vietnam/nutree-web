@@ -10,7 +10,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. 版權所有。',
   links: { privacy: '隱私權政策', terms: '服務條款' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -22,10 +22,10 @@ export const payment: LegalPageContent = {
     {
       title: '付款方式',
       body: [
-        'Apple App 內購買：您以 Apple 帳號上的付款方式付款。Apple 會在您確認前顯示金額。',
-        'Google Play App 內購買：您以 Google Play 帳號上的付款方式付款。Google Play 會在您確認前顯示金額。',
-        'Paddle 網頁結帳：Paddle 是記錄商家（merchant of record），並在其結帳頁面顯示金額。Nutree 不為該結帳另外公布自己的退款承諾。請參閱 [Paddle 買方條款](https://www.paddle.com/legal/buyer-terms)。這並不放棄適用法律不允許放棄的消費者權利。',
-        'VietQR：您轉入結帳時顯示的一次性金額。它不會自動續訂。',
+        'Apple App 內購買：您以 Apple 帳號上的付款方式付款。Apple 會在您確認前顯示金額。支援購買後 14 天內退款。由 Apple 依其自身流程決定退款。',
+        'Google Play App 內購買：您以 Google Play 帳號上的付款方式付款。Google Play 會在您確認前顯示金額。支援購買後 14 天內退款。',
+        'Paddle 網頁結帳：Paddle 是記錄商家，並在其結帳頁面顯示金額。支援網頁結帳購買後 14 天內退款。請參閱 [Paddle 買方條款](https://www.paddle.com/legal/buyer-terms) 與 [取消與退款政策](/zh-tw/cancellation)。這並不放棄適用法律不允許放棄的消費者權利。',
+        'VietQR：您轉入結帳時顯示的一次性金額。它不會自動續訂。支援 VietQR 購買後 14 天內退款。',
         `${LEGAL_COMPANY.tradeName} 不會在本網站上儲存完整的卡號。`,
       ],
     },

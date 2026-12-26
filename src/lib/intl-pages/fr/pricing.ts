@@ -83,7 +83,7 @@ export const pricing: LegalPageContent = {
     {
       title: 'Entrée en vigueur et mises à jour',
       body: [
-        `La présente politique entre en vigueur le ${LEGAL_COMPANY.effectiveDate}, version ${LEGAL_COMPANY.version}, pour le produit Nutree fourni par ${LEGAL_COMPANY.tradeName}.`,
+        `La présente politique entre en vigueur le ${LEGAL_COMPANY.effectiveDate}, version 1.1, pour le produit Nutree fourni par ${LEGAL_COMPANY.tradeName}.`,
         'Nous publions la présente politique sur notre site web officiel et/ou dans l’application. En cas de modification substantielle, nous mettrons à jour la date d’entrée en vigueur et vous en informerons de manière appropriée avant que la modification ne s’applique, sauf si la loi impose un effet immédiat.',
         'Lorsque la présentation des prix ou les conditions de facturation changent de manière substantielle, nous mettons à jour la présente politique et, si nécessaire, les écrans d’achat intégrés à l’application.',
       ],

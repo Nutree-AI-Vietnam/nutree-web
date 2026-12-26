@@ -11,7 +11,7 @@ export const privacy: LegalPageContent = {
   links: { privacy: 'Política de Privacidad', terms: 'Términos de Servicio' },
   tableHeaders: ['Destinatario', 'Finalidad', 'Datos implicados'],
   effectiveDate: '13 de julio de 2026',
-  updatedDate: '13 de julio de 2026',
+  updatedDate: '26 de diciembre de 2026',
   version: '3.0',
   sections: [
     {
@@ -94,9 +94,9 @@ export const privacy: LegalPageContent = {
     {
       title: 'Privacidad de los menores',
       body: [
-        'Nutree está destinada a usuarios de 12 años o más. Conforme a la legislación vietnamita, una persona menor de 16 años se considera menor. Antes de activar una cuenta para un usuario de entre 12 y menos de 16 años, o de tratar sus datos de salud, nutrición, fotos de comidas u otros datos personales relacionados, Nutree exige el consentimiento verificable de un padre, madre o tutor legal y obtiene el asentimiento del menor, adecuado a su edad, cuando se requiera.',
-        'Nutree registra quién dio el consentimiento, cuándo se otorgó, el contenido y la versión de la política aceptados, el alcance aplicable y el método de verificación. El padre, la madre o el tutor legal puede solicitar el acceso, la rectificación, la exportación, la limitación o la eliminación de los datos del menor; retirar el consentimiento; o solicitar el cierre de la cuenta a través de la App o en privacy@nutreeai.com.',
-        'Hasta que se complete el proceso de consentimiento, Nutree trata únicamente la información mínima necesaria para determinar el grupo de edad del usuario y contactar con un padre, madre o tutor legal. Nutree no permite subir fotos de comidas, crear un perfil de salud ni la reproducción de sesiones en una cuenta que no haya completado este proceso.',
+        'Nutree está destinada a usuarios de 16 años o más. Nutree no permite que los usuarios menores de 16 años creen una cuenta ni usen la App. Conforme a la legislación vietnamita, una persona menor de 16 años se considera menor.',
+        'El padre, la madre o el tutor legal puede solicitar el acceso, la rectificación, la exportación, la limitación o la eliminación de los datos de un menor; retirar el consentimiento; o solicitar el cierre de la cuenta a través de la App o en privacy@nutreeai.com.',
+        'Si Nutree descubre que ha recopilado datos de un usuario menor de 16 años, restringirá o detendrá el tratamiento y eliminará los datos conforme a lo exigido por la legislación aplicable.',
         'Para los usuarios fuera de Vietnam, Nutree aplica los umbrales de edad y los requisitos de consentimiento parental locales. Si Nutree descubre que ha recopilado datos de un usuario no elegible sin la autorización requerida, restringirá o detendrá el tratamiento y eliminará los datos conforme a lo exigido por la legislación aplicable.',
       ],
     },
@@ -128,8 +128,20 @@ export const privacy: LegalPageContent = {
       title: 'Usuarios internacionales y transferencias',
       body: [
         'Nutree es operada por NUTREE AI VIETNAM JOINT STOCK COMPANY. Los datos pueden tratarse en Vietnam y en otras regiones donde operen nuestros proveedores de nube, IA, analítica, pagos, soporte o infraestructura.',
-        'Para los usuarios fuera de Vietnam, Nutree aplica los requisitos locales de privacidad y de consentimiento de menores cuando corresponda. Los usuarios de la UE/EEE pueden tener derechos conforme al RGPD, y los usuarios menores de Estados Unidos pueden requerir consentimiento parental verificable conforme a la COPPA cuando sea aplicable.',
-        'Cuando se requieran salvaguardas transfronterizas, subencargados o avisos locales, Nutree mantendrá la documentación y las divulgaciones adecuadas.',
+        'Si usted se encuentra en la UE/EEE o en el Reino Unido, se aplica el RGPD o el RGPD del Reino Unido. Nutree trata los datos personales sobre estas bases jurídicas, según se describe en esta Política: ejecución de un contrato para prestar el servicio y las suscripciones; consentimiento, cuando esta Política lo solicita; intereses legítimos en la seguridad y las operaciones del producto cuando la ley lo permite; y obligación legal. Los datos de salud, nutrición y datos relacionados son datos de categoría especial y se tratan con su consentimiento explícito, que usted puede retirar. Puede solicitar el acceso, la rectificación, la supresión, la limitación, la portabilidad o la oposición, y puede retirar el consentimiento. También puede presentar una reclamación ante su autoridad de control local. Las transferencias de datos personales fuera del EEE o del Reino Unido se basan en garantías adecuadas, como las Cláusulas Contractuales Tipo.',
+        'La edad a la que una persona puede consentir servicios digitales varía según el país y suele situarse entre los 13 y los 16 años. Cuando la ley local exige el consentimiento parental por debajo de esa edad, ese consentimiento es necesario. La edad mínima de Nutree para crear una cuenta o usar la App es 16 años.',
+        'Si usted se encuentra en otro país, incluidos Singapur, Tailandia, Australia, Canadá, Japón, Corea o Brasil, puede tener derechos conforme a la ley local, incluidas la PDPA de Singapur, la PDPA de Tailandia, la LGPD o normas similares. Puede ejercer esos derechos a través de la App o escribiendo a privacy@nutreeai.com.',
+        'Los usuarios menores de Estados Unidos pueden requerir consentimiento parental verificable conforme a la COPPA cuando sea aplicable. Cuando se requieran salvaguardas transfronterizas, subencargados o avisos locales, Nutree mantendrá la documentación y las divulgaciones adecuadas.',
+      ],
+    },
+    {
+      title: 'Datos de salud del consumidor en Estados Unidos',
+      body: [
+        'Esta sección se aplica a los usuarios de Estados Unidos, incluso conforme a la ley My Health My Data de Washington y a leyes similares de datos de salud del consumidor en Nevada, Connecticut y otros estados.',
+        'Los datos relacionados con la salud que recopila Nutree incluyen registros de alimentos, fotos de comidas, peso y otras medidas corporales, nivel de actividad, objetivos de salud o nutrición, preferencias y restricciones alimentarias, historial nutricional, datos de progreso e información de salud que usted introduce, incluidos los datos de Apple Health o de plataformas similares que usted autorice.',
+        'Nutree usa estos datos para ofrecer análisis de comidas, registro de alimentos, estimaciones nutricionales, seguimiento del progreso, sugerencias de comidas personalizadas, operaciones de cuenta y suscripción, soporte, seguridad y cumplimiento legal, según se describe en esta Política.',
+        'Nutree comparte estos datos solo con las categorías de proveedores de servicios indicadas en Servicios de terceros: autenticación, análisis de comidas con IA, almacenamiento de imágenes, procesadores de suscripción y pago, analítica de producto, monitorización de errores, API de salud de la plataforma que usted autorice, y proveedores de alimentos, traducción, backend, nube y bases de datos. El intercambio se limita a lo necesario para operar Nutree. Nutree no vende datos de salud del consumidor ni otros datos personales.',
+        'Puede solicitar el acceso o la eliminación de estos datos, o retirar el consentimiento, a través de la App, escribiendo a privacy@nutreeai.com o siguiendo los pasos de eliminación de la cuenta en https://nutreeai.com/es/delete-account.',
       ],
     },
     {

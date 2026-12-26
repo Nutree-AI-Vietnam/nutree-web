@@ -11,7 +11,7 @@ export const cancellation: LegalPageContent = {
   copyright: 'Nutree. All rights reserved.',
   links: { privacy: 'ကိုယ်ရေးအချက်အလက် မူဝါဒ', terms: 'ဝန်ဆောင်မှု စည်းမျဉ်းများ' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.2',
   sections: [
     {
@@ -19,7 +19,7 @@ export const cancellation: LegalPageContent = {
       body: [
         `Nutree ကို လမ်းကြောင်း လေးခုမှတဆင့် ရောင်းချပါသည်: Apple in-app purchase၊ Google Play in-app purchase၊ Paddle ဝဘ် checkout နှင့် တစ်ကြိမ်တည်း VietQR ဘဏ်ငွေလွှဲ။ ဝန်ဆောင်မှုပေးသူ: ${LEGAL_COMPANY.legalNameEn}။ လိပ်စာ: ${LEGAL_COMPANY.addressEn}။ ပယ်ဖျက်ခြင်း အကူအညီ: Facebook Messenger သို့မဟုတ် ${LEGAL_COMPANY.email}။`,
         'Apple၊ Google Play နှင့် Paddle ဝယ်ယူမှုများသည် ထိုလမ်းကြောင်းတွင် ပယ်ဖျက်သည်အထိ သက်တမ်းတိုးနိုင်ပါသည်။ VietQR သည် တစ်ကြိမ်တည်း ဖြစ်ပြီး အလိုအလျောက် သက်တမ်းမတိုးပါ။',
-        'Nutree သည် Paddle checkout အတွက် ၎င်း၏ကိုယ်ပိုင် ငွေပြန်အမ်းမည့် ကတိကို မထုတ်ပြန်ပါ။ Paddle သည် merchant of record ဖြစ်ပါသည်။ [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) ကို ကြည့်ပါ။ ၎င်းသည် သက်ဆိုင်သော ဥပဒေက စွန့်လွှတ်ခွင့် မပြုသော စားသုံးသူ အခွင့်အရေးကို စွန့်လွှတ်ခြင်း မဟုတ်ပါ။',
+        'Nutree သည် ဝယ်ယူပြီး ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။ ၎င်းတွင် VietQR နှင့် ဝဘ်ဝယ်ယူမှု၊ Google Play နှင့် App Store ပါဝင်ပါသည်။ App Store ဝယ်ယူမှုများအတွက် Apple က ၎င်း၏ကိုယ်ပိုင် လုပ်ငန်းစဉ်အရ ငွေပြန်အမ်းမှုကို ဆုံးဖြတ်ပါသည်။ Paddle သည် ဝဘ်ငွေပေးချေမှု၏ merchant of record ဖြစ်ပါသည်။ [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) ကို ကြည့်ပါ။ ၎င်းသည် သက်ဆိုင်ရာ ဥပဒေက စွန့်လွှတ်ခွင့်မပြုသော စားသုံးသူ အခွင့်အရေးကို မစွန့်လွှတ်ပါ။',
       ],
     },
     {
@@ -28,7 +28,7 @@ export const cancellation: LegalPageContent = {
         'Nutree ဝဘ် checkout (Paddle): သင့် Paddle ငွေပေးချေမှု အီးမေးလ်ရှိ “Manage subscription” လင့်ခ်ကို အသုံးပြုပါ သို့မဟုတ် [paddle.net](https://paddle.net) သို့ သွားပါ။',
         'Apple in-app purchase: သင့် iPhone သို့မဟုတ် iPad တွင် Settings ကို ဖွင့်ပြီး သင့်အမည်ကို နှိပ်ကာ Subscriptions ကို နှိပ်ပါ။ Nutree ကို ရွေးပြီး Cancel Subscription ကို နှိပ်ကာ အတည်ပြုပါ။',
         'Google Play in-app purchase: Google Play → Profile → Payments & subscriptions → Subscriptions → Nutree → Cancel။',
-        'VietQR: ပယ်ဖျက်ရန် သက်တမ်းတိုးမှု မရှိပါ။ ငွေလွှဲသည် တစ်ကြိမ်တည်း ဖြစ်ပါသည်။',
+        'VietQR: ပယ်ဖျက်ရန် သက်တမ်းတိုးမှု မရှိပါ။ ငွေလွှဲသည် တစ်ကြိမ်တည်း ဖြစ်ပါသည်။ VietQR ဝယ်ယူပြီး ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။ ငွေလွှဲ ပြေစာနှင့်အတူ Nutree ကို ဆက်သွယ်ပါ။',
         'Nutree အက်ပ် သို့မဟုတ် သင့် Nutree အကောင့်ကို ဖျက်ခြင်းသည် Apple၊ Google Play သို့မဟုတ် Paddle subscription ကို မပယ်ဖျက်ပါ။',
       ],
     },
@@ -44,7 +44,7 @@ export const cancellation: LegalPageContent = {
       title: 'Paddle ဝဘ် checkout',
       body: [
         'Nutree ၏ ဝဘ် checkout မှတဆင့် ဝယ်ယူမှုများကို Paddle က ဆောင်ရွက်ပါသည်။ Paddle သည် ထိုဝယ်ယူမှုများအတွက် merchant of record ဖြစ်ပါသည်။',
-        'Nutree သည် ထို checkout အတွက် ၎င်း၏ကိုယ်ပိုင် ငွေပြန်အမ်းမည့် ကတိကို မထုတ်ပြန်ပါ၊ ထိုဝယ်ယူမှုများကို ငွေပြန်မအမ်းနိုင်ဟုလည်း ဤစာမျက်နှာက မဖော်ပြပါ။ ငွေပြန်အမ်းမှု ရရှိနိုင်ခြင်း ရှိမရှိကို [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) တွင် ဖော်ပြထားပါသည်။',
+        'ဝဘ်ငွေပေးချေမှု ဝယ်ယူပြီး ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။ Paddle မှတဆင့် တောင်းဆိုပါ သို့မဟုတ် Nutree ကို ဆက်သွယ်ပါ။ [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) ကို ကြည့်ပါ။',
         '၎င်းသည် သက်ဆိုင်သော ဥပဒေက စွန့်လွှတ်ခွင့် မပြုသော စားသုံးသူ အခွင့်အရေးကို စွန့်လွှတ်ခြင်း မဟုတ်ပါ။',
         `Paddle ငွေပေးချေမှုကို ရှာဖွေရာတွင် အကူအညီအတွက် သင့် Nutree အကောင့် အီးမေးလ်၊ ငွေပေးချေမှု ID၊ ရက်စွဲနှင့် ပမာဏနှင့်အတူ Facebook Messenger ကို အသုံးပြုပါ သို့မဟုတ် ${LEGAL_COMPANY.email} သို့ အီးမေးလ် ပို့ပါ။`,
       ],
@@ -53,7 +53,7 @@ export const cancellation: LegalPageContent = {
       title: 'Google Play in-app ငွေပြန်အမ်းခြင်း',
       body: [
         'Google Play ကောက်ခံမှုအပြီး 48 နာရီအတွင်း ငွေပေးခဲ့သော အကောင့်ဖြင့် Google Play တွင် ငွေပြန်အမ်းရန် တောင်းဆိုနိုင်ပါသည်။ ဤတောင်းဆိုမှုများကို Google က စိစစ်ဆုံးဖြတ်ပါသည်။ [Request a refund on Google Play](https://support.google.com/googleplay/answer/15574897) ကို ကြည့်ပါ။',
-        '48 နာရီ ကျော်လွန်ပါက Nutree ကို ဆက်သွယ်ပါ။ ကျွန်ုပ်တို့သည် တောင်းဆိုမှုတိုင်းကို စိစစ်ပြီး Google Play မှတဆင့် ငွေပြန်အမ်းနိုင်သော်လည်း ငွေပြန်အမ်းမည်ဟု အာမခံမထားပါ။',
+        'Google Play ဝယ်ယူပြီး ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။ ၄၈ နာရီနောက်ပိုင်း Nutree ကို ဆက်သွယ်ပါ။ ကျွန်ုပ်တို့သည် တောင်းဆိုမှု တစ်ခုချင်းကို စိစစ်ပြီး Google Play မှတဆင့် ငွေပြန်အမ်းနိုင်ပါသည်။',
         'Google Play subscription ကို ပယ်ဖျက်ခြင်းသည် နောင် သက်တမ်းတိုးမှုများကို ရပ်တန့်ပါသည်။ ၎င်းသည် ကောက်ခံပြီးသော ငွေကို ပြန်မအမ်းပါ။',
         `Nutree ကို ဆက်သွယ်ရန် သင့် Nutree အကောင့် အီးမေးလ်နှင့် သင့် Google Play ပြေစာပေါ်ရှိ အော်ဒါနံပါတ်နှင့်အတူ Facebook Messenger ကို အသုံးပြုပါ သို့မဟုတ် ${LEGAL_COMPANY.email} သို့ အီးမေးလ် ပို့ပါ။`,
       ],
@@ -61,7 +61,7 @@ export const cancellation: LegalPageContent = {
     {
       title: 'iOS in-app ငွေပြန်အမ်းခြင်း (Apple App Store)',
       body: [
-        'Apple App Store က ဆောင်ရွက်သော ဝယ်ယူမှုများအတွက် ငွေပြန်အမ်းရန် တောင်းဆိုမှုများကို Apple က ဆောင်ရွက်ပါသည်။',
+        'App Store ဝယ်ယူပြီး ၁၄ ရက်အတွင်း ငွေပြန်အမ်းမှုကို ပံ့ပိုးပါသည်။ Apple App Store က ဆောင်ရွက်သော ဝယ်ယူမှုများအတွက် Apple က ၎င်း၏ကိုယ်ပိုင် လုပ်ငန်းစဉ်အရ ငွေပြန်အမ်းမှုကို ဆုံးဖြတ်ပါသည်။',
         '[reportaproblem.apple.com](https://reportaproblem.apple.com) သို့ သွားပြီး ဝယ်ယူရာတွင် အသုံးပြုခဲ့သော Apple ID ဖြင့် ဝင်ရောက်ကာ Nutree ငွေပေးချေမှုကို ရွေးပြီး ငွေပြန်အမ်းရန် တောင်းဆိုမှုကို တင်သွင်းပါ။',
         `App Store ငွေပေးချေမှုအပြီး အသက်သွင်းခြင်း သို့မဟုတ် ဝင်ရောက်ခွင့် မရှိခြင်းအတွက် အကူအညီ လိုပါက သင့် Nutree အကောင့် အီးမေးလ်နှင့် Apple ပြေစာ သို့မဟုတ် ငွေပေးချေမှု ID နှင့်အတူ Facebook Messenger ကို အသုံးပြုပါ သို့မဟုတ် ${LEGAL_COMPANY.email} သို့ အီးမေးလ် ပို့ပါ။`,
       ],

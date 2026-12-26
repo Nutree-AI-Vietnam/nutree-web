@@ -11,7 +11,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. Todos los derechos reservados.',
   links: { privacy: 'Política de Privacidad', terms: 'Términos de Servicio' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -23,10 +23,10 @@ export const payment: LegalPageContent = {
     {
       title: 'Método de pago',
       body: [
-        'Compra dentro de la app en Apple: usted paga con el método de pago de la cuenta de Apple. Apple muestra el importe antes de que usted confirme.',
-        'Compra dentro de la app en Google Play: usted paga con el método de pago de la cuenta de Google Play. Google Play muestra el importe antes de que usted confirme.',
-        'Pago web a través de Paddle: Paddle es el comerciante registrado y muestra el importe en su pago. Nutree no publica una promesa de reembolso propia para ese pago. Consulte los [Términos del comprador de Paddle](https://www.paddle.com/legal/buyer-terms). Esto no supone renunciar a un derecho del consumidor al que la legislación aplicable no permita renunciar.',
-        'VietQR: usted transfiere el importe único que se muestra en el pago. No se renueva automáticamente.',
+        'Compra dentro de la app en Apple: usted paga con el método de pago de la cuenta de Apple. Apple muestra el importe antes de que usted confirme. Se admite un reembolso dentro de los 14 días. Apple decide el reembolso según su propio proceso.',
+        'Compra dentro de la app en Google Play: usted paga con el método de pago de la cuenta de Google Play. Google Play muestra el importe antes de que usted confirme. Se admite un reembolso dentro de los 14 días.',
+        'Pago web a través de Paddle: Paddle es el comerciante registrado y muestra el importe en su pago. Se admite un reembolso dentro de los 14 días posteriores a una compra en el pago web. Consulte los [Términos del comprador de Paddle](https://www.paddle.com/legal/buyer-terms) y la [Política de Cancelación y Reembolsos](/es/cancellation). Esto no supone renunciar a un derecho del consumidor al que la legislación aplicable no permita renunciar.',
+        'VietQR: usted transfiere el importe único que se muestra en el pago. No se renueva automáticamente. Se admite un reembolso dentro de los 14 días posteriores a una compra por VietQR.',
         `${LEGAL_COMPANY.tradeName} no almacena números completos de tarjeta en este sitio web.`,
       ],
     },

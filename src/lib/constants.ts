@@ -28,14 +28,15 @@ export const SITE_CONFIG = {
 } as const;
 
 /**
- * Store listing figures, read from the listings themselves on 2026-12-02: App Store Vietnam
- * (itunes.apple.com/lookup?id=6751159552&country=vn) shows 4.7 from 4,629 ratings, and Google Play
- * shows 4.7. The home page shows `value`; the structured data also carries the App Store count.
- * Re-read both listings before changing either number.
+ * Store listing figure, read from the listings themselves on 2026-12-02: App Store Vietnam
+ * (itunes.apple.com/lookup?id=6751159552&country=vn) shows 4.7, and Google Play shows 4.7.
+ * The home page shows `value` with the Vietnam App Store storefront named. Do not publish a
+ * rating count: counts go stale, and ratings from different stores or countries must not be added.
+ * Re-read the listings before changing the value.
  */
 export const STORE_RATING = {
   value: '4.7',
-  appStoreRatingCount: 4629,
+  storefront: 'Vietnam',
   readOn: '2026-12-02',
 } as const;
 

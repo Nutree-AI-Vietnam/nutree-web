@@ -330,7 +330,7 @@ function renderPolicySummaryMarkdown(pathname: string, language: HomeLanguage): 
     '/cancellation': {
       title: 'Nutree Cancellation & Refund Policy',
       summary:
-        'How to cancel App Store, Google Play, or Paddle subscriptions and request refund review via Apple, Google Play, Paddle, or support@nutreeai.com.',
+        'How to cancel App Store, Google Play, or Paddle subscriptions. Nutree supports a refund within 14 days of purchase for VietQR and web purchases, Google Play, and the App Store. For App Store purchases, Apple decides the refund under its own process.',
     },
     '/complaints': {
       title: 'Nutree Complaints & Dispute Resolution Policy',

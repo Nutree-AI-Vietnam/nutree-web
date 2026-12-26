@@ -11,7 +11,7 @@ export const payment: LegalPageContent = {
   copyright: 'Nutree. Hak cipta terpelihara.',
   links: { privacy: 'Dasar Privasi', terms: 'Terma Perkhidmatan' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.1',
   sections: [
     {
@@ -23,10 +23,10 @@ export const payment: LegalPageContent = {
     {
       title: 'Kaedah pembayaran',
       body: [
-        'Pembelian dalam aplikasi Apple: anda membayar dengan kaedah pembayaran pada akaun Apple. Apple menunjukkan jumlahnya sebelum anda mengesahkan.',
-        'Pembelian dalam aplikasi Google Play: anda membayar dengan kaedah pembayaran pada akaun Google Play. Google Play menunjukkan jumlahnya sebelum anda mengesahkan.',
-        'Pembayaran web Paddle: Paddle ialah merchant of record (peniaga rekod) dan menunjukkan jumlahnya dalam proses pembayarannya. Nutree tidak menerbitkan janji bayaran baliknya sendiri untuk pembayaran tersebut. Lihat [Terma Pembeli Paddle](https://www.paddle.com/legal/buyer-terms). Ini tidak mengetepikan hak pengguna yang tidak dibenarkan oleh undang-undang yang terpakai untuk diketepikan.',
-        'VietQR: anda memindahkan jumlah sekali bayar yang ditunjukkan semasa pembayaran. Ia tidak diperbaharui secara automatik.',
+        'Pembelian dalam aplikasi Apple: anda membayar dengan kaedah pembayaran pada akaun Apple. Apple menunjukkan jumlahnya sebelum anda mengesahkan. Bayaran balik dalam tempoh 14 hari disokong. Apple memutuskan bayaran balik mengikut prosesnya sendiri.',
+        'Pembelian dalam aplikasi Google Play: anda membayar dengan kaedah pembayaran pada akaun Google Play. Google Play menunjukkan jumlahnya sebelum anda mengesahkan. Bayaran balik dalam tempoh 14 hari disokong.',
+        'Pembayaran web Paddle: Paddle ialah merchant of record dan menunjukkan jumlah dalam pembayarannya. Bayaran balik dalam tempoh 14 hari selepas pembelian pembayaran web disokong. Lihat [Terma Pembeli Paddle](https://www.paddle.com/legal/buyer-terms) dan [Dasar Pembatalan dan Bayaran Balik](/ms/cancellation). Ini tidak mengetepikan hak pengguna yang undang-undang terpakai tidak membenarkan diketepikan.',
+        'VietQR: anda memindahkan jumlah sekali bayar yang ditunjukkan semasa pembayaran. Ia tidak diperbaharui secara automatik. Bayaran balik dalam tempoh 14 hari selepas pembelian VietQR disokong.',
         `${LEGAL_COMPANY.tradeName} tidak menyimpan nombor kad penuh di laman web ini.`,
       ],
     },

@@ -90,7 +90,7 @@ export const faq: TranslationStrings['faq'] = {
       items: [
         {
           question: 'Nutree propose-t-elle une offre gratuite ?',
-          answer: 'Nutree est disponible via des offres Premium personnalisées. Votre prix et vos conditions de facturation sont affichés avant que vous ne vous abonniez.',
+          answer: 'Non. Nutree n’a pas d’offre gratuite. Nutree est disponible via des offres Premium personnalisées. Votre prix et vos conditions de facturation sont affichés avant que vous ne vous abonniez.',
         },
         {
           question: 'Qu’est-ce qui est inclus dans une offre personnalisée ?',
@@ -106,7 +106,7 @@ export const faq: TranslationStrings['faq'] = {
         },
         {
           question: 'Comment demander un remboursement ?',
-          answer: 'Apple examine les demandes de remboursement de l’App Store sur reportaproblem.apple.com. Dans les 48 heures suivant un prélèvement Google Play, demandez un remboursement dans Google Play, et c’est Google qui décide. Après 48 heures, contactez Nutree, et nous examinons chaque demande. La résiliation d’un abonnement Google Play met fin aux renouvellements, mais ne rembourse pas un prélèvement déjà effectué. Pour le paiement web Paddle, Nutree ne publie pas de promesse de remboursement qui lui soit propre. Paddle est le commerçant de référence, et les conditions d’achat sont disponibles à l’adresse https://www.paddle.com/legal/buyer-terms. Cette référence ne constitue pas une renonciation à un droit du consommateur auquel la loi ne permet pas de renoncer. VietQR ne se renouvelle pas automatiquement, et cette réponse n’ajoute pas de promesse de remboursement de Nutree pour ce canal. Aide : https://m.me/1019820571221637 ou support@nutreeai.com. Étapes publiées : nutreeai.com/fr/cancellation.',
+          answer: 'Nutree prend en charge un remboursement dans les 14 jours suivant l’achat. Cela couvre les achats VietQR et web, Google Play et l’App Store. Pour les achats App Store, Apple décide du remboursement selon sa propre procédure sur reportaproblem.apple.com. Pour Google Play, demandez le remboursement dans Google Play ; dans les 48 heures suivant un prélèvement, Google examine ces demandes. Après 48 heures, contactez Nutree. Résilier un abonnement Google Play arrête les renouvellements, mais ne rembourse pas à lui seul un prélèvement déjà effectué. Paddle est le commerçant de référence pour le paiement web, et les conditions acheteur sont sur https://www.paddle.com/legal/buyer-terms. Cette référence ne renonce pas à un droit du consommateur auquel la loi n’autorise pas à renoncer. VietQR ne se renouvelle pas automatiquement. Aide : https://m.me/1019820571221637 ou support@nutreeai.com. Étapes publiées : nutreeai.com/fr/cancellation.',
         },
         {
           question: 'Comment restaurer mon achat sur un nouvel appareil ?',
@@ -119,7 +119,7 @@ export const faq: TranslationStrings['faq'] = {
       items: [
         {
           question: 'Mes données alimentaires sont-elles privées ?',
-          answer: 'Oui. Vos données sont stockées de manière sécurisée sur nos serveurs cloud et ne sont jamais partagées avec des tiers.',
+          answer: 'Oui. Vos données sont stockées de manière sécurisée sur nos serveurs cloud. Nutree ne vend pas de données personnelles. Les données ne sont partagées qu’avec les prestataires nécessaires au fonctionnement de Nutree, comme indiqué dans la Politique de confidentialité : https://nutreeai.com/fr/privacy.',
         },
         {
           question: 'Conservez-vous mes photos de repas ?',

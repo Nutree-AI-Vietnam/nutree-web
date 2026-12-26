@@ -11,7 +11,7 @@ export const cancellation: LegalPageContent = {
   copyright: 'Nutree. All rights reserved.',
   links: { privacy: 'Политика конфиденциальности', terms: 'Условия использования' },
   effectiveDate: LEGAL_COMPANY.effectiveDate,
-  updatedDate: '28/11/2026',
+  updatedDate: '26/12/2026',
   version: '1.2',
   sections: [
     {
@@ -19,7 +19,7 @@ export const cancellation: LegalPageContent = {
       body: [
         `Nutree продаётся через четыре канала: встроенные покупки Apple, встроенные покупки Google Play, веб-оплату Paddle и разовый банковский перевод VietQR. Поставщик: ${LEGAL_COMPANY.legalNameEn}. Адрес: ${LEGAL_COMPANY.addressEn}. Помощь с отменой: Facebook Messenger или ${LEGAL_COMPANY.email}.`,
         'Покупки через Apple, Google Play и Paddle могут продлеваться, пока их не отменят в соответствующем канале. VietQR — разовый платёж, он не продлевается автоматически.',
-        'Nutree не публикует собственных обязательств по возврату средств для оплаты через Paddle. Paddle является merchant of record. См. [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms). Это не означает отказа от прав потребителя, отказ от которых не допускается применимым законодательством.',
+        'Nutree поддерживает возврат средств в течение 14 дней с момента покупки. Это распространяется на покупки через VietQR и веб-оплату, Google Play и App Store. Для покупок в App Store решение о возврате принимает Apple по своей процедуре. Paddle является merchant of record для веб-оплаты. См. [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms). Это не означает отказ от права потребителя, от которого применимое право не позволяет отказаться.',
       ],
     },
     {
@@ -28,7 +28,7 @@ export const cancellation: LegalPageContent = {
         'Веб-оплата Nutree (Paddle): воспользуйтесь ссылкой «Manage subscription» в письме Paddle о транзакции или перейдите на [paddle.net](https://paddle.net).',
         'Встроенная покупка Apple: откройте «Настройки» на iPhone или iPad, нажмите на своё имя, затем «Подписки». Выберите Nutree, нажмите «Отменить подписку» и подтвердите.',
         'Встроенная покупка Google Play: Google Play → Профиль → Платежи и подписки → Подписки → Nutree → Отменить.',
-        'VietQR: продления, которое нужно отменять, нет. Перевод разовый.',
+        'VietQR: продления, которое нужно отменять, нет. Перевод разовый. Поддерживается возврат средств в течение 14 дней с момента покупки через VietQR; свяжитесь с Nutree и приложите квитанцию о переводе.',
         'Удаление приложения Nutree или аккаунта Nutree не отменяет подписку Apple, Google Play или Paddle.',
       ],
     },
@@ -44,7 +44,7 @@ export const cancellation: LegalPageContent = {
       title: 'Веб-оплата Paddle',
       body: [
         'Покупки через веб-оплату Nutree обрабатывает Paddle. Paddle является merchant of record для этих покупок.',
-        'Nutree не публикует собственных обязательств по возврату средств для этой оплаты, и эта страница не утверждает, что эти покупки не подлежат возврату. Возможность возврата регулируется [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms).',
+        'Поддерживается возврат средств в течение 14 дней с момента покупки через веб-оплату. Запросите его через Paddle или свяжитесь с Nutree. См. [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms).',
         'Это не означает отказа от прав потребителя, отказ от которых не допускается применимым законодательством.',
         `Чтобы найти транзакцию Paddle, напишите нам в Facebook Messenger или на ${LEGAL_COMPANY.email}, указав адрес электронной почты аккаунта Nutree, идентификатор транзакции, дату и сумму.`,
       ],
@@ -53,7 +53,7 @@ export const cancellation: LegalPageContent = {
       title: 'Возврат средств за встроенные покупки Google Play',
       body: [
         'В течение 48 часов после списания в Google Play вы можете запросить возврат средств в Google Play с аккаунта, с которого была оплата. Google рассматривает такие запросы и принимает по ним решение. См. [Request a refund on Google Play](https://support.google.com/googleplay/answer/15574897).',
-        'По истечении 48 часов свяжитесь с Nutree. Мы рассматриваем каждый запрос и можем вернуть средства через Google Play, но возврат не гарантирован.',
+        'Поддерживается возврат средств в течение 14 дней с момента покупки в Google Play. После 48 часов свяжитесь с Nutree. Мы рассматриваем каждый запрос и можем вернуть средства через Google Play.',
         'Отмена подписки Google Play прекращает будущие продления. Она не возвращает уже списанные средства.',
         `Чтобы связаться с Nutree, напишите в Facebook Messenger или на ${LEGAL_COMPANY.email}, указав адрес электронной почты аккаунта Nutree и номер заказа из квитанции Google Play.`,
       ],
@@ -61,7 +61,7 @@ export const cancellation: LegalPageContent = {
     {
       title: 'Возврат средств за встроенные покупки iOS (Apple App Store)',
       body: [
-        'Запросы на возврат средств за покупки, обработанные Apple App Store, обрабатывает Apple.',
+        'Поддерживается возврат средств в течение 14 дней с момента покупки в App Store. Для покупок, обработанных Apple App Store, решение о возврате принимает Apple по своей процедуре.',
         'Перейдите на [reportaproblem.apple.com](https://reportaproblem.apple.com), войдите с Apple ID, использованным для покупки, выберите транзакцию Nutree и отправьте запрос на возврат средств.',
         `Если нужна помощь с активацией или доступ не появился после оплаты в App Store, напишите в Facebook Messenger или на ${LEGAL_COMPANY.email}, указав адрес электронной почты аккаунта Nutree и квитанцию Apple или идентификатор транзакции.`,
       ],

@@ -83,7 +83,7 @@ export const pricing: LegalPageContent = {
     {
       title: '시행 및 개정',
       body: [
-        `본 정책은 ${LEGAL_COMPANY.tradeName}가 제공하는 Nutree 제품에 대해 ${LEGAL_COMPANY.effectiveDate}부터 시행되며, 버전은 ${LEGAL_COMPANY.version}입니다.`,
+        `본 정책은 ${LEGAL_COMPANY.tradeName}가 제공하는 Nutree 제품에 대해 ${LEGAL_COMPANY.effectiveDate}부터 시행되며, 버전은 1.1입니다.`,
         '저희는 본 정책을 공식 웹사이트 및/또는 앱에 게시합니다. 중대한 변경이 있는 경우, 법률상 즉시 시행이 요구되지 않는 한 시행일을 갱신하고 변경이 적용되기 전에 적절한 방법으로 알려 드립니다.',
         '가격 표시 방식이나 결제 조건이 중대하게 바뀌면 필요에 따라 본 정책과 앱 내 구매 화면을 업데이트합니다.',
       ],

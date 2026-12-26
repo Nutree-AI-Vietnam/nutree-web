@@ -507,7 +507,7 @@ export const translations: Record<Locale, TranslationStrings> = {
           items: [
             {
               question: 'Does Nutree have a free plan?',
-              answer: 'Nutree is available through personalized Premium plans. Your price and billing terms are shown before you subscribe.',
+              answer: 'No. Nutree has no free plan. Nutree is available through personalized Premium plans. Your price and billing terms are shown before you subscribe.',
             },
             {
               question: 'What is included in a personalized plan?',
@@ -523,7 +523,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'How do I request a refund?',
-              answer: 'Apple reviews App Store refund requests at reportaproblem.apple.com. Within 48 hours of a Google Play charge, request a refund in Google Play, and Google decides. After 48 hours, contact Nutree, and we review each request. Cancelling a Google Play subscription stops renewals but does not refund a charge already made. For Paddle web checkout, Nutree does not publish its own refund promise. Paddle is the merchant of record, and the buyer terms are at https://www.paddle.com/legal/buyer-terms. That reference does not waive a consumer right the law does not allow to be waived. VietQR does not renew automatically, and this answer does not add a Nutree refund promise for it. Help: https://m.me/1019820571221637 or support@nutreeai.com. Published steps: nutreeai.com/cancellation.',
+              answer: 'Nutree supports a refund within 14 days of purchase. This covers VietQR and web purchases, Google Play, and the App Store. For App Store purchases, Apple decides the refund under its own process at reportaproblem.apple.com. For Google Play, request a refund in Google Play; within 48 hours of a charge, Google reviews those requests. After 48 hours, contact Nutree. Cancelling a Google Play subscription stops renewals but does not by itself refund a charge already made. Paddle is the merchant of record for web checkout, and the buyer terms are at https://www.paddle.com/legal/buyer-terms. That reference does not waive a consumer right the law does not allow to be waived. VietQR does not renew automatically. Help: https://m.me/1019820571221637 or support@nutreeai.com. Published steps: nutreeai.com/cancellation.',
             },
             {
               question: 'How do I restore my purchase on a new device?',
@@ -536,7 +536,7 @@ export const translations: Record<Locale, TranslationStrings> = {
           items: [
             {
               question: 'Is my food data private?',
-              answer: 'Yes. Your data is stored securely on our cloud servers and never shared with third parties.',
+              answer: 'Yes. Your data is stored securely on our cloud servers. Nutree does not sell personal data. Data is shared only with the service providers needed to run Nutree, as listed in the Privacy Policy: https://nutreeai.com/en/privacy.',
             },
             {
               question: 'Do you store my meal photos?',
@@ -902,7 +902,7 @@ export const translations: Record<Locale, TranslationStrings> = {
           items: [
             {
               question: 'Nutree có gói miễn phí không?',
-              answer: 'Nutree cung cấp các gói Premium được cá nhân hóa. Giá và điều khoản thanh toán được hiển thị trước khi bạn đăng ký.',
+              answer: 'Không. Nutree không có gói miễn phí. Nutree cung cấp các gói Premium được cá nhân hóa. Giá và điều khoản thanh toán được hiển thị trước khi bạn đăng ký.',
             },
             {
               question: 'Gói cá nhân hóa bao gồm gì?',
@@ -918,7 +918,7 @@ export const translations: Record<Locale, TranslationStrings> = {
             },
             {
               question: 'Làm sao yêu cầu hoàn tiền?',
-              answer: 'Apple xem xét yêu cầu hoàn tiền App Store tại reportaproblem.apple.com. Trong 48 giờ kể từ khi Google Play trừ tiền, gửi yêu cầu hoàn tiền trong Google Play, và Google quyết định. Sau 48 giờ, liên hệ Nutree để chúng tôi xem xét từng yêu cầu. Hủy gói Google Play chỉ dừng gia hạn, không hoàn lại số tiền đã trừ. Với thanh toán web Paddle, Nutree không công bố cam kết hoàn tiền riêng. Paddle là đơn vị bán hàng, và điều khoản người mua nằm ở https://www.paddle.com/legal/buyer-terms. Việc dẫn điều khoản đó không từ bỏ quyền người tiêu dùng mà pháp luật không cho phép từ bỏ. VietQR không tự động gia hạn, và câu trả lời này không thêm cam kết hoàn tiền riêng của Nutree cho VietQR. Hỗ trợ: https://m.me/1019820571221637 hoặc support@nutreeai.com. Các bước đã công bố: nutreeai.com/cancellation.',
+              answer: 'Nutree hỗ trợ hoàn tiền trong vòng 14 ngày kể từ ngày mua. Phạm vi gồm giao dịch VietQR và thanh toán web, Google Play và App Store. Với giao dịch App Store, Apple quyết định việc hoàn tiền theo quy trình riêng của Apple tại reportaproblem.apple.com. Với Google Play, gửi yêu cầu hoàn tiền trong Google Play; trong 48 giờ kể từ khi trừ tiền, Google xem xét các yêu cầu đó. Sau 48 giờ, liên hệ Nutree. Hủy gói Google Play chỉ dừng gia hạn, không tự hoàn lại số tiền đã trừ. Paddle là đơn vị bán hàng của thanh toán web, và điều khoản người mua nằm ở https://www.paddle.com/legal/buyer-terms. Việc dẫn điều khoản đó không từ bỏ quyền người tiêu dùng mà pháp luật không cho phép từ bỏ. VietQR không tự động gia hạn. Hỗ trợ: https://m.me/1019820571221637 hoặc support@nutreeai.com. Các bước đã công bố: nutreeai.com/cancellation.',
             },
             {
               question: 'Làm sao khôi phục gói đăng ký trên thiết bị mới?',
@@ -931,7 +931,7 @@ export const translations: Record<Locale, TranslationStrings> = {
           items: [
             {
               question: 'Dữ liệu bữa ăn của tôi có được bảo mật không?',
-              answer: 'Có. Dữ liệu của bạn được lưu trữ an toàn trên máy chủ đám mây và không bao giờ được chia sẻ với bên thứ ba.',
+              answer: 'Có. Dữ liệu của bạn được lưu trữ an toàn trên máy chủ đám mây. Nutree không bán dữ liệu cá nhân. Dữ liệu chỉ được chia sẻ với các nhà cung cấp dịch vụ cần thiết để vận hành Nutree, như đã nêu trong Chính sách bảo mật: https://nutreeai.com/privacy.',
             },
             {
               question: 'Nutree có lưu ảnh bữa ăn của tôi không?',

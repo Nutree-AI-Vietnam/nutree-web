@@ -106,7 +106,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: 'Nutree에 무료 플랜이 있나요?',
           answer:
-            'Nutree는 맞춤형 Premium 플랜으로 이용할 수 있습니다. 가격과 결제 조건은 구독하기 전에 표시됩니다.',
+            '아니요. Nutree에는 무료 플랜이 없습니다. Nutree는 맞춤형 Premium 플랜으로 이용할 수 있습니다. 가격과 결제 조건은 구독하기 전에 표시됩니다.',
         },
         {
           question: '맞춤형 플랜에는 무엇이 포함되나요?',
@@ -126,7 +126,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: '환불은 어떻게 요청하나요?',
           answer:
-            'App Store 환불 요청은 reportaproblem.apple.com에서 Apple이 검토합니다. Google Play 결제 후 48시간 이내라면 Google Play에서 환불을 요청할 수 있으며, 결정은 Google이 합니다. 48시간이 지났다면 Nutree에 연락하세요. 저희가 요청을 하나하나 검토합니다. Google Play 구독을 해지하면 갱신은 멈추지만 이미 청구된 금액은 환불되지 않습니다. Paddle 웹 결제에 대해 Nutree는 자체 환불 약속을 게시하지 않습니다. Paddle이 판매 대행사(Merchant of Record)이며, 구매자 약관은 https://www.paddle.com/legal/buyer-terms 에 있습니다. 이 안내는 법이 포기를 허용하지 않는 소비자 권리를 포기하게 하지 않습니다. VietQR은 자동으로 갱신되지 않으며, 이 답변은 VietQR에 대해 Nutree의 환불 약속을 추가하지 않습니다. 도움말: https://m.me/1019820571221637 또는 support@nutreeai.com. 게시된 절차: nutreeai.com/ko/cancellation.',
+            'Nutree는 구매 후 14일 이내 환불을 지원합니다. 대상은 VietQR 및 웹 구매, Google Play, App Store입니다. App Store 구매의 경우 Apple이 reportaproblem.apple.com에서 자체 절차에 따라 환불을 결정합니다. Google Play는 Google Play에서 환불을 요청하세요. 결제 후 48시간 이내 요청은 Google이 검토합니다. 48시간이 지나면 Nutree에 연락하세요. Google Play 구독을 해지하면 이후 갱신은 중단되지만, 그것만으로 이미 결제된 금액이 환불되지는 않습니다. Paddle은 웹 결제의 판매 대행사이며 구매자 약관은 https://www.paddle.com/legal/buyer-terms 에 있습니다. 그 안내는 법률이 포기를 허용하지 않는 소비자 권리를 포기하게 하지 않습니다. VietQR은 자동 갱신되지 않습니다. 도움: https://m.me/1019820571221637 또는 support@nutreeai.com. 게시된 절차: nutreeai.com/ko/cancellation.',
         },
         {
           question: '새 기기에서 구매를 복원하려면 어떻게 하나요?',
@@ -141,7 +141,7 @@ export const faq: TranslationStrings['faq'] = {
         {
           question: '내 식단 데이터는 비공개로 유지되나요?',
           answer:
-            '네. 데이터는 저희 클라우드 서버에 안전하게 저장되며 제3자와 절대 공유되지 않습니다.',
+            '네. 데이터는 저희 클라우드 서버에 안전하게 저장됩니다. Nutree는 개인정보를 판매하지 않습니다. 데이터는 개인정보 처리방침에 나온 대로 Nutree 운영에 필요한 서비스 제공자와만 공유됩니다: https://nutreeai.com/ko/privacy.',
         },
         {
           question: '식사 사진을 저장하나요?',

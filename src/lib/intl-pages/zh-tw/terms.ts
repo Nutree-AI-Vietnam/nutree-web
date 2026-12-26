@@ -9,7 +9,7 @@ export const terms: LegalPageContent = {
   copyright: 'Nutree AI. 版權所有。',
   links: { privacy: '隱私權政策', terms: '服務條款' },
   effectiveDate: '2026年7月13日',
-  updatedDate: '2026年7月13日',
+  updatedDate: '2026年12月26日',
   version: '3.0',
   sections: [
     {
@@ -22,7 +22,7 @@ export const terms: LegalPageContent = {
     {
       title: '使用資格',
       body: [
-        '您必須年滿 12 歲才能使用 Nutree。如果您未滿 16 歲，只有在 Nutree 取得您父母或法定監護人可供查證的同意後，您的帳號才能啟用，您的健康、營養或內容資料才能被處理。Nutree 也可能請求您表示符合您年齡的同意。',
+        '您必須年滿 16 歲才能使用 Nutree。Nutree 不允許未滿 16 歲的使用者建立帳號或使用本 App。',
         '如果您介於 16 歲至 18 歲之間，您確認在適用法律或付款平台要求時，您的父母或法定監護人已授權您使用 Nutree 及進行任何購買。',
         'App Store 的 12+ 年齡分級僅表示內容的適合程度，並不取代適用法律下關於同意、締約能力或資料保護的要求。Nutree 可能會請求合理的資訊，以查證年齡及法定權限。',
       ],
@@ -51,7 +51,7 @@ export const terms: LegalPageContent = {
         '如果您未滿 18 歲，在法律或付款平台要求時，任何購買或訂閱都必須經您的父母或法定監護人授權。價格、計費週期和自動續訂條款會在您確認購買前顯示。',
         'Apple、Google Play 和 Paddle 的購買可能會持續續訂，直到您在該管道取消為止。VietQR 是一次性付款，不會自動續訂。續訂時間（如有）以該管道在您付款前顯示的時間為準。',
         '刪除您的 Nutree 帳號並不會自動取消 Apple、Google Play 或 Paddle 的訂閱。請在該管道取消。VietQR 轉帳沒有後續需要取消的續訂。',
-        'Nutree 不為 Paddle 結帳另外公布自己的退款承諾。Paddle 是該結帳的記錄商家（merchant of record）。退款處理方式請見 [Paddle 買方條款](https://www.paddle.com/legal/buyer-terms)。本條款的任何內容均不放棄適用法律不允許放棄的消費者權利。Apple 和 Google Play 各自處理其退款申請。本節不為 VietQR 另外增加 Nutree 的退款承諾。',
+        'Nutree 支援購買後 14 天內退款。範圍包括 VietQR 與網頁購買、Google Play 以及 App Store。對於 App Store 購買，由 Apple 依其自身流程決定退款。Paddle 是網頁結帳的記錄商家。退款處理方式也請見 [Paddle 買方條款](https://www.paddle.com/legal/buyer-terms)。本條款的任何內容均不放棄適用法律不允許放棄的消費者權利。Google Play 退款申請遵循取消與退款政策中的步驟。',
       ],
     },
     {
