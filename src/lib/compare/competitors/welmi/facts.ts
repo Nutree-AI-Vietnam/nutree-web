@@ -12,7 +12,7 @@ import type { CompetitorFacts } from '../../types';
  *   Apple Health sync, meal plans and recipes; subscription required for core AI analysis.
  *
  * Left out because no official page we checked states it: a weekly calorie budget that rebalances
- * remaining days, Vietnamese dish coverage, or a standalone web calorie calculator suite.
+ * remaining days, micronutrient breakdowns, or a standalone web calorie calculator suite.
  */
 export const WELMI_FACTS: CompetitorFacts = {
   name: 'Welmi',

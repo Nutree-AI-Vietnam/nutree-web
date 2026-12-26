@@ -9,8 +9,8 @@ import { indexedLanguageAlternates } from './noindex-locales';
  * A person in Vietnam often sends en-US. With no saved choice, country VN keeps `/`
  * on the Vietnamese homepage. An explicit nutree-locale cookie still wins, so the
  * language switch keeps working inside Vietnam.
- * Outside Vietnam, any parsed preference whose strongest tag is not Vietnamese uses
- * the English homepage. Missing or unusable headers do not redirect.
+ * Outside Vietnam, any parsed preference whose strongest tag is not Vietnamese — or a missing
+ * or unusable Accept-Language header — falls back to the English homepage (`/en`).
  * Known crawlers skip this redirect so `/` and `/en` stay stable URLs. The HTML of each
  * URL is the same for people and crawlers.
  */
@@ -169,5 +169,5 @@ export function rootLanguageDecision(input: {
   const preferred = preferredHomeLanguage(input.acceptLanguage);
   if (preferred === 'en') return { action: 'redirect', reason: 'accept-language' };
   if (preferred === 'vi') return { action: 'stay', reason: 'accept-language-vi' };
-  return { action: 'stay', reason: 'fallback-vi' };
+  return { action: 'redirect', reason: 'fallback-en' };
 }

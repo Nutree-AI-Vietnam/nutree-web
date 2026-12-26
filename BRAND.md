@@ -6,11 +6,15 @@ Binding brand strategy for all products (`nutree_ai`, `nutree-web`, `nutree_web_
 
 ## 1. Brand North Star
 
-- **Brand Name:** Nutree
-- **Tagline:** *Eat With Science* — Ăn bằng khoa học, sống khỏe bền vững không cực đoan.
+- **Brand Name:** Nutree (Global Brand — **NOT** a regional Vietnamese or Southeast Asian brand)
+- **Tagline:** *Eat With Science* — Evidence-based nutrition, built for real life worldwide.
 - **Category & Onlyness:**
-  - Not a manual Western calorie log (MyFitnessPal) and not just a raw photo-calorie gimmick (Cal AI).
-  - **Nutree is the science-backed nutrition assistant built around a Weekly Calorie Budget** — helping real people eat everyday local food (cơm quán, cơm gia đình, tiệc cuối tuần) and still hit their body goals without guilt or quitting.
+  - Not a manual calorie spreadsheet (MyFitnessPal) and not just a raw photo-calorie gimmick (Cal AI).
+  - **Nutree is a global, science-backed AI nutrition assistant built around a Weekly Calorie Budget** — covering **worldwide cuisines & everyday meals across 16 languages** so people anywhere in the world can enjoy real food (dinners out, home-cooked meals, weekend events) and still hit their goals without guilt or quitting.
+- **Global Positioning Rule (MANDATORY):**
+  - Always position Nutree as a **global health-tech brand** with a comprehensive **worldwide food database** across 16 languages.
+  - Never frame Nutree as a "Vietnamese app", "Vietnamese food app", or "Southeast Asian brand" on global or local pages. Local market content (e.g. Vietnamese, Japanese, Korean, Spanish) simply adapts examples naturally to each audience while keeping Nutree's global identity.
+  - Default web fallback when language/country cannot be detected: **English (`/en`)**.
 - **Brand Elevation North Star (Horizon 2):**
   - Front door (acquisition): effortless local-food nutrition tracking & Weekly Calorie Budget.
   - Long-term elevation: **Everyday Longevity** — sustainable nutrition, adequate protein, sleep, hydration, and movement for long-term healthspan (not crash dieting). Do not over-promise clinical biomarkers before they exist in-app.

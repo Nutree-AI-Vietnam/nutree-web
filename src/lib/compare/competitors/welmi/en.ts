@@ -9,7 +9,7 @@ export const WELMI_EN: ComparePageCopy = {
     'Looking for a Welmi alternative, or comparing Welmi against another AI nutrition app? This page places Welmi next to Nutree using each app’s own pages, and notes plainly where Welmi stands out.',
   answer: [
     'Welmi’s own pages highlight photo, voice and barcode logging alongside an intermittent fasting tracker, water and step tracking, meal plans and broad European language coverage. If an integrated fasting timer or a European language outside Nutree’s list is central to your routine, Welmi may suit you.',
-    'Nutree adds a weekly calorie budget that rebalances remaining days after a heavier meal, editable ingredient breakdowns, micronutrient tracking, and deep support for Vietnamese and Asian dishes alongside 16 app languages. If you want flexible weekly pacing rather than resetting from zero each day, Nutree may fit better.',
+    'Nutree adds a weekly calorie budget that rebalances remaining days after a heavier meal, editable ingredient breakdowns, micronutrient tracking, and broad worldwide cuisine coverage across 16 app languages. If you want flexible weekly pacing rather than resetting from zero each day, Nutree may fit better.',
   ],
   competitorPlanCell: 'Paid subscription for AI meal scanning and full tracking',
   competitorPlan:
@@ -24,7 +24,7 @@ export const WELMI_EN: ComparePageCopy = {
     },
     {
       title: 'European languages Nutree does not list',
-      text: 'Welmi’s website publishes pages across European languages including Portuguese, Italian, Polish, Dutch, Swedish, Turkish, Ukrainian, Hebrew and Norwegian in addition to English, French, German and Spanish. Nutree runs in 16 languages with strong Asian coverage, including Vietnamese, Japanese, Korean, Thai, Indonesian, Malay, Khmer and Burmese.',
+      text: 'Welmi’s website publishes pages across European languages including Portuguese, Italian, Polish, Dutch, Swedish, Turkish, Ukrainian, Hebrew and Norwegian in addition to English, French, German and Spanish. Nutree runs in 16 global languages including English, Spanish, French, German, Japanese, Korean, Russian, Arabic, Chinese, Thai, Indonesian, Malay and Vietnamese.',
       sourceIds: ['home', 'app-store'],
     },
     {
@@ -43,14 +43,14 @@ export const WELMI_EN: ComparePageCopy = {
       'want a weekly calorie budget that automatically rebalances remaining days after dinners out or weekend events',
       'want to edit individual ingredients after photo, barcode, text or voice logging',
       'track vitamins and minerals alongside calories, protein, carbs and fat',
-      'eat Vietnamese or Asian everyday dishes regularly or use the app in Vietnamese, Japanese or Korean',
+      'eat dishes from diverse global cuisines and want 16 language options including English, Spanish, French, German, Japanese and Korean',
     ],
   },
   faq: [
     {
       question: 'What is the main difference between Welmi and Nutree?',
       answer:
-        'Both apps offer photo, voice and barcode logging with macro breakdowns and health-app sync. Welmi includes an intermittent fasting tracker and broad European language support. Nutree centers on a Weekly Calorie Budget that adjusts remaining days automatically after a heavier day, plus micronutrient tracking and strong Vietnamese and Asian meal coverage.',
+        'Both apps offer photo, voice and barcode logging with macro breakdowns and health-app sync. Welmi includes an intermittent fasting tracker and broad European language support. Nutree centers on a Weekly Calorie Budget that adjusts remaining days automatically after a heavier day, plus micronutrient tracking and worldwide cuisine coverage across 16 languages.',
     },
     {
       question: 'Does Nutree support photo and voice logging like Welmi?',

@@ -60,5 +60,5 @@ export function placementFromAnchor(anchor: PlacementNode): string {
 }
 
 export function localeFromDocumentLang(lang: string | null | undefined): string {
-  return lang || 'vi';
+  return lang || 'en';
 }

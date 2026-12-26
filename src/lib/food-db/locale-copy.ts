@@ -83,9 +83,9 @@ export const FOOD_LOCALE_COPY: Record<FoodLocale, FoodLocaleCopy> = {
     tipHeading: 'Góc nhìn dinh dưỡng thực tế',
     relatedHeading: 'Các món cùng nhóm để so sánh nhanh',
     readDeepDive: 'Đọc bài phân tích chi tiết khẩu phần →',
-    ctaHeading: 'Chụp ảnh món Việt — biết calo trong 3 giây',
+    ctaHeading: 'Chụp ảnh bữa ăn — biết calo trong 3 giây',
     ctaBody:
-      'Nutree tự nhận diện món ăn Việt Nam và cân đối Ngân sách Calo Tuần để bạn ăn ngon mà vẫn giữ đúng tiến độ.',
+      'Nutree nhận diện hàng nghìn món ăn từ khắp nơi trên thế giới và cân đối Ngân sách Calo Tuần để bạn ăn ngon mà vẫn giữ đúng tiến độ.',
     tdeeLinkLabel: 'Tính hạn mức calo ngày (TDEE) →',
     tdeePath: '/tinh-tdee',
     breadcrumbHome: 'Nutree',

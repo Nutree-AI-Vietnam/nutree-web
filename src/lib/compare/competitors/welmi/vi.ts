@@ -3,13 +3,13 @@ import type { ComparePageCopy } from '../../types';
 export const WELMI_VI: ComparePageCopy = {
   metaTitle: 'Ứng dụng thay thế Welmi: so sánh với Nutree (2026)',
   metaDescription:
-    'Tìm ứng dụng thay thế Welmi? So sánh quét ảnh AI, ngân sách calo tuần, món ăn Việt, vi chất và ngôn ngữ giữa Nutree và Welmi.',
+    'Tìm ứng dụng thay thế Welmi? So sánh quét ảnh AI, ngân sách calo tuần, kho dữ liệu món ăn toàn cầu, vi chất và ngôn ngữ với Nutree.',
   h1: 'Ứng dụng thay thế Welmi: so sánh cùng Nutree',
   intro:
     'Bạn đang tìm ứng dụng thay thế Welmi hoặc muốn đặt Welmi cạnh một trợ lý dinh dưỡng AI khác? Trang này đối chiếu Welmi và Nutree dựa trên trang chính thức của từng ứng dụng, đồng thời nêu rõ các điểm Welmi làm tốt.',
   answer: [
     'Trang chính thức của Welmi giới thiệu khả năng ghi món bằng ảnh, giọng nói và mã vạch kèm theo dõi nhịn ăn gián đoạn, nước uống, bước chân, thực đơn và nhiều ngôn ngữ châu Âu. Nếu bạn cần đồng hồ nhịn ăn gián đoạn tích hợp sẵn hoặc dùng các ngôn ngữ châu Âu ngoài danh sách của Nutree, Welmi là lựa chọn đáng cân nhắc.',
-    'Nutree tập trung vào Ngân sách Calo Tuần tự cân đối lại các ngày còn lại sau bữa tiệc hoặc ngày ăn nhiều, cho phép chỉnh sửa từng nguyên liệu sau khi quét, theo dõi vi chất và hỗ trợ sâu món ăn Việt Nam cùng 16 ngôn ngữ. Nếu bạn muốn giữ tiến độ linh hoạt theo tuần và dùng tiếng Việt tự nhiên, Nutree sẽ phù hợp hơn.',
+    'Nutree tập trung vào Ngân sách Calo Tuần tự cân đối lại các ngày còn lại sau bữa tiệc hoặc ngày ăn nhiều, cho phép chỉnh sửa từng nguyên liệu sau khi quét, theo dõi vi chất và kho dữ liệu món ăn phong phú từ khắp nơi trên thế giới với 16 ngôn ngữ. Nếu bạn muốn giữ tiến độ linh hoạt theo tuần thay vì bắt đầu lại từ 0 mỗi ngày, Nutree sẽ phù hợp hơn.',
   ],
   competitorPlanCell: 'Gói trả phí cho tính năng quét ảnh AI và theo dõi đầy đủ',
   competitorPlan:
@@ -24,7 +24,7 @@ export const WELMI_VI: ComparePageCopy = {
     },
     {
       title: 'Nhiều ngôn ngữ châu Âu ngoài danh sách của Nutree',
-      text: 'Trang web của Welmi hỗ trợ nhiều ngôn ngữ châu Âu như Bồ Đào Nha, Ý, Ba Lan, Hà Lan, Thụy Điển, Thổ Nhĩ Kỳ, Ukraine và Na Uy bên cạnh tiếng Anh, Pháp, Đức, Tây Ban Nha. Ngược lại, Nutree mạnh về tiếng Việt và nhóm ngôn ngữ châu Á.',
+      text: 'Trang web của Welmi hỗ trợ nhiều ngôn ngữ châu Âu như Bồ Đào Nha, Ý, Ba Lan, Hà Lan, Thụy Điển, Thổ Nhĩ Kỳ, Ukraine và Na Uy bên cạnh tiếng Anh, Pháp, Đức, Tây Ban Nha. Nutree hỗ trợ 16 ngôn ngữ toàn cầu gồm tiếng Anh, Tây Ban Nha, Pháp, Đức, Nhật, Hàn, Nga, Ả Rập, Trung, Thái, Indonesia, Malaysia và tiếng Việt.',
       sourceIds: ['home', 'app-store'],
     },
     {
@@ -41,7 +41,7 @@ export const WELMI_VI: ComparePageCopy = {
     ],
     nutree: [
       'muốn dùng Ngân sách Calo Tuần tự chia lại các ngày còn lại sau bữa tiệc cuối tuần',
-      'ăn món Việt hằng ngày (phở, bún bò, cơm tấm, cơm nhà) và cần tiếng Việt đầy đủ',
+      'muốn dùng bộ dữ liệu món ăn đa dạng từ khắp nơi trên thế giới cùng 16 ngôn ngữ (trong đó có tiếng Anh và tiếng Việt)',
       'muốn chỉnh sửa chi tiết nguyên liệu sau khi chụp ảnh, quét mã vạch, gõ câu hoặc nói',
       'muốn xem thêm vitamin, khoáng chất, nước uống và vận động trong cùng một nơi',
     ],
@@ -50,7 +50,7 @@ export const WELMI_VI: ComparePageCopy = {
     {
       question: 'Welmi và Nutree khác nhau ở điểm nào lớn nhất?',
       answer:
-        'Cả hai đều hỗ trợ quét ảnh, giọng nói, mã vạch và đồng bộ dữ liệu sức khỏe. Welmi có thêm đồng hồ nhịn ăn gián đoạn và nhiều ngôn ngữ châu Âu. Nutree nổi bật ở Ngân sách Calo Tuần tự cân đối lại sau ngày ăn nhiều, dữ liệu món ăn Việt và theo dõi vi chất.',
+        'Cả hai đều hỗ trợ quét ảnh, giọng nói, mã vạch và đồng bộ dữ liệu sức khỏe. Welmi có thêm đồng hồ nhịn ăn gián đoạn và nhiều ngôn ngữ châu Âu. Nutree nổi bật ở Ngân sách Calo Tuần tự cân đối lại sau ngày ăn nhiều, kho dữ liệu món ăn toàn cầu đa dạng và theo dõi vi chất.',
     },
     {
       question: 'Nutree có quét ảnh và nhập giọng nói giống Welmi không?',
@@ -58,9 +58,9 @@ export const WELMI_VI: ComparePageCopy = {
         'Có. Nutree ghi nhận bữa ăn qua ảnh chụp, mã vạch, câu mô tả tự nhiên hoặc giọng nói, sau đó tách nguyên liệu và macro để bạn chỉnh sửa lại dễ dàng.',
     },
     {
-      question: 'Welmi có hỗ trợ tiếng Việt không?',
+      question: 'Nutree có hỗ trợ đa ngôn ngữ và nhiều nền ẩm thực không?',
       answer:
-        'Trang chủ chính thức của Welmi hiện không liệt kê tiếng Việt, trong khi Nutree hỗ trợ tiếng Việt đầy đủ cùng dữ liệu chuyên sâu cho các món ăn Việt Nam phổ biến.',
+        'Có. Nutree là ứng dụng toàn cầu hỗ trợ 16 ngôn ngữ cùng cơ sở dữ liệu đa dạng món ăn từ khắp nơi trên thế giới, giúp nhận diện bữa ăn hằng ngày chính xác dù bạn ăn món Âu, Á hay ẩm thực địa phương.',
     },
     {
       question: 'Welmi có Ngân sách Calo Tuần như Nutree không?',

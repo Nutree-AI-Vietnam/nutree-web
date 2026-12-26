@@ -53,7 +53,7 @@ test('cookie wins over Accept-Language, crawlers and invalid cookies do not', ()
   );
   assert.deepEqual(
     rootLanguageDecision({ cookieHeader: null, acceptLanguage: null, userAgent: 'Mozilla/5.0' }),
-    { action: 'stay', reason: 'fallback-vi' }
+    { action: 'redirect', reason: 'fallback-en' }
   );
 });
 

@@ -9,7 +9,7 @@ export const WELMI_ES: ComparePageCopy = {
     '¿Buscas una alternativa a Welmi o estás comparando aplicaciones de nutrición con IA? Esta página contrasta Welmi y Nutree usando únicamente sus páginas oficiales y señala con claridad qué hace bien Welmi.',
   answer: [
     'Las páginas oficiales de Welmi destacan el registro por foto, voz y código de barras junto con seguimiento de ayuno intermitente, agua, pasos, planes de comidas y amplia cobertura de idiomas europeos. Si el temporizador de ayuno o un idioma europeo fuera de la lista de Nutree es clave para ti, Welmi puede encajar bien.',
-    'Nutree suma un presupuesto semanal de calorías que redistribuye los días restantes tras una comida más pesada, ingredientes editables después del escaneo, micronutrientes y cobertura detallada de cocina asiática además de 16 idiomas. Si prefieres flexibilidad semanal en lugar de empezar de cero cada noche, Nutree puede encajar contigo.',
+    'Nutree suma un presupuesto semanal de calorías que redistribuye los días restantes tras una comida más pesada, ingredientes editables después del escaneo, micronutrientes y cobertura global de platos de todo el mundo en 16 idiomas. Si prefieres flexibilidad semanal en lugar de empezar de cero cada noche, Nutree puede encajar contigo.',
   ],
   competitorPlanCell: 'Suscripción de pago para análisis con IA y seguimiento completo',
   competitorPlan:
@@ -24,7 +24,7 @@ export const WELMI_ES: ComparePageCopy = {
     },
     {
       title: 'Idiomas europeos que Nutree no lista',
-      text: 'El sitio oficial de Welmi incluye idiomas europeos como portugués, italiano, polaco, neerlandés, sueco, turco, ucraniano y noruego además de inglés, español, francés y alemán. Nutree ofrece 16 idiomas con fuerte presencia en Asia.',
+      text: 'El sitio oficial de Welmi incluye idiomas europeos como portugués, italiano, polaco, neerlandés, sueco, turco, ucraniano y noruego además de inglés, español, francés y alemán. Nutree ofrece 16 idiomas globales y una base amplia de cocinas de todo el mundo.',
       sourceIds: ['home', 'app-store'],
     },
     {

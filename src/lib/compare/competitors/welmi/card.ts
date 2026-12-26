@@ -4,7 +4,7 @@ import type { CompareLanguage, CompetitorCard } from '../../types';
 export const WELMI_CARD: Partial<Record<CompareLanguage, CompetitorCard>> = {
   vi: {
     name: 'Ứng dụng thay thế Welmi',
-    summary: 'So sánh Nutree với Welmi về quét ảnh AI, ngân sách calo tuần, món ăn Việt, ngôn ngữ và các điểm Welmi làm tốt',
+    summary: 'So sánh Nutree với Welmi về quét ảnh AI, ngân sách calo tuần, kho món ăn toàn cầu, ngôn ngữ và các điểm Welmi làm tốt',
   },
   en: {
     name: 'Welmi alternative',

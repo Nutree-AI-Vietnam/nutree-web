@@ -60,9 +60,9 @@ function persistLocaleChoice(locale: Locale) {
   document.cookie = localePreferenceCookie(locale, window.location.protocol === 'https:');
 }
 
-/** Cookie wins, then an earlier explicit localStorage choice. Do not invent a vi cookie. */
+/** Cookie wins, then an earlier explicit localStorage choice. Undetected defaults to English. */
 function getInitialLocale(): Locale {
-  if (typeof window === 'undefined') return 'vi';
+  if (typeof window === 'undefined') return 'en';
   const fromCookie = readLocaleCookie(document.cookie);
   if (fromCookie) return fromCookie;
   const stored = localStorage.getItem(LOCALE_PREFERENCE_COOKIE);
@@ -71,7 +71,7 @@ function getInitialLocale(): Locale {
     return 'en';
   }
   if (stored === 'vi') return 'vi';
-  return 'vi';
+  return 'en';
 }
 
 export function LocaleProvider({ children, initialLocale }: { children: ReactNode; initialLocale?: Locale }) {
